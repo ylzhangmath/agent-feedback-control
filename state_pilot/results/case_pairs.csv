@@ -1,0 +1,7 @@
+task,sample_a,sample_b,m3,success_a,success_b,repo_edit_a,repo_edit_b,edit_steps_a,edit_steps_b
+django__django-10097,1,3,1|1|1|1|0|0|1,0,1,0,1,,15
+django__django-15916,1,3,1|1|1|1|0|0|1,0,1,1,0,15,
+matplotlib__matplotlib-25332,1,2,1|1|0|0|0|0|1,0,1,0,1,,20
+pylint-dev__pylint-4970,1,3,1|1|1|1|1|0|1,1,0,0,1,,17|18
+sphinx-doc__sphinx-9281,1,2,1|1|0|0|1|1|1,1,0,0,0,,
+sympy__sympy-18211,2,3,1|1|1|1|1|0|1,0,1,0,0,,

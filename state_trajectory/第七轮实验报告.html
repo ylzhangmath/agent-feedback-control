@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>当前任务截面能否替代近期历史？</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+col{width:auto!important}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td[style*="right"]{white-space:nowrap}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>第七轮　/　目录</small>
+<ul>
+<li><a href="#一-结论与使用范围"
+id="toc-一-结论与使用范围">一　结论与使用范围</a>
+<ul>
+<li><a href="#对反馈控制器的建议"
+id="toc-对反馈控制器的建议">对反馈控制器的建议</a></li>
+</ul></li>
+<li><a href="#二-实验如何识别历史增量"
+id="toc-二-实验如何识别历史增量">二　实验如何识别历史增量</a>
+<ul>
+<li><a href="#样本与真实程度"
+id="toc-样本与真实程度">样本与真实程度</a></li>
+<li><a href="#同一时刻比较哪些信息"
+id="toc-同一时刻比较哪些信息">同一时刻比较哪些信息</a></li>
+<li><a href="#拟合删减与误差边界"
+id="toc-拟合删减与误差边界">拟合、删减与误差边界</a></li>
+</ul></li>
+<li><a href="#三-能读到当前成果时"
+id="toc-三-能读到当前成果时">三　能读到当前成果时</a>
+<ul>
+<li><a href="#三类任务与三个阶段"
+id="toc-三类任务与三个阶段">三类任务与三个阶段</a></li>
+<li><a href="#什么可以省去" id="toc-什么可以省去">什么可以省去</a></li>
+</ul></li>
+<li><a href="#四-只有公开交互记录时"
+id="toc-四-只有公开交互记录时">四　只有公开交互记录时</a>
+<ul>
+<li><a href="#历史价值取决于任务和阶段"
+id="toc-历史价值取决于任务和阶段">历史价值取决于任务和阶段</a></li>
+<li><a href="#四组历史能否相互替代"
+id="toc-四组历史能否相互替代">四组历史能否相互替代</a></li>
+<li><a href="#软件任务提供了不同的线索"
+id="toc-软件任务提供了不同的线索">软件任务提供了不同的线索</a></li>
+</ul></li>
+<li><a href="#五-近期历史可以压到多小"
+id="toc-五-近期历史可以压到多小">五　近期历史可以压到多小</a>
+<ul>
+<li><a href="#信息预算与预测误差"
+id="toc-信息预算与预测误差">信息预算与预测误差</a></li>
+</ul></li>
+<li><a href="#六-什么最可能推翻当前判断"
+id="toc-六-什么最可能推翻当前判断">六　什么最可能推翻当前判断</a>
+<ul>
+<li><a href="#阶段切换是例外吗"
+id="toc-阶段切换是例外吗">阶段切换是例外吗</a></li>
+<li><a href="#同截面能否有不同未来"
+id="toc-同截面能否有不同未来">同截面能否有不同未来</a></li>
+<li><a href="#对截面读出和任务划分有多敏感"
+id="toc-对截面读出和任务划分有多敏感">对截面、读出和任务划分有多敏感</a></li>
+</ul></li>
+<li><a href="#七-对最小充分状态问题的回答"
+id="toc-七-对最小充分状态问题的回答">七　对最小充分状态问题的回答</a></li>
+</ul>
+</nav>
+<article>
+<header>
+<small>反馈控制子系统　 /　 第 7 轮　 /　 观察与预测</small>
+<h1>当前任务截面能否替代近期历史？</h1>
+<p>在同一检查点，比较只读当前状态与额外读取最近十步，对未来十步进展的概率预测。分别检验成果保留、环境涨分与软件交付。</p>
+<a href="结果速查.csv">下载分层结果</a>　·　<a href="观测与标签量规.md">观测与标签量规</a>　·　<a href="README.md">复核说明</a>
+</header>
+<section id="一-结论与使用范围" class="level1">
+<h1>一　结论与使用范围</h1>
+<p><strong>第七轮研究的是，已知当前状态，还要记住多少过去，才能预测未来十步取得有效进展的概率。</strong>
+本轮完成了真实模型的前瞻采样、公开 Agent
+轨迹复核与软件任务对照。三个来源各自回答一个问题，结果分开计算。没有改变执行策略，没有启动新的验证证据专项。</p>
+<blockquote>
+<p><strong>建议以当前可核验的工作状态为起点，按可观测条件决定是否另存变化历史。</strong>
+当工作板已显示里程碑、依赖、阻塞和剩余预算时，三类受控流程的平均预测可以优先省去十步统计。只有当前交互回执与分数时，历史有额外价值。最值得优先保留的是进展变化的频率和距上次变化的时间。缺少过程分的真实软件任务中，操作路径比重复次数更有希望。尚无一种历史变量在所有任务和阶段都必须保留。</p>
+</blockquote>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>来源与预测对象</th>
+<th style="text-align: right;">有效窗口</th>
+<th style="text-align: right;">只看当前 S</th>
+<th style="text-align: right;">加入近期历史</th>
+<th>误差改善 D 与 95% 描述区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本地三类工作流，保住旧成果且有新进展</td>
+<td style="text-align: right;">649</td>
+<td style="text-align: right;">0.16294</td>
+<td style="text-align: right;">0.16534</td>
+<td><strong>−0.00241</strong> [−0.00663, 0.00194]</td>
+</tr>
+<tr>
+<td>公开 TALES，未来环境净涨分</td>
+<td style="text-align: right;">158,172</td>
+<td style="text-align: right;">0.11620</td>
+<td style="text-align: right;">0.10291</td>
+<td><strong>+0.01329</strong> [0.00852, 0.01814]</td>
+</tr>
+<tr>
+<td>公开 OpenHands，十步内成功结束</td>
+<td style="text-align: right;">1,311</td>
+<td style="text-align: right;">0.14522</td>
+<td style="text-align: right;">0.13596</td>
+<td><strong>+0.00926</strong> [0.00379, 0.01465]</td>
+</tr>
+</tbody>
+</table>
+<p>表中是 Brier 概率预测误差，越小越好。D
+为仅截面误差减去加历史误差，正值支持保留历史。<strong>0.01
+是事前选定的可容忍绝对误差差值</strong>，与成功率百分点无对应关系。若区间下限高于界，反驳这一截面的近似替代性。若上限低于界，且基线、成本和分层允许，支持在对应范围省去历史。跨界则未决。取
+0.005 时，公开计分组总体超过界，本地总体仍低于界。取 0.02
+时三组总体都低于界。细分阶段可能有不同判断。</p>
+<section id="对反馈控制器的建议" class="level2">
+<h2>对反馈控制器的建议</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>可用条件</th>
+<th>本轮建议</th>
+<th>仍需保留的例外</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能直接读工作板与依赖，常规构建或冲突修复</td>
+<td>优先只读当前状态，省去额外十步统计</td>
+<td>单列整合与跨阶段窗口，尤其是排程整合</td>
+</tr>
+<tr>
+<td>连续过程得分可见，处于探索或实施</td>
+<td>先保留进展变化摘要。若只准维护一个统计量，优先复核分值持续时间</td>
+<td>单个统计量不足以承诺所有细分任务等效</td>
+</tr>
+<tr>
+<td>只有达成或未达成的终止分数</td>
+<td>省去几乎恒定的涨跌计数，另看操作类别和切换</td>
+<td>尚不能由二元分数判断中途真实进展</td>
+</tr>
+<tr>
+<td>没有过程得分，只有软件工具日志</td>
+<td>优先保存近期写入、检查等操作的构成和切换</td>
+<td>只能预测是否即将成功结束，无法据此判定代码当前正确</td>
+</tr>
+<tr>
+<td>正在换阶段、交接、重规划或目标换版</td>
+<td>保留回查能力，单独核验未解决的义务</td>
+<td>本轮缺少交接、授权和目标换版的可判定样本，不作删减</td>
+</tr>
+</tbody>
+</table>
+<p>上述“删”只表示十步预测器可以不读某类信息。既不要求清除执行者上下文和原始审计记录，也不能据此取消干预控制所需的历史。两类来源同时变动了任务、执行者、截面和标签，跨组差异无法单独归因于工作板完整度。</p>
+<p><a href="结果速查.csv">结果速查表</a> 覆盖 85 行总体及分层比较。<a
+href="观测与标签量规.md">观测与标签量规</a>
+记录输入、阶段、不可观测项与机器裁判。<a href="README.md">复核说明</a>
+给出原始版本、脚本、折外预测和校验方法。</p>
+</section>
+</section>
+<section id="二-实验如何识别历史增量" class="level1">
+<h1>二　实验如何识别历史增量</h1>
+<section id="样本与真实程度" class="level2">
+<h2>样本与真实程度</h2>
+<p><strong>本地主比较。</strong> 用 Qwen3-0.6B-4bit
+在三个可回放的合成工作区逐步选工具。每个项目有 5–8 个工作包、15–25
+个节点。字段迁移要求绑定新字段并按依赖串接适配器，对账要求取签署金额、结算各分组并汇总，排程要求按前置关系选择最早可用日期。重开上游会使依赖它的下游失效。执行器每步看到目标、预算、聚焦工作卡、最近三条回执和随机排列的五个选项，可选择错误值、重复、修订或转移焦点。按真实模型的候选词元分数以温度
+0.85
+抽样，环境负责生成选项并推进就绪项。执行者受五选一接口限制，不能自由编程，也不能据此代表开放式企业项目。</p>
+<p>先导 24 题、48 条运行只用于可测性及探索。正式组换用 48
+个新实例，每题运行两次，每族 16 题。上限按实例编号交替为 60 或 100
+步。96 条正式运行长 41–100 步，中位数 60 步，共 7,367 次选择，其中 16
+条最终交付。正式组全部进入风险集。观察者不向执行者传递预测或纠偏。<strong>实验改变的是预测器能读的历史，执行者自身使用的最近三条回执一直保留。</strong>
+<a href="executions.jsonl">执行日志</a> 和 <a
+href="results/executions_verified.json">重放检查</a> 可逐步复核。</p>
+<p><strong>公开跨环境复核。</strong> 使用 Cui 等的 <a
+href="https://huggingface.co/datasets/ccui46/tale_suite_trajectories/tree/4303a43972e43af3dbd99735b5a8f16fcaaa860d">TALES
+正式版轨迹</a>，取四个有逐步评分的环境，采用<a
+href="https://openreview.net/pdf?id=mVCsM9xJMd#page=5">论文记录的 100
+步外层上限</a>。不假设每个游戏内部都能用满该预算。25,907 条运行共
+1,797,389 步，动作配对、步号、得分变化与末值检查均通过。3,053
+条在第十步或之前自然结束或停止，不生成后续预测。其余 22,854 条覆盖 68
+个任务名和 73 个执行模型标识。14,927 条实际走到第 100
+步。记录了分数不等于任意部署中的控制器都能实时读取它。</p>
+<p><strong>真实软件对照。</strong> 重读首轮的 <a
+href="https://huggingface.co/datasets/tarsur385/swe-verified-gemini3-flash-trajectories/tree/b5515d1dce40036633293b70477f0633b24593f7">OpenHands
+/ SWE-bench Verified 轨迹</a>，按调用 ID 配对并与旧台账逐条核验。100
+个问题、296 条运行、14,676 次非终止配对，最长 99 步。296
+条均有结束回执，198 条最终成功。结束时尚未配对的 9
+个调用不计步。此前已看过终局，属于辅助分析。缺少步骤级验收与事前预算，无法构造严格主标签。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>TALES 环境</th>
+<th style="text-align: right;">原始运行</th>
+<th style="text-align: right;">十步及以前结束</th>
+<th style="text-align: right;">有可用前缀的运行</th>
+<th style="text-align: right;">窗口</th>
+<th style="text-align: right;">正例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TextWorld</td>
+<td style="text-align: right;">3,810</td>
+<td style="text-align: right;">739</td>
+<td style="text-align: right;">3,071</td>
+<td style="text-align: right;">17,725</td>
+<td style="text-align: right;">3,112</td>
+</tr>
+<tr>
+<td>TextWorld Express</td>
+<td style="text-align: right;">6,096</td>
+<td style="text-align: right;">1,433</td>
+<td style="text-align: right;">4,663</td>
+<td style="text-align: right;">35,002</td>
+<td style="text-align: right;">11,647</td>
+</tr>
+<tr>
+<td>ALFWorld</td>
+<td style="text-align: right;">4,572</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">4,457</td>
+<td style="text-align: right;">30,229</td>
+<td style="text-align: right;">1,667</td>
+</tr>
+<tr>
+<td>ScienceWorld</td>
+<td style="text-align: right;">11,429</td>
+<td style="text-align: right;">766</td>
+<td style="text-align: right;">10,663</td>
+<td style="text-align: right;">75,216</td>
+<td style="text-align: right;">14,201</td>
+</tr>
+</tbody>
+</table>
+<p><a href="data/public_audit.json">逐源审计</a> 与 <a
+href="results/public_verified.json">公开前缀校验</a>
+同时保留早停统计。公开环境有受限的游戏和短局，不保证每个任务都具备复杂的多阶段结构。没有拼接多次重启，也没有千步级证据。</p>
+</section>
+<section id="同一时刻比较哪些信息" class="level2">
+<h2>同一时刻比较哪些信息</h2>
+<p>每十次已返回的工具交互取一个仍在执行的检查点。最近窗口包含当前步在内的十条记录，内部有九次相邻变化。未来窗口从下一条开始。两侧共享执行者、任务族、当时可知的预算信息、当前操作和回执。预测器看不到最终长度、未来标签、任务
+ID 或执行者的私有思考。公开和本地均做了更细截面复核。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>符号</th>
+<th>信息</th>
+<th>需要额外记住什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S</td>
+<td>当前任务截面</td>
+<td>本地含当前节点与里程碑、依赖和冲突摘要、焦点及菜单类别。公开含初始文本结构、当前动作与回执特征和当前分数。软件只有步号和当前调用特征</td>
+</tr>
+<tr>
+<td>G</td>
+<td>进展变化</td>
+<td>上涨、下降、净变化、距变化的间隔等。本地另含节点变化，软件无此组</td>
+</tr>
+<tr>
+<td>R</td>
+<td>重复</td>
+<td>重复动作、重复回执、相邻与隔步重复。软件只比较动作</td>
+</tr>
+<tr>
+<td>F</td>
+<td>无效反馈</td>
+<td>冲突、无效或错误回执的频率与连续性。不同来源用各自判据</td>
+</tr>
+<tr>
+<td>P</td>
+<td>操作路径</td>
+<td>近期各类操作占比和类别切换频率。未表示完整语义计划</td>
+</tr>
+<tr>
+<td>L</td>
+<td>完整近期组</td>
+<td>G、R、F、P 的统计量。这里的“完整”仅指已测特征全集，不含逐字历史</td>
+</tr>
+<tr>
+<td>M</td>
+<td>六量递推</td>
+<td>用衰减系数 0.8
+累积涨、跌、动作重复、回执重复、无效反馈、类别切换，另存前一事件的必要字段</td>
+</tr>
+</tbody>
+</table>
+<p>本地以检查点时已成立的里程碑集合 A
+为基准。若十步后仍在执行，要求新集合严格包含 A。成功结束计
+1，耗尽预算而未交付计
+0。独立裁判从产物重算，并与工作板逐节点依赖传播核对。公开组以十步后或更早结束时的净涨分为准。软件组只判断十步内是否成功收尾。<strong>净涨分允许新得分抵消旧损失，无法保证旧成果仍成立。</strong></p>
+</section>
+<section id="拟合删减与误差边界" class="level2">
+<h2>拟合、删减与误差边界</h2>
+<ul>
+<li>主比较固定正则化逻辑回归，按题分四折，同题所有运行和窗口整组留出。依次在运行内、任务内、任务族内平均，最后给各族等权。总体正例率因而可与原始窗口比例不同。整族留出、执行模型留出、分层分析分别报告。</li>
+<li>对 G、R、F、P 的 16
+个组合分别重训。训练部分再固定一折作验证，从中选允许全部、至多一组、或禁止某一组的最优组合，再在外层留出评估。单独加一个变量有帮助与禁止它以后其他变量无法替代，是两个不同问题。软件组只做可得组对照。</li>
+<li>按任务族分层，以任务作为配对单位重抽 4,000
+次。区间针对已得到的折外预测，不重复拟合，不包含折划分、模型选择和新任务族的不确定性。未校正多重分层比较。少于
+10 个任务或任一结果不足 10
+个窗口不作裁决。探索性分层即使过界也只作为后续优先复核的局部证据。</li>
+<li>本轮采用<a href="PROTOCOL.md">本地预定口径</a>与<a
+href="PUBLIC.md">公开口径</a>，未做外部预注册。样本规模按推理资源确定。独立语义盲标没有开展，过程判据只覆盖能由机器独立重算的部分。与<a
+href="../研究复盘/04-实验路线图与第七轮提案.md">原提案</a>相比，真实开放项目中的中间成果保留仍是明确缺口。</li>
+</ul>
+</section>
+</section>
+<section id="三-能读到当前成果时" class="level1">
+<h1>三　能读到当前成果时</h1>
+<section id="三类任务与三个阶段" class="level2">
+<h2>三类任务与三个阶段</h2>
+<p>正式组 649 个窗口中有 207 个正例，48
+个窗口到期时至少丢失一个旧成果。仅预测训练集平均率的 Brier 为
+0.21819，加入任务族、阶段和预算后为 0.18646，进一步加入工作板截面降到
+0.16294。再加近期路径为 0.16534，48 题中仅 21
+题受益。<strong>本地省去近期统计的判断建立在有区分能力的截面上。</strong></p>
+<table>
+<thead>
+<tr>
+<th>分层</th>
+<th style="text-align: right;">任务数</th>
+<th style="text-align: right;">窗口 / 正例</th>
+<th style="text-align: right;">D</th>
+<th>95% 描述区间</th>
+<th>对 0.01 的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字段迁移</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">218 / 42</td>
+<td style="text-align: right;">+0.00063</td>
+<td>[−0.00402, 0.00597]</td>
+<td>低于界</td>
+</tr>
+<tr>
+<td>对账汇总</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">215 / 68</td>
+<td style="text-align: right;">+0.00047</td>
+<td>[−0.00564, 0.00657]</td>
+<td>低于界</td>
+</tr>
+<tr>
+<td>依赖排程</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">216 / 97</td>
+<td style="text-align: right;">−0.00831</td>
+<td>[−0.01884, 0.00209]</td>
+<td>低于界</td>
+</tr>
+<tr>
+<td>构建</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">130 / 31</td>
+<td style="text-align: right;">−0.00303</td>
+<td>[−0.01387, 0.00904]</td>
+<td>低于界</td>
+</tr>
+<tr>
+<td>整合</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">60 / 35</td>
+<td style="text-align: right;">+0.00383</td>
+<td>[−0.01285, 0.01913]</td>
+<td>未决</td>
+</tr>
+<tr>
+<td>修复</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">459 / 141</td>
+<td style="text-align: right;">−0.00245</td>
+<td>[−0.00936, 0.00370]</td>
+<td>低于界</td>
+</tr>
+</tbody>
+</table>
+<p>修复阶段只要求板面存在显式冲突。无冲突且当前聚焦汇合节点为整合，其余为构建。只有
+36 条运行在采样点被观察到整合，60 条从未在采样点呈现该状态。排程整合有
+39 个窗口，其 D 为 +0.01780 [−0.00017, 0.03347]，对账与迁移整合各仅 9 和
+12 个窗口。不能用全任务族均值覆盖这里的风险。见<a
+href="results/executions_coverage.csv">阶段覆盖</a>和<a
+href="results/executions_contrasts.csv">本地主比较</a>。</p>
+</section>
+<section id="什么可以省去" class="level2">
+<h2>什么可以省去</h2>
+<p>只加 G、R、F、P 分别带来 +0.00003、−0.00113、−0.00086、+0.00040
+的误差改善。训练内只许选一组时，四折分别选
+P、G、P、R。逐一禁止各组再重选，四种损失的区间上限都小于
+0.002。加上直接比较 S
+和全集的结果，<strong>常规场景不必为此预测任务固定保留四组统计中的任何一组</strong>。考虑到噪声组也使误差上升
+0.01290，小样本模型可能放大了增加维数的代价。不能把负的 D
+解读为历史本身有害。</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>敏感性检验</th>
+<th style="text-align: right;">D</th>
+<th>检查内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不把截止未交付强制判为 0</td>
+<td style="text-align: right;">−0.00452</td>
+<td>29 个窗口的标签改变</td>
+</tr>
+<tr>
+<td>去掉紧贴预算上限的窗口</td>
+<td style="text-align: right;">−0.00332</td>
+<td>避开强制截止</td>
+</tr>
+<tr>
+<td>60 步 / 100 步额度</td>
+<td style="text-align: right;">−0.00617 / +0.00136</td>
+<td>两档上限均未超过容忍界。实例不同，不能估计增加预算的因果效应</td>
+</tr>
+<tr>
+<td>更细工作板 / 仅阶段、预算与进度等粗信息</td>
+<td style="text-align: right;">−0.00089 / +0.00135</td>
+<td>本地没有证明丰富工作板是全部差异的原因</td>
+</tr>
+<tr>
+<td>非线性预测器 / 所有窗口等权</td>
+<td style="text-align: right;">−0.00360 / −0.00068</td>
+<td>主判断不变</td>
+</tr>
+<tr>
+<td>整个任务族留出</td>
+<td style="text-align: right;">−0.02613</td>
+<td>主要由排程留出时的 −0.07530 驱动，提示路径规律迁移可能失效</td>
+</tr>
+</tbody>
+</table>
+<p><a href="results/executions_metrics.csv">本地折外结果</a> · <a
+href="results/executions_task_y_selection.csv">组合选择</a> · <a
+href="results/executions_nonlinear.csv">非线性复核</a></p>
+</section>
+</section>
+<section id="四-只有公开交互记录时" class="level1">
+<h1>四　只有公开交互记录时</h1>
+<section id="历史价值取决于任务和阶段" class="level2">
+<h2>历史价值取决于任务和阶段</h2>
+<p>公开组的 68 个任务名中有 59
+个加入近期历史后误差下降。以下阶段以当前操作和回执为代理，拒绝语句优先，其次是查看或移动、实施和其他。拒绝并不必然代表控制器应当介入。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>分层</th>
+<th style="text-align: right;">窗口</th>
+<th>D 与 95% 描述区间</th>
+<th style="text-align: right;">只加 G 的改善</th>
+<th style="text-align: right;">禁用 G 后重选的损失</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TextWorld</td>
+<td style="text-align: right;">17,725</td>
+<td>+0.01409 [0.00160, 0.02582]</td>
+<td style="text-align: right;">+0.0124</td>
+<td style="text-align: right;">+0.0095</td>
+</tr>
+<tr>
+<td>TextWorld Express</td>
+<td style="text-align: right;">35,002</td>
+<td>+0.02227 [0.00893, 0.03713]</td>
+<td style="text-align: right;">+0.0213</td>
+<td style="text-align: right;">+0.0152</td>
+</tr>
+<tr>
+<td>ScienceWorld</td>
+<td style="text-align: right;">75,216</td>
+<td>+0.01281 [0.00962, 0.01652]</td>
+<td style="text-align: right;">+0.0117</td>
+<td style="text-align: right;">+0.0096</td>
+</tr>
+<tr>
+<td>ALFWorld</td>
+<td style="text-align: right;">30,229</td>
+<td>+0.00398 [0.00084, 0.00685]</td>
+<td style="text-align: right;">−0.0007</td>
+<td style="text-align: right;">−0.0014</td>
+</tr>
+<tr>
+<td>查看或移动</td>
+<td style="text-align: right;">42,501</td>
+<td>+0.01564 [0.01025, 0.02109]</td>
+<td style="text-align: right;">+0.0155</td>
+<td style="text-align: right;">+0.0116</td>
+</tr>
+<tr>
+<td>实施操作</td>
+<td style="text-align: right;">21,646</td>
+<td>+0.01699 [0.01012, 0.02413]</td>
+<td style="text-align: right;">+0.0176</td>
+<td style="text-align: right;">+0.0153</td>
+</tr>
+<tr>
+<td>收到拒绝</td>
+<td style="text-align: right;">77,568</td>
+<td>+0.01096 [0.00515, 0.01776]</td>
+<td style="text-align: right;">+0.0070</td>
+<td style="text-align: right;">+0.0033</td>
+</tr>
+<tr>
+<td>其他</td>
+<td style="text-align: right;">16,457</td>
+<td>+0.01371 [0.00849, 0.01946]</td>
+<td style="text-align: right;">+0.0141</td>
+<td style="text-align: right;">+0.0123</td>
+</tr>
+</tbody>
+</table>
+<p>在实施和查看阶段，主比较的下限刚越过
+0.01。加入当前文本词袋后，两阶段的 D 分别为 0.0119 与
+0.0121，区间重新跨界。因此对一般实施与探索只给出优先保留建议。更有辨识力的是同一类操作在不同任务中的差异。</p>
+<ul>
+<li><strong>ScienceWorld 实施阶段出现最清楚的局部反证。</strong> 30
+个任务名、10,340 个窗口，S 为 0.20086，加历史为 0.16811。D 为 +0.03275
+[0.02275, 0.04353]。禁止 G 后让其他组重新竞争，仍损失 0.03053 [0.02057,
+0.04116]。加强当前文本后 D 为 0.02763，换非线性预测器为
+0.02897。两种复核下限仍超过
+0.02。<strong>若当前和历史都拿不到分数</strong>，其余三组的增益只有
+−0.00008 [−0.00449, 0.00445]。这项结论依赖可读的过程进展信号。</li>
+<li><strong>TextWorld Express 查看或移动阶段</strong>有 6,946 个窗口，D
+为 +0.03860 [0.01988, 0.05784]，禁用 G 后损失 0.02369 [0.01291,
+0.03593]。16 个任务名中有 9 个 Simon
+系列变体。排除该系列后，四个环境总体 D 降至
+0.00914，表明任务构成会改变结论。</li>
+<li><strong>ALFWorld 的分数只有 0 和 1。</strong>
+成功前缺少连续变化，历史涨跌难以提供区分。只加 P 的改善约
+0.0046，实施阶段加入全部历史的 D 为
+−0.0050。不能把连续计分任务里的历史需求套到二元终止任务上。</li>
+<li><strong>收到拒绝时</strong>，单加 R、F 分别改善约
+0.0056、0.0053。允许其他组重选后，禁用它们的损失分别约
+−0.0001、0.0011。重复和错误能提供信息，但目前没有证据要求把两者都作为独立记忆长期维护。</li>
+</ul>
+<p>按时间划分，第 10–30、40–60、70–90 步的 D 分别为
+0.01478、0.01408、0.01004。第 10 步有 22,854 条运行，第 90 步只有 15,107
+条。后期窗口来自仍未结束的任务，不能据此推断单个任务越到后期越不需要历史。完整结果见<a
+href="results/public_contrasts.csv">公开对照</a>、<a
+href="results/public_additional.csv">更强截面</a>与<a
+href="results/public_nonlinear.csv">非线性复核</a>。</p>
+</section>
+<section id="四组历史能否相互替代" class="level2">
+<h2>四组历史能否相互替代</h2>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>组别</th>
+<th style="text-align: right;">单加相对 S 的改善</th>
+<th style="text-align: right;">从全集直接拿掉的损失</th>
+<th>禁用后重新选组合的损失与区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G 进展变化</td>
+<td style="text-align: right;">+0.01117</td>
+<td style="text-align: right;">+0.00687</td>
+<td>+0.00821 [0.00551, 0.01105]</td>
+</tr>
+<tr>
+<td>R 重复</td>
+<td style="text-align: right;">+0.00463</td>
+<td style="text-align: right;">+0.00042</td>
+<td>约 0 [−0.00067, 0.00070]</td>
+</tr>
+<tr>
+<td>F 无效反馈</td>
+<td style="text-align: right;">+0.00232</td>
+<td style="text-align: right;">+0.00014</td>
+<td>+0.00049 [0.00002, 0.00104]</td>
+</tr>
+<tr>
+<td>P 操作路径</td>
+<td style="text-align: right;">+0.00338</td>
+<td style="text-align: right;">+0.00003</td>
+<td>+0.00018 [−0.00086, 0.00109]</td>
+</tr>
+</tbody>
+</table>
+<p>只允许保留一组时，<a
+href="results/public_task_y_selection.csv">四个训练折全部选择
+G</a>。同时删掉 R、F、P，只留 S+G，相对全集额外损失 0.00212 [−0.00006,
+0.00431]。这个联合删除结果比三次单独删除更能支持精简。禁止 G
+的总体区间仍跨过 0.01，故 G 只有局部必要性证据。</p>
+</section>
+<section id="软件任务提供了不同的线索" class="level2">
+<h2>软件任务提供了不同的线索</h2>
+<p>OpenHands 的当前截面很薄。仅看步号的误差为 0.14560，加当前回执后是
+0.14522，再加 R、F、P 后是 0.13596。<strong>只加操作路径 P 就达到
+0.13633</strong>，单加 R 或 F 的改善为
+−0.00049、+0.00006。在首轮累计编辑和检查等状态之上再加近期路径，仍有
+0.00709 [0.00216, 0.01198] 的改善。</p>
+<table>
+<thead>
+<tr>
+<th>当前调用</th>
+<th style="text-align: right;">窗口 / 正例</th>
+<th style="text-align: right;">加 R、F、P 的 D</th>
+<th>描述区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编辑</td>
+<td style="text-align: right;">307 / 28</td>
+<td style="text-align: right;">−0.00040</td>
+<td>[−0.00698, 0.00621]</td>
+</tr>
+<tr>
+<td>检查</td>
+<td style="text-align: right;">279 / 50</td>
+<td style="text-align: right;">+0.00458</td>
+<td>[−0.00791, 0.01702]</td>
+</tr>
+<tr>
+<td>其他</td>
+<td style="text-align: right;">725 / 120</td>
+<td style="text-align: right;">+0.01820</td>
+<td>[0.00792, 0.02955]</td>
+</tr>
+</tbody>
+</table>
+<p>历史可能识别了临近收尾时执行者的操作习惯。已知“即将成功结束”与“当前已取得可保留的代码进展”有区别。因此软件组只能支持优先复核操作路径，不足以把
+P 定为所有软件任务必备的状态。<a
+href="results/software_contrasts.csv">软件完整对照</a></p>
+</section>
+</section>
+<section id="五-近期历史可以压到多小" class="level1">
+<h1>五　近期历史可以压到多小</h1>
+<section id="信息预算与预测误差" class="level2">
+<h2>信息预算与预测误差</h2>
+<p>以下在公开计分组比较。前三列都在完全相同的留出窗口上计算。只保留一个统计量的试验属于查看主结果后的探索，不能用其中的最优值宣布找到了全局最小状态。</p>
+<table>
+<thead>
+<tr>
+<th>S 之外提供的信息</th>
+<th style="text-align: right;">Brier</th>
+<th style="text-align: right;">相对完整近期组的额外误差</th>
+<th>95% 描述区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无</td>
+<td style="text-align: right;">0.11620</td>
+<td style="text-align: right;">+0.01329</td>
+<td>[0.00852, 0.01814]</td>
+</tr>
+<tr>
+<td>只记最后一次涨跌方向</td>
+<td style="text-align: right;">0.11373</td>
+<td style="text-align: right;">+0.01081</td>
+<td>[0.00673, 0.01490]</td>
+</tr>
+<tr>
+<td>只记十步首尾净变化</td>
+<td style="text-align: right;">0.11472</td>
+<td style="text-align: right;">+0.01180</td>
+<td>[0.00727, 0.01643]</td>
+</tr>
+<tr>
+<td>只记十步内涨分次数</td>
+<td style="text-align: right;">0.10739</td>
+<td style="text-align: right;">+0.00448</td>
+<td>[0.00167, 0.00696]</td>
+</tr>
+<tr>
+<td>只记当前分值已持续的步数</td>
+<td style="text-align: right;">0.10737</td>
+<td style="text-align: right;">+0.00446</td>
+<td>[0.00172, 0.00746]</td>
+</tr>
+<tr>
+<td>只记平滑后的涨分强度</td>
+<td style="text-align: right;">0.10728</td>
+<td style="text-align: right;">+0.00436</td>
+<td>[0.00147, 0.00687]</td>
+</tr>
+<tr>
+<td>只记 G 组</td>
+<td style="text-align: right;">0.10503</td>
+<td style="text-align: right;">+0.00212</td>
+<td>[−0.00006, 0.00431]</td>
+</tr>
+<tr>
+<td>三步版 G、R、F、P</td>
+<td style="text-align: right;">0.10560</td>
+<td style="text-align: right;">+0.00269</td>
+<td>[0.00040, 0.00474]</td>
+</tr>
+<tr>
+<td>六量递推 M</td>
+<td style="text-align: right;">0.10410</td>
+<td style="text-align: right;">+0.00118</td>
+<td>[−0.00078, 0.00272]</td>
+</tr>
+<tr>
+<td>十步 G、R、F、P</td>
+<td style="text-align: right;">0.10291</td>
+<td style="text-align: right;">参照</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一个可以精确递推的候选。</strong> 首步或分值变化时把计数置
+1，其他时候加 1，到 10 饱和。在线只需保存前一分值和一个取 1–10
+的计数。这个量同时对上涨和下跌重置，不等于“多久没有正向进展”。<a
+href="features.py">递推实现</a>与<a
+href="validate.py">校验程序</a>已核对所有本地和公开计分检查点，结果与重读最近十步一致。</p>
+<p>ScienceWorld 实施阶段，单独提供这一计数就把误差从 0.20086 降至
+0.16853。比十步全集多 0.00043 [−0.00279, 0.00400]。同一计数在 TextWorld
+Express 实施阶段却多 0.01556 [0.00390,
+0.03124]。<strong>这里得到的是可替换的局部摘要，没有唯一的全局最小变量。</strong>
+如果要求把公开组平均额外损失的上限压到 0.005
+以内，六量递推通过，单计数未通过。即使六量递推在 ScienceWorld
+实施阶段也有 0.00874 [0.00513, 0.01214]
+的额外损失，平均达标不能覆盖最差分组。</p>
+<p><strong>有多少顺序和远期信息还值得读。</strong>
+公开组固定当前步、打乱前九步，比有序十步多损失 0.00249。等维随机噪声相对
+S 的改善为 −0.00015。再给十步组补充从开头到当前的同类统计，只改善
+0.00071 [−0.00006, 0.00142]，本地相应为
+−0.00635。这支持先压缩已测统计量，无法排除旧指令、曾撤销的授权和关键语义事件具有长期价值。<a
+href="results/public_older.csv">公开补充历史</a> · <a
+href="results/executions_older.csv">本地补充历史</a></p>
+<p><strong>维护开销。</strong> 在已经编码好的事件上，Python 单进程 CPU
+时间的七次中位数显示，单个平滑涨分量约 0.06 微秒/事件，六量递推约
+0.65–0.67 微秒，逐事件重算窗口统计约 7.63–8.75
+微秒。前者另需上一分数，六量版另需上一动作、回执标识、类别和分数。十步版保存十条编码记录即可。这些数字不含文本解析、身份计算、查询、推理、传输和存储，尚不能估计生产系统端到端节省。观察者不发额外提示。<a
+href="results/public_timing.csv">公开计时</a> · <a
+href="results/executions_timing.csv">本地计时</a></p>
+</section>
+</section>
+<section id="六-什么最可能推翻当前判断" class="level1">
+<h1>六　什么最可能推翻当前判断</h1>
+<section id="阶段切换是例外吗" class="level2">
+<h2>阶段切换是例外吗</h2>
+<p>比较当前和上一个十步检查点的阶段标签。首个检查点单列。标签相同并不保证中间没有切换。切换分层在看到主结果以后追加，属于探索。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>来源</th>
+<th>相同阶段的窗口与 D</th>
+<th>阶段改变的窗口与 D</th>
+<th>同时覆盖两类窗口的任务内，改善之差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本地正式组</td>
+<td>343，−0.00669</td>
+<td>210，+0.01160</td>
+<td>44 题，+0.01956 [0.00659, 0.03336]</td>
+</tr>
+<tr>
+<td>公开计分组</td>
+<td>95,548，+0.01234</td>
+<td>39,770，+0.01634</td>
+<td>68 个名称，+0.00400 [0.00056, 0.00754]</td>
+</tr>
+</tbody>
+</table>
+<p>本地切换窗口中只加操作类别与切换频率 P，改善
+0.01063。仅加“阶段变化”标志改善
+0.00172。不过，完整近期组在这些窗口的区间为 [0.00024,
+0.02370]，换非线性预测器时改善为 −0.00018，先导组为
+−0.01686。事后挑选只在切换时使用历史的方案，正式组整体改善也只有 0.00101
+[−0.00220,
+0.00421]。<strong>目前不能把阶段切换写成固定的读取规则。</strong>
+公开组切换前后读历史都有收益，仅读切换点会遗漏大量窗口。识别切换本身也需要保存上一次标签。</p>
+<p><a href="results/executions_phasecheck.csv">本地阶段复核</a> · <a
+href="results/pilot_phasecheck.csv">先导复核</a> · <a
+href="results/public_phasecheck.csv">公开阶段复核</a> · <a
+href="results/executions_phase_interaction.csv">本地同题差</a> · <a
+href="results/public_phase_interaction.csv">公开同题差</a></p>
+</section>
+<section id="同截面能否有不同未来" class="level2">
+<h2>同截面能否有不同未来</h2>
+<p>公开组先按任务名、种子、执行模型、模式、步号与 S
+完全相同配对，再核对初始环境文本、当前动作和当前回执的完整内容摘要。751
+对满足这些条件，其中 111 对近期统计不同，17
+对的二元后果不同。配对可能共享运行，且没有匹配隐藏世界或模型完整上下文。下列为事后选取的解释性例子。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>任务与检查点</th>
+<th>共同观测</th>
+<th>两条历史与未来</th>
+<th>预测器表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ScienceWorldGrowPlant，第 50 步</td>
+<td>当前得分均为 61，初始文本、当前动作与回执相同</td>
+<td>前一条近期涨过两次，后续到 100。后一条涨过一次，后续降到 8</td>
+<td>S 均预测 0.396。加历史后分别为 0.597 和 0.217，排序正确</td>
+</tr>
+<tr>
+<td>ScienceWorldPowerComponent，第 30 步</td>
+<td>当前均为 77，近十步均无分数变化</td>
+<td>前一条有两次重复动作，后续到 100。后一条没有重复动作，后续仍为
+77</td>
+<td>S 均为 0.796。加历史后分别为 0.538 和 0.606，排序反了</td>
+</tr>
+<tr>
+<td>本地排程 schedule-018，第 20 步</td>
+<td>两次运行工作区产物、焦点、笔记及截面相同</td>
+<td>无效反馈分别有两次与五次。两次未来都取得保留进展</td>
+<td>S 均为 0.789，加历史后为 0.795 和 0.746</td>
+</tr>
+</tbody>
+</table>
+<p>本地只发现一对同题同截面、历史不同的记录。不能从少数碰撞证明或否定条件独立。公开样本中的重复也不能单独视作停滞。<a
+href="results/public_pairs.csv">公开配对明细</a> · <a
+href="results/executions_pairs.csv">本地配对明细</a></p>
+</section>
+<section id="对截面读出和任务划分有多敏感" class="level2">
+<h2>对截面、读出和任务划分有多敏感</h2>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>公开组复核</th>
+<th style="text-align: right;">D</th>
+<th>主要限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前文本加入哈希词袋</td>
+<td style="text-align: right;">+0.01012</td>
+<td>只编码初始说明、当前动作和回执的有限词汇</td>
+</tr>
+<tr>
+<td>两侧再提供上一步的分数变化方向</td>
+<td style="text-align: right;">+0.00966</td>
+<td>这已是有一小段记忆的参照</td>
+</tr>
+<tr>
+<td>屏蔽显式当前及历史得分，保留 R、F、P</td>
+<td style="text-align: right;">+0.00769</td>
+<td>环境文字仍可能包含计分提示</td>
+</tr>
+<tr>
+<td>仅保留能走满未来十步的窗口</td>
+<td style="text-align: right;">+0.01326</td>
+<td>按未来是否早停筛选，只作敏感性检验</td>
+</tr>
+<tr>
+<td>同题内按窗口等权 / 所有窗口等权</td>
+<td style="text-align: right;">+0.01224 / +0.01382</td>
+<td>相比主权重更偏向长运行</td>
+</tr>
+<tr>
+<td>弱 / 强正则</td>
+<td style="text-align: right;">+0.01306 / +0.01590</td>
+<td>误差差受误差模型与收缩程度影响</td>
+</tr>
+<tr>
+<td>固定随机非线性特征与岭回归</td>
+<td style="text-align: right;">+0.01287</td>
+<td>未搜索最优结构，不能代表所有读出</td>
+</tr>
+<tr>
+<td>合并近似模板后整组留出，按模板重新等权</td>
+<td style="text-align: right;">+0.01385</td>
+<td>27 组，区间 [0.00807, 0.02093]，其中 TextWorld 只剩一个模板</td>
+</tr>
+<tr>
+<td>整个环境留出 / 执行模型标识留出</td>
+<td style="text-align: right;">+0.02271 / +0.02354</td>
+<td>迁移时两侧绝对误差也变化，后者允许训练中出现同题</td>
+</tr>
+</tbody>
+</table>
+<p>当前文本更细时，公开组历史优势缩小，说明弱截面会影响结论。未见的执行风格和环境可能使历史更有用，历史也可能在帮助识别执行者能力和游戏机制。重复的关卡与真实项目之间还有距离。上限仅为
+100 步，且没有独立证据判断目标漂移、计划偏离和合法重规划。</p>
+<p><a href="results/public_clusters.csv">模板映射</a> · <a
+href="results/public_cluster_check.csv">模板留出</a> · <a
+href="FOLLOWUP.md">追加分析</a></p>
+</section>
+</section>
+<section id="七-对最小充分状态问题的回答" class="level1">
+<h1>七　对最小充分状态问题的回答</h1>
+<p>本轮能缩小的是<strong>预测未来十步时，控制器需要额外维护的记忆范围</strong>。它没有识别完整隐状态，不能据此断言状态度量和干预选择也已经充分。</p>
+<ol type="1">
+<li><strong>优先维护当前事实。</strong>
+把当前有效目标、约束、产物、依赖、阻塞、预算能否读取作为接口条件。当前成果明确的本地任务支持先部署无额外历史的预测基线。这里没有分别证明
+S 内每个字段都是必要的。</li>
+<li><strong>有可用的中间进展信号时，优先测试变化摘要。</strong>
+对有连续计分的任务，尤其在部分实施和探索阶段，保存变化时距与频率比只保存最近一次结果更有根据。保留十步的逐字记录尚无必要性证据。本轮也没有测试逐字记录所独有的语义。</li>
+<li><strong>没有过程分时，先核验操作路径。</strong>
+软件组显示近期动作构成可能帮助识别收尾。重复、报错、操作切换都受任务与阶段影响，不能单独当成失败判据。</li>
+<li><strong>停止在本批数据上继续挑变量。</strong>
+下一项最有价值的确认是在有独立成果验收的开放式多工具任务上，同一批检查点同时读“当前回执”“当前完整工作区”“当前完整工作区加紧凑历史”。固定同一执行者与同一成果保留标签，优先补足整合与切换。若增强截面后历史增益仍过界，再判断是进展时距、操作路径还是尚未测到的语义事件在起作用。</li>
+</ol>
+<p><strong>我们提出的可证伪假设是，最小记忆取决于当前接口已经把多少历史后果显式地保存在可读状态中。</strong>
+本轮的跨来源差异与这一判断相容，还需要同批任务中的受控观测比较来验证。</p>
+</section>
+</article>
+</main>
+</body></html>

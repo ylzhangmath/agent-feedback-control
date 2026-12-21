@@ -1,0 +1,16 @@
+pilot task y 0 68 1.9e-06 0.0
+pilot task y 1 83 1.7e-06 0.0
+pilot task y 2 96 1.8e-06 0.1
+pilot task y 3 84 1.9e-06 0.1
+public task y 0 43092 5.7e-06 7.3
+public task y 1 39172 5.7e-06 15.4
+public task y 2 36750 2.19e-05 24.3
+public task y 3 39158 4.7e-06 32.6
+public family y 0 30229 1.9e-06 1.7
+public family y 1 75216 1.9e-06 2.8
+public family y 2 17725 2e-06 5.4
+public family y 3 35002 2e-06 8.0
+public agent y 0 30116 1.9e-06 2.6
+public agent y 1 50319 2e-06 4.4
+public agent y 2 41769 1.9e-06 6.7
+public agent y 3 35968 2e-06 11.3

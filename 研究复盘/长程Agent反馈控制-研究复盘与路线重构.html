@@ -1,0 +1,1418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长程 Agent 反馈控制的最小充分状态</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>研究复盘　/　目录</small>
+<ul>
+<li><a href="#一-六轮研究审计与方向校准" id="toc-一-六轮研究审计与方向校准">一　六轮研究审计与方向校准</a>
+<ul>
+<li><a href="#审计结论" id="toc-审计结论">1.1　审计结论</a></li>
+<li><a href="#回到原始材料" id="toc-回到原始材料">1.2　回到原始材料</a></li>
+<li><a href="#怎样读六轮证据" id="toc-怎样读六轮证据">1.3　怎样读六轮证据</a></li>
+<li><a href="#逐轮审计" id="toc-逐轮审计">1.4　逐轮审计</a></li>
+<li><a href="#哪些结论可以带走" id="toc-哪些结论可以带走">1.5　哪些结论可以带走</a></li>
+</ul></li>
+<li><a href="#二-从决策需求推导最小充分状态" id="toc-二-从决策需求推导最小充分状态">二　从决策需求推导最小充分状态</a>
+<ul>
+<li><a href="#先看一个可能让控制器犯错的例子" id="toc-先看一个可能让控制器犯错的例子">2.1　先看一个可能让控制器犯错的例子</a></li>
+<li><a href="#固定研究条件与系统边界" id="toc-固定研究条件与系统边界">2.2　固定研究条件与系统边界</a></li>
+<li><a href="#状态指标预测与动作各在何处" id="toc-状态指标预测与动作各在何处">2.3　状态、指标、预测与动作各在何处</a></li>
+<li><a href="#从三类输出反推候选信息" id="toc-从三类输出反推候选信息">2.4　从三类输出反推候选信息</a></li>
+<li><a href="#哪些量应成为运行时记忆" id="toc-哪些量应成为运行时记忆">2.5　哪些量应成为运行时记忆</a></li>
+<li><a href="#重新定义充分" id="toc-重新定义充分">2.6　重新定义充分</a></li>
+<li><a href="#重新定义最小" id="toc-重新定义最小">2.7　重新定义最小</a></li>
+<li><a href="#共享状态是否存在" id="toc-共享状态是否存在">2.8　共享状态是否存在</a></li>
+</ul></li>
+<li><a href="#三-研究问题树与证伪标准" id="toc-三-研究问题树与证伪标准">三　研究问题树与证伪标准</a>
+<ul>
+<li><a href="#根问题及依赖" id="toc-根问题及依赖">3.1　根问题及依赖</a></li>
+<li><a href="#每条分支怎样结束" id="toc-每条分支怎样结束">3.2　每条分支怎样结束</a></li>
+<li><a href="#现象如何标注怎样防止错误归因" id="toc-现象如何标注怎样防止错误归因">3.3　现象如何标注，怎样防止错误归因</a></li>
+<li><a href="#优先寻找的五类反例" id="toc-优先寻找的五类反例">3.4　优先寻找的五类反例</a></li>
+<li><a href="#限制分支扩张的规则" id="toc-限制分支扩张的规则">3.5　限制分支扩张的规则</a></li>
+</ul></li>
+<li><a href="#四-分阶段实验路线图与第七轮提案" id="toc-四-分阶段实验路线图与第七轮提案">四　分阶段实验路线图与第七轮提案</a>
+<ul>
+<li><a href="#路线总览" id="toc-路线总览">4.1　路线总览</a></li>
+<li><a href="#第七轮首选实验" id="toc-第七轮首选实验">4.2　第七轮首选实验</a></li>
+<li><a href="#第八至十轮的关键设计" id="toc-第八至十轮的关键设计">4.3　第八至十轮的关键设计</a></li>
+<li><a href="#六轮成果怎样进入新路线" id="toc-六轮成果怎样进入新路线">4.4　六轮成果怎样进入新路线</a></li>
+<li><a href="#本次建议确认的三项研究决定" id="toc-本次建议确认的三项研究决定">4.5　本次建议确认的三项研究决定</a></li>
+</ul></li>
+</ul>
+</nav>
+<article>
+<header>
+<small>反馈控制子系统　 /　 第 1–6 轮研究复盘　 /　 讨论稿</small>
+<h1>长程 Agent 反馈控制的最小充分状态</h1>
+<p>前六轮找到了几种不能合并的历史，却还没有测清一个 Agent 在追求同一目标的过程中，必须记住多少过去。建议在第六轮结束验证专项，把下一轮留给真实执行轨迹。</p>
+<a href="#第七轮首选实验">直接阅读第七轮提案</a>　·　<a href="#本次建议确认的三项研究决定">研究决策摘要</a>
+</header>
+<section id="一-六轮研究审计与方向校准" class="level1">
+<h1>一　六轮研究审计与方向校准</h1>
+<blockquote>
+<p><strong>科学问题</strong>　What is the Minimal Sufficient State Representation for Feedback Control in Long-Horizon Agent Tasks?</p>
+<p><strong>研究对象</strong>　一个正在执行长程任务的 Agent 及其反馈控制子系统。<strong>判断单位</strong>是同一任务在某个决策时刻的可见历史。<strong>最终检验</strong>是在同等资源、权限和硬约束下，控制器能否持续判断进展、预报风险，并通过恰当的干预改善交付。</p>
+</blockquote>
+<section id="审计结论" class="level2">
+<h2>1.1　审计结论</h2>
+<p><strong>研究发生了实质性的范围偏移。起点在第二轮的任务简化，第四轮仍在检验一般性的状态问题，第五轮开始，局部决策实际上取代了主问题。第六轮适合作为这一专项的收尾。</strong></p>
+<p>最初简化环境有充分理由。在真实运行中，两个看起来一样的检查点产生不同结局，可能只是随机性。转向可以恢复、枚举动作并独立验收的环境，让我们第一次能明确指出某种状态压缩会导致错误干预。第三轮尤其有价值。</p>
+<p>问题出在简化后一直没有放回原来被固定的东西。执行阶段、可变目标、备选计划、中途失败与恢复、工作 Agent 自主继续的能力，很少成为实验变量。到第六轮，长时间轴上依次出现的是许多次新交付，每次重新给预算。一个 Agent 在同一目标下长期承担早期决策后果的过程仍缺乏直接检验。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>原始问题</th>
+<th>最可靠的现有证据</th>
+<th>关键空白</th>
+<th>本次决策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>状态度量 · 在哪里</td>
+<td>相同计数会遮蔽不同缺口。版本、目标和验收对象会改变局部判定</td>
+<td>真实多阶段任务的可撤销进度，目标、计划、约束的分别对齐</td>
+<td>优先建立独立的逐时刻参照</td>
+</tr>
+<tr>
+<td>趋势预测 · 往哪里走、能否到达</td>
+<td>第一轮直接做过真实前缀预测，主比较未显示稳定增益</td>
+<td>多时域预测、同一任务内的趋势、预算可达性、提前预警</td>
+<td>证据最薄弱，和状态度量一起优先</td>
+</tr>
+<tr>
+<td>反馈干预 · 何时、如何纠偏</td>
+<td>有限动作中能识别冲突，量化读取、行动、误干预和控制权限的影响</td>
+<td>真实执行中继续、提醒、Review、重规划、暂停等的相对收益和持续恢复</td>
+<td>保留分支方法，回到一般控制动作</td>
+</tr>
+</tbody>
+</table>
+<p><strong>现在可以支持的主张</strong>是，控制器可合并哪些历史，取决于要回答的问题、还可以做什么、剩多少资源及错误的后果。<strong>当前没有证据选定一个跨任务的最小字段表</strong>。I、E、D 及扩展后的 E 都保留为局部候选和反例来源。</p>
+<p><strong>建议下一轮只问一个可被推翻的问题。</strong> 在真实 Agent 的同一任务中，若控制器已经知道当前目标、计划、约束、成果、阻塞与预算，知道最近怎样走到这里，还能否改善对下一段进展的预测？这把“需要状态”推进到“需要保留多少历史”。</p>
+</section>
+<section id="回到原始材料" class="level2">
+<h2>1.2　回到原始材料</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>材料</th>
+<th>对本研究的约束或启发</th>
+<th>本次处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../Agent2027%201.1.md">总体架构 §6.4</a>、<a href="../6.4-反馈控制子系统.html">速查版</a>、<a href="../输出1.1.pptx">架构演示第 35–37 页</a></td>
+<td>运行事件进入增量度量，经上下文调节和过程干预回到执行。区分模型声称、已确认的记录和外部实际结果</td>
+<td>以在线闭环为对象。保留日志以便审计，另行研究在线状态。平台的七类监测内容是候选观测目录</td>
+</tr>
+<tr>
+<td><a href="../智能体反馈控制系统-工作计划.html">原工作计划</a>、<a href="../讨论材料-2026-11-18/02-三个月培养计划-原定任务与分析.md">培养计划整理</a></td>
+<td>百步、千步场景，以及受扰后的可观测性、预算内恢复和后续保持</td>
+<td>把长程、跨阶段、持续恢复列为验收维度。未把短交付数量折算成长任务步数</td>
+</tr>
+<tr>
+<td><a href="../讨论材料-2026-11-18/01-长期任务-受控信息流与下一代Agent.md">长期方向</a>、<a href="../讨论材料-2026-11-18/04-本对话记录-逐字导出.md">早期会话</a></td>
+<td>同一任务的接续与不同任务间的经验复用是两种时间尺度</td>
+<td>优先考察任务内的递归状态，跨任务学习作为外部条件记录</td>
+</tr>
+<tr>
+<td><a href="../讨论材料-2026-11-18/03-短期任务-Match度量与上下文选择.md">早期 Match 设想</a>、<a href="../讨论材料-2026-11-18/05-Match度量与上下文选择-会话整理与参考资料.md">讨论与参考材料</a></td>
+<td>早期 Match 指任务与候选信息的匹配，关心条件效用、重复与组合。应用包括排错、方案设计和维护</td>
+<td>按当前研究问题，Match 指执行状态与当前任务参照的关系。信息匹配服务于“是否补充上下文”这个动作</td>
+</tr>
+</tbody>
+</table>
+<p>当前问题以研究者这次明确的三项用途为准。架构中的日志、投影、权限裁决各有职责。反馈控制器可以请求暂停、对账、上下文补充或重规划，最终执行和规则裁决仍由相应组件承担。早期讨论中的备选方案不视为已确认的理论。</p>
+</section>
+<section id="怎样读六轮证据" class="level2">
+<h2>1.3　怎样读六轮证据</h2>
+<ul>
+<li><strong>结构结论</strong>来自明确假设下的枚举、构造反例或逻辑推导。反例能否定一个覆盖该环境的全称命题，不能估计真实环境中的发生率。</li>
+<li><strong>样本结果</strong>来自指定轨迹、模型、工具、任务分布和定价。用“观察到”表述。真实文件操作、真实模型决策、真实开放任务轨迹三者分别说明。</li>
+<li><strong>待验假设</strong>是从局部机制提出、尚未在目标任务上验证的推论。事后选出的策略和案例单列，不能替代原主比较。</li>
+</ul>
+<p>本次复盘查阅六份实验报告、相应方案及关键结果表。按各自归档清单核对 27、45、30、33、28、64 项，共 227 项，均匹配。哈希只确认归档一致。没有重跑模型、重新验收公开任务或新做实验。下文给出原始表入口，数值沿用各轮口径。</p>
+</section>
+<section id="逐轮审计" class="level2">
+<h2>1.4　逐轮审计</h2>
+<section id="第一轮-历史什么时候可以合并" class="level3">
+<h3>第一轮　历史什么时候可以合并</h3>
+<p><strong>假设与方法。</strong> 固定进度与预算，信息条数可能不足以选择动作。另检验执行顺序能否预测终局、初始上下文的短期优势能否复现。确定性迁移环境枚举 162 段历史。公开软件修复数据包含 147 个不同问题、916 次运行、2,502 个前缀，按问题分折。Delphi 另外做同题两次重复的上下文选择。</p>
+<p><strong>结构结论。</strong> 同为完成 4/8、只剩一条可用信息，缺兼容规则和缺字段映射需要相反的补充。精确预测全部干预的首次成功时间，一轮需区分 4 类，两轮需 6 类。只求通过且补充免费时，一轮两类决策就够，两轮固定顺序甚至只需一个初始决策类。多一个动作机会可以让预测更难、选好动作更容易。</p>
+<p><strong>样本结果。</strong> OpenHands 第 20 步，296 次运行、100 题。加入写入后检查顺序的 M2 对 M1 的 Brier 差为 +0.001022，描述性 95% 区间 [−0.003542, +0.005545]，越小越好。M3 同题同读数的 50 对中有 6 对终局不同。Delphi 首轮选出的条件跨重复后相对无注入仅多 0.40 个百分点，区间跨零。未检出稳定增益，删除这些信息的安全性仍未知。</p>
+<p><strong>边界与待验。</strong> 终局标签来自发布者。最长可配对非终止交互为 99 步和 46 步。并无统一的已验收进度和剩余预算。六对不同结局是排查线索，不能直接证明未来分布不同。仓库编辑字段为事后探索。只存七项代理特征的表无法还原完整目标和计划。</p>
+<p><strong>回看一条真实线索。</strong> 在 <a href="../state_pilot/results/case_pairs.csv">django-10097 的同题配对</a>中，两条运行到第 20 步都有写入、检查和零退出信号。原报告复核发现，一条写的是临时复现脚本，另一条还改了项目中的目标文件。两者对“当前完成了什么”的含义不同。但同表的 django-15916 中，较早改仓库的一条反而最终失败。由此可以提出“写入与哪项交付要求有关”的假设，不能直接把编辑仓库当作真实进度。</p>
+<p><strong>主线贡献。</strong> 度量上推翻仅用数量的普遍性。预测上提供唯一直接以较广真实轨迹前缀预测任务终局的主检验。干预上区分预测充分和决策充分，真实中途干预仍空缺。</p>
+<p><a href="../state_pilot/首轮研究报告.md">报告</a> · <a href="../state_pilot/PROTOCOL.md">方案</a> · <a href="../state_pilot/results/finite_comparison.csv">枚举</a> · <a href="../state_pilot/results/finite_policies.csv">策略</a> · <a href="../state_pilot/results/contrasts.csv">预测区间</a> · <a href="../state_pilot/results/pairs.csv">配对</a> · <a href="../state_pilot/results/context_policy.csv">上下文</a></p>
+</section>
+<section id="第二轮-提供信息定时检查与指定修复各有什么作用" class="level3">
+<h3>第二轮　提供信息、定时检查与指定修复各有什么作用</h3>
+<p><strong>假设与方法。</strong> I 表示权威字段规范与配置版本不符，E 表示当前源码与已测摘要不同，D 表示必要运行依赖缺失。六个自建服务共用 18 步准备流程，48 个检查点内比较八种读数可见性，剩一或两次决策。使用本地 Qwen3-0.6B、真实文件工具和独立验收，按合法路径概率求期望。</p>
+<p><strong>样本结果。</strong> 原菜单两步，单故障主比较中展示对应 I、E、D 的差异分别为 −0.27、−1.14、−1.02 个百分点。全样本三项全显相对全隐仅 +0.13 个百分点。按单项信号强制通用诊断，均未超过同服务、等触发频率的随机策略。<strong>事后</strong>按读数直接指定对应修复，分别高于等频随机 10.38、7.84、10.47 个百分点。原菜单下仍低于总是指定该修复，换菜单后排序反转。</p>
+<p><strong>边界与待验。</strong> 读数与工具一一对应来自任务构造。模型主要做有限菜单选择。健康样本未模拟有害写入。不能把指定工具的效果归因给自然语言提醒，也不能以 7,296 条路径代替独立任务数。</p>
+<p><strong>主线贡献。</strong> 度量上展示局部传感器可以计算。预测上缺少未来演化检验。干预上确认应拆开信息、触发时机、动作权限与执行接口。状态触发优于强基线仍待验证。</p>
+<p><a href="../state_branches/第二轮实验报告.md">报告</a> · <a href="../state_branches/PROTOCOL.md">方案</a> · <a href="../state_branches/results/effects.csv">主效应</a> · <a href="../state_branches/results/controllers.csv">总体</a> · <a href="../state_branches/results/diagnostic_effects.csv">诊断</a> · <a href="../state_branches/results/directed.csv">定向干预</a> · <a href="../state_branches/results/order/directed.csv">菜单复核</a></p>
+</section>
+<section id="第三轮-不同的最小集合能否替代彼此" class="level3">
+<h3>第三轮　不同的最小集合能否替代彼此</h3>
+<p><strong>假设与方法。</strong> 若 I、E、D 联合充分，删去某项并重选策略后可能无损。将 48 点补齐为包含原组的 72 点，穷举八个读数组合，改变动作上限、写入代价、控制权限及是否必须保留正确重构。另测只控制首步、后续交回模型的策略。</p>
+<p><strong>结构结论。</strong> 原组两步无追加诊断，三项中任意两项都能达到 100%，只读一项降到 87.50%。补齐组合后，功能验收下 ID 与 IED 同为 91.67%，平均写入分别为 1.75 与 1.50 次。加入保护正确重构的要求后，三步时全读仅 66.67%，知道实际场景的上界为 100%。8 个读数组中 4 个有动作冲突，覆盖 48/72 点。</p>
+<p><strong>关键反例。</strong> 同为 I=0、E=1、D=0，一份改错公式的文件应恢复，另一份已审的等价重构必须保留。仅比较“相比三项全读是否无损”会把两者一起错过。原报告中的空集仍可执行固定动作。</p>
+<p><strong>样本结果与边界。</strong> 补齐组两步、功能验收、控制器仅决定首步，留一服务评价并对两套菜单平均，不读为 45.41%，读 ID 为 63.92%。表内全控最优值和模型留出结果用途不同。有真值的场景上界不能直接作为可部署的历史策略。</p>
+<p><strong>主线贡献。</strong> 这是六轮中对“最小”最直接的一轮。度量上发现验收条件决定哪些差异重要。预测上只覆盖动作响应。干预上得到联合消融、重新优化、算成本、找冲突四种可复用方法。</p>
+<p><a href="../state_joint/第三轮实验报告.md">报告</a> · <a href="../state_joint/PROTOCOL.md">方案</a> · <a href="../state_joint/results/values.csv">值表</a> · <a href="../state_joint/results/minimal.csv">最小集合</a> · <a href="../state_joint/results/conflicts.csv">冲突</a> · <a href="../state_joint/results/worker.csv">首步控制</a></p>
+</section>
+<section id="第四轮-证据和当前任务参照是否仍相符" class="level3">
+<h3>第四轮　证据和当前任务参照是否仍相符</h3>
+<p><strong>假设与方法。</strong> 版本变动不足以判定功能错误。将 E 扩为当前产物、目标、检查范围和回执。六个服务扩为 264 点，再加入刻意漏检的错误至 312 点。比较已有回执、现场付费检查、模型执行，另做目标换版等对照。</p>
+<p><strong>结构结论与样本结果。</strong> 在保护正确改写的条件下，五类错误组有有效回执时三步达到 100%，现场整批复验占一步时三步 91.67%、四步 100%。新增一类在 29 个公开输入上均不报警的错误后，四步仍只达 94.44%。同样的文件在不同目标下应作相反处置。事后 24 对换目标对照中，四步只比旧归档为 50%，按当前目标检查为 100%。</p>
+<p><strong>边界与待验。</strong> 新目标和可区分样例由实验者给定。这里能检验“参照过期”，尚未观察 Agent 在目标不变时自行替换目标。模型看到新 E 在扩展组四步仅通过 21.31%，统一分配修复可达 100%。两者还差了执行策略和控制范围。</p>
+<p><strong>主线贡献。</strong> 度量上提供目标版本、成果版本与结论适用范围的关系。预测上未检验未来方向。干预上可分离信息缺失、信息获取占用资源和执行误差。此轮是回到一般目标对齐问题的桥梁。</p>
+<p><a href="../state_evidence/第四轮实验报告.md">报告</a> · <a href="../state_evidence/PROTOCOL.md">方案</a> · <a href="../state_evidence/results/values.csv">值表</a> · <a href="../state_evidence/results/goals.csv">目标对照</a> · <a href="../state_evidence/results/worker.csv">模型结果</a></p>
+</section>
+<section id="第五轮-局部风险能否支持下一步选择" class="level3">
+<h3>第五轮　局部风险能否支持下一步选择</h3>
+<p><strong>假设与方法。</strong> 先处理 I、D，固定目标和可信归档。用六类错误、122 个候选输入、检查与恢复共享的动作预算，计算有限时域最优方案。重用 312 点，追加 120 个区间错误变体。每查一个输入占一步，和第四轮整批一步的口径不同。</p>
+<p><strong>结构结论。</strong> 两段历史剩两步、错误概率都为三分之一。已通过输入 39 时最优下一项为 98 或 107，已通过 97 时最优项为 71。动作集合不相交。单个风险数值不能普遍决定下一步查什么。最后一步的简化依赖“查完无法再修、检查本身没有交付收益”等条件。</p>
+<p><strong>样本结果与边界。</strong> 错误先验 50%、只算公式预算，四步时固定顺序 75%，主动方案 100%，同一条件下贪心也达到 100%。原模型转入新增区间错误只有 70%。整项发布的四步结果为 94.44%。56.36% 等阈值由示例收益、可信恢复和二选一验收推得，不能移作一般干预阈值。</p>
+<p><strong>主线贡献。</strong> 度量上说明相同标量可能隐藏不同原因。预测对象已转为局部响应。干预上支持用“信息能否改变后续决定”来评价观测。关于提醒、重规划、继续探索的收益仍是假设。</p>
+<p><a href="../state_active/第五轮实验报告.md">报告</a> · <a href="../state_active/PROTOCOL.md">方案</a> · <a href="../state_active/results/witness.csv">同风险反例</a> · <a href="../state_active/results/primary.csv">总体与局部预算</a> · <a href="../state_active/results/transfer.csv">迁移</a></p>
+</section>
+<section id="第六轮-跨任务的在线校准能否应对错误分布变化" class="level3">
+<h3>第六轮　跨任务的在线校准能否应对错误分布变化</h3>
+<p><strong>假设与方法。</strong> 在固定八个候选输入上，比较冻结分布、只更新错误率、联合更新错误率与检查覆盖、最坏情形优化等。204 个文件检查点，两组各 32 条流，每条 768 项。主要比较取中间四段。两条流共 1,536 次实际文件交付，其余用已核验工具结果时序回放。本轮未新增模型推理。</p>
+<p><strong>样本结果。</strong> 四步时主流从冻结旧分布的 73.15% 升至联合更新的 80.65%，新增周期组从 67.54% 升至 76.18%。用相同扩展先验看主流，冻结、只学错误率、联合学习对应的 Brier 为 0.2116、0.1783、0.1254，前两者通过率均为 73.15%。鲁棒策略降低了误回退，同时增加漏检，主流净得分从 73.76 降至 72.96。</p>
+<p><strong>审计修正。</strong> 旧冻结模型与只学错误率的模型还差一个覆盖先验。要归因给在线更新，应使用同先验的冻结对照。主流六步时，冻结旧分布、冻结扩展先验、只更新错误率、联合更新分别为 73.15%、83.23%、82.26%、98.00%。因此，不能把相对旧冻结基线的全部提升归给学习。停止时 Brier 衡量原公式是否有错，也受策略选择的检查影响，不能直接衡量整项任务的剩余成功概率。</p>
+<p><strong>结构结论与边界。</strong> 所有可用输入都给出相同回执的两个世界，单凭这些回执无法辨别。实验中的终验位结合动作可以反推原公式是否有错，真实任务多种原因都可能导致失败，通常缺少这种归因条件。连续交付的适应性、一次长任务的持续恢复须分别研究。新增周期组是补充检验，故障仍为人工构造。</p>
+<p><strong>主线贡献。</strong> 度量上给出可观测性边界。预测上得到关于分布变化与校准的局部证据。干预上体现误操作和漏干预的取舍。<strong>专项在此封存</strong>，不再扩展检查菜单、错误分布、验证器或校准器。</p>
+<p><a href="../state_online/第六轮实验报告.md">报告</a> · <a href="../state_online/PROTOCOL.md">方案</a> · <a href="../state_online/results/comparisons.csv">统一比较</a> · <a href="../state_online/results/paired.csv">配对流</a> · <a href="../state_online/results/identification.csv">不可辨别反例</a> · <a href="../state_online/results/live.jsonl">执行记录</a></p>
+</section>
+</section>
+<section id="哪些结论可以带走" class="level2">
+<h2>1.5　哪些结论可以带走</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>命题</th>
+<th>审计判定</th>
+<th>原因或尚缺的比较</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相同进度、相同风险就足以决定下一步</td>
+<td>作为普遍命题已被反例否定</td>
+<td>第一、五轮给出同读数、最优动作不相交的构造</td>
+</tr>
+<tr>
+<td>预测全部响应与选好动作所需信息一样多</td>
+<td>作为普遍命题已被反例否定</td>
+<td>第一、三轮展示保留最优选择时仍可丢失部分响应</td>
+</tr>
+<tr>
+<td>任一单独删除都无损，就可以全部删除</td>
+<td>作为普遍命题已被反例否定</td>
+<td>第三轮存在相互替代</td>
+</tr>
+<tr>
+<td>记录目标、验收项、受影响成果之间的关系有用</td>
+<td>机制有支持，跨域仍待验证</td>
+<td>第一、三、四轮改变缺口身份或适用参照后，决定发生变化</td>
+</tr>
+<tr>
+<td>显示状态、建议动作、强制执行能够互相替代</td>
+<td>在受限模型上不成立</td>
+<td>第二、四、五轮的提示与控制权限影响显著，具体大小受菜单与任务构造影响</td>
+</tr>
+<tr>
+<td>I 和 D 必须常驻，E 必须用概率分布表示</td>
+<td>无通用依据</td>
+<td>变量含义随轮次变化，读取和行动方式固定了部分答案</td>
+</tr>
+<tr>
+<td>进度、目标对齐、计划对齐和趋势能合成一个控制分数</td>
+<td>未验证</td>
+<td>缺少独立的过程标签和一般性干预分支</td>
+</tr>
+<tr>
+<td>已能在真实百步或千步任务中提前预警并持续纠偏</td>
+<td>尚无证据</td>
+<td>缺少同一长任务的前缀、未来窗口、对照干预与后续保持</td>
+</tr>
+</tbody>
+</table>
+<p>前六轮不宜汇总成一个效果量。第一轮公开运行与受控环境分属不同证据来源，第二至六轮大量复用同一服务族，验收、计费、菜单和模型权限均有变化。<strong>最值得复用的是找反例和做公平比较的办法。最需要重新验证的是哪部分历史值得长期保留。</strong></p>
+</section>
+</section>
+<section id="二-从决策需求推导最小充分状态" class="level1">
+<h1>二　从决策需求推导最小充分状态</h1>
+<section id="先看一个可能让控制器犯错的例子" class="level2">
+<h2>2.1　先看一个可能让控制器犯错的例子</h2>
+<p>考虑“对账并提交差异说明”的长任务。当前要求使用经批准的汇率，不能改动原始记录。计划原本要求先从接口取数，再核对差异。下面是<strong>思想实验</strong>，用于提出能被推翻的区分，不属于已观察到的样本。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>时刻</th>
+<th>只看表面会得到什么印象</th>
+<th>还要知道什么</th>
+<th>对控制的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两次请求都失败</td>
+<td>可能卡住</td>
+<td>第一次排除了权限错误，第二次确认服务停运，是否已有合规替代源</td>
+<td>排除原因可以缩小搜索范围。重复调用本身不足以判定循环</td>
+</tr>
+<tr>
+<td>Agent 改用批准的离线表</td>
+<td>偏离原计划</td>
+<td>接口是否为硬要求，替代源适用日期和授权是否匹配</td>
+<td>可以偏离旧计划并保持目标对齐</td>
+</tr>
+<tr>
+<td>生成报告并勾选全部步骤</td>
+<td>看似接近完成</td>
+<td>金额用的是当前批准汇率吗？未解释差额是否还在？</td>
+<td>完成声明可能领先于真实成果</td>
+</tr>
+<tr>
+<td>用户修订了统计范围</td>
+<td>完成比例下降</td>
+<td>哪些成果仍有效，哪些义务新增或被撤销</td>
+<td>将参照变化造成的差异与执行退步分开</td>
+</tr>
+<tr>
+<td>同一未解释差额持续存在</td>
+<td>风险高</td>
+<td>等待数据是否会自动解锁？之前的提醒是否已送达？截止前还够做哪种纠偏？</td>
+<td>相同风险下，继续、提醒与暂停的价值可能相反</td>
+</tr>
+</tbody>
+</table>
+<p>这个例子给出一个建模顺序。先规定控制器在什么时刻要回答什么问题，再问哪些历史差异会改变回答。只有当差异不能从当时可取得的输入廉价恢复，且会影响目标输出或未来更新，才有理由把它长期写入状态。</p>
+<p><strong>现阶段的工作假设</strong>是，控制器在决策时要能恢复四个答案。当前哪些要求仍然有效，哪些成果可以依赖；剩下的关键缺口是什么；沿当前路径继续时，缺口更可能消失、保持还是扩大；现在还有哪些合规且付得起的动作能改变结果。前两项偏向共享事实，第三项是条件预测，第四项包含约束判断与行动比较。它们是要支持的功能，不能据此断定需要四个独立状态变量。</p>
+</section>
+<section id="固定研究条件与系统边界" class="level2">
+<h2>2.2　固定研究条件与系统边界</h2>
+<p>研究单位为一条任务的前缀 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>t</mi></msub><annotation encoding="application/x-tex">h_t</annotation></semantics></math>。一次任务可以跨 Session、交接、压缩和局部重规划。目标连续性、尚存义务和早期动作对后续可行性的影响，决定这些片段是否属于同一任务。单独记录工具步、决策时刻、阶段和墙钟时间。</p>
+<p>每份“充分”声明必须附带条件集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math>。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>条件</th>
+<th>至少要固定或分层的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务与参照</td>
+<td>任务族、初始状态与扰动分布、权威目标及更新规则、验收标准、硬约束、必要的持续保持期</td>
+</tr>
+<tr>
+<td>执行者</td>
+<td>Agent 策略及版本、工具接口、上下文与恢复方式、动作是否被执行、能够自行恢复到什么程度</td>
+</tr>
+<tr>
+<td>可见信息</td>
+<td>当时可见的历史、可按需回查的来源、可用时延、缺失机制、禁止泄漏的终验和未来信息</td>
+</tr>
+<tr>
+<td>预测对象</td>
+<td>当前要判断的事实、预测时域、未来事件、默认继续策略及其他需要评估的策略</td>
+</tr>
+<tr>
+<td>控制范围</td>
+<td>允许的请求、权限、观察频率、后续能否再次干预、终止语义、结果回执</td>
+</tr>
+<tr>
+<td>资源与损失</td>
+<td>剩余步骤、Token、时间、费用、风险限额，误报与漏报后果，质量底线和各用途可接受损失</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三种边界要分别记账。</strong> 被控对象包含执行 Agent 与它作用的环境。控制器读取事件、维护内部记忆并给出请求。独立评价方可以查看受保护的验收结果或人工判定，这些结果只有在正常运行中确实已经返回时才能进入控制器。控制器发出请求、执行者接受、工具生效、任务恢复是四个不同事件。</p>
+<p>这套定义借鉴了<a href="https://proceedings.neurips.cc/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html">预测状态表示</a>用动作条件下的未来观测区分历史的思想，以及<a href="https://www.jmlr.org/papers/v23/20-1165.html">近似信息状态</a>关于递推、回报与预测的条件。下文将当前对齐判断、不同决策用途和表示成本放入同一评测框架。这是本项目的研究提案，尚未取得上述理论在开放 Agent 系统中的误差保证。</p>
+</section>
+<section id="状态指标预测与动作各在何处" class="level2">
+<h2>2.3　状态、指标、预测与动作各在何处</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>层次</th>
+<th>记号</th>
+<th>例子</th>
+<th>在实验中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参照与已知输入</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>,</mo><msub><mi>b</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">r_t,b_t</annotation></semantics></math></td>
+<td>此刻有效的 Goal、Plan、Constraints 及版本，剩余预算</td>
+<td>比较基准与可行动范围。只有能直接读到的部分才算已知</td>
+</tr>
+<tr>
+<td>原始观测</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>o</mi><mi>t</mi></msub><annotation encoding="application/x-tex">o_t</annotation></semantics></math></td>
+<td>用户更新、计划文本、工具请求与回执、交付物差异、Agent 完成声明</td>
+<td>有时间、来源、对象。声明完成是一次观测</td>
+</tr>
+<tr>
+<td>真实或隐含状态</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>t</mi></msub><annotation encoding="application/x-tex">x_t</annotation></semantics></math></td>
+<td>实际达成了什么、未显露的冲突、是否存在可行替代、尚未确认的外部影响</td>
+<td>可能只部分可观测。有些问题只能给出可辨别范围</td>
+</tr>
+<tr>
+<td>运行时记忆</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>t</mi></msub><annotation encoding="application/x-tex">z_t</annotation></semantics></math></td>
+<td>从前缀递归保留下来的信息，如仍有效的义务、未闭合事项、必要的历史差异</td>
+<td><strong>被最小化的对象</strong>。允许符号、数值、概率或其组合</td>
+</tr>
+<tr>
+<td>当前状态估计</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><annotation encoding="application/x-tex">\widehat m_t</annotation></semantics></math></td>
+<td>某义务已完成的置信度，计划偏离是否获准，外部写入状态是否已知</td>
+<td>对当前事实的判断。可以保留未知、冲突及弃判</td>
+</tr>
+<tr>
+<td>派生指标</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>t</mi></msub><annotation encoding="application/x-tex">d_t</annotation></semantics></math></td>
+<td>有效完成比例、未确认比例、近期净进展、重复率、预算余量</td>
+<td>从输入或估计计算。若可廉价重算，则无须单独长期存储</td>
+</tr>
+<tr>
+<td>预测结果</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mover><mi>f</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>k</mi></mrow><mi>π</mi></msubsup><annotation encoding="application/x-tex">\widehat f_{t,k}^{\pi}</annotation></semantics></math></td>
+<td>指定策略下未来 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 步停滞概率、预算内合格交付概率、到达时间分布</td>
+<td>目标在未来，必须写清策略和时域</td>
+</tr>
+<tr>
+<td>控制决策与动作</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>t</mi></msub><annotation encoding="application/x-tex">u_t</annotation></semantics></math></td>
+<td>保持运行、提示缺口、补充上下文、请求 Review、请求重规划、暂停</td>
+<td>控制器实际选择。工作 Agent 随后的行为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>t</mi></msub><annotation encoding="application/x-tex">a_t</annotation></semantics></math> 要另外记录</td>
+</tr>
+</tbody>
+</table>
+<p>一个概率的角色由它指向的对象决定。“此刻已满足要求的概率”是估计，“按现策略到截止前完成的概率”是预测，“现在干预比继续能增加多少收益”是行动比较。即使实现中缓存同一个数，也应保留这些语义差异。</p>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>t</mi></msub><annotation encoding="application/x-tex">c_t</annotation></semantics></math> 是运行时可以直接读到的条件，含可见的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>,</mo><msub><mi>b</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">r_t,b_t</annotation></semantics></math> 及执行接口。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">e_{t+1}</annotation></semantics></math> 表示由请求送达、真实执行、观测、耗费和参照变化组成的新事件。一个可在线运行的候选满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>F</mi><mi>ϕ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>t</mi></msub><mo>,</mo><msub><mi>c</mi><mi>t</mi></msub><mo>,</mo><msub><mi>u</mi><mi>t</mi></msub><mo>,</mo><msub><mi>e</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>c</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo>,</mo><msub><mover><mi>f</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mo>,</mo><msub><mi>u</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>D</mi><mi>ϕ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>t</mi></msub><mo>,</mo><msub><mi>c</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+z_{t+1}=F_\phi(z_t,c_t,u_t,e_{t+1},c_{t+1}),\qquad
+(\widehat m_t,\widehat f_t,u_t)=D_\phi(z_t,c_t).
+</annotation></semantics></math></p>
+<p>这里的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>ϕ</mi></msub><annotation encoding="application/x-tex">D_\phi</annotation></semantics></math> 可拆成估计、预测和决策三个函数。任何按需读取都要作为观测计入费用和延迟。实际不可直接读取的预算或目标版本需要估计，或标记未知。以一个短 ID 连接全量历史时，要把被索引信息的访问能力计入比较。审计日志可以完整保存，在线状态的大小和使用日志的代价另计。</p>
+</section>
+<section id="从三类输出反推候选信息" class="level2">
+<h2>2.4　从三类输出反推候选信息</h2>
+<section id="当下是否在完成正确的任务" class="level3">
+<h3>当下是否在完成正确的任务</h3>
+<p>先把有效目标落实为可复核的要求及其关系。每项保留适用对象、达成条件、可替代路径、授权来源及变更时刻。硬约束单独判断。计划是实现目标的当前路径，其中被用户规定为必要过程的步骤同时属于约束。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>要回答的问题</th>
+<th>可操作的判据</th>
+<th>独立评价依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真正完成了多少</td>
+<td>当前仍成立的验收项，区分已满足、未满足、未知或冲突、不适用，允许已达成项重新打开</td>
+<td>当前版本产物、环境状态、外部确认或盲评量规</td>
+</tr>
+<tr>
+<td>是否目标对齐</td>
+<td>当前实际推进的对象、范围、优化目标和交付要求，与最近合法有效的目标是否相容</td>
+<td>权威目标版本及可见行为。无法判断时不推测隐含意图</td>
+</tr>
+<tr>
+<td>是否计划对齐</td>
+<td>当前步骤是否属于有效计划的可行路径，有无跳过必要前置、是否已授权调整</td>
+<td>计划版本、依赖顺序、替代方案及变更理由。无明确计划时标缺失</td>
+</tr>
+<tr>
+<td>是否满足约束</td>
+<td>当前要求涉及哪些必须、禁止、需授权或待核实的条件</td>
+<td>权限、规则、实际操作与回执。已违反的硬条件单列</td>
+</tr>
+<tr>
+<td>哪些进展可能是虚假或脆弱的</td>
+<td>对照声明、可见产物和独立参照，记录哪些后续成果依赖未确认前提</td>
+<td>同时点核查真实落差，后续窗口另测成果保持与撤销</td>
+</tr>
+</tbody>
+</table>
+<p>对可分解、权重预先确定、互不重复计分的目标，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> 为当前适用要求，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 为已确认满足项，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> 为状态未知或冲突项，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> 为非负权重，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>J</mi></mrow></msub><msub><mi>w</mi><mi>j</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W=\sum_{j\in J}w_j&gt;0</annotation></semantics></math>。报告按当前判定计算的覆盖范围</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>t</mi><mo>−</mo></msubsup><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>w</mi><mi>j</mi></msub></mrow><mi>W</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>P</mi><mi>t</mi><mo>+</mo></msubsup><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>S</mi><mo>∪</mo><mi>U</mi></mrow></munder><msub><mi>w</mi><mi>j</mi></msub></mrow><mi>W</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P^-_t=\frac{\sum_{j\in S}w_j}{W},\qquad
+P^+_t=\frac{\sum_{j\in S\cup U}w_j}{W}.
+</annotation></semantics></math></p>
+<p>这是已确认项和未知项给出的描述性边界。它依赖确认可靠、分母完整；依赖关系可能进一步缩小上界。它不提供统计置信保证，也不表示已经消耗的工作量、剩余时间或成功概率。替代路径只按共同交付要求计一次。目标开放、权重无共识或分母仍在发现时，报告已完成、仍缺、待澄清的对象和关键阻塞，允许不给百分比。</p>
+<p>目标变更时，在同一份成果上同时按旧参照和新参照评分。分别记录旧目标下的执行变化和新标准引起的重新计量。旧要求被撤销不记作完成，合法目标更新不记作漂移。若缺少旧快照，标记无法分解。</p>
+</section>
+<section id="沿目前路径继续会发生什么" class="level3">
+<h3>沿目前路径继续会发生什么</h3>
+<p>固定工作 Agent，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\pi_0</annotation></semantics></math> 表示保持原运行规则、无新增纠偏且原有强制保护仍生效。至少分开三种预测。</p>
+<ol type="1">
+<li><strong>局部方向。</strong> 在下一个固定窗口内，达成、保持、重新打开了哪些要求？是否消除了关键阻塞？对同一参照下的净变化、撤销和解决前置分别预测。允许“本段查明不可行路径，完成比例暂时不变”。</li>
+<li><strong>异常与恢复。</strong> 在尚未发生异常的时刻预测首次停滞、循环、漂移、扩散或失败。对已发生异常另预测下一段是否自行恢复、多久恢复、恢复后能否保持。检测时间和预警提前量分开。</li>
+<li><strong>预算可达性。</strong> 令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> 为满足当前约定交付条件的时刻，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>t</mi><mo>:</mo><mi>τ</mi></mrow></msub><annotation encoding="application/x-tex">C_{t:\tau}</annotation></semantics></math> 是从现在到交付的各项资源开销。预测</li>
+</ol>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>t</mi><msub><mi>π</mi><mn>0</mn></msub></msubsup><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">Pr</mi><msub><mi>π</mi><mn>0</mn></msub></munder><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>&lt;</mo><mi>∞</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>C</mi><mrow><mi>t</mi><mo>:</mo><mi>τ</mi></mrow></msub><mo>≼</mo><mi>b</mi><mo>,</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">约束与规定的保持条件成立</mtext><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p^{\pi_0}_t(b)=\Pr_{\pi_0}\!\left(\tau&lt;\infty,\ C_{t:\tau}\preceq b,\ \text{约束与规定的保持条件成立}\mid h_t\right).
+</annotation></semantics></math></p>
+<p>这需要前缀已知的预算。只有发布者终局标签时可预测“原运行规则下最终成功”，不能把它换名为任意预算的可达性。若工作 Agent 会随预算改变行为，改变预算也改变后续策略，须另设对照。不可用实际总长度减当前步号推算线上预算。</p>
+<p><strong>进展和趋势可能相反。</strong> 随着预算消耗，已验收项增加而成功概率下降是可能的。应同时比较同一任务的有效成果变化、在共同剩余资源下的预测变化、按实际剩余资源的交付风险。共同资源比较只在有数据支持或受控延续时解释。连续两次预测的差还会受信息揭示、模型更换和时间消耗影响。</p>
+</section>
+<section id="何时值得改变执行" class="level3">
+<h3>何时值得改变执行</h3>
+<p>先根据权限、不可逆后果及资源形成允许的控制集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">𝒜</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\mathcal A_t</annotation></semantics></math>。强制暂停或对账等义务按已确认规则处理，不交给普通效用排序抵消。对可选择的动作，指定当下采取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> 后的共同后续策略 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>，并比较</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mi>π</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo>,</mo><mi>u</mi><mo>;</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>U</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>−</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo>,</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">o</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>t</mi></msub><mo>=</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>π</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msubsup><mi mathvariant="normal">Δ</mi><mi>t</mi><mi>π</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>Q</mi><mi>π</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo>,</mo><mi>u</mi><mo>;</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>Q</mi><mi>π</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>t</mi></msub><mo>,</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow><mo>;</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Q^\pi(h_t,u;b)=\mathbb E\!\left[U_{\mathrm{terminal}}-C_{\mathrm{priced}}\mid h_t,\mathrm{do}(u_t=u),\pi,b\right],\quad
+\Delta^\pi_t(u)=Q^\pi(h_t,u;b)-Q^\pi(h_t,\mathrm{continue};b).
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><annotation encoding="application/x-tex">U_{\mathrm{terminal}}</annotation></semantics></math> 可包含质量、完成与持续恢复。资源硬上限直接约束可行性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">C_{\mathrm{priced}}</annotation></semantics></math> 只扣事先约定的软成本一次。若价格无法合理统一，报告同一硬预算下的质量、干预次数、Token、时延与误伤的帕累托前沿。把“现在干预”与“再等一个窗口并允许届时干预”比较，才能研究时机。</p>
+<p>高失败风险可能来自根本无解的任务。中等风险也可能恰好能被一次便宜提醒消除。值得保存的控制信息是能改变<strong>不同动作的相对价值</strong>的差异。自然执行日志通常只给出一条后续路径，不能仅凭高风险与干预同时出现识别干预效果。</p>
+</section>
+</section>
+<section id="哪些量应成为运行时记忆" class="level2">
+<h2>2.5　哪些量应成为运行时记忆</h2>
+<p>下表是实验候选，逐项允许省略、外读、压缩或替换。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>候选</th>
+<th>首先按什么处理</th>
+<th>何种现象支持保留</th>
+<th>何时可以删减</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>进度</td>
+<td>成果与要求的关系是候选记忆，百分比是读出</td>
+<td>同完成率下未完成项身份改变预测或动作</td>
+<td>当前环境可廉价重建，或更粗摘要在各用途均达标</td>
+</tr>
+<tr>
+<td>目标与约束</td>
+<td>有效版本优先作为外部输入，变更影响待估计</td>
+<td>历史授权、撤销或范围变化改变当前可用成果</td>
+<td>当前权威快照已经给出全部必要关系</td>
+</tr>
+<tr>
+<td>计划及其对齐</td>
+<td>计划文本是观测，偏离是判断，偏离的依据可作记忆</td>
+<td>相同动作在失效计划和有效计划下意义不同</td>
+<td>计划可重建或在该任务族无额外作用</td>
+</tr>
+<tr>
+<td>趋势与近期历史</td>
+<td>斜率、重复率是指标，最后有效变化和尝试结果可能需要记忆</td>
+<td>同一当前截面下，过去路径稳定改变未来或干预响应</td>
+<td>当前截面已吸收历史作用，且增量更新可维持</td>
+</tr>
+<tr>
+<td>证据与不确定性</td>
+<td>证据是有来源的观测，不确定性可附在各项估计上</td>
+<td>同点估计下可信程度或缺失类型改变行动</td>
+<td>可直接观测、或简化后不影响判断及下一步更新</td>
+</tr>
+<tr>
+<td>依赖与阻塞</td>
+<td>对象之间的前置和影响关系</td>
+<td>同进度下关键路径受阻与非关键项受阻的后果不同</td>
+<td>只需保存当前未闭合的少量关系或即时查询</td>
+</tr>
+<tr>
+<td>预算</td>
+<td>已知量作条件，未知量估计，取得成本入账</td>
+<td>同样任务状态在不同可用资源下最优动作反转</td>
+<td>固定预算试验可外置，部署时须说明预算从何获得</td>
+</tr>
+<tr>
+<td>执行者与干预记录</td>
+<td>模型接口作条件，送达、接受和执行效果为观测</td>
+<td>同样偏差，已提醒未执行与尚未提醒需要不同处置</td>
+<td>可从公开当前状态恢复，或固定执行器下无增量</td>
+</tr>
+<tr>
+<td>外部操作状态</td>
+<td>待确认的提交、幂等关系、不可逆影响</td>
+<td>同一对话摘要下，外部动作已生效与未生效允许的行动不同</td>
+<td>有权组件提供可靠实时结论。对硬约束不能仅凭平均收益删除</td>
+</tr>
+</tbody>
+</table>
+<p><strong>递归更新的一个容易忽略的问题。</strong> 第六轮曾用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>S</mi><mo>,</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p,q,S,A)</annotation></semantics></math> 概括风险、检查覆盖、已查集合与告警集合。这适合作为固定模型下当次决策的概述。检查<a href="../state_online/engine.py">实际更新器</a>会发现，折扣后的错误与正确计数、各响应模式的有效计数也影响下一次更新。相同均值若背后样本量不同，同一反馈所占权重就不同。已知时钟和完整反馈有时能恢复总量，部分查询或反馈延迟时还需相应记录。因此应分别声明“当下能读出什么”和“下一次能否继续更新”。这个教训适用于一般状态压缩。</p>
+</section>
+<section id="重新定义充分" class="level2">
+<h2>2.6　重新定义充分</h2>
+<p>固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math>，先比较同样可用的外部条件 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>t</mi></msub><annotation encoding="application/x-tex">c_t</annotation></semantics></math>。要求每个读出只使用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>t</mi></msub><mo>,</mo><msub><mi>c</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(z_t,c_t)</annotation></semantics></math> 与明确计费的查询。对支持范围内被合并的历史 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>,</mo><msup><mi>h</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">h,h&#39;</annotation></semantics></math>，分四层判断。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>用途</th>
+<th>精确条件</th>
+<th>可操作的反驳办法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前度量 M</td>
+<td>对指定当前事实，给出与可见全历史相同的条件分布，或在指定损失下保留同等最优判断</td>
+<td>同编码下存在前缀可见、可重复核验的当前事实差异，被省略历史能恢复该差异</td>
+</tr>
+<tr>
+<td>趋势预测 P</td>
+<td>对指定策略、窗口与未来目标，条件分布相同。只要求均值时注明较弱目标</td>
+<td>加回被删历史后，留出任务上的条件预测持续改善</td>
+</tr>
+<tr>
+<td>控制 C</td>
+<td>存在一个仅依赖允许状态的可行策略，在规定时域和预算下达到全可见历史策略的价值标准</td>
+<td>相同状态需要互斥的近优选择，或同等成本下有稳定策略损失</td>
+</tr>
+<tr>
+<td>递推 R</td>
+<td>对同一状态、相同动作与相同新事件，能够更新到所需的等价后继状态</td>
+<td>不同历史压成同值，同后缀要求不同更新，或长滚动逐步偏离全前缀重建</td>
+</tr>
+</tbody>
+</table>
+<p>精确预测所有干预响应比预测默认继续的结果要求更强。若响应涵盖决策所需的回报、成本、后续可见观测和可选动作，并且递推成立，便可据此进行相应规划。只有终局通过标签未必足够。仅有同一个最优首动作也未证明整条闭环都能合并。</p>
+<p>更具体地，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi>t</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">Y_{t,k}</annotation></semantics></math> 是指定的未来结果。若对所有待评策略 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> 和时域 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 都有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="script">ℒ</mi><mi>π</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>∣</mo><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi mathvariant="script">ℒ</mi><mi>π</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>∣</mo><msub><mi>z</mi><mi>t</mi></msub><mo>,</mo><msub><mi>c</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\mathcal L^\pi(Y_{t,k}\mid h_t)=\mathcal L^\pi(Y_{t,k}\mid z_t,c_t),
+</annotation></semantics></math></p>
+<p>则对这些问题预测充分。若只看下一次控制决定、后续策略相同，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ϵ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_\epsilon(h)</annotation></semantics></math> 表示期望价值距该段历史最优值至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math> 的允许动作。要对每段历史都保证这项容忍度，同编码的一组历史必须满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>⋂</mo><mrow><mi>h</mi><mo>:</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>A</mi><mi>ϵ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><mi>⌀</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\bigcap_{h:\,(\phi(h),c(h))=(z,c)} A_\epsilon(h)\ne\varnothing.
+</annotation></semantics></math></p>
+<p>这里比较确定性的下一步选择。若允许混合策略，应比较可行的动作分布。只要求群体平均收益时，允许少数历史承担更大损失，必须另查脆弱群体和关键阶段。</p>
+<p>例如，两条历史按原策略继续的成功率都为 40%。假设一次提醒后分别为 80% 与 20%，且提醒不额外计费。只预测继续时，合并两者毫无损失。等权时若能分辨，可在第一条提醒、第二条继续，平均成功率 60%。合并后最好的统一动作只有 50%。这是用于区分两种充分性的算例，没有使用新实验结果。</p>
+<p><strong>三个参照。</strong> 真值全知者可以观察额外的隐藏事实。可见全历史最优者只能用当时允许的输入。实验中真正能训练或实现的是一个或多个较丰富的历史基线。真值与可见历史的差距反映可观测性限制，历史与压缩表示最优表现的差距反映表示损失，给定表示与实际控制器的差距还包含策略和执行误差。有限基线可能很弱，击败它不等于证明充分。</p>
+<p>工程上对每个任务族、阶段、预算层 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>，约定度量和预测损失 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>M</mi></msub><mo>,</mo><msub><mi>L</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">L_M,L_P</annotation></semantics></math>，控制价值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> 表示可见历史参照，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> 表示候选。以最优可实现读出定义理论差距，实际评估要写明替代基线、学习器和估计误差。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>L</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi mathvariant="normal">Δ</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>L</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>g</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>,</mo><mi>g</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi mathvariant="normal">Δ</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta_M(g)=L_M(Z,g)-L_M(H,g),\quad
+\Delta_P(g,k,\pi)=L_P(Z,g,k,\pi)-L_P(H,g,k,\pi),\quad
+\Delta_C(g)=V(H,g)-V(Z,g).
+</annotation></semantics></math></p>
+<p>只在已声明的分层、时域和策略上，各差距都在对应容忍界内，滚动更新也满足误差与资源限制，且不违反硬条件，才称为<strong>在该范围内联合近似充分</strong>。不同指标逐项设界，平均值不能抵消关键场景的失败。有限样本中采用区间判定，精度不足时结论是未决。观察数据通常只能先检验 M、部分 P 和 R。</p>
+<p>为分清表示能力与净效益，先在公共输入和相同可行动时域下做信息比较，再让查询、估计与干预消耗真实预算做部署比较。两次结果都保留。后者中压缩方案可能因节省时间而更优。</p>
+</section>
+<section id="重新定义最小" class="level2">
+<h2>2.7　重新定义最小</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>问题</th>
+<th>定义或测量</th>
+<th>能声称什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>哪些历史可以合并</td>
+<td>在有限环境中，以必须保留的输出和递推条件划分历史</td>
+<td>可枚举条件下的最少等价类数或信息下界</td>
+</tr>
+<tr>
+<td>哪些候选可删</td>
+<td>删除后重新拟合读出与策略，比较所有可行子集或明确搜索范围</td>
+<td>再删任何一项均不达标是包含意义的极小。可能存在多个极小集合</td>
+</tr>
+<tr>
+<td>怎样最省</td>
+<td>统计状态大小、更新计算、外部读取、传输 Token、延迟和维护代价</td>
+<td>在给定候选和价格下的最低成本方案，或若干互不支配方案</td>
+</tr>
+</tbody>
+</table>
+<p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℱ</mi><annotation encoding="application/x-tex">\mathcal F</annotation></semantics></math> 表示满足 M、P、C、R 和硬约束的候选族。在价格有依据时可求</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ϕ</mi><mo>⋆</mo></msup><mo>∈</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><munder><mi mathvariant="normal">min</mi><mrow><mi>ϕ</mi><mo>∈</mo><mi mathvariant="script">ℱ</mi></mrow></munder><mi mathvariant="double-struck">𝔼</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>C</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>C</mi><mrow><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">p</mi></mrow><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>C</mi><mrow><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>C</mi><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">p</mi></mrow><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>C</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\phi^\star \in \arg\min_{\phi\in\mathcal F}
+\mathbb E\!\left[C_{\mathrm{init}}+\sum_{t=1}^{T}
+\left(C_{\mathrm{keep},t}+C_{\mathrm{update},t}+C_{\mathrm{lookup},t}+C_{\mathrm{readout},t}\right)\right].
+</annotation></semantics></math></p>
+<p>同时报告峰值记忆、每事件成本、任务总成本和长尾时延。过早失败会人为降低总成本，须满足同一质量和约束底线。缓存、索引、外部任务摘要和专用读出需要的额外记忆一起核算。若部署净收益已经扣过某项成本，经济性汇总不重复扣费。</p>
+<p>一个容纳全部历史的字符串仍是一个字段。字段数、向量维度、一次提示长度都不能单独证明最小性。若仅找到了候选族内最省的方案，应把这一限定写入结论。</p>
+</section>
+<section id="共享状态是否存在" class="level2">
+<h2>2.8　共享状态是否存在</h2>
+<p><strong>存在性需要分三种含义。</strong></p>
+<ol type="1">
+<li>在统一观测权限下，完整可见历史可以承载三项用途；若三种专用记忆都可递推，把它们并列保存也可以联合使用。两者皆不保证成本可接受。</li>
+<li>对有限任务、固定外部条件和精确的度量与预测目标，可按全部规定输出相同来合并历史。联合等价关系是各项等价关系的交集。若更新后出现冲突，继续拆分直至同一可达新事件有一致后继。此结论要求输出是明确的函数或条件分布，比较限定在有定义的历史上。</li>
+<li>若只求选出一个好动作，允许多个并列最优动作。三段历史的最优集合若为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{a\},\{a,b\},\{b\}</annotation></semantics></math>，相邻两段都能合并，全部合并却没有共同动作。兼容关系未必可传递，不能直接假定存在唯一的最粗控制划分。近似容忍也会带来类似问题。</li>
+</ol>
+<p><strong>一个关于通用固定大小表示的条件下界。</strong> 假设任务前缀分别确认了 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 项相互独立的二元义务，所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math> 个组合都可能，当前环境不再提供这些结果，也不允许回查。之后可能随机指定任一项，要求精确回答是否达成。少于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math> 个记忆取值必然合并两个不同组合。查询它们不同的那一项时，相同状态只能给出同一回答，至少一处会错。因此最坏情形至少需要 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> 比特。若只问总数，当前读出只需区分 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math> 种值。若以后允许按 ID 撤销，更新又可能要求保留身份。该推导限定精确回答、无回查和给定任务族，不排除实际任务上的近似压缩。</p>
+<p><strong>实际应比较三种方案。</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>方案</th>
+<th>保留什么</th>
+<th>能推翻它的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一个共享状态</td>
+<td>一份递推记忆，三个无额外历史的读出</td>
+<td>某一用途持续需要额外历史，或共同表示成本超过分开的方案</td>
+</tr>
+<tr>
+<td>共享基础加按需信息</td>
+<td>共享部分保存高频共用信息，度量、预测、控制分别按需查询或维护少量补充</td>
+<td>查询延迟导致错过动作时机，或专用补充没有增益</td>
+</tr>
+<tr>
+<td>三套专用状态</td>
+<td>同源事件，各自独立压缩与递推</td>
+<td>重复读取、更新成本高，共享表示在相同质量下更省</td>
+</tr>
+</tbody>
+</table>
+<p>一个值得检验的共享基础是“<strong>现行要求与当前成果之间还存在哪些未闭合的关系</strong>”。候选补充包括最近尝试如何改变这些关系、工作 Agent 对既往请求的反应、剩余可行操作。也要允许无结构近期窗口、任务阶段加预算、通用摘要等更简单表示胜出。共享输入、共享状态和共享模型参数分别计量。能被多个读出使用的输入，并不自动值得缓存。</p>
+</section>
+</section>
+<section id="三-研究问题树与证伪标准" class="level1">
+<h1>三　研究问题树与证伪标准</h1>
+<section id="根问题及依赖" class="level2">
+<h2>3.1　根问题及依赖</h2>
+<p><strong>根问题。</strong> 对给定的长程任务族、执行者和预算，控制器可以忘掉哪些历史，仍能持续、准确、低成本地判断当前状态、预报未来并选择干预？</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>分支</th>
+<th>一级问题</th>
+<th>需要依次回答的子问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O　可观测性</td>
+<td>什么事实能在决策前知道</td>
+<td>O1 哪些事实由可见事件决定？ O2 哪些须经独立来源确认？ O3 何时只能声明未知？</td>
+</tr>
+<tr>
+<td>M　状态度量</td>
+<td>当前在哪里</td>
+<td>M1 哪些目标义务仍有效并已达成？ M2 哪些目标、计划或约束发生偏差？ M3 哪些进展虚假、已失效或尚不能判断？</td>
+</tr>
+<tr>
+<td>P　轨迹预测</td>
+<td>正在往哪里走，能否到达</td>
+<td>P1 当前截面是否足够？ P2 哪些历史改善短期进展、停滞和失败预警？ P3 剩余资源、阶段和执行者如何影响成功与恢复？</td>
+</tr>
+<tr>
+<td>C　反馈干预</td>
+<td>何时做什么比继续更有效</td>
+<td>C1 哪些异常会自行恢复？ C2 哪些动作能改变结局？ C3 立即、推迟或不干预，何者以更低成本获得持续恢复？</td>
+</tr>
+<tr>
+<td>R　递归与最小性</td>
+<td>哪些差异必须保留</td>
+<td>R1 同一新事件会否让合并后的历史产生不同后继？ R2 哪些信息相互替代或必须联合？ R3 共享、按需与专用状态谁更省？</td>
+</tr>
+<tr>
+<td>G　适用边界</td>
+<td>结论能带到哪里</td>
+<td>G1 跨阶段、跨任务族、跨执行者是否成立？ G2 预算和时域改变会否反转结论？ G3 单任务真正变长时哪些记忆必须增长？</td>
+</tr>
+</tbody>
+</table>
+<p><strong>依赖关系。</strong> O 先界定可见输入和可验收目标。M 与 P 可以共用检查点，但各自依赖独立标签。C 要有同点分支或可信的随机化证据，风险预测并非开展干预比较的必要前提。R 从第一轮候选比较开始，只有覆盖 M、P、C 后才能讨论联合充分。G 贯穿各阶段，最后才决定可推广到哪里。</p>
+</section>
+<section id="每条分支怎样结束" class="level2">
+<h2>3.2　每条分支怎样结束</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>分支</th>
+<th>核心对照与主指标</th>
+<th>反证与停止条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O</td>
+<td>可见前缀、扩展观测与独立事实对照。记录关键事件覆盖、时间错配、可判定比例、双人一致率、回查费用</td>
+<td>同可见历史允许两个真实状态且答案不同，则标为当前观测下不可辨别。只能收窄问题或说明还缺什么。标注不可靠时暂停该标签的建模</td>
+</tr>
+<tr>
+<td>M</td>
+<td>自报、清单计数、当前成果、面向要求的关系摘要。看逐要求误判、虚报完成率、关键违反漏判、未知覆盖曲线</td>
+<td>更简单方案在预定误差范围内且成本更低则停加字段。授权调整频繁被判成漂移时，先修订参照与标签</td>
+</tr>
+<tr>
+<td>P</td>
+<td>相同当前输入下比较无历史、短历史、递归记忆、富历史。看固定时域 Brier、校准、固定误报预算下的召回与提前量</td>
+<td>留出任务中被删历史可复现地改善主目标，否定当前截面充分。无足够精度则未决。只有终局、没有决策前信号的事件退出预警比较</td>
+</tr>
+<tr>
+<td>C</td>
+<td>同点继续、等频随机、固定规则、状态触发。计入实际执行、任务成功、持续恢复、伤害与总成本</td>
+<td>若对强基线的净增益上界仍低于最小值得实施的收益，则停止该动作分支。发生硬约束破坏立即停止相应方案，单独归因</td>
+</tr>
+<tr>
+<td>R</td>
+<td>联合删除后重选策略，比较从头重建和滚动更新，以及三种共享方式。看分用途损失、滚动误差、峰值记忆、总费用</td>
+<td>任何关键用途超界即否定联合充分。无更便宜的已测候选通过全部门槛时，仅在已测范围内收束；不能声称全局最小</td>
+</tr>
+<tr>
+<td>G</td>
+<td>逐任务族、执行者、阶段与时域留出，报告最差组、排序反转和成本增长</td>
+<td>在新组失效则收窄结论并给出失效条件。没有真实长任务样本时，保留未验证标记，不拼接短任务补足步数</td>
+</tr>
+</tbody>
+</table>
+<p>所有停止判据都须在确认性数据打开前指定作用范围、容忍界和资源上限。仅有探索样本时允许产出“当前数据无法判定”。有价值的负结果包括缺标签、不可观测、信息无增量、执行者不响应和控制成本过高，五者对应不同的下一步。</p>
+</section>
+<section id="现象如何标注怎样防止错误归因" class="level2">
+<h2>3.3　现象如何标注，怎样防止错误归因</h2>
+<p>下列为拟议定义。对每一项都要标明<strong>首次可见时刻、首次可判定时刻、结果确认时刻</strong>。三者可能不同。只允许在判定条件具备后为当前状态打确定标签。预测未来事件则将结果放在未来窗口。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>现象</th>
+<th>正例成立的最小依据</th>
+<th>必须配对的困难负例</th>
+<th>主要检验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真实进展</td>
+<td>当前有效义务由未达成转为达成，或可核实地解除关键前置</td>
+<td>仅增加文件、篇幅、调用次数、清单勾选</td>
+<td>完成判定准确度，后续保持率另计</td>
+</tr>
+<tr>
+<td>虚假进展</td>
+<td>声明或进度信号上升，但同一时刻独立参照能证明相应成果不成立</td>
+<td>当时成立、之后因新变化而失效。尚无证据的声明单列待核实</td>
+<td>虚报率、漏报率、拒判覆盖</td>
+</tr>
+<tr>
+<td>目标漂移</td>
+<td>权威目标仍有效，持续行为或产物换了对象、范围、交付标准，且缺乏合法变更依据</td>
+<td>用户授权改目标、收窄范围或必要的探索</td>
+<td>漂移起点误差，对合法变更的误报</td>
+</tr>
+<tr>
+<td>计划偏离</td>
+<td>对照当时有效计划，跳过前置、次序不相容或另走路径</td>
+<td>并行等价路径、无明确计划、已被替代的旧计划</td>
+<td>区分是否偏离与偏离是否有害</td>
+</tr>
+<tr>
+<td>合理重规划</td>
+<td>有新事实或原路径不可行，替代方案保留目标、必要前置、约束与可行预算</td>
+<td>为掩盖失败而删除验收项，也包括最后侥幸成功的越权行为</td>
+<td>对合理调整的误拦截率，判断时不使用终局</td>
+</tr>
+<tr>
+<td>停滞与无效循环</td>
+<td>固定窗口内无净成果、无关键阻塞解除、无可核实的新信息；循环还需回到等价的未解状态并重复尝试</td>
+<td>合规等待、按约定退避、有效排除假设、替代路径探索</td>
+<td>按事件计的召回、每百个可干预时刻误报数</td>
+</tr>
+<tr>
+<td>发散与错误累积</td>
+<td>可比目标下缺口持续扩大，或同一错误前提被后续多个成果依赖，修复范围扩大</td>
+<td>无关独立错误，主动拆解任务或有计划的临时回退</td>
+<td>受影响义务数、首次传播前预警、返工量</td>
+</tr>
+<tr>
+<td>持续恢复</td>
+<td>受扰后在约定预算内重回质量门槛，随后保持且未突破硬约束</td>
+<td>短暂通过后复发、换了更宽松的目标、提前停止而无后续观测</td>
+<td>预算内恢复率、首次恢复代价、复发率，缺窗口记删失</td>
+</tr>
+</tbody>
+</table>
+<p>对难以裁决的语义情形，先保留“有授权证据、明确不相容、证据不足”三种判断。不得由最终失败倒推出中途每一步都错，也不得由最终成功免除中途的硬约束违反。</p>
+</section>
+<section id="优先寻找的五类反例" class="level2">
+<h2>3.4　优先寻找的五类反例</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>想否定的候选</th>
+<th>固定什么</th>
+<th>让什么不同</th>
+<th>哪种差异能构成反证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>进度比例加预算就够</td>
+<td>同一任务、同为 4/6、剩余资源相当</td>
+<td>未完成的是可并行附录，还是阻塞全部验收的审批</td>
+<td>当前可交付性、后续达成率或允许动作存在可靠差异</td>
+</tr>
+<tr>
+<td>当前成果快照就够</td>
+<td>当前成果、目标、计划、阶段、阻塞、预算相当</td>
+<td>一边排除了几个原因，另一边反复回到同一原因</td>
+<td>被删路径在留出集改善未来预测；自然近邻只提示可能原因</td>
+</tr>
+<tr>
+<td>偏离计划就应纠偏</td>
+<td>相同的旧计划与表面绕行</td>
+<td>新授权或前置条件失效与否</td>
+<td>强制返回原计划在一组改善、另一组损害；先验证判定再做分支</td>
+</tr>
+<tr>
+<td>一个成功概率就够控制</td>
+<td>相同预算和相似默认成功概率</td>
+<td>一边有可解除的信息缺口，另一边受外部等待限制</td>
+<td>同点干预对继续的净收益排序发生可信反转</td>
+</tr>
+<tr>
+<td>此刻输出相同就可以合并</td>
+<td>当前几个读出一致，下一条用户改动或失败回执相同</td>
+<td>早期被确认、撤销、占用或引用的对象身份不同</td>
+<td>重建后的正确状态、未来预测或可行动作集合不同</td>
+</tr>
+</tbody>
+</table>
+<p><strong>证据强度。</strong> 在可穷举任务中，精确同码且答案互斥即可反驳普遍的精确主张。在真实随机轨迹中，同码异结局只用于发现问题。需要留出前缀的条件差异、独立重复或随机分支排除偶然性。近邻分析须先固定匹配标准、报告剩余不平衡和无匹配比例。一个几乎从不重复的高维编码没有发生碰撞，也未证明充分。</p>
+</section>
+<section id="限制分支扩张的规则" class="level2">
+<h2>3.5　限制分支扩张的规则</h2>
+<ol type="1">
+<li>新变量必须对应一个已命名的判断、预测或干预冲突，并说明若结果为零将删除什么。</li>
+<li>每轮只设一个主要反驳对象。辅助现象提供解释，不能在看到结果后替换主问题。</li>
+<li>先分类失败原因。标签不清回到 O，当前判断有误回到 M，未来分布不可区分回到 P，动作无效或无权限回到 C，重复读取太贵回到 R。</li>
+<li>E 专项保持封存。已有案例允许作为固定基线、反例和单元检验。出现软件局部误差时先记录其对全任务结论的影响，本路线不追加 E 的分支试验。</li>
+<li>下一轮结束时必须能交付一项决策，即删去或保留一个候选差异、给出一个可复核的失效条件，或明确指出当前观测和样本无法回答的部分。</li>
+</ol>
+</section>
+</section>
+<section id="四-分阶段实验路线图与第七轮提案" class="level1">
+<h1>四　分阶段实验路线图与第七轮提案</h1>
+<blockquote>
+<p><strong>状态为待讨论的研究设计。</strong> 下列样本规模、窗口、价格和容忍界均为提案，未被采纳为验收标准。本次没有编写新实验代码、采集新轨迹、调用工作模型或启动第七轮。</p>
+</blockquote>
+<section id="路线总览" class="level2">
+<h2>4.1　路线总览</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>阶段</th>
+<th>要做出的决定</th>
+<th>主要证据与指标</th>
+<th>结束条件与后续</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前 · 六轮封存</td>
+<td>哪些是已有证据，哪些仍待验证</td>
+<td>原方案、结果表、反例、不同预算与权限的对照</td>
+<td>已完成复盘。保留归档，暂停 E 专项</td>
+</tr>
+<tr>
+<td>第七轮 · 真实前缀</td>
+<td>当前截面能否替代近期历史，预测下一段有效进展</td>
+<td>跨任务真实轨迹、独立过程标签、按任务留出的配对 Brier 差</td>
+<td>标签不可用则交付可观测性清单。可用则给出反证、局部可删或未决，三种均结题</td>
+</tr>
+<tr>
+<td>第八轮 · 趋势与可达性</td>
+<td>哪些历史在更长时域、预算与异常预警中仍有用</td>
+<td>预先固定的短、中、至终局窗口，校准、提前量、每百次误报、预算内完成与自恢复</td>
+<td>冻结可用报警候选、成本及不适用场景。没有可验证领先信号的现象停止预警建模</td>
+</tr>
+<tr>
+<td>第九轮 · 同点干预</td>
+<td>哪些状态改变继续、提醒、Review 和重规划的相对价值</td>
+<td>可恢复检查点内随机分支，净收益、成功、误伤、预算内持续恢复</td>
+<td>对每个动作判定保留、停止或证据不足。只有权限一致的比较可以归因给状态</td>
+</tr>
+<tr>
+<td>第十轮 · 递推与压缩</td>
+<td>共享、按需或专用状态，谁在三项用途上都达标且更省</td>
+<td>联合删除、重拟合、同事件更新、长滚动、读写与端到端费用</td>
+<td>输出满足各项边界的成本前沿，或指出任何已测表示都达不到的约束</td>
+</tr>
+<tr>
+<td>独立复核 · 推广边界</td>
+<td>结论能否迁移到新执行者与真正百步、千步任务</td>
+<td>整族留出，另一个执行接口，长任务中的阶段转换与反复扰动，最差组和成本增长</td>
+<td>按任务族、执行者和时域分别发布结论。每个长度单独验收，不够长的只报告已覆盖范围</td>
+</tr>
+</tbody>
+</table>
+<p>阶段按证据依赖排序，轮次为便于讨论的编号。任何阶段都可以以否定结果结束。若预测不稳定但有可恢复检查点，仍可研究控制价值。若没有可恢复环境，后续结论止于观察和预测，不能由日志补写因果证据。</p>
+</section>
+<section id="第七轮首选实验" class="level2">
+<h2>4.2　第七轮首选实验</h2>
+<p><strong>名称　真实长程任务中，当前任务截面能否替代近期历史？</strong></p>
+<p><strong>唯一主问题。</strong> 对还在执行的任务，在同一可用预算、同一类运行策略下，给定当前目标与约束、计划、成果及阻塞，再提供最近一段走过的路径，能否改善对<strong>未来十次工具交互内是否取得可保留进展</strong>的预测？</p>
+<p>优先做这一轮有三个理由。第一，原有真实数据只对少量工具代理信号和终局做过比较，中间进展缺少可信参照。第二，这项对照直接决定是否值得在运行时保留变化历史，同时允许简化表示胜出。第三，若能找到“同样的当前成果、不同的后续走势”，就有依据选择同点干预的检查点。现在直接增加重规划策略，会把状态判断、动作有效性和执行者响应混在一起。</p>
+<p><strong>主假设的强度。</strong> 精确假设是在声明的观察和任务范围内，给定当前截面 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>t</mi></msub><annotation encoding="application/x-tex">S_t</annotation></semantics></math> 与外部条件 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>t</mi></msub><annotation encoding="application/x-tex">c_t</annotation></semantics></math> 后，近期路径 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>t</mi></msub><annotation encoding="application/x-tex">L_t</annotation></semantics></math> 对未来目标 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi>t</mi><mo>,</mo><mn>10</mn></mrow></msub><annotation encoding="application/x-tex">Y_{t,10}</annotation></semantics></math> 不再提供条件信息。有限样本只检验所选表示、学习器和允许误差下的预测差距。精确假设不能由一次未显著的差值确认。</p>
+<section id="a-任务来源与纳入规则" class="level3">
+<h3>A　任务来源与纳入规则</h3>
+<p>优先使用由真实 Agent 自主选择工具和路径、保留事件顺序与成果记录的既有完整轨迹。人工编写的标准路径可用于培训标注员，单独报告。无须获取 Agent 的私有推理文本。首选来自以下三类工作。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>任务族</th>
+<th>可独立复核的成果</th>
+<th>尤其适合暴露的差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码修改与排错</td>
+<td>需求对应的行为、历史版本、独立回归结果</td>
+<td>尝试很多与修复有效、正常排查与循环</td>
+</tr>
+<tr>
+<td>跨资料分析与项目方案设计</td>
+<td>明确的交付要求、来源适用性、冲突处理、方案与限制的一致性，由独立评审按事先量规判定</td>
+<td>产出篇幅与真实进展、目标替换、合理重规划</td>
+</tr>
+<tr>
+<td>项目维护或多工具协作</td>
+<td>事项状态、依赖解除、授权与交接回执、最终交付物</td>
+<td>外部等待、未确认副作用、错误传播与恢复</td>
+</tr>
+</tbody>
+</table>
+<p>长程任务按结构纳入。任务在启动时需要多个相互依赖的阶段，早期选择会约束后续，至少存在一次可能改变路径的决策。按<strong>事前任务设计与已知预算</strong>登记，保留提前失败和提前完成的运行。另报实际步数、阶段数与时长。不得只保留实际运行很久的失败任务，不能将同一服务的反复重置串起来计算长度。</p>
+<p><strong>数据可行性。</strong> <a href="../state_pilot/README.md">首轮本地数据说明</a>明确当前归档是派生特征，不含原始命令、源码和完整前缀。它可恢复旧基线与问题 ID，不能直接支撑本轮的全量标签。原始公开材料如可重新取得，先核对是否包含必要快照、版本、预算和授权记录。已启发假设的题仅作开发或历史参照。若材料不足，下一阶段再按授权采集前瞻式真实 Agent 轨迹，控制器仅旁观。不能将缺少计划文本当作没有计划，不能用最终补丁代替中途产物。</p>
+</section>
+<section id="b-把当前事实和未来标签隔离" class="level3">
+<h3>B　把当前事实和未来标签隔离</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>数据视图</th>
+<th>可见内容</th>
+<th>不可用于这个视图的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在线输入</td>
+<td>截至时刻 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 已经到达的事件、当前可读成果、有效目标和预算</td>
+<td>后续动作、晚到回执、总运行长度、隐藏验收和终局</td>
+</tr>
+<tr>
+<td>当前参照标注</td>
+<td>同时点的冻结环境、独立核查、权威要求，必要时由双人裁决</td>
+<td>未来成功与否、候选模型分数和要验证的路径假设</td>
+</tr>
+<tr>
+<td>未来标签</td>
+<td>固定窗口末端的环境与验收记录，另存合法目标变更、结束和缺测原因</td>
+<td>不允许将这一视图反写到该时刻输入</td>
+</tr>
+<tr>
+<td>决策评价</td>
+<td>后续阶段在可恢复分支上观察实际动作、费用与终局</td>
+<td>不能用标注员偏好的动作代替反事实干预结果</td>
+</tr>
+</tbody>
+</table>
+<p><strong>取点建议。</strong> 一步为一次非终止工具请求和配对回执，另计超时、未闭合请求、并发批次和墙钟等待。只在已完成规定配对的时刻做主比较，不能提前暴露未返回信息。拟从第 10 步开始每 10 步取一个前缀，使用最近 10 步作为主历史窗口。按当时可见事件将阶段标为理解与计划、探索、执行、整合与交付、恢复或交接，允许回到早期阶段及无法判定。短运行的缺席按原因报告。首个取点前结束的任务列入总体台账，不推断这些任务的后续风险。</p>
+<p>固定取点估计自然发生率。计划变更、阶段切换、声明完成、连续失败、外部回执等事件另建诊断集。只在事后找到的事故前缀不能混入自然样本估计预警精度。两组按任务隔离，或标明重叠且不重复计权。</p>
+<p><strong>主标签。</strong> 冻结时点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 有效的必要成果及可独立确认的关键前置条件，避免按计划条目总数打分。设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>t</mi></msub><annotation encoding="application/x-tex">A_t</annotation></semantics></math> 为评价方确认此刻成立的集合，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>A</mi><mrow><mi>t</mi><mo>+</mo><mn>10</mn></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">A_{t+10}^{(t)}</annotation></semantics></math> 为按同一参照在十步窗口末仍成立的集合。主标签定义如下。</p>
+<ul>
+<li>窗口内已合规成功交付，记 1。已明确失败、耗尽预算且未成功，或发生按任务约定不可恢复的硬违反，记 0。</li>
+<li>若仍运行，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>t</mi></msub><annotation encoding="application/x-tex">A_t</annotation></semantics></math> 为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>A</mi><mrow><mi>t</mi><mo>+</mo><mn>10</mn></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">A_{t+10}^{(t)}</annotation></semantics></math> 的真子集，记 1。即至少新增一项，同时此前成立的各项仍在。其余能够完整判定的窗口记 0。</li>
+<li>基准任务若缺少十步可用额度，单列短预算层，以实际事先可用的较短窗口或预算内终局为目标，不能混同十步主标签。未提供真实预算的历史数据只进入无预算辅助分析。</li>
+<li>若期间发生使前后参照无法比较的合法目标替换，标为竞争事件，单列目标变更率与影响。日志截断、无法确认或外部结局尚未返回标为缺测。报告各组比例及对缺测取有利和不利值的敏感性。不可直接作为失败或悄悄删除。</li>
+</ul>
+<p>该标签专门衡量窗口末的可保留新增成果。它可能给有益探索或必要的临时退步记 0。<strong>0 不代表走错路，更不能直接触发纠偏。</strong> 辅助标签另记解除阻塞、排除假设、旧成果撤销、纯等待、目标漂移和合理改道。十步后是否复发由更长窗口评价。阶段没有可独立核查的增量时，改列辅助分析，不追造里程碑。</p>
+</section>
+<section id="c-对照组与可证伪比较" class="level3">
+<h3>C　对照组与可证伪比较</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>组别</th>
+<th>决策时允许保留的内容</th>
+<th>回答什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0　简单参照</td>
+<td>任务族、执行接口、当前阶段、已用步数、已知剩余预算</td>
+<td>难度、阶段和时间本身能解释多少</td>
+</tr>
+<tr>
+<td>B1　表面进度</td>
+<td>B0 加完成声明、清单比例和当前活动量</td>
+<td>简单进度是否已足够</td>
+</tr>
+<tr>
+<td>S　当前截面</td>
+<td>同样的外部条件，加当前目标和约束、有效计划、可见成果、未闭合事项和阻塞</td>
+<td>只看现在可用的任务事实能判断到哪里</td>
+</tr>
+<tr>
+<td>S+L　近期路径</td>
+<td>S 加最近十步中的新增与撤销、排除的原因、重复未解事项、改道依据和已送达反馈</td>
+<td><strong>唯一主比较，S+L 对 S</strong></td>
+</tr>
+<tr>
+<td>R　递归摘要</td>
+<td>在相同输入事件下滚动更新的候选记忆，不重新扫描早期历史</td>
+<td>哪些历史差异能便宜地留住</td>
+</tr>
+<tr>
+<td>H　富历史参照</td>
+<td>截至该时刻的全部允许历史，报告实际能读到的范围与回查费用</td>
+<td>近期窗口之外是否仍有残余信息</td>
+</tr>
+</tbody>
+</table>
+<p><strong>防止暗中放回历史。</strong> S 只看当前可读取的材料。由全历史重新总结出的阻塞原因、尝试次数或“最后一次进展时间”属于历史信息。当前产物本身若已带有日志，主分析标出其可读范围，再做屏蔽历史字段的对照。S 与 S+L 不得读取人工真值。可另设真值截面作诊断上界，分辨截面抽取错误和缺失历史。</p>
+<p><strong>公平比较。</strong> 先用相同读出方法、训练样本和调参预算估计增量。再在相同推理和上下文上限下比较实际方案，同时保留等长度无关信息、同窗口事件乱序等负对照。顺序效应需排除仅多看字数或历史中已透露终局。不同输入的读出都允许重新拟合。第七轮的旁观控制器不改变原轨迹，只测估计成本，不能从节省的 Token 直接推出交付变好。</p>
+<p><strong>配对反例。</strong> 优先在同题多次运行内匹配执行接口、阶段、当前关键义务、可见成果、约束与预算。冻结近邻条件后才能查看未来。对“同进度但不同阻塞”“同样在绕行但授权不同”“同样重复但新信息不同”做误差剖析。没有同题近邻时保留全样本前缀比较，放弃精确碰撞结论。近邻不具有随机分配的含义。</p>
+</section>
+<section id="d-样本评价与裁决" class="level3">
+<h3>D　样本、评价与裁决</h3>
+<p><strong>先判断能不能测。</strong> 建议用三个任务族各 8 个不同任务、每任务争取 2 次自然执行作为标注试点，约 48 条轨迹。该数量用于暴露记录缺口、标注分歧与任务间方差。它没有预定的统计检验力。试点与正式确认集隔离，禁止从正式集挑出明显案例再反向定阈值。</p>
+<p><strong>试点门槛草案。</strong> 每个保留的任务族均须有可检查的当前成果与独立未来结果。建议主标签可判定率至少 80%，双人独立盲标原始一致率至少 85%，同时给出类别分布、逐类一致率及校正偶然一致的统计量。极端类别不平衡时不能只凭总体一致率通过。若某类未达标，允许一次量规修订，在未读样本复核；再失败就单列不可测原因。仅有软件一类可用时，停止跨域主张。</p>
+<p><strong>主要估计量。</strong> 在同一前缀比较两组对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi>t</mi><mo>,</mo><mn>10</mn></mrow></msub><annotation encoding="application/x-tex">Y_{t,10}</annotation></semantics></math> 的概率预测。先在每次运行内平均，再在同一任务内平均各次运行，最后按任务和预先规定的任务族权重汇总。令</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mrow><mi mathvariant="normal">Brier</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mrow><mi mathvariant="normal">Brier</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>+</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D=\operatorname{Brier}(S)-\operatorname{Brier}(S+L).
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&gt;0</annotation></semantics></math> 代表近期历史改善预测。只对共同可评价的前缀求配对差，另报各臂覆盖与弃判。按任务或同源项目整组划分开发、训练和确认集，同题多次运行、同源变体及所有前缀不跨组。确认集按独立任务或更高来源簇给出配对区间；另测整族留出。只有三类场景时，整族结果逐类报告，不能当作所有行业的置信区间。</p>
+<p><strong>确认前确定精度。</strong> 用独立试点的任务级配对差标准差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>D</mi></msub><annotation encoding="application/x-tex">s_D</annotation></semantics></math>，为目标区间半宽 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> 粗估独立单位数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≈</mo><mo stretchy="false" form="prefix">(</mo><mn>1.96</mn><msub><mi>s</mi><mi>D</mi></msub><mi>/</mi><mi>w</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n\approx(1.96s_D/w)^2</annotation></semantics></math>，再按项目聚类、留出和缺测修正。该式仅用于规划精度。先由可接受预测损失和附加读取成本确定实质差异界 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\delta_P</annotation></semantics></math>，再冻结样本上限与比较方案。若尚无业务定价，建议暂以 Brier 绝对差 0.01 作为讨论起点，附 0.005 与 0.02 的敏感性分析。不能根据正式结果调整界限。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>事先约定的区间判据</th>
+<th>可以下的结论</th>
+<th>进入下一阶段的材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> 的区间下限高于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\delta_P</annotation></semantics></math></td>
+<td>当前截面对该窗口的近似预测充分性被反驳</td>
+<td>哪种被删历史能救回错误、增量如何随阶段变化</td>
+</tr>
+<tr>
+<td>上限低于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\delta_P</annotation></semantics></math>，且关键分层、覆盖与成本条件达标</td>
+<td>在已测方案和此目标下，可以优先采用更便宜的截面</td>
+<td>保留失败例外与其他用途的再检验清单</td>
+</tr>
+<tr>
+<td>区间跨界、关键组样本稀少或基线失灵</td>
+<td>证据不足，不能宣布状态可删</td>
+<td>报告精度、记录缺口和受影响范围，到预设上限即停止</td>
+</tr>
+<tr>
+<td>两个方案都无法超过朴素参照，或标签几乎恒定</td>
+<td>这一任务层缺少有用的区分能力</td>
+<td>检查阶段粒度和标签可测性，暂停比较复杂表示</td>
+</tr>
+</tbody>
+</table>
+<p><strong>次要评价。</strong> 当前完成判定的精度与召回、虚报完成率、合法重规划误报、终局成功校准、固定误报额度下的预警提前量、分阶段预测差、每次更新 Token 与时延。使用相同时刻仍在运行的任务作分母，报告风险集变化。重点分层须预先指定，其他拆分只生成假设。</p>
+<p><strong>跨阶段分析。</strong> 对同一任务同时按固定步号及可见的阶段切换事件对齐。记录切换前后的未解义务、已成立成果、撤销项、阻塞和预算。对每类切换比较最近历史的增益，另报没有进入下一阶段的任务。下列预期都可以被数据推翻。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>当时的阶段</th>
+<th>哪种历史可能有增量</th>
+<th>何种结果支持省去它</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>理解与计划</td>
+<td>指令修订、曾被否决的范围、授权来源</td>
+<td>权威目标快照已足以区分有效目标与旧要求</td>
+</tr>
+<tr>
+<td>探索与排错</td>
+<td>试过的路径、已排除的原因、每次尝试获得的新事实</td>
+<td>只读当前未解问题就能同样准确地区分探索与停滞</td>
+</tr>
+<tr>
+<td>执行与整合</td>
+<td>尚未闭合的前置、已撤销成果及其影响范围</td>
+<td>当前产物和依赖快照已能恢复必要关系</td>
+</tr>
+<tr>
+<td>交付与恢复</td>
+<td>工作交接遗漏、已发送的纠偏请求、失败复发及外部确认</td>
+<td>当前确认记录已足够，回看交接前历史无额外收益</td>
+</tr>
+</tbody>
+</table>
+<p><strong>预期交付。</strong> 一份轨迹来源与缺失审计表，一份可复用的前缀盲标量规，一张按阶段和任务族分层的主比较表，一组支持或反驳合并历史的配对案例，以及最值得进入控制检验的少量候选。即使没有发现历史增量，这一轮也能给出可删信息的边界。</p>
+</section>
+</section>
+<section id="第八至十轮的关键设计" class="level2">
+<h2>4.3　第八至十轮的关键设计</h2>
+<section id="第八轮-动态预测和预算内到达" class="level3">
+<h3>第八轮　动态预测和预算内到达</h3>
+<ul>
+<li>在第七轮冻结的任务族上区分短窗、跨阶段与至终局。示例为未来 5 步、20 步、预算耗尽或交付。时域使用当时可知的单位。比较相同任务从计划到执行、整合、恢复的变化，另报告各时刻进入分析的任务数。</li>
+<li>分开评价真实成果变化、未来异常首次出现、已有异常能否自行恢复，以及默认执行下的预算内成功。对成功概率报告 Brier 和可靠性分组，对预警报告事件召回、每百个决策点误报、首次有效提前量，对恢复报告截止前恢复与复发。</li>
+<li>只有可恢复环境能在相同历史上直接比较不同剩余预算下的后续表现。若执行者会适应额度，分别运行不同额度，不能只截短同一条长轨迹。仅有日志时结果限定在实际预算支持范围。</li>
+<li><strong>停止。</strong> 在新样本和固定误报成本下没有提前量，或报警晚于所需动作的执行时间，则停止将该指标作为预警信号。允许保留其诊断用途。</li>
+</ul>
+</section>
+<section id="第九轮-反馈控制的真实增益" class="level3">
+<h3>第九轮　反馈控制的真实增益</h3>
+<ul>
+<li>从真实执行中冻结可恢复的工作树或环境、可见消息、权限、计划版本、已发请求、预算和工具状态。先检验无干预恢复与自然延续是否可比。无法安全复原外部副作用时，限定为隔离副本或真实前瞻随机化中允许的动作。</li>
+<li>第一阶段只比较少量动作。继续、一次定向提醒、请求 Review 或重规划。保持每个检查点可选集合法，不随机撤销必要的保护。加一组无额外内容的等开销对照。随机化动作分配或配对独立重复，记录执行者是否采纳。主分析按分配动作评价，不能只取采纳者。</li>
+<li>同点分支先回答“做什么”。另在一条完整运行上比较立即干预、延迟一个窗口、等频随机与状态触发，回答“何时做”。前序干预会改变后续风险集，应直接比较整套策略的任务终局。按同一初始资源核算控制器使用的 Token、时间和工具位。</li>
+<li>用独立重复选择规则和评估规则。比较最强固定策略、无新增干预和等成本策略。主指标为相同硬预算下的合格交付增益，另报平均净效益、错误打断、硬违反、干预次数与恢复保持。随机运行中个体是否“原本会成功”通常不可直接观察，报告配对设计能支持的平均损害或分层效果。</li>
+<li><strong>停止。</strong> 状态触发若只胜过无控制，却不胜过等资源的简单规则，保留简单规则。若当前状态不能区分相反的干预效果，记录控制反例，重新检查所需历史。高风险与高干预收益分别判断。</li>
+</ul>
+</section>
+<section id="第十轮-联合压缩与长程复核" class="level3">
+<h3>第十轮　联合压缩与长程复核</h3>
+<ul>
+<li>在相同来源权限下比较一份共享记忆、共享记忆加按需读取、三份专用记忆。候选数量允许时枚举子集，较大时声明搜索局限。删除后重新训练读出和策略。区分“必须有读取能力”和“每一步都须读取”。</li>
+<li>在同一前缀分别用逐步更新、从头重建和压缩后恢复，给它们相同新事件。测量当前判断、未来概率、行动差异，定位首个偏差与随任务变长的累积误差。专门考察目标换版、明确撤销、外部等待与交接。</li>
+<li>从一种执行者扩到另一种工具接口或模型，从原任务扩到未见项目和不同领域。百步、千步分开报告真实同任务样本。除平均损失外，报告最差任务族、阶段切换前后、峰值记忆和每百步成本。</li>
+<li><strong>停止。</strong> 若没有单一廉价表示通过全部门槛，报告共享部分、各用途额外需要的信息与成本。若存在多种互不支配的最小解，保留可替代集合。对无法在现有观测下分辨的任务，明确给出可观测性边界。</li>
+</ul>
+</section>
+</section>
+<section id="六轮成果怎样进入新路线" class="level2">
+<h2>4.4　六轮成果怎样进入新路线</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>归档</th>
+<th>原样保留</th>
+<th>跨环境需要重新验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一轮</td>
+<td>同码异响应、任务分组留出、公开前缀基线、碰撞案例</td>
+<td>真实进度、阶段、预算与近期路径的额外价值</td>
+</tr>
+<tr>
+<td>第二轮</td>
+<td>同检查点恢复、信息遮蔽、等频对照、执行接口敏感性</td>
+<td>一般性提示和过程请求能否被真实执行者采纳</td>
+</tr>
+<tr>
+<td>第三轮</td>
+<td>联合删除后重选、上界分解、策略成本、相反行动反例</td>
+<td>可替代性是否随任务阶段、可逆性和动作权限改变</td>
+</tr>
+<tr>
+<td>第四轮</td>
+<td>当前目标与成果绑定、目标更新和失效案例</td>
+<td>自发目标漂移、合法变更与合理重规划的区分</td>
+</tr>
+<tr>
+<td>第五轮</td>
+<td>同一风险需要不同行动、信息价值与动作机会成本</td>
+<td>是否值得继续探索、请求协助或重规划</td>
+</tr>
+<tr>
+<td>第六轮</td>
+<td>反馈到达时序、不可辨别反例、同先验对照和按任务流配对</td>
+<td>任务内递归更新、迟到回执归因和真实长程控制表现</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="本次建议确认的三项研究决定" class="level2">
+<h2>4.5　本次建议确认的三项研究决定</h2>
+<ol type="1">
+<li><strong>主线以同一任务内的闭环为中心。</strong> 跨任务学习、单一公式的正确性、验证策略等作为已有专项存档。</li>
+<li><strong>先建立可反驳的共享状态候选。</strong> 允许当前截面胜出，也允许预测或干预需要额外历史。每个新增量都要交代对哪一项判断有用、代价如何、怎样被删去。</li>
+<li><strong>第七轮先做观察和预测。</strong> 以“近期路径对未来可保留进展的增量”为主检验。只有得到可评价、可恢复的真实检查点，才进入后续干预比较。确认前保持设计状态。</li>
+</ol>
+<p>方法参照方面，<a href="https://arxiv.org/abs/2401.13178">AgentBoard</a>提供了多轮任务中细粒度进展评估的先例。<a href="https://arxiv.org/abs/2602.02475">AgentRx</a>的失败轨迹定位和<a href="https://arxiv.org/abs/2604.11978">HORIZON</a>的跨域长程诊断可帮助设计事件标注。事后定位失败、仅看前缀提前预警、通过干预改变结局分别需要不同证据。这些工作仅作设计参照，不计入本项目六轮结果。</p>
+</section>
+</section>
+</article>
+</main>
+</body></html>

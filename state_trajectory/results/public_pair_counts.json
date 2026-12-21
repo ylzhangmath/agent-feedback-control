@@ -1,0 +1,14 @@
+{
+  "other": 131057,
+  "other_exact": 126515,
+  "other_diff": 10535,
+  "other_diverge": 814,
+  "other_exact_diff": 8408,
+  "other_exact_diverge": 675,
+  "same": 792,
+  "same_exact": 751,
+  "same_diff": 147,
+  "same_diverge": 22,
+  "same_exact_diff": 111,
+  "same_exact_diverge": 17
+}

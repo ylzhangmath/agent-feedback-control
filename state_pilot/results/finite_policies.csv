@@ -1,0 +1,13 @@
+horizon,sequence,pass_by_end,pass_first,total,optimal_for_all
+1,N,4,4,9,0
+1,G,6,6,9,0
+1,S,6,6,9,0
+2,NN,4,4,9,0
+2,NG,5,4,9,0
+2,NS,5,4,9,0
+2,GN,6,6,9,0
+2,GG,6,6,9,0
+2,GS,9,6,9,1
+2,SN,6,6,9,0
+2,SG,9,6,9,1
+2,SS,6,6,9,0

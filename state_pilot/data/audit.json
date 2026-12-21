@@ -1,0 +1,20 @@
+{
+  "delphi": {
+    "tools": {
+      "bash": 4106
+    },
+    "warnings": {}
+  },
+  "openhands": {
+    "tools": {
+      "file_editor": 4995,
+      "finish": 296,
+      "task_tracker": 74,
+      "terminal": 9606,
+      "think": 1
+    },
+    "warnings": {
+      "unpaired_tool_calls": 9
+    }
+  }
+}

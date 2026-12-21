@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今后工作计划：智能体反馈控制系统</title>
+<style>
+:root{
+  --ink:#1b2333; --ink2:#3f4a5e; --muted:#7a8396; --line:#e3e7ee;
+  --bg:#f4f6f9; --card:#ffffff;
+  --biz:#13956a; --bizs:#e6f6f0;
+  --exp:#6250d6; --exps:#efedfc;
+  --sh:0 1px 2px rgba(20,30,50,.05),0 6px 20px rgba(20,30,50,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",-apple-system,sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+/* 封面 */
+.hero{background:linear-gradient(135deg,#0f1b33,#1b3a5c);color:#eaf1fa;padding:44px 0 38px;margin-bottom:34px}
+.hero .kicker{font-size:12.5px;letter-spacing:.22em;color:#8fb9ee;font-weight:700}
+.hero h1{margin:10px 0 8px;font-size:34px;line-height:1.25;letter-spacing:.01em}
+.hero .lead{margin:0;color:#a9bcd6;font-size:14.5px}
+
+/* 章节 */
+section{margin:0 0 46px}
+h2{display:flex;align-items:center;gap:12px;font-size:22px;margin:0 0 18px;
+   padding-bottom:12px;border-bottom:2px solid var(--line)}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;font-size:14px}
+h3{font-size:16.5px;margin:32px 0 12px;color:var(--ink)}
+h3::before{content:"";display:inline-block;width:4px;height:15px;border-radius:2px;
+  background:var(--exp);margin-right:9px;vertical-align:-2px}
+
+/* 卡片 */
+.card{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:24px 26px;margin:16px 0}
+.card h4{margin:0;font-size:17.5px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px}
+.tag.biz{color:var(--biz);background:var(--bizs)}
+.tag.exp{color:var(--exp);background:var(--exps)}
+p{margin:10px 0;color:var(--ink2);font-size:14.5px}
+p.tight{margin:6px 0}
+b{color:var(--ink)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.meta > div{background:#f8f9fb;border-left:3px solid var(--line);border-radius:10px;padding:14px 16px}
+.meta > div.b{border-left-color:var(--biz)}
+.meta .k{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;margin-bottom:4px}
+.meta .v{margin:0;font-size:14.5px;color:var(--ink2)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:12px;
+  overflow:hidden;box-shadow:var(--sh);margin:16px 0}
+th{background:#f0f3f8;text-align:left;padding:12px 14px;font-weight:600;color:var(--ink);
+  border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+tr:last-child td{border-bottom:none}
+td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+table.diff td:first-child{white-space:normal;min-width:120px}
+table.diff td:nth-child(2){min-width:180px}
+
+/* 路线 */
+.flow{display:flex;align-items:stretch;gap:0;margin:12px 0 6px;flex-wrap:nowrap;overflow-x:auto}
+.flow .s{flex:1;min-width:132px;background:#fff;border:1.5px solid var(--line);border-radius:12px;
+  padding:12px 10px;text-align:center;box-shadow:var(--sh)}
+.flow .s b{display:block;font-size:14px}
+.flow .s span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.flow .ar{align-self:center;color:#a8b0bf;font-size:20px;padding:0 8px}
+.flow.biz .s{border-color:#bfe3d4}
+.flow.exp .s{border-color:#d5cffa}
+.flow.biz .s:first-child{background:var(--bizs)}
+.flow.exp .s:first-child{background:var(--exps)}
+.route-label{font-size:13px;font-weight:700;margin:18px 0 0}
+.route-label.biz{color:var(--biz)}
+.route-label.exp{color:var(--exp)}
+
+/* 时间轴 */
+.tl{position:relative;margin:16px 0 0;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;
+  background:linear-gradient(180deg,var(--biz),var(--exp))}
+.tl-item{position:relative;margin:0 0 26px}
+.tl-item::before{content:"";position:absolute;left:-31px;top:14px;width:13px;height:13px;
+  border-radius:50%;background:#fff;border:3px solid var(--exp);box-sizing:border-box}
+.tl-when{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:800;margin:0 0 12px}
+.tl-when small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+
+/* 月内双栏 */
+.month{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.month .card{margin:0;padding:20px 22px}
+.month .card.bizcard{border-top:3px solid var(--biz)}
+.month .card.expcard{border-top:3px solid var(--exp)}
+.month .card h5{margin:0 0 8px;font-size:15.5px;display:flex;align-items:center;gap:8px}
+.month .card h6{margin:12px 0 2px;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.month .card p{font-size:14px;margin:4px 0}
+ol.steps{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--ink2)}
+ol.steps li{margin:4px 0}
+.full{grid-column:1 / -1}
+.card.flat{box-shadow:none;border:1px solid var(--line);background:#fbfcfe}
+
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;
+  padding:22px 0 46px;text-align:center}
+
+@media (max-width:860px){
+  .month,.meta{grid-template-columns:1fr}
+  .hero h1{font-size:26px}
+}
+@media print{
+  body{background:#fff}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 14px;margin-bottom:20px}
+  .hero .kicker{color:#444}.hero .lead{color:#444}
+  .card,table,.flow .s{box-shadow:none;border:1px solid #ccc}
+  section{break-inside:auto}
+  .tl-item{break-inside:avoid}
+  footer{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">今后工作计划</div>
+    <h1>智能体反馈控制系统</h1>
+    <p class="lead">业务攻坚课题 + 探索性课题 &nbsp;·&nbsp; 三个月预研与原型交付 &nbsp;·&nbsp; 2026.11 – 2027.01</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============================ 一、整体工作目标 ============================ -->
+<section id="goal">
+  <h2><span class="n">01</span>整体工作目标</h2>
+
+  <div class="card">
+    <h4>1. 业务攻坚课题：智能体反馈控制系统 攻关</h4>
+    <div class="meta">
+      <div class="b">
+        <div class="k">1.1 目标</div>
+        <p class="v">三个月内完成智能体平台“反馈控制子系统”的<b>预研和原型开发交付</b>。</p>
+      </div>
+      <div class="b">
+        <div class="k">1.2 产出</div>
+        <p class="v">Agent 反馈-控制业界调研报告、反馈-控制子系统方案、原型代码、评价指标设计和实验数据，支撑“<b>下一代智能体技术竞争力领先</b>”目标。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>2. 探索性课题：长时 Agent 信息流稳态与预算内持续恢复</h4>
+
+    <div class="meta" style="grid-template-columns:1fr">
+      <div style="border-left-color:var(--exp)">
+        <div class="k">2.1 核心问题</div>
+        <p class="v">研究信息在环境、上下文、记忆、工具和派生产物之间流动时，Agent 如何持续获得<b>充分、准确、新鲜且合规</b>的信息；在信息更新、冲突、污染或权限变化后，如何在可接受的 Token 与时延预算内恢复任务效能，并在后续任务中持续保持。</p>
+      </div>
+    </div>
+
+    <h6 style="font-size:12px;letter-spacing:.08em;color:var(--muted);margin:20px 0 0">2.2 目标</h6>
+    <p class="tight">系统性建立长时智能体平台信息流治理的<b>五种核心能力</b>：</p>
+    <table>
+      <thead><tr><th>能力</th><th>内涵</th></tr></thead>
+      <tbody>
+        <tr><td>可观测</td><td>能够追踪信息来源、版本、权限、派生关系和使用过程。</td></tr>
+        <tr><td>可测量</td><td>能够测量受扰后的任务损失、恢复过程和资源消耗。</td></tr>
+        <tr><td>可解释</td><td>能够识别信息扰动如何传播并导致失败、复发或成本失控。</td></tr>
+        <tr><td>可控制</td><td>能够根据任务风险和信息状态实施最低有效治理。</td></tr>
+        <tr><td>可扩展</td><td>能够将结论推广到不同模型、任务和多主体系统。</td></tr>
+      </tbody>
+    </table>
+
+    <h6 style="font-size:12px;letter-spacing:.08em;color:var(--muted);margin:20px 0 0">2.3 产出</h6>
+    <ol class="steps">
+      <li>长时 Agent 信息流稳态建模和预算内控制系统方案和实验数据。</li>
+      <li>研究过程中的相关论文发布。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 二、计划 ============================ -->
+<section id="plan">
+  <h2><span class="n">02</span>计划</h2>
+
+  <h3>整体计划</h3>
+
+  <p class="route-label biz">1. 业务攻坚课题 —— 智能体反馈控制系统</p>
+  <div class="flow biz">
+    <div class="s"><b>反馈控制算法预研</b></div><div class="ar">→</div>
+    <div class="s"><b>数据集构造</b></div><div class="ar">→</div>
+    <div class="s"><b>反馈控制子系统原型开发</b></div><div class="ar">→</div>
+    <div class="s"><b>实验和调优</b></div>
+  </div>
+
+  <p class="route-label exp">2. 探索性课题 —— 长时 Agent 信息流稳态与预算内持续恢复</p>
+  <p class="tight" style="font-size:13.5px;margin-top:6px">探索性课题推进的研究链：</p>
+  <div class="flow exp">
+    <div class="s"><b>可观测性基础</b></div><div class="ar">→</div>
+    <div class="s"><b>恢复测量</b></div><div class="ar">→</div>
+    <div class="s"><b>失败机理</b></div><div class="ar">→</div>
+    <div class="s"><b>主动治理</b></div><div class="ar">→</div>
+    <div class="s"><b>多主体扩展</b></div>
+  </div>
+
+  <table>
+    <thead><tr><th>课题</th><th>回答的问题</th><th>对后续课题的支撑</th></tr></thead>
+    <tbody>
+      <tr><td>1. 跨表示信息流的可观测性与状态重建</td><td>Agent 使用了什么信息，信息来自哪里，如何变化</td><td>提供状态、轨迹、快照和成本账本</td></tr>
+      <tr><td>2. 预算内持续恢复的定义与动态评测</td><td>受扰后是否真正、经济、持续地恢复</td><td>提供配对轨迹、恢复标签和实验数据</td></tr>
+      <tr><td>3. 信息扰动传播与恢复失败机理</td><td>为什么失败、复发或恢复成本过高</td><td>提供因果机制、预测信号和干预目标</td></tr>
+      <tr><td>4. 预算约束下的事件触发治理</td><td>何时干预、干预什么、干预多少</td><td>形成主动治理能力，并反向检验测量指标</td></tr>
+      <tr><td>5. 多主体信息流传播与协同恢复</td><td>多 Agent 共享信息时如何避免级联失败</td><td>检验前四项成果的可扩展性</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead><tr><th>专题</th><th>投入占比与角色定位</th></tr></thead>
+    <tbody>
+      <tr><td>业务攻坚课题</td><td>50% 投入，承担算法研究与原型开发验证工作</td></tr>
+      <tr><td>探索性课题</td><td>50% 投入，承担创新性、探索性课题的深度研究</td></tr>
+    </tbody>
+  </table>
+
+  <h3>月度计划</h3>
+
+  <div class="tl">
+
+    <!-- 26 年 11 月 -->
+    <div class="tl-item">
+      <div class="tl-when">26 年 11 月</div>
+      <div class="month">
+        <div class="card bizcard">
+          <h5><span class="tag biz">业务攻坚课题</span></h5>
+          <h6>目标</h6>
+          <p>建立算法和实验原型。</p>
+          <h6>计划</h6>
+          <ol class="steps">
+            <li>智能体反馈-控制算法理论预研。</li>
+            <li>搭建实验环境、完成小规模数据构建和探索。</li>
+          </ol>
+        </div>
+        <div class="card expcard">
+          <h5><span class="tag exp">探索性课题</span></h5>
+          <h6>目标</h6>
+          <p>调研梳理业界最新的工作，形成知识沉淀。</p>
+        </div>
+
+        <div class="card flat full">
+          <table class="diff" style="margin:0">
+            <thead><tr><th>已有工作</th><th>描述</th><th>与探索性课题工作的差异</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>MemSecBench</td>
+                <td>研究持久记忆中的恶意语义的写入、后果和选择性修复。</td>
+                <td>局限在记忆领域“记忆污染—执行—修复”；本课题聚焦跨来源信息流、资源预算下的任务恢复研究，具备创新性和产业价值。</td>
+              </tr>
+              <tr>
+                <td>GateMem</td>
+                <td>研究共享记忆中的合法效用、权限和遗忘。</td>
+                <td>局限在记忆治理需要兼顾效用；本课题扩展覆盖上下文、工具结果、压缩产物、派生文件和外部释放等一般性信息流的统一治理。</td>
+              </tr>
+              <tr>
+                <td>AgentStream</td>
+                <td>研究任务流组织方式对自进化和性能的影响。</td>
+                <td>局限在任务顺序和流式运行的性能研究；本课题关注信息流扰动下的恢复问题，并不直接重合。</td>
+              </tr>
+              <tr>
+                <td>Agent Cybernetics</td>
+                <td>提供稳态、可行域、动态平衡等概念框架。</td>
+                <td>已有工作仅提出概念性框架；本课题在“如何操作化、测量和验证”的研究空间中深化研究。我们的目标是解决 Agent 产品在信息流治理过程中的真实问题，而不仅仅是概念主张。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 26 年 12 月 -->
+    <div class="tl-item">
+      <div class="tl-when">26 年 12 月</div>
+      <div class="month">
+        <div class="card bizcard">
+          <h5><span class="tag biz">业务攻坚课题</span></h5>
+          <h6>目标</h6>
+          <p>Agent 百步工具调用场景的反馈-控制算法迭代优化。</p>
+          <h6>计划</h6>
+          <ol class="steps">
+            <li>完成反馈度量指标设计。</li>
+            <li>完成控制器框架设计和开发工作。</li>
+            <li>完成 Agent 工具调用百步场景的实验验证。</li>
+          </ol>
+        </div>
+        <div class="card expcard">
+          <h5><span class="tag exp">探索性课题</span> 跨表示信息流的可观测性与状态重建</h5>
+          <h6>目标</h6>
+          <p>建立统一的信息流表示，将外部来源、检索结果、上下文、压缩摘要、计划、记忆、工具参数和输出产物连接起来，使任务决策能够追溯到具体证据及其变化过程。</p>
+          <h6>计划</h6>
+          <ol class="steps">
+            <li>选择典型工作流，定义信息流图、事件模型和成本账本，构造人工可核查的参考轨迹。</li>
+            <li>实现运行时采集、状态快照和回放，打通上下文、记忆、工具与派生产物之间的关联。</li>
+            <li>通过来源删除、版本替换、摘要失真等变异实验验证观测能力，冻结接口并发布规范与原型。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- 27 年 1 月 -->
+    <div class="tl-item">
+      <div class="tl-when">27 年 1 月</div>
+      <div class="month">
+        <div class="card bizcard">
+          <h5><span class="tag biz">业务攻坚课题</span></h5>
+          <h6>目标</h6>
+          <p>Agent 千步工具调用场景的反馈-控制算法迭代优化。</p>
+          <h6>计划</h6>
+          <ol class="steps">
+            <li>完成反馈度量指标优化。</li>
+            <li>完成 Agent 千步工具调用的数据调研和构造。</li>
+            <li>完成 Agent 工具调用千步场景的实验验证。</li>
+          </ol>
+        </div>
+        <div class="card expcard">
+          <h5><span class="tag exp">探索性课题</span> 预算内持续恢复的定义与动态评测</h5>
+          <h6>目标</h6>
+          <ol class="steps">
+            <li>定义并验证“预算内持续恢复”：Agent 受扰后，在 Token 与时延预算内恢复规定任务质量，在后续计划执行中持续保持，并且不违反安全硬约束。</li>
+            <li>建立配对扰动 benchmark，检验动态指标是否比最终成功率、ASR 和总成本提供更多信息。</li>
+          </ol>
+          <h6>计划</h6>
+          <ol class="steps">
+            <li>设计恢复定义与主要指标，构造场景，验证配对、快照和探针协议。</li>
+            <li>在开发场上校准并冻结评估器，再使用两个模型、三个基线开展重复对照实验，所有实验统一采用冻结版本进行评分。</li>
+            <li>在 held-out 场景（留出评估）上检验指标的增量预测能力，完成论文、数据和复现工具。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>今后工作计划 · 智能体反馈控制系统 · 2026.11 – 2027.01</footer>
+
+</body>
+</html>

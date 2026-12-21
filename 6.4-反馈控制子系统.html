@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.4 反馈控制子系统 · 速查</title>
+<style>
+/* ============ 设计令牌 ============ */
+:root{
+  --bg:#f6f7f6;
+  --panel:#fff;
+  --panel-2:#fbfcfc;
+  --ink:#16181d;
+  --ink-2:#2c3138;
+  --muted:#5f6773;
+  --faint:#8b93a1;
+  --line:#e2e6e4;
+  --line-2:#eef0ee;
+  --accent:#0e7490;
+  --accent-soft:#e6f4f7;
+  --accent-ink:#0b5c72;
+  --amber:#b45309;
+  --amber-soft:#fdf6e7;
+  --red:#b91c1c;
+  --red-soft:#fdeeee;
+  --blue:#1d4ed8;
+  --blue-soft:#eef2fe;
+  --green:#15803d;
+  --green-soft:#eaf6ee;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.14);
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0f1214;
+  --panel:#171b1e;
+  --panel-2:#1b2024;
+  --ink:#e8ecee;
+  --ink-2:#cfd6da;
+  --muted:#98a1aa;
+  --faint:#737d86;
+  --line:#2a3136;
+  --line-2:#232a2f;
+  --accent:#38bdf8;
+  --accent-soft:#0e2f3a;
+  --accent-ink:#7dd3ec;
+  --amber:#fbbf24;
+  --amber-soft:#2e2413;
+  --red:#f87171;
+  --red-soft:#2f1616;
+  --blue:#93b4fd;
+  --blue-soft:#141d33;
+  --green:#6ee7a0;
+  --green-soft:#11261a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:15.5px;line-height:1.78;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:var(--accent);color:#fff}
+
+/* ============ 顶部 ============ */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--blue));z-index:60;transition:width .1s linear}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:14px;
+  padding:10px 22px;
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand b{font-size:15px;letter-spacing:.01em;white-space:nowrap}
+.brand span{font-size:12.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow{flex:1}
+.search{position:relative;display:flex;align-items:center}
+.search input{
+  width:230px;padding:7px 30px 7px 30px;font-family:var(--sans);font-size:13.5px;
+  color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  outline:none;transition:.15s;
+}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);width:280px}
+.search .ico{position:absolute;left:9px;font-size:13px;color:var(--faint);pointer-events:none}
+.search kbd{
+  position:absolute;right:8px;font-family:var(--mono);font-size:10.5px;color:var(--faint);
+  border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--panel-2);
+}
+#qinfo{font-size:11.5px;color:var(--accent-ink);min-width:0;white-space:nowrap}
+.btn{
+  cursor:pointer;font-family:var(--sans);font-size:13px;color:var(--ink-2);
+  background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  padding:7px 11px;transition:.15s;white-space:nowrap;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+
+/* ============ 布局 ============ */
+.layout{display:grid;grid-template-columns:256px minmax(0,1fr);gap:44px;max-width:1300px;margin:0 auto;padding:0 26px 96px}
+@media (max-width:1040px){
+  .layout{grid-template-columns:1fr;gap:22px;padding:0 16px 72px}
+  .side{position:static!important;max-height:none!important;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px 16px;margin-top:18px}
+  .side nav{columns:2;column-gap:18px}
+}
+@media (max-width:620px){
+  .side nav{columns:1}
+  .topbar{flex-wrap:wrap;gap:8px;padding:9px 12px}
+  .brand{flex:1 1 100%}
+  .grow{display:none}
+  .search{flex:1 1 auto;min-width:0}
+  .search input{width:100%}
+  .search input:focus{width:100%}
+  #qinfo{order:4;font-size:11px}
+  .btn{padding:6px 9px;font-size:12.5px}
+  .hero{padding:24px 20px 22px}
+  .hero::after{display:none}
+  .hero h1{font-size:26px}
+  .sec h2{font-size:19px}
+  .sec-head{gap:10px}
+  .sec-num{font-size:11.5px}
+}
+@media (max-width:420px){
+  body{font-size:15px}
+  .brand span{display:none}
+}
+
+/* ============ 侧栏 ============ */
+.side{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:26px 0 26px 2px;scrollbar-width:thin}
+.side h4{
+  margin:18px 0 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--faint);font-weight:600;
+}
+.side h4:first-child{margin-top:0}
+.side nav{display:flex;flex-direction:column;gap:1px}
+.side a{
+  display:block;position:relative;padding:5px 10px 5px 12px;border-radius:7px;
+  color:var(--muted);text-decoration:none;font-size:13.4px;line-height:1.5;transition:.13s;
+}
+.side a:hover{color:var(--ink);background:var(--line-2)}
+.side a.active{color:var(--accent-ink);background:var(--accent-soft);font-weight:600}
+.side a.active::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:2.5px;border-radius:2px;background:var(--accent)}
+.side .num{font-family:var(--mono);font-size:11px;color:var(--faint);margin-right:6px}
+.side a.active .num{color:var(--accent-ink)}
+
+/* ============ 正文 ============ */
+#main{min-width:0;padding-top:18px}
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 140% at 100% 0%,var(--accent-soft) 0%,transparent 55%),
+    linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%);
+  border:1px solid var(--line);border-radius:18px;
+  padding:30px 32px 26px;margin-bottom:34px;box-shadow:var(--shadow);
+}
+.hero::after{
+  content:"FEEDBACK";position:absolute;right:-8px;bottom:-26px;
+  font-family:var(--mono);font-size:74px;font-weight:700;letter-spacing:-.03em;
+  color:var(--ink);opacity:.045;pointer-events:none;
+}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:10px}
+.hero h1{margin:0;font-size:31px;line-height:1.25;letter-spacing:-.015em;font-weight:700}
+.hero .lead{margin:12px 0 0;color:var(--ink-2);font-size:15.5px;max-width:62ch}
+.hero .lead em{font-style:normal;color:var(--accent-ink);font-weight:600;border-bottom:1.5px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.chip{
+  font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);
+  border-radius:7px;padding:3px 9px;white-space:nowrap;
+}
+.chip b{color:var(--ink-2);font-weight:600}
+.chip.hl{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 26%,transparent);color:var(--accent-ink)}
+
+/* 章节 */
+section[id]{scroll-margin-top:78px}
+.sec{margin:0 0 46px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
+.sec-num{
+  flex:none;font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent-ink);
+  background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+  border-radius:8px;padding:3px 8px;margin-top:5px;letter-spacing:.02em;
+}
+.sec h2{
+  margin:0;font-size:22px;line-height:1.4;font-weight:700;letter-spacing:-.01em;flex:1;
+}
+.h-anchor{
+  flex:none;margin-top:6px;font-family:var(--mono);font-size:12px;text-decoration:none;
+  color:var(--faint);opacity:0;transition:.15s;border-radius:5px;padding:1px 5px;
+}
+.sec-head:hover .h-anchor{opacity:1}
+.h-anchor:hover{color:var(--accent-ink);background:var(--accent-soft)}
+.sec-src{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px 0;padding-left:2px}
+.sec-src a,.sec-src span{
+  font-size:11.5px;color:var(--faint);text-decoration:none;font-family:var(--mono);
+  border-bottom:1px dotted var(--line);padding-bottom:1px;
+}
+.sec-src a:hover{color:var(--accent-ink);border-color:var(--accent)}
+
+h3,.h4{margin:26px 0 8px;font-size:16px;font-weight:650;letter-spacing:.005em;scroll-margin-top:78px}
+.h4{font-size:14.5px;color:var(--ink-2)}
+p{margin:9px 0;color:var(--ink-2)}
+p:first-child{margin-top:0}
+strong{font-weight:650;color:var(--ink)}
+code{font-family:var(--mono);font-size:.88em;background:var(--line-2);border:1px solid var(--line);border-radius:4px;padding:.5px 5px;color:var(--ink)}
+a{color:var(--accent-ink);text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);text-underline-offset:2.5px}
+
+/* 列表 */
+ul,ol{margin:9px 0;padding-left:1.35em;color:var(--ink-2)}
+li{margin:5px 0}
+li::marker{color:var(--faint)}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding-left:30px;margin:12px 0}
+ol.steps>li::before{
+  content:counter(s);position:absolute;left:0;top:2px;
+  width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  color:var(--accent-ink);background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);
+}
+
+/* 表格 */
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13.6px;min-width:520px}
+thead th{
+  text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;background:var(--panel-2);
+  padding:10px 13px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+tbody td{padding:10px 13px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2);line-height:1.7}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+tbody td:first-child{color:var(--ink);font-weight:550}
+td.wrap-nowrap{white-space:nowrap}
+
+/* 卡片 */
+.cards{display:grid;gap:12px;margin:14px 0}
+.cards.c2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.cards.c3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;box-shadow:var(--shadow);
+}
+.card h4{margin:0 0 6px;font-size:13.8px;font-weight:650;color:var(--ink);display:flex;align-items:center;gap:8px}
+.card p{margin:6px 0 0;font-size:13.6px;line-height:1.72}
+.card .num{
+  flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  background:var(--accent-soft);color:var(--accent-ink);
+  border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);
+}
+
+/* 提示块 */
+.rule,.note,.warn,.plain{
+  margin:16px 0;border-radius:11px;padding:13px 16px 13px 17px;font-size:13.8px;line-height:1.72;
+}
+.rule{background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 26%,transparent);border-left:3px solid var(--amber);color:var(--ink-2)}
+.note{background:var(--panel-2);border:1px dashed var(--line);color:var(--muted);font-size:13.2px}
+.warn{background:var(--red-soft);border:1px solid color-mix(in srgb,var(--red) 24%,transparent);border-left:3px solid var(--red);color:var(--ink-2)}
+.plain{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink-2)}
+.rule b,.note b,.warn b,.plain b{color:var(--ink)}
+.rule .tag,.note .tag,.warn .tag,.plain .tag{
+  display:inline-block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:700;margin-right:8px;color:var(--amber);
+}
+.warn .tag{color:var(--red)}
+.plain .tag{color:var(--accent-ink)}
+.note .tag{color:var(--faint)}
+
+/* 流程 */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:14px 0}
+.flow .n{
+  flex:1 1 auto;min-width:118px;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;color:var(--ink-2);
+  box-shadow:var(--shadow);
+}
+.flow .n b{display:block;font-size:13.4px;color:var(--ink);font-weight:650;margin-bottom:2px}
+.flow .a{display:grid;place-items:center;color:var(--faint);font-size:14px;flex:none;padding:0 1px}
+.flow .a.orphan{visibility:hidden}
+@media (max-width:620px){ .flow .a{transform:rotate(90deg)} .flow .n{flex:1 1 100%} }
+
+/* 徽标 */
+.b{display:inline-block;font-size:11px;font-weight:650;border-radius:5px;padding:1px 7px;white-space:nowrap;border:1px solid transparent;line-height:1.7}
+.b-p0{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 25%,transparent)}
+.b-p1{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 28%,transparent)}
+.b-p2{background:var(--blue-soft);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 24%,transparent)}
+.b-p3{background:var(--line-2);color:var(--muted);border-color:var(--line)}
+.b-ok{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 24%,transparent)}
+.b-todo{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 30%,transparent)}
+.b-lane{font-family:var(--mono);background:var(--accent-soft);color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.b-app{background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 26%,transparent)}
+
+/* 漏斗 */
+.funnel{display:grid;gap:8px;margin:14px 0}
+.funnel .f{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 15px;
+  display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow);
+}
+.funnel .f:nth-child(1){margin-right:0}
+.funnel .f:nth-child(2){margin-right:16px}
+.funnel .f:nth-child(3){margin-right:32px}
+@media (max-width:620px){ .funnel .f{margin-right:0!important} }
+.funnel .f i{
+  font-style:normal;flex:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  color:var(--accent-ink);background:var(--accent-soft);border-radius:5px;padding:2px 7px;margin-top:2px;
+}
+.funnel .f p{margin:0;font-size:13.6px}
+
+/* 横幅（附录标题） */
+.appx-head{
+  display:flex;align-items:center;gap:12px;margin:0 0 8px;
+  padding-top:6px;
+}
+.appx-head h2{margin:0;font-size:19px;font-weight:700}
+.divider{height:1px;background:var(--line);margin:44px 0 34px}
+
+/* 搜索命中 */
+.hit{background:color-mix(in srgb,var(--amber) 20%,transparent);border-radius:4px;box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 20%,transparent)}
+.miss{opacity:.26;filter:saturate(.4)}
+
+/* 底部 */
+.foot{
+  margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);line-height:1.9;
+}
+.foot a{color:var(--muted)}
+
+/* 回到顶部 */
+.fab{
+  position:fixed;right:24px;bottom:24px;z-index:55;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.2s;
+  background:var(--panel);border:1px solid var(--line);color:var(--ink-2);
+  box-shadow:var(--shadow);font-size:15px;
+}
+.fab.on{opacity:1;pointer-events:auto}
+.fab:hover{border-color:var(--accent);color:var(--accent-ink)}
+
+/* 打印 */
+@media print{
+  .topbar,.side,.fab,.progress,#qinfo{display:none!important}
+  .layout{grid-template-columns:1fr;padding:0;max-width:none}
+  body{background:#fff;font-size:11.5pt}
+  .hero{box-shadow:none}
+  .sec{page-break-inside:auto}
+  .card,.tbl,.rule,.note,.warn,.plain,.flow .n{box-shadow:none}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="brand"><b>6.4 反馈控制子系统</b><span>Agent2027 1.1 · 速查版</span></div>
+  <div class="grow"></div>
+  <div class="search">
+    <span class="ico">⌕</span>
+    <input id="q" type="search" placeholder="搜索本节内容…" autocomplete="off" spellcheck="false">
+    <kbd>/</kbd>
+  </div>
+  <span id="qinfo"></span>
+  <button class="btn" id="themeBtn" title="切换明暗">◐ 主题</button>
+  <button class="btn" onclick="window.print()" title="打印或导出 PDF">⎙ 打印</button>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <h4>正文</h4>
+    <nav>
+      <a href="#overview"><span class="num">00</span>定位与铁律</a>
+      <a href="#s641"><span class="num">01</span>问题</a>
+      <a href="#s642"><span class="num">02</span>职责与边界</a>
+      <a href="#s643"><span class="num">03</span>输入与输出</a>
+      <a href="#s644"><span class="num">04</span>六个组件与多层投影</a>
+      <a href="#s645"><span class="num">05</span>四条控制通道</a>
+      <a href="#s646"><span class="num">06</span>协同工作流</a>
+      <a href="#s647"><span class="num">07</span>上下文选择与压缩</a>
+      <a href="#s648"><span class="num">08</span>干预决策与失败处理</a>
+      <a href="#s649"><span class="num">09</span>日志、屏障与崩溃恢复</a>
+      <a href="#s6410"><span class="num">10</span>在线与离线分离</a>
+    </nav>
+    <h4>整理附录</h4>
+    <nav>
+      <a href="#appA"><span class="num">A</span>需求承接清单</a>
+      <a href="#appB"><span class="num">B</span>接口契约速查</a>
+      <a href="#appC"><span class="num">C</span>干预 × 通道矩阵</a>
+      <a href="#appD"><span class="num">D</span>待补设计与缺陷</a>
+      <a href="#appE"><span class="num">E</span>术语速查</a>
+    </nav>
+  </aside>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section id="overview">
+      <div class="hero">
+        <div class="eyebrow">Agent2027 设计方案 1.1 · 第 6.4 节</div>
+        <h1>反馈控制子系统</h1>
+        <p class="lead">状态度量 · 上下文调节 · 多层投影 —— 全系统<em>唯一的运行状态与事件事实底座</em>。设计思想是<b>把 Agent 的执行与信息管理解耦</b>：实时度量运行状态，决定下一步需要什么信息、何时调整上下文、何时干预，并把完整运行事实投影给不同消费者。</p>
+        <div class="meta">
+          <span class="chip hl">原文 L759–L998</span>
+          <span class="chip">10 个子节</span>
+          <span class="chip">6 个组件</span>
+          <span class="chip">5 条投影通道</span>
+          <span class="chip">7 条需求</span>
+          <span class="chip">7 类度量状态</span>
+          <span class="chip">P0–P3 干预</span>
+        </div>
+      </div>
+
+      <div class="plain">
+        <span class="tag">闭环</span>
+        <b>运行事件 → 状态度量 → 信息选择与干预决策 → Agent 执行 → 状态更新</b>。实时调节要求快，事实记录与投影要求准；前者服务当前任务，后者服务界面、监控、记忆、RSI 和恢复。
+      </div>
+
+      <div class="flow">
+        <div class="n"><b>① 接收事件</b>Agent Loop / 工具 / 知识引擎追加结构化事件</div>
+        <div class="a">→</div>
+        <div class="n"><b>② 度量状态</b>七类状态：主题 / 子 Agent / 阶段 / 上下文 / 安全 / 工具 / 推理</div>
+        <div class="a">→</div>
+        <div class="n"><b>③ 装配与干预</b>上下文包 + 控制指令</div>
+        <div class="a">→</div>
+        <div class="n"><b>④ 执行与投影</b>Agent 继续执行；五通道派生视图</div>
+      </div>
+
+      <h3>三条不可让渡的铁律</h3>
+      <div class="rule">
+        <span class="tag">Iron Rule</span>
+        <b>① 原始事件不可变。</b>压缩只改变模型可见消息索引，不删除或覆盖原始 Session 日志。<br>
+        <b>② 因果顺序不可破坏。</b>工具调用与对应结果保持完整配对，摘要不改变消息的相对顺序。<br>
+        <b>③ 实时与异步分离。</b>实时调节不等待记忆提炼或 RSI 分析完成；异步投影也不能作为外部写操作的持久化依据。
+      </div>
+      <div class="warn">
+        <span class="tag">边界</span>
+        反馈控制子系统<b>可以发起中断或恢复请求，但不直接执行外部业务写操作</b>；也不修改知识&amp;合规引擎的业务规则、不另建第二套企业业务状态库。
+      </div>
+    </section>
+
+    <!-- ================= 6.4.1 ================= -->
+    <section id="s641" class="sec">
+      <div class="sec-head">
+        <span class="sec-num">6.4.1</span>
+        <h2>问题：四个必须先解决的结构性缺陷</h2>
+        <a class="h-anchor" href="#s641">#</a>
+      </div>
+      <div class="sec-src"><span>原文 L761–L773</span></div>
+
+      <div class="cards c2">
+        <div class="card">
+          <h4><span class="num">1</span>没有单一事实源，崩溃恢复断层</h4>
+          <p>会话历史、界面状态、调试追踪与长期记忆混在同一个可变对象里。如果工具已经修改了外部业务系统，而进程在结果落盘前崩溃，<b>内存进度与磁盘进度就不一致</b>，恢复时会丢状态或重复执行写操作。</p>
+        </div>
+        <div class="card">
+          <h4><span class="num">2</span>上下文膨胀，有损压缩篡改历史</h4>
+          <p>长任务全量回放历史，Token 消耗急剧增加、注意力被稀释。传统摘要压缩直接覆写原始记录，既破坏“工具调用—工具结果”的因果配对，也让审计失去原始证据。</p>
+        </div>
+        <div class="card">
+          <h4><span class="num">3</span>多消费者争用数据，误用脏缓存</h4>
+          <p>模型推理、界面渲染、全文检索与监控遥测需要不同粒度的数据。共用同一份上下文，会让模型内部推理泄露到搜索索引，或让进程重启时误用旧会话的脏缓存。</p>
+        </div>
+        <div class="card">
+          <h4><span class="num">4</span>记忆清洗成本失控，画像无边界泛化</h4>
+          <p>原始交互日志中 90% 以上是噪声，全量交给大模型提取画像成本很高；早期聚类时直接删除低频对话，又会误删只出现一次的关键安全约束；缺少反例与适用条件的画像，容易把局部要求泛化到全局。</p>
+        </div>
+      </div>
+
+      <div class="plain">
+        <span class="tag">设计思想</span>
+        把 Agent 的<b>执行</b>与<b>信息管理</b>解耦。它不只是被动地管理历史消息，而是持续运行一个反馈闭环：<b>运行事件 → 状态度量 → 信息选择与干预决策 → Agent 执行 → 状态更新</b>。
+      </div>
+      <div class="note">
+        <span class="tag">原文出处</span>
+        问题 1 参考《2026-09-05 session 设计 读书笔记》第 4.1–4.2 节；问题 2 参考《Session-D01-D17 消息流动画.html》；问题 4 参考《2026-10-10 用户画像研究 读书笔记》第 2–4 节。
+      </div>
+    </section>
+
+    <!-- ================= 6.4.2 ================= -->
+    <section id="s642" class="sec">
+      <div class="sec-head">
+        <span class="sec-num">6.4.2</span>
+        <h2>职责与边界：五项职责 + 四系统切分</h2>
+        <a class="h-anchor" href="#s642">#</a>
+      </div>
+      <div class="sec-src"><span>原文 L774–L794</span></div>
+
+      <h3>五项职责</h3>
+      <ol class="steps">
+        <li><b>实时状态感知与调节。</b>根据 Agent Loop、工具调用与外部执行的反馈，识别任务阶段、上下文健康度、执行异常和安全状态，决定信息注入、上下文压缩、Review 切换、纠偏和恢复请求。</li>
+        <li><b>多源信息统一管理与按需供给。</b>整合领域知识包、历史任务、Skill、Agent 角色、短期与长期记忆、当前 Session 数据，按主题、阶段和上下文预算选择内容，避免全量注入。</li>
+        <li><b>会话事实与持久化。</b>统一记录 Session、Run、Turn、Step 事件及其因果关系，通过追加式日志、持久化屏障和检查点支持重放、断点续跑与崩溃恢复。</li>
+        <li><b>多层数据投影。</b>从统一事件源生成模型可见上下文、界面状态、运行监控、历史检索、记忆提炼、RSI 分析与恢复检查点等视图，避免各消费者直接争用原始日志。</li>
+        <li><b>运行反馈与持续优化。</b>对当前任务做快速调节；把长期轨迹、异常、经验和效果指标经投影交给知识&amp;合规引擎的资产管理与 RSI 子系统。<b>在线调节与离线改进是两个相互独立的闭环。</b></li>
+      </ol>
+
+      <h3>与其他子系统的边界</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:16%">子系统</th><th style="width:47%">负责</th><th>不负责</th></tr></thead>
+          <tbody>
+            <tr><td>知识&amp;合规引擎</td><td>业务语义、制度规范、能力契约、权限与业务终态校验；管理和存储历史、Skill 与长期记忆资产</td><td>存储会话历史，维护另一套 Session 状态</td></tr>
+            <tr><td>反馈控制子系统</td><td>运行事件与状态、上下文选择、干预指令的生成与分发</td><td>修改知识&amp;合规引擎的业务规则</td></tr>
+            <tr><td>Agent Loop</td><td>推理、执行模式、任务步骤与多 Agent 调度，响应调节指令</td><td>修改历史日志或模型可见消息索引</td></tr>
+            <tr><td>工具安全子系统</td><td>工具调用、执行安全、事务控制与外部副作用</td><td>建立第二套企业业务状态库</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rule">
+        <span class="tag">划重点</span>
+        最容易混淆的一条：<b>“我存事件、它存资产”</b>。反馈控制子系统持有 Session 事件日志、持久化屏障与检查点；而<b>记忆资产、Skill 与长期知识存在知识&amp;合规引擎</b>，本子系统只维护本次运行需要的引用、缓存与使用状态。
+      </div>
+    </section>
+
+    <!-- ================= 6.4.3 ================= -->
+    <section id="s643" class="sec">
+      <div class="sec-head">
+        <span class="sec-num">6.4.3</span>
+        <h2>输入与输出：四路进、三路出</h2>
+        <a class="h-anchor" href="#s643">#</a>
+      </div>
+      <div class="sec-src"><span>原文 L795–L811</span></div>
+
+      <h3>输入</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:18%">来源</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td>Agent Loop</td><td>Session、Run、Turn、Step 状态，当前阶段、推理结果、阶段完成信号、执行异常与多 Agent 状态</td></tr>
+            <tr><td>工具安全子系统</td><td>工具执行结果、错误、事务状态、审批结果、外部系统状态与执行度量</td></tr>
+            <tr><td>知识&amp;合规引擎</td><td>P1–P6 领域知识包、业务语义、约束命令、验证规范、知识与规则版本；历史任务材料、Skill 与 Agent 资产索引、用户与角色画像、已验证的经验记忆（由多信息源管理按需检索）</td></tr>
+            <tr><td>Harness Studio</td><td>Loop 状态机、多 Agent 编排、生命周期钩子、状态继续与上下文调节配置</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>输出</h3>
+      <div class="cards c3">
+        <div class="card"><h4><span class="num">1</span>运行上下文</h4><p>筛选后的模型可见消息、领域知识、相关记忆、Skill 与工具索引、必要的历史信息（面向 Agent Loop）。</p></div>
+        <div class="card"><h4><span class="num">2</span>调节与协同指令</h4><p>Review、阶段 / 角色 / 工具集切换、纠偏与恢复请求；协同完成压缩与信息置换，并向知识&amp;合规引擎请求约束核验。</p></div>
+        <div class="card"><h4><span class="num">3</span>多层投影</h4><p>界面状态、监控指标、审计轨迹、长期记忆候选、RSI 演进样本、恢复检查点及其索引。</p></div>
+      </div>
+    </section>
+
+    <!-- ================= 6.4.4 ================= -->
+    <section id="s644" class="sec">
+      <div class="sec-head">
+        <span class="sec-num">6.4.4</span>
+        <h2>六个组件与多层投影（Prism）</h2>
+        <a class="h-anchor" href="#s644">#</a>
+      </div>
+      <div class="sec-src">
+        <span>原文 L812–L844</span>
+        <a href="http://dyspicture.oss-cn-shanghai.aliyuncs.com/img/20261103152301137.png" target="_blank" rel="noopener">原图 5-15 六个组件与职责边界 ↗</a>
+      </div>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:20%">组件</th><th style="width:32%">职责</th><th>机制</th></tr></thead>
+          <tbody>
+            <tr><td>① Agent 上下文控制</td><td>根据度量调节模型下一步能看到的信息</td><td>选择消息、领域知识、历史、Skill、工具与记忆；区间原位摘要替换、长文件引用化、按阶段置换能力信息；维护模型可见消息索引，不删除源日志</td></tr>
+            <tr><td>② Agent 过程控制</td><td>把度量结果转换为执行调节与协同请求</td><td>发出 Review、阶段或主题切换、循环纠偏、降级、熔断、新 Session、恢复与安全审核请求；执行模式与角色调度由 Agent Loop 完成，规则由知识&amp;合规引擎裁决，外部事务由工具安全子系统处理</td></tr>
+            <tr><td>③ 业务度量</td><td>把运行事件转换为可判定的状态与偏差信号</td><td>用结构化规则、事件状态机和适用的 JEV 提取业务主题、任务阶段、子 Agent、上下文、安全约束、工具与推理异常状态；增量识别阶段完成、循环错误与上下文膨胀</td></tr>
+            <tr><td>④ 多信息源管理</td><td>按任务汇集、检索和使用各来源信息</td><td>接入 Session、工具日志、LLM 消息，以及知识&amp;合规引擎管理的历史、Skill、记忆与领域知识包；按主题、P1–P6 编号、S0–S9 阶段、权限与版本维护运行时缓存；跨 Agent 共享须带来源与适用条件；不另建长期资产库</td></tr>
+            <tr><td>⑤ Agent-工具日志事务管理</td><td>维护唯一权威的运行事件日志与持久化边界</td><td>单写者追加 Session / Run / Turn / Step 事件，分配序号并保留因果关系；维护持久化确认水位与版本化检查点；与工具安全子系统协作实现写前屏障、幂等核验与崩溃对账</td></tr>
+            <tr><td>⑥ 多视图输出投影</td><td>为各消费者提供用途明确的派生视图</td><td>生成模型可见上下文、界面状态、审计遥测、运行监控、历史检索、记忆候选、RSI 轨迹与恢复视图；实时视图优先低延迟，审计、恢复与记忆候选强调完整准确；验证后的记忆回流知识&amp;合规引擎</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>六个组件分三组</h3>
+      <div class="cards c3">
+        <div class="card"><h4><span class="num">实时</span>实时调节</h4><p>①②③④ —— 度量状态、汇集信息、选择上下文、形成干预。<b>要求低延迟。</b></p></div>
+        <div class="card"><h4><span class="num">可靠</span>可靠状态</h4><p>⑤ —— 维护事件事实、因果顺序与持久化边界。<b>要求正确与可恢复。</b></p></div>
+        <div class="card"><h4><span class="num">视图</span>多消费者视图</h4><p>⑥ —— 模型可见视图与界面视图随运行更新，记忆提炼与 RSI 分析异步推进。</p></div>
+      </div>
+      <div class="rule">
+        <span class="tag">铁律</span>
+        <b>实时调节不等待记忆提炼或 RSI 分析完成；异步投影也不能作为外部写操作的持久化依据。</b>
+      </div>
+
+      <h3>多层投影机制（Prism）</h3>
+      <p>单写者追加式日志是唯一事实源；在向工具安全子系统发起写操作前建立持久化屏障，确保<b>“先对账、后动作”</b>；之后按消费者分为五条通道：</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:16%">通道</th><th style="width:26%">视图</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><span class="b b-lane">Lane 1</span></td><td>模型可见消息视图</td><td>精准挑选投喂给 LLM 的上下文</td></tr>
+            <tr><td><span class="b b-lane">Lane 2</span></td><td>界面视图</td><td>前端进度展示</td></tr>
+            <tr><td><span class="b b-lane">Lane 3</span></td><td>记忆清洗视图</td><td>长短期记忆抽取</td></tr>
+            <tr><td><span class="b b-lane">Lane 4</span></td><td>RSI 审计视图</td><td>离线轨迹自迭代</td></tr>
+            <tr><td><span class="b b-lane">Lane 5</span></td><td>监控遥测视图</td><td>基于 OpenTelemetry 的时延与成本监控</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= 6.4.5 ================= -->
+    <section id="s645" class="sec">
+      <div class="sec-head">
+        <span class="sec-num">6.4.5</span>
+        <h2>度量、反馈与控制：四条控制通道</h2>
+        <a class="h-anchor" href="#s645">#</a>
+      </div>
+      <div class="sec-src">
+        <span>原文 L845–L863</span>
+        <a href="http://dyspicture.oss-cn-shanghai.aliyuncs.com/img/20261103152301138.png" target="_blank" rel="noopener">原图 5-16 度量、反馈与控制 ↗</a>
+      </div>
+
+      <p>本子系统与 Agent Loop 之间按“<b>度量 → 状态 → 控制</b>”闭环连接：</p>
+      <div class="flow">
+        <div class="n"><b>Agent Loop 适配器</b>工具适配器 / JEV 适配 / 生成 LLM API 适配 → 写入<b>工具执行信息</b>与<b>LLM 推理信息</b></div>
+        <div class="a">+</div>
+        <div class="n"><b>④ 多信息源管理</b>补充外部领域信息、Skill、记忆与 Harness 约束规则</div>
+        <div class="a">→</div>
+        <div class="n"><b>③ 业务度量</b>输出四类状态</div>
+        <div class="a">→</div>
+        <div class="n"><b>①② 控制</b>内容替换 / 过程替换，经四通道作用</div>
+      </div>
+
+      <h3>四类输出状态</h3>
+      <div class="meta" style="margin-top:0">
+        <span class="chip hl">用户业务任务状态</span>
+        <span class="chip hl">上下文信息冗余状态</span>
+        <span class="chip hl">LLM 推理状态</span>
+        <span class="chip hl">执行异常状态</span>
+      </div>
+
+      <p>控制动作分两类：<b>Agent 上下文控制做“内容替换”</b>，<b>Agent 过程控制做“过程替换”</b>。它们经四条通道作用于 Agent Loop：</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:22%">通道</th><th style="width:15%">发起组件</th><th style="width:20%">作用对象</th><th>控制内容</th></tr></thead>
+          <tbody>
+            <tr><td>1. 共享与交接信息控制</td><td>Agent 上下文控制</td><td>多 Agent 和 Loop 调度器</td><td>多 Agent 之间共享哪些信息、交接什么内容</td></tr>
+            <tr><td>2. 过载与冗余信息控制</td><td>Agent 上下文控制</td><td>推理模式管理运行</td><td>压缩、剔除、引用化冗余上下文</td></tr>
+            <tr><td>3. 业务状态与推理、运行异常控制</td><td>Agent 过程控制</td><td>推理模式管理运行</td><td>阶段切换、Review、循环纠偏、熔断</td></tr>
+            <tr><td>4. 业务状态信息控制</td><td>Agent 过程控制</td><td>主题和意图管理</td><td>主题切换、任务模式切换</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <span class="tag">边界</span>
+        通过这四条通道，反馈控制子系统决定下一步给 Agent 什么信息、触发什么干预，但<b>不替代 Agent 的规划，也不替代业务规则与事务裁决</b>。
+      </div>
+      <p style="font-size:13.2px;color:var(--muted)">→ 通道与 P0–P3 优先级的正交关系，见 <a href="#appC">附录 C：干预 × 通道矩阵</a>（整理）。</p>
+    </section>
+
+    <!-- ================= 6.4.6 ================= -->
+    <section id="s646" class="sec">
+      <div class="sec-head">
+        <span class="sec-num">6.4.6</span>
+        <h2>协同工作流：六步闭环</h2>
+        <a class="h-anchor" href="#s646">#</a>
+      </div>
+      <div class="sec-src">
+        <span>原文 L864–L917</span>
+        <a href="http://dyspicture.oss-cn-shanghai.aliyuncs.com/img/20261103152301139.png" target="_blank" rel="noopener">原图 5-17 实时闭环与异步投影 ↗</a>
+      </div>
+
+      <div class="flow">
+        <div class="n"><b>1</b>事件接收与持久化</div><div class="a">→</div>
+        <div class="n"><b>2</b>Session 状态度量</div><div class="a">→</div>
+        <div class="n"><b>3</b>主题与知识匹配</div><div class="a">→</div>
+        <div class="n"><b>4</b>信息选择与干预</div><div class="a">→</div>
+        <div class="n"><b>5</b>Agent 继续执行</div><div class="a">→</div>
+        <div class="n"><b>6</b>多层投影与反馈</div>
+      </div>
+
+      <h3>步骤 1 · 接收与持久化运行事件</h3>
+      <p>Agent Loop 在任务启动、模型调用、工具请求、阶段完成与多 Agent 交接等节点产生结构化事件；工具安全子系统回传执行状态、事务回执和外部状态。日志事务管理把事件组织为 <code>Session → Run → Turn → Step</code> 层级，维护序号、因果引用、来源、版本和持久化确认状态。</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:16%">概念</th><th>边界</th></tr></thead>
+          <tbody>
+            <tr><td>Session</td><td>长期会话容器</td></tr>
+            <tr><td>Run</td><td>一次任务执行</td></tr>
+            <tr><td>Turn / Step</td><td>交互与执行步进</td></tr>
+            <tr><td>Trace</td><td>观察执行过程的遥测记录</td></tr>
+            <tr><td>Checkpoint</td><td>可恢复的状态快照</td></tr>
+            <tr><td>Memory</td><td>跨会话复用的长期知识，不与原始日志混在一起</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>步骤 2 · Session 滤波与状态度量</h3>
+      <p>业务度量对新增事件做<b>增量分析</b>，不把全部历史重新交给大模型判断。提取七类状态：</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:18%">状态</th><th>判断内容</th></tr></thead>
+          <tbody>
+            <tr><td>业务主题</td><td>当前主题及其连续性，是否需要切换任务语境</td></tr>
+            <tr><td>子 Agent</td><td>子任务与交接是否完成，协作进度</td></tr>
+            <tr><td>任务阶段</td><td>处于 S0–S9 的哪个阶段，子任务是否完成，是否需要切换阶段</td></tr>
+            <tr><td>上下文</td><td>Token 水位、有效信息密度、历史冗余、是否接近上下文上限</td></tr>
+            <tr><td>安全与约束</td><td>是否触及权限、规则边界、审批要求或验证条件</td></tr>
+            <tr><td>工具执行</td><td>是否成功，结果是否可信，是否有超时、重试或副作用异常</td></tr>
+            <tr><td>推理异常</td><td>是否重复相同错误、无进展循环、证据冲突或阶段性失焦</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>明确的状态与阈值由<b>确定性规则</b>处理；主题连续性、阶段完成、历史相关性等语义判断，可以用 <b>JEV 辅助</b>。输出是结构化的状态标签、偏差指标与干预触发信号，而不是整段原始 Trace。</p>
+
+      <h3>步骤 3 · 按需装配知识包、历史与记忆</h3>
+      <p>多信息源管理先按主题、业务实体和阶段判断能否复用已有的领域知识包：</p>
+      <ul>
+        <li>高频稳定知识直接从本地缓存取对应版本的 P1–P6 摘要与能力目录；</li>
+        <li>主题变化、知识缺失或需要跨源推理时，请求知识&amp;合规引擎做语义翻译与混合检索；</li>
+        <li>规则、权限或实时业务事实变化时，<b>不用旧缓存替代</b>知识&amp;合规引擎与权威业务系统的最新信息。</li>
+      </ul>
+      <p>同时按任务从知识&amp;合规引擎检索历史案例、已验证经验、用户与角色画像、工艺记忆和可用的 Skill / 工具索引，按相关性、权限与适用条件激活，可在 Agent 之间受控共享。本子系统只维护本次运行需要的<b>引用、缓存与使用状态</b>。两类信息都整理为带来源、版本、权限和适用条件的候选，由 Agent 上下文控制决定是否进入模型上下文。</p>
+
+      <h3>步骤 4 · 选择上下文并干预运行</h3>
+      <p>上下文控制形成下一轮的模型可见上下文，过程控制据同一度量结果形成干预指令，共完成三种调节：</p>
+      <div class="cards c3">
+        <div class="card"><h4><span class="num">1</span>信息调节</h4><p>上下文控制：选择或移除历史消息，注入知识、Skill、工具与记忆，把长文件和冗长工具结果替换为摘要和可检索引用。</p></div>
+        <div class="card"><h4><span class="num">2</span>执行状态调节</h4><p>过程控制：根据阶段验收结果固化成果，协同重构下一阶段上下文，请求 Agent Loop 执行 Review、切换阶段/角色/工具集；必要时请求新 Session。</p></div>
+        <div class="card"><h4><span class="num">3</span>异常与安全干预</h4><p>过程控制：对连续错误或循环提出纠偏、降级与熔断请求；需要企业规则判断时转交知识&amp;合规引擎，涉及实际业务动作时由工具安全子系统做最终校验。</p></div>
+      </div>
+      <div class="cards c2">
+        <div class="card"><h4>上下文包 <span style="font-family:var(--mono);font-size:11px;color:var(--faint)">Context Package</span></h4><p>说明<b>下一步模型应该看到什么</b>。</p></div>
+        <div class="card"><h4>干预指令 <span style="font-family:var(--mono);font-size:11px;color:var(--faint)">Control Directive</span></h4><p>说明<b>执行过程需要怎样调整</b>。</p></div>
+      </div>
+
+      <h3>步骤 5 · Agent 执行与反馈</h3>
+      <p>Agent Loop 据此推理、做 JEV 裁决、调用工具或编排多 Agent。本子系统可以要求重构上下文、切换阶段或发起审核，但<b>不代替 Agent Loop 选择任务路径</b>。工具调用仍由工具安全子系统独立控制，执行结果回到本子系统触发下一轮度量。阶段结束时，保存阶段成果与证据，通知 Agent Loop 进入下一阶段，而不是把全部历史追加给模型。</p>
+
+      <h3>步骤 6 · 多层投影与经验反馈</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:18%">投影</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td>界面投影</td><td>任务进度、当前阶段、关键结果与人工干预入口</td></tr>
+            <tr><td>监控投影</td><td>Token、时延、异常、工具调用、资源预算等指标与 OpenTelemetry 轨迹</td></tr>
+            <tr><td>记忆投影</td><td>可提取的长期记忆候选与经验证据，经去噪、去重、主体归属鉴别和必要的冲突仲裁后，回流知识&amp;合规引擎</td></tr>
+            <tr><td>RSI 投影</td><td>带证据的运行轨迹、失败样本、根因线索、效果指标与负面案例</td></tr>
+            <tr><td>恢复与审计投影</td><td>检查点、事件序号、因果关系与外部执行回执</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <span class="tag">编者注</span>
+        <b>〔1.1 编者注：分层画像结构（REQ-MEM-01）与四级清洗流水线（REQ-MEM-02）在 1.0 中未展开设计。〕</b>
+      </div>
+      <p>这些视图从同一事件事实派生，各自管理索引与更新策略，避免模型上下文、界面状态与长期记忆相互污染。</p>
+    </section>
+
+    <!-- ================= 6.4.7 ================= -->
+    <section id="s647" class="sec">
+      <div class="sec-head">
+        <span class="sec-num">6.4.7</span>
+        <h2>上下文选择与压缩：三层漏斗</h2>
+        <a class="h-anchor" href="#s647">#</a>
+      </div>
+      <div class="sec-src">
+        <span>原文 L918–L952</span>
+        <a href="http://dyspicture.oss-cn-shanghai.aliyuncs.com/img/20261103152301140.png" target="_blank" rel="noopener">原图 5-18 模型可见消息选择与上下文压缩 ↗</a>
+      </div>
+
+      <p>传统 ReAct 把上一轮消息与工具结果不断叠加到下一轮输入。本设计中，模型可见上下文是 Agent 上下文控制维护的<b>版本化派生视图</b>，<b>完整日志不再等同于模型输入</b>。</p>
+
+      <div class="funnel">
+        <div class="f"><i>上层</i><p><b>Session 滤波度量</b> —— 只提取状态，不投喂全量历史。</p></div>
+        <div class="f"><i>中层</i><p><b>选择可见消息</b> —— 锁定必需信息，再筛选候选。</p></div>
+        <div class="f"><i>下层</i><p><b>原位压缩</b> —— 区间摘要原位替换，长文件引用化。</p></div>
+      </div>
+
+      <h3>1 · 锁定必需信息，筛选候选信息</h3>
+      <p>每次装配先锁定不可丢弃的核心控制上下文：</p>
+      <div class="meta" style="margin-top:2px">
+        <span class="chip">任务目标与验收标准</span>
+        <span class="chip">有效的控制命令</span>
+        <span class="chip">必要的用户指令</span>
+        <span class="chip">当前阶段状态</span>
+        <span class="chip">尚未闭合的工具调用关系</span>
+        <span class="chip">安全约束</span>
+      </div>
+      <p>再从领域知识、Skill、历史、记忆和执行结果中筛选候选，考虑相关性、来源权威性、权限与版本有效性、对下一步决策的作用、新鲜度与证据充分性，以及 Token 成本。<b>权限和强制约束先作为硬条件校验，不与相关性一起加权排序。</b>在模型窗口、输出预留与工具开销的约束下形成上下文预算：信息不足时补充检索，过多时压缩或改为按需引用。</p>
+
+      <h3>2 · 追加与区间原位替换</h3>
+      <p>模型可见上下文通过<b>消息索引引用已持久化的消息对象</b>，支持两种更新：</p>
+      <ul>
+        <li><b>追加</b>：把新的用户输入、模型结果、工具反馈或领域知识追加到当前序列；</li>
+        <li><b>区间原位替换</b>：把一段已经结束、因果完整的历史消息压缩为阶段摘要，<b>在原位置</b>替换这段区间。</li>
+      </ul>
+      <p>压缩遵守三条约束：</p>
+      <div class="cards c3">
+        <div class="card"><h4><span class="num">1</span>原始事件不可变</h4><p>只改变模型可见消息索引，不删除或覆盖原始 Session 日志。</p></div>
+        <div class="card"><h4><span class="num">2</span>因果顺序不可破坏</h4><p>工具调用与对应结果保持完整配对，摘要不改变消息的相对顺序。</p></div>
+        <div class="card"><h4><span class="num">3</span>证据可追溯</h4><p>每条摘要保留源事件范围、必要的证据引用与版本，可按需回查。</p></div>
+      </div>
+      <p>长文件优先保留摘要、关键片段与受权限保护的引用句柄，不反复复制全文。</p>
+
+      <h3>3 · Review 阶段重构与跨 Session 继续</h3>
+      <p>Review 模式的作用是把已完成阶段的探索历史转换为稳定的阶段成果。阶段完成后，业务度量、上下文控制与过程控制协同完成五步：</p>
+      <ol class="steps">
+        <li>根据状态度量与阶段验收确认阶段完成；</li>
+        <li>提取已验证成果、未完成事项、重要约束、关键证据与下一阶段起点；</li>
+        <li>把已消费的探索过程压缩为可追溯的阶段摘要；</li>
+        <li>按下一阶段重新选择 Skill、工具、知识与记忆；</li>
+        <li>通知 Agent Loop 从新的上下文继续执行。</li>
+      </ol>
+      <div class="warn">
+        <span class="tag">注意</span>
+        如果当前 Session 的上下文接近物理上限，可以在<b>保留检查点和关联关系</b>的前提下开启新 Session，原 Session 的事件历史仍可追溯。这重构的是执行阶段与模型上下文，<b>不是任意重置业务状态</b>。
+      </div>
+    </section>
+
+    <!-- ================= 6.4.8 ================= -->
+    <section id="s648" class="sec">
+      <div class="sec-head">
+        <span class="sec-num">6.4.8</span>
+        <h2>干预决策与失败处理：P0–P3 分级</h2>
+        <a class="h-anchor" href="#s648">#</a>
+      </div>
+      <div class="sec-src">
+        <span>原文 L953–L973</span>
+        <a href="http://dyspicture.oss-cn-shanghai.aliyuncs.com/img/20261103152301141.png" target="_blank" rel="noopener">原图 5-19 运行干预决策与失败处理 ↗</a>
+      </div>
+
+      <div class="flow">
+        <div class="n"><b>信号</b>状态信号</div><div class="a">→</div>
+        <div class="n"><b>判断</b>分级判断</div><div class="a">→</div>
+        <div class="n"><b>调节</b>调节</div><div class="a">→</div>
+        <div class="n"><b>裁决</b>有权组件裁决或执行</div><div class="a">→</div>
+        <div class="n"><b>回写</b>事件回写与重新度量</div>
+      </div>
+      <p>正常执行时尽量不做额外判断，<b>避免判断本身增加延迟</b>。</p>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:9%">优先级</th><th style="width:26%">触发条件</th><th style="width:36%">本子系统的处理</th><th>有权裁决与最终执行方</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="b b-p0">P0</span></td>
+              <td>安全 / 规则触发：越权、审批要求、业务红线</td>
+              <td>立即挂起危险动作，标记高优先级约束检查，锁定当前操作的控制上下文</td>
+              <td>知识&amp;合规引擎裁决规则；工具安全子系统强制审批或锁定</td>
+            </tr>
+            <tr>
+              <td><span class="b b-p0">P0</span></td>
+              <td>外部写状态未知：崩溃、超时，业务副作用不明</td>
+              <td>挂起待确认动作，检查持久化记录，携带幂等键请求外部状态对账</td>
+              <td>工具安全子系统对账后决定继续、补偿或转人工</td>
+            </tr>
+            <tr>
+              <td><span class="b b-p1">P1</span></td>
+              <td>连续失败 / 推理循环：相同错误重试、无进展、状态恶化</td>
+              <td>提炼失败根因，强制定向重规划，限制重试；超过阈值请求熔断</td>
+              <td>Agent Loop 切换分支，必要时升级人工或恢复</td>
+            </tr>
+            <tr>
+              <td><span class="b b-p2">P2</span></td>
+              <td>阶段完成 / Review</td>
+              <td>固化阶段成果，区间压缩与状态重构，刷新下一阶段知识包，注入记忆、置换 Skill 与工具</td>
+              <td>Agent Loop 推进阶段，反馈控制子系统不替代任务规划</td>
+            </tr>
+            <tr>
+              <td><span class="b b-p2">P2</span></td>
+              <td>主题切换：当前意图与活跃主题不一致</td>
+              <td>隔离无关历史，切换会话或刷新领域知识包，重新选择历史与记忆；必要时挂起或插入用户输入，注入历史任务信息</td>
+              <td>Agent Loop 确认主题与执行模式；知识&amp;合规引擎供给新主题资产</td>
+            </tr>
+            <tr>
+              <td><span class="b b-p3">P3</span></td>
+              <td>上下文过载：Token 超预算、重复日志、长文件</td>
+              <td>降噪过滤，压缩冗余区间，长文件引用化；必要时创建继承状态的新 Session</td>
+              <td>Agent Loop 消费新上下文，不涉及业务写操作</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="plain">
+        <span class="tag">分级原则</span>
+        <b>不需要干预时保持正常执行；轻微问题局部调整；阶段性问题重构上下文；触及安全边界或不可恢复的错误时优先阻断。</b>
+      </div>
+      <p>连续修复失败、重复工具调用等情况设置有界重试与断路器，避免错误上下文被反复强化。<b>熔断阈值由 Harness Studio 配置，运行中的模型不能自行放宽。</b></p>
+      <div class="note">
+        <span class="tag">编者注</span>
+        处理结果连同审批与工具回执一起追加为会话事件，Session 重新度量后进入下一轮调节。多 Agent 之间的共享与交接信息控制经<b>控制通道 1</b>完成，不单列优先级。“P2 主题切换”一行取自最新设计手稿（总图 2.drawio 第 8 页），PPT 第 37 页未单列。
+      </div>
+    </section>
+
+    <!-- ================= 6.4.9 ================= -->
+    <section id="s649" class="sec">
+      <div class="sec-head">
+        <span class="sec-num">6.4.9</span>
+        <h2>单写者日志、持久化屏障与崩溃恢复</h2>
+        <a class="h-anchor" href="#s649">#</a>
+      </div>
+      <div class="sec-src"><span>原文 L974–L989</span></div>
+
+      <h3>必须区分的三种状态</h3>
+      <div class="cards c3">
+        <div class="card"><h4><span class="num">1</span>模型认为已完成</h4><p>模型自述的进度与结论。</p></div>
+        <div class="card"><h4><span class="num">2</span>已持久化确认</h4><p>反馈控制子系统写入并通过持久化屏障的状态。</p></div>
+        <div class="card"><h4><span class="num">3</span>外部实际发生</h4><p>外部业务系统真实发生的状态。</p></div>
+      </div>
+      <div class="warn">
+        <span class="tag">关键</span>
+        三者在进程崩溃、网络超时或工具调用失败时<b>可能不一致</b>，因此<b>不能只凭模型输出或内存中的执行指针恢复任务</b>。
+      </div>
+
+      <ol class="steps">
+        <li><b>写操作前持久化。</b>涉及外部副作用的动作，必须先持久化动作意图、必要参数引用、幂等标识、关联事件序号与上下文版本，<b>满足持久化屏障后才放行</b>。工具安全子系统同时负责权限检查、事务快照与必要的版本锁定。</li>
+        <li><b>崩溃后先对账、后动作。</b>结果尚未可靠落盘就崩溃时，先读取最近的有效检查点和事件日志，再由工具安全子系统核对外部系统的真实状态：
+          <ul>
+            <li>动作<b>已成功</b>：补齐结果记录并继续；</li>
+            <li>确定<b>未执行</b>：按幂等契约安全重试；</li>
+            <li><b>无法判定</b>：挂起并转人工或专用恢复流程，<b>禁止盲目重复写操作</b>。</li>
+          </ul>
+        </li>
+        <li><b>区分恢复语义。</b>只读重放、断点续跑、逻辑状态回退、外部事务补偿、分叉探索、全新重执行是六种不同的恢复方式。<b>恢复到旧检查点不等于撤销了外部业务副作用</b>，实际的回滚或补偿必须由工具安全子系统基于事务能力执行。</li>
+      </ol>
+      <p>这样既能恢复 Agent 的执行上下文，也不会把<b>会话级恢复误当成企业业务事务回滚</b>。</p>
+    </section>
+
+    <!-- ================= 6.4.10 ================= -->
+    <section id="s6410" class="sec">
+      <div class="sec-head">
+        <span class="sec-num">6.4.10</span>
+        <h2>在线调节与离线演进的分离</h2>
+        <a class="h-anchor" href="#s6410">#</a>
+      </div>
+      <div class="sec-src"><span>原文 L990–L998</span></div>
+
+      <div class="cards c2">
+        <div class="card">
+          <h4><span class="num">A</span>在线实时调节闭环</h4>
+          <p>服务当前任务，<b>要求低延迟</b>：处理新增事件、识别状态、筛选上下文、触发局部干预。原则上用<b>增量计算、规则与轻量模型</b>，不在每一步做全量历史分析。</p>
+        </div>
+        <div class="card">
+          <h4><span class="num">B</span>离线或准在线演进闭环</h4>
+          <p>服务长期能力提升，<b>要求证据完整、结果可靠</b>：记忆投影经多级清洗提炼出带来源、适用条件与反例的候选经验，验证后回流知识&amp;合规引擎；RSI 投影把失败轨迹、根因与评测数据交给 RSI 子系统，用于窄修改、模型蒸馏与回归验证。</p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <span class="tag">发布边界</span>
+        记忆候选和 RSI 的修改结果<b>不能直接改写执行中的业务控制规则</b>。新资产必须经过验证，再通过 Harness Studio 或知识&amp;合规引擎的发布流程进入运行态。
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ================= 附录 ================= -->
+    <section id="appA" class="sec">
+      <div class="appx-head">
+        <span class="badge b-app">整理补充 · 非原文</span>
+        <h2>A · 需求承接清单</h2>
+        <a class="h-anchor" href="#appA">#</a>
+      </div>
+      <p style="color:var(--muted);font-size:13.4px">来源：正文第 3 章需求表。表中“设计章节”列仍写作旧编号 <code>5.4.x</code>，按现行章节号对应 6.4.x。</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:15%">需求编号</th><th style="width:13%">类别</th><th style="width:44%">要点</th><th style="width:14%">落点</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>REQ-MET-01</td><td>闭环控制</td><td>把开放式概率生成改造为受控收敛过程；确定性算子映射、实时偏差纠偏、失败分支记忆摘除</td><td>6.1.2 / 6.4.8</td><td><span class="b b-ok">有设计</span></td></tr>
+            <tr><td>REQ-MET-02</td><td>信道与降噪</td><td>双向约束上下文容量；结构化过滤、按阶段开通道、紧急度分级、多源交叉对账、高噪输出折叠</td><td>6.3.4 / 6.4.7</td><td><span class="b b-ok">有设计</span></td></tr>
+            <tr><td>REQ-MET-03-Pro</td><td>稳态保护与演进</td><td>防级联失控的熔断与稳态恢复；区分正常波动 / 持续恶化 / 新版本稳态迁移；在线与离线闭环严格分离</td><td>6.4.8 / 6.4.10 / 6.6.4</td><td><span class="b b-ok">有设计</span></td></tr>
+            <tr><td>REQ-SES-01</td><td>Session 与副作用恢复</td><td>拆分 Session/Run/Turn/Trace/Checkpoint/Memory；单写者日志 + 物化状态 + 版本化检查点；持久化屏障；“先对账、后动作”；六种恢复语义</td><td>6.4.9 / 6.5.6</td><td><span class="b b-ok">有设计</span></td></tr>
+            <tr><td>REQ-SES-02-Pro</td><td>多层投影与消息选择</td><td>上下文投影作为版本化派生视图；追加与区间原位压缩；不破坏因果序；状态折算、快照、检查点、查询视图分类、全文检索与双通道遥测隔离</td><td>6.4.4 / 6.4.7</td><td><span class="b b-ok">有设计</span></td></tr>
+            <tr><td>REQ-MEM-01</td><td>分层画像与反例塑形</td><td>四层画像 L1 静态基座 / L2 实体认知图谱 / L3 行为风格（四子层）/ L4 动态工作区锚点；马尔可夫增量更新、活跃容量 ≤2048 tokens；证据分离；反例塑形三类边</td><td>6.4.6</td><td><span class="b b-todo">正文未展开</span></td></tr>
+            <tr><td>REQ-MEM-02</td><td>四级漏斗记忆清洗</td><td>规则去噪与话题切片 → 向量去重 + 困惑度筛选（建低频关键证据索引）→ 轻量小模型原子抽取与归属鉴别 → 仅冲突时强模型仲裁；语义抽取与画像归纳物理分离</td><td>6.4.6</td><td><span class="b b-todo">正文未展开</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn">
+        <span class="tag">缺口</span>
+        REQ-MEM-01 / 02 在 6.4 正文中<b>只有一句编者注</b>（见 6.4.6 步骤 6），没有组件、流程与指标支撑。这两条恰好是“可量化、易出实验数据”的部分，与本岗位的月度交付直接相关。
+      </div>
+    </section>
+
+    <section id="appB" class="sec">
+      <div class="appx-head">
+        <span class="badge b-app">整理补充 · 非原文</span>
+        <h2>B · 接口契约速查</h2>
+        <a class="h-anchor" href="#appB">#</a>
+      </div>
+      <p style="color:var(--muted);font-size:13.4px">由 6.4.2 边界表、6.4.3 输入输出与各子系统章节归纳。</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:14%">对象</th><th style="width:30%">我收</th><th style="width:30%">我给</th><th>红线</th></tr></thead>
+          <tbody>
+            <tr><td>Agent Loop</td><td>Session/Run/Turn/Step 状态、当前阶段、推理结果、阶段完成信号、执行异常、多 Agent 状态</td><td><b>上下文包</b>（该看到什么）+ <b>控制指令</b>（过程怎么调）</td><td>不替它做任务规划、不选任务路径</td></tr>
+            <tr><td>工具安全</td><td>执行结果、错误、事务状态、审批结果、外部状态、执行度量</td><td>持久化屏障放行、对账请求、恢复请求</td><td>不直接执行外部业务写操作</td></tr>
+            <tr><td>知识&amp;合规引擎</td><td>P1–P6 知识包、控制命令、验证规范、知识规则版本、画像与工艺记忆资产</td><td>S0–S9 阶段、证据、经验回流候选</td><td>不修改业务规则、不复制另一套业务状态</td></tr>
+            <tr><td>Harness Studio</td><td>Loop 状态机、拓扑、生命周期钩子、状态继续与上下文调节配置</td><td>投影与调测数据</td><td>熔断阈值由其配置，运行中模型不得放宽</td></tr>
+            <tr><td>RSI</td><td>—</td><td>RSI 投影：轨迹、失败样本、根因线索、效果指标、负例</td><td>候选经验不得直写执行中的控制规则</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="appC" class="sec">
+      <div class="appx-head">
+        <span class="badge b-app">整理补充 · 非原文</span>
+        <h2>C · 干预优先级 × 控制通道 矩阵</h2>
+        <a class="h-anchor" href="#appC">#</a>
+      </div>
+      <p style="color:var(--muted);font-size:13.4px">原文分别给出“四条通道”（按作用对象）与“P0–P3 优先级”（按触发条件），未给二维对映。下表为按设计意图归纳，供实现对齐用。</p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%">触发条件</th>
+              <th>通道 1<br><span style="font-weight:400;text-transform:none;letter-spacing:0">共享与交接</span></th>
+              <th>通道 2<br><span style="font-weight:400;text-transform:none;letter-spacing:0">过载与冗余</span></th>
+              <th>通道 3<br><span style="font-weight:400;text-transform:none;letter-spacing:0">异常与纠偏</span></th>
+              <th>通道 4<br><span style="font-weight:400;text-transform:none;letter-spacing:0">业务状态</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="b b-p0">P0</span> 安全 / 规则触发</td><td>—</td><td>○</td><td>●</td><td>○</td></tr>
+            <tr><td><span class="b b-p0">P0</span> 外部写状态未知</td><td>—</td><td>—</td><td>●</td><td>—</td></tr>
+            <tr><td><span class="b b-p1">P1</span> 连续失败 / 循环</td><td>—</td><td>○</td><td>●</td><td>—</td></tr>
+            <tr><td><span class="b b-p2">P2</span> 阶段完成 / Review</td><td>○</td><td>●</td><td>●</td><td>○</td></tr>
+            <tr><td><span class="b b-p2">P2</span> 主题切换</td><td>○</td><td>○</td><td>—</td><td>●</td></tr>
+            <tr><td><span class="b b-p3">P3</span> 上下文过载</td><td>—</td><td>●</td><td>○</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--muted)">图例：● 主控通道（该优先级的主要作用路径）　○ 协同通道　— 不涉及。多 Agent 之间的共享与交接控制经通道 1 完成，原文说明“不单列优先级”。</p>
+    </section>
+
+    <section id="appD" class="sec">
+      <div class="appx-head">
+        <span class="badge b-app">整理补充 · 非原文</span>
+        <h2>D · 待补设计与文档缺陷</h2>
+        <a class="h-anchor" href="#appD">#</a>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:7%">#</th><th style="width:16%">级别</th><th style="width:40%">问题</th><th>建议改法</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><span class="b b-p0">高</span></td><td>REQ-MEM-01 / 02 在正文无对应设计，仅一句编者注</td><td>补 6.4.x 两节：四层画像结构（含 2048 tokens 活跃上限、证据分离、反例三类边）与四级漏斗清洗（含四阶段白盒指标）</td></tr>
+            <tr><td>2</td><td><span class="b b-p0">高</span></td><td>全文交叉引用编号错位：需求表与术语表仍写 <code>5.4.8</code>/<code>5.3.3</code>/<code>3.2</code>/<code>1.5.1</code></td><td>统一改成 <code>6.4.8</code>/<code>6.3.3</code>/<code>2.5.1</code> 等现行编号（约 25 处）</td></tr>
+            <tr><td>3</td><td><span class="b b-p1">中</span></td><td>无任何可度量指标（只有“低延迟”“要求正确”）</td><td>给 SLI：上下文装配 P99 延迟、压缩比与信息保真度、干预命中率/误干预率、受扰恢复成功率、单位任务 Token 节省</td></tr>
+            <tr><td>4</td><td><span class="b b-p1">中</span></td><td>6.4.9 缺恢复参数：检查点粒度、留存数量/大小/时长、分叉与逻辑回退判据</td><td>补一张参数表，与 Harness Studio 配置项对齐</td></tr>
+            <tr><td>5</td><td><span class="b b-p1">中</span></td><td>“四条通道”与“P0–P3 六行”关系未交代，易被读成冲突</td><td>补二维矩阵（见附录 C）并说明通道按作用对象、优先级按触发条件</td></tr>
+            <tr><td>6</td><td><span class="b b-p2">低</span></td><td>Trace / Checkpoint / Memory 边界定义出现在 6.4.6 步骤 1，但更早章节已在使用</td><td>前移至 6.4.2 或“阅读约定”</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="appE" class="sec">
+      <div class="appx-head">
+        <span class="badge b-app">整理补充 · 非原文</span>
+        <h2>E · 术语速查</h2>
+        <a class="h-anchor" href="#appE">#</a>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th style="width:22%">术语</th><th>含义</th></tr></thead>
+          <tbody>
+            <tr><td>Session</td><td>长期会话容器，事件日志的顶层归属</td></tr>
+            <tr><td>Run / Turn / Step</td><td>一次任务执行 / 交互步进 / 执行步进</td></tr>
+            <tr><td>Trace</td><td>观察执行过程的遥测记录（OpenTelemetry）</td></tr>
+            <tr><td>Checkpoint</td><td>可恢复的状态快照，带版本与身份校验</td></tr>
+            <tr><td>Memory</td><td>跨会话复用的长期知识，不与原始日志混合存放</td></tr>
+            <tr><td>Prism</td><td>多层投影机制：单写者日志 + 五条派生视图通道</td></tr>
+            <tr><td>Lane 1–5</td><td>模型可见 / 界面 / 记忆清洗 / RSI 审计 / 监控遥测</td></tr>
+            <tr><td>Context Package</td><td>上下文包——下一步模型应该看到什么</td></tr>
+            <tr><td>Control Directive</td><td>干预指令——执行过程需要怎样调整</td></tr>
+            <tr><td>持久化屏障</td><td>写外部动作前，要求意图与上下文版本已可靠落盘的放行条件</td></tr>
+            <tr><td>P0–P3</td><td>干预优先级，与 P1–P6 知识视图无关</td></tr>
+            <tr><td>JEV</td><td>功能性裁决模型：只判断、不生成内容的小模型</td></tr>
+            <tr><td>S0–S9</td><td>Agent 任务的十个运行阶段（知识&amp;合规引擎消费映射）</td></tr>
+            <tr><td>Review 模式</td><td>按阶段总结、清理已消费过程后继续执行的推理模式</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--muted)">完整术语表见原文第 1 章“阅读约定”。</p>
+    </section>
+
+    <footer class="foot">
+      <b>内容来源</b>：<a href="Agent2027%201.1.md">Agent2027 1.1.md</a> 第 6.4 节（L759–L998），正文逐节摘录并保持原意；带 <span class="b b-app">整理补充 · 非原文</span> 标记的附录 A–E 为整理归纳，不属原文表述。<br>
+      <b>图</b>：原图 5-15 ~ 5-19 存放于 OSS，已按小节给出外链，未内嵌以保证离线可用。<br>
+      <b>用法</b>：按 <kbd style="font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px">/</kbd> 聚焦搜索；点击标题右侧 <code>#</code> 复制锚点链接；<kbd style="font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px">Ctrl/⌘ + P</kbd> 可直接打印或存 PDF。<br>
+      <span style="opacity:.75">生成于 2026-11-17 · 单文件、无外部依赖、可离线打开</span>
+    </footer>
+
+  </main>
+</div>
+
+<button class="fab" id="totop" title="回到顶部">↑</button>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* ---- 主题 ---- */
+  try {
+    var saved = localStorage.getItem('fc64-theme');
+    if (saved) root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  try {
+    var tq = new URLSearchParams(location.search).get('theme');
+    if (tq === 'dark' || tq === 'light') root.setAttribute('data-theme', tq);
+  } catch (e) {}
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('fc64-theme', next); } catch (e) {}
+  });
+
+  /* ---- 阅读进度 & 回顶 ---- */
+  var bar = document.getElementById('progress');
+  var fab = document.getElementById('totop');
+  function onScroll() {
+    var el = document.documentElement;
+    var max = el.scrollHeight - el.clientHeight;
+    bar.style.width = (max > 0 ? (el.scrollTop / max) * 100 : 0) + '%';
+    fab.classList.toggle('on', el.scrollTop > 700);
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  fab.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---- 搜索 ---- */
+  var q = document.getElementById('q');
+  var info = document.getElementById('qinfo');
+  var blocks = Array.prototype.slice.call(
+    document.querySelectorAll('#main .searchable, #main .sec p, #main .sec li, #main .sec tr, #main .hero p, #main .hero .lead, #main .card, #main .rule, #main .note, #main .warn, #main .plain, #main .flow .n')
+  );
+  function clearSearch() {
+    blocks.forEach(function (b) { b.classList.remove('hit', 'miss'); });
+    info.textContent = '';
+  }
+  function runSearch() {
+    var v = q.value.trim().toLowerCase();
+    if (!v) { clearSearch(); return; }
+    var n = 0;
+    blocks.forEach(function (b) {
+      var t = (b.textContent || '').toLowerCase();
+      if (t.indexOf(v) !== -1) { b.classList.add('hit'); b.classList.remove('miss'); n++; }
+      else { b.classList.add('miss'); b.classList.remove('hit'); }
+    });
+    info.textContent = n ? '命中 ' + n + ' 处' : '无命中';
+  }
+  q.addEventListener('input', runSearch);
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { q.value = ''; clearSearch(); q.blur(); }
+    if (e.key === 'Enter') {
+      var first = document.querySelector('#main .hit');
+      if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== q && !/input|textarea/i.test(document.activeElement.tagName)) {
+      e.preventDefault(); q.focus(); q.select();
+    }
+  });
+
+  /* ---- 目录高亮（scrollspy） ---- */
+  var links = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.side a[href^="#"]'), function (a) {
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  function setActive(id) {
+    for (var k in links) links[k].classList.remove('active');
+    if (links[id]) links[id].classList.add('active');
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) setActive(en.target.id);
+      });
+    }, { rootMargin: '-72px 0px -68% 0px', threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---- 锚点复制 ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.h-anchor'), function (a) {
+    a.addEventListener('click', function () {
+      var url = location.origin + location.pathname + a.getAttribute('href');
+      var txt = a.textContent;
+      function done() { a.textContent = '已复制'; setTimeout(function () { a.textContent = txt; }, 900); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, done);
+      } else { done(); }
+    });
+  });
+
+  /* ---- 流程箭头换行修正：隐藏行尾/行首的孤儿箭头 ---- */
+  function fixArrows() {
+    Array.prototype.forEach.call(document.querySelectorAll('.flow'), function (f) {
+      var kids = Array.prototype.slice.call(f.children);
+      kids.forEach(function (k, i) {
+        if (!k.classList.contains('a')) return;
+        var prev = kids[i - 1], next = kids[i + 1];
+        if (!prev || !next) { k.classList.add('orphan'); return; }
+        var a = k.getBoundingClientRect();
+        var orphan = Math.abs(a.top - prev.getBoundingClientRect().top) > 4 ||
+                     Math.abs(a.top - next.getBoundingClientRect().top) > 4;
+        k.classList.toggle('orphan', orphan);
+      });
+    });
+  }
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fixArrows, 120); });
+  window.addEventListener('load', fixArrows);
+
+  /* ---- 初始目录态 ---- */
+  setActive('overview');
+  fixArrows();
+})();
+</script>
+</body>
+</html>

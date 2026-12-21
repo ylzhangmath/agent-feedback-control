@@ -1,0 +1,60 @@
+{
+  "thread_id": "01a1eee8-f457-7740-9689-2d9138cf694c",
+  "snapshot_last_message": "2026-11-18T22:47:20.174+08:00",
+  "visible_text_count": 30,
+  "user_count": 10,
+  "assistant_count": 20,
+  "question_card_count": 1,
+  "research_tool_event_count": 33,
+  "cross_checked_response_messages": 29,
+  "all_exported_text_blocks_match_source": true,
+  "images": [
+    {
+      "source": "/tmp/agent-feedback-reading/slide16-image0.png",
+      "copy": "/Users/moekakoizumi/Desktop/Agent feedback control /讨论材料-2026-11-18/_导出附件/slide16-image0.png",
+      "sha256": "7d3ad0e8b00d8a339039330434f4477d82bf72b59d4cd13e2f824f5f533fa5f8"
+    },
+    {
+      "source": "/tmp/agent-feedback-reading/slide36-image0.png",
+      "copy": "/Users/moekakoizumi/Desktop/Agent feedback control /讨论材料-2026-11-18/_导出附件/slide36-image0.png",
+      "sha256": "4858d3a5ccddd75c6949fbeb4de8aa311d54b098cf8514d15b07dc07057b0cea"
+    },
+    {
+      "source": "/tmp/agent-feedback-reading/slide20-image0.png",
+      "copy": "/Users/moekakoizumi/Desktop/Agent feedback control /讨论材料-2026-11-18/_导出附件/slide20-image0.png",
+      "sha256": "ad65521c1930234c8acd2626963f05e4daf4d35e1beaf7f5486694fcff65c3d2"
+    },
+    {
+      "source": "/tmp/agent-feedback-reading/slide33-image1.png",
+      "copy": "/Users/moekakoizumi/Desktop/Agent feedback control /讨论材料-2026-11-18/_导出附件/slide33-image1.png",
+      "sha256": "274522fba895190558da2f139c311b0f330099b887bd92cb320a63c7d44fd5a9"
+    },
+    {
+      "source": "/tmp/agent-feedback-reading/slide33-image0.png",
+      "copy": "/Users/moekakoizumi/Desktop/Agent feedback control /讨论材料-2026-11-18/_导出附件/slide33-image0.png",
+      "sha256": "491a46673d2e1d19a020cf1d7707b670fe72f6da6b3fd48e934392e65366985c"
+    }
+  ],
+  "files": [
+    {
+      "name": "01-长期任务-受控信息流与下一代Agent.md",
+      "bytes": 9096,
+      "sha256": "e42075118159c3a5e615ee1cc88f9992f079860873c525b87d415643d54d5271"
+    },
+    {
+      "name": "02-三个月培养计划-原定任务与分析.md",
+      "bytes": 10659,
+      "sha256": "92f65a3163da6115b4aa734d00a3a17bd02926c569bd085dbd841bb104254a41"
+    },
+    {
+      "name": "03-短期任务-Match度量与上下文选择.md",
+      "bytes": 12229,
+      "sha256": "d8aa87414766194403b595f5c5c558c8ec6ce178b2ab39c6f02a3a4f9b0927a3"
+    },
+    {
+      "name": "04-本对话记录-逐字导出.md",
+      "bytes": 523664,
+      "sha256": "59cc6172b0820c1ac3c4b99538b077aad26814c6a9293c1e50ec4145f278e47c"
+    }
+  ]
+}

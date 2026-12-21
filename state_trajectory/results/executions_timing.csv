@@ -1,0 +1,4 @@
+source,runs,events,method,cpu_us_per_event,python,arch
+executions,96,7367,one,0.06176191122573639,3.12.13,arm64
+executions,96,7367,six,0.6510112664585312,3.12.13,arm64
+executions,96,7367,ten,8.748201438848922,3.12.13,arm64

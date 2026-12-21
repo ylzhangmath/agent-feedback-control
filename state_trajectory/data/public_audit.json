@@ -1,0 +1,30 @@
+{
+  "textworld": {
+    "registered": 3810,
+    "paired": 3810,
+    "steps": 206801,
+    "at100": 1606,
+    "before_or_at10": 739
+  },
+  "textworldexpress": {
+    "registered": 6096,
+    "paired": 6096,
+    "steps": 403316,
+    "at100": 3394,
+    "before_or_at10": 1433
+  },
+  "alfworld": {
+    "registered": 4572,
+    "paired": 4572,
+    "steps": 339894,
+    "at100": 2792,
+    "before_or_at10": 115
+  },
+  "scienceworld": {
+    "registered": 11429,
+    "paired": 11429,
+    "steps": 847378,
+    "at100": 7135,
+    "before_or_at10": 766
+  }
+}

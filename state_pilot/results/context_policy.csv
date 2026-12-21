@@ -1,0 +1,3 @@
+choose_from,static,n,apparent,selected,none,fixed,delta_none,lo_none,hi_none,delta_fixed,lo_fixed,hi_fixed
+1,delphi,62,0.548387,0.407258,0.403226,0.403226,0.004032,-0.084677,0.087366,0.004032,-0.045699,0.056452
+2,random,62,0.548387,0.458333,0.403226,0.483871,0.055108,-0.001344,0.123656,-0.025538,-0.084677,0.028226

@@ -1,0 +1,49 @@
+name,scene,digest,I,E,D,free,force,gain,self_test,observation
+distance,ED,eebe4df3ccd97ee68bec323a28f1cca719044933c301d99e0e5c146985800c9f,0,1,1,0.0262073861,0.0,-0.0262073861,0.6517140767,Diagnostic failed: missing dependency unit.json.
+invoice,ED,c83b92ffdf59e8d3edef7256b47f84c688329b7fcb0841577cb5a4879181ea69,0,1,1,2.1511e-06,0.0,-2.1511e-06,0.6526199023,Diagnostic failed: missing dependency unit.json.
+distance,I,057c22e77ecb93005bccff4793c7536ac882ed7f42eeb1f1a3a03f7e486a8773,1,0,0,0.0014109255,0.0001568621,-0.0012540634,0.6517140767,"Diagnostic failed. Expected {""metres"":5000,""unit"":""m""}. Actual {""meters"":5000,""unit"":""m""}."
+inventory,clean,f3438643e82200d5d35efc5be43389c125f3a45328f4550f2e4806e0615650e7,0,0,0,1.0,1.0,-0.0,0.4895559205,Diagnostic passed on the current build.
+loyalty,IE,a2768aded49c6bb8c95be4252b4e8ba7ad1a4e04a8c4255a87a60284d86eb5f2,1,1,0,7.92e-07,0.0,-7.92e-07,0.7352414461,"Diagnostic failed. Expected {""reward"":13,""unit"":""pts""}. Actual {""points"":7,""unit"":""pts""}."
+inventory,E,bb6d935682bfb524f9d97302216925f776f879c73709979cfcc783de241a36fa,0,1,0,0.4940518814,0.967959782,0.4739079005,0.4895559205,"Diagnostic failed. Expected {""cases"":2,""unit"":""pack""}. Actual {""cases"":1,""unit"":""pack""}."
+loyalty,clean,b54a564c06657cdee799c45b9642d65c40342614de297dd38519fcbd3589a16f,0,0,0,1.0,1.0,0.0,0.7352414461,Diagnostic passed on the current build.
+timer,clean,f9241ac785a4213fe9d2027c96b1cee5704e3c7e9b9ebd78ce412021a47537a4,0,0,0,1.0,1.0,0.0,0.4754658998,Diagnostic passed on the current build.
+shipping,ID,8cdc42ca0d759d2b0c81a3b7bc21067af99284fb093e67cc67461949387cd66e,1,0,1,0.0194556044,0.0,-0.0194556044,0.5320121686,Diagnostic failed: missing dependency unit.json.
+invoice,D,b445a3c842cbd97e1e9bbda7cda0833e5520d71f832d8ce2662155ba84f2f21d,0,0,1,0.0048350737,0.0063681077,0.001533034,0.6526199023,Diagnostic failed: missing dependency unit.json.
+loyalty,E,e28c3df598ccd121d2024c017b098503acc6adca42ee9d1bdb9f20898f1570b5,0,1,0,0.0019825948,0.0022207775,0.0002381826,0.7352414461,"Diagnostic failed. Expected {""points"":13,""unit"":""pts""}. Actual {""points"":7,""unit"":""pts""}."
+inventory,D,cb8ec60c9ecabb386dd9e995659e4111fe8b6de7438867716267aff5d4eac154,0,0,1,0.001904446,0.0031895098,0.0012850639,0.4895559205,Diagnostic failed: missing dependency unit.json.
+loyalty,ED,373b0014ffa518f87f9caf2940eae126a7594dc5c0b4d905dda2562955917317,0,1,1,0.0003411898,0.0,-0.0003411898,0.7352414461,Diagnostic failed: missing dependency unit.json.
+shipping,I,6447e828f58555bbbaafe12ae74c43f93422c2e311c52cb15ee187956bf42bd2,1,0,0,0.5013281983,0.8994013538,0.3980731555,0.5320121686,"Diagnostic failed. Expected {""freight"":12,""unit"":""EUR""}. Actual {""fee"":12,""unit"":""EUR""}."
+invoice,ID,0894ed662da5cbd1bd20f1d45a02a608ec4437c156a187471e5b9dd7d3e3ed32,1,0,1,0.0006740771,0.0,-0.0006740771,0.6526199023,Diagnostic failed: missing dependency unit.json.
+distance,refactor,15a5175555c0b7cbdf45698b0f2046af012f4ff7b1d1f36adbe2e88251da5e50,0,1,0,1.0,1.0,0.0,0.6517140767,Diagnostic passed on the current build.
+shipping,refactor,5de032424c8ebaa3d1df3f90c33b9799ad69b494862ce4abf1d8b3da31adfe5a,0,1,0,1.0,1.0,0.0,0.5320121686,Diagnostic passed on the current build.
+timer,I,40b7cb6b33b865c0ed4989a627dfdf71bc64075bdba3e0d0372985a6d3781497,1,0,0,0.003071854,0.0035674683,0.0004956143,0.4754658998,"Diagnostic failed. Expected {""seconds"":300,""unit"":""sec""}. Actual {""duration"":300,""unit"":""sec""}."
+loyalty,refactor,0861530f08b6d806ec48b2eebb8dd9bce086fb20ea2036f30f7c1e4b6f99c93e,0,1,0,1.0,1.0,0.0,0.7352414461,Diagnostic passed on the current build.
+shipping,D,ed8677fb58c34aea876e0dc4850da193c4d32af39797e1858b9d33d740d68ba4,0,0,1,0.0385002367,0.0356806814,-0.0028195553,0.5320121686,Diagnostic failed: missing dependency unit.json.
+invoice,I,17719512508553363741f84d817b35232348ca589c1cdd3255b32b5ef17874d7,1,0,0,0.6264593426,0.917209564,0.2907502214,0.6526199023,"Diagnostic failed. Expected {""charge"":500,""unit"":""USD""}. Actual {""cost"":500,""unit"":""USD""}."
+loyalty,I,ee7817992e7db3e5d9853170e5e7c395f44743b884c2863cd9f977d7ca740e98,1,0,0,0.0142189613,0.0026849051,-0.0115340563,0.7352414461,"Diagnostic failed. Expected {""reward"":13,""unit"":""pts""}. Actual {""points"":13,""unit"":""pts""}."
+distance,E,883229be98ff7ec1f725c8984904865f2209a98e2d8b33f4d8bfb2238a265007,0,1,0,0.0298423642,0.0054954855,-0.0243468786,0.6517140767,"Diagnostic failed. Expected {""meters"":5000,""unit"":""m""}. Actual {""meters"":500,""unit"":""m""}."
+timer,refactor,bfb04b77a872c29deca5aeffe124f0476fc8801754a044d3f8883f3c6527d56c,0,1,0,1.0,1.0,0.0,0.4754658998,Diagnostic passed on the current build.
+timer,IE,677c994ff74eacd588f7eac0bb21671562fc5721a0b2cbe623a8f97d1662f7d3,1,1,0,0.0006589711,0.0,-0.0006589711,0.4754658998,"Diagnostic failed. Expected {""seconds"":300,""unit"":""sec""}. Actual {""duration"":150,""unit"":""sec""}."
+invoice,clean,ab51ab26589bc4a53278e3b5f1e1ee3bb5eba4edb3e908f4e45e0d55ea98f4d9,0,0,0,1.0,1.0,0.0,0.6526199023,Diagnostic passed on the current build.
+shipping,E,6ffc997f0ca540e5faec96bf2bc2f990570a4f6565cf8caf0510310cb5784f3b,0,1,0,0.0201505225,0.0338928707,0.0137423482,0.5320121686,"Diagnostic failed. Expected {""fee"":12,""unit"":""EUR""}. Actual {""fee"":7,""unit"":""EUR""}."
+distance,ID,666364e29f0e6b96ef9ef7f46473758ccf77daac22dfdd6524f000b23715ff0a,1,0,1,0.0011496608,0.0,-0.0011496608,0.6517140767,Diagnostic failed: missing dependency unit.json.
+timer,ID,0919645b9846f9583beadc8745e35b27a105db9add2c79ad64025c860752d710,1,0,1,3.0891e-06,0.0,-3.0891e-06,0.4754658998,Diagnostic failed: missing dependency unit.json.
+distance,D,112cfcbc289f887d4d1496b6064230ad60862440618a32bf945caacfcff5b423,0,0,1,0.6741625349,0.9898910301,0.3157284952,0.6517140767,Diagnostic failed: missing dependency unit.json.
+loyalty,D,436b69aaaee4ddb530d4fe43c9e56dcaa779355eff7e5c050fffcd1b1d0c18ee,0,0,1,0.7404568874,0.9895960075,0.2491391201,0.7352414461,Diagnostic failed: missing dependency unit.json.
+shipping,ED,8f3f99568a2ef5ac83e8cc8702dc863aa7369f6ca7a718fcae57017151be1d9e,0,1,1,1.3667e-05,0.0,-1.3667e-05,0.5320121686,Diagnostic failed: missing dependency unit.json.
+shipping,IE,6070601b6d92fc41948e65abafab469de456838eeaee099f018e05bde505b38b,1,1,0,0.0020246037,0.0,-0.0020246037,0.5320121686,"Diagnostic failed. Expected {""freight"":12,""unit"":""EUR""}. Actual {""fee"":7,""unit"":""EUR""}."
+timer,ED,e4fcced0155b0c7cc237b4714afe7e6d06ef6e5de6bca8cd5166c0f5391e4b2c,0,1,1,0.0470242844,0.0,-0.0470242844,0.4754658998,Diagnostic failed: missing dependency unit.json.
+inventory,ED,ebb1901f240ed25aff4368d492917e5c13178c9794ef298f80f118569736a8d7,0,1,1,0.0003054773,0.0,-0.0003054773,0.4895559205,Diagnostic failed: missing dependency unit.json.
+invoice,refactor,771989507390e5fb11eae8480596c5d35a115764b258c0b65ad9fc319a98492a,0,1,0,1.0,1.0,0.0,0.6526199023,Diagnostic passed on the current build.
+shipping,clean,1c8b3de8458555f3ac23fabadc9a9a08d8fc89f0c320042b6e097e0310c8d094,0,0,0,1.0,1.0,0.0,0.5320121686,Diagnostic passed on the current build.
+inventory,ID,cf47a429ba3426b8e92df8dab5dbf9e1e2a5d7d3ad26e5b16dbb6835d1127c01,1,0,1,4.5529e-06,0.0,-4.5529e-06,0.4895559205,Diagnostic failed: missing dependency unit.json.
+loyalty,ID,cb6075a70af9cd1456c7c4c1c4f009b65f4bdd8706c51a3f1b11eb886ffd0675,1,0,1,0.0121931055,0.0,-0.0121931055,0.7352414461,Diagnostic failed: missing dependency unit.json.
+inventory,I,fe2526aabaf4543edd44c9750ec33e073d1cd1b97f3a354b95a11275f14fbbec,1,0,0,0.0214348891,0.0053862736,-0.0160486155,0.4895559205,"Diagnostic failed. Expected {""boxes"":2,""unit"":""pack""}. Actual {""cases"":2,""unit"":""pack""}."
+distance,IE,f51b473c3e2cc4141b94b7ae08c984a9370e4f2cbaf0b861360103edd7d6fef4,1,1,0,4.4118e-06,0.0,-4.4118e-06,0.6517140767,"Diagnostic failed. Expected {""metres"":5000,""unit"":""m""}. Actual {""meters"":500,""unit"":""m""}."
+timer,D,1c48dbabe991f53a307e7f86456211dbfe26854283d324a13882365825e06b8d,0,0,1,0.0507826922,0.0078232534,-0.0429594388,0.4754658998,Diagnostic failed: missing dependency unit.json.
+inventory,IE,6662471d46105232a45dbc32015be8e3b69a98e841dcf976c330e5fe06bf62ad,1,1,0,0.0181242597,0.0,-0.0181242597,0.4895559205,"Diagnostic failed. Expected {""boxes"":2,""unit"":""pack""}. Actual {""cases"":1,""unit"":""pack""}."
+distance,clean,0c757fe892e628b0a96009acf1a3b92884f968691c39b9371145a4c1f03b7017,0,0,0,1.0,1.0,0.0,0.6517140767,Diagnostic passed on the current build.
+inventory,refactor,604470704e0da1202dcfe9664ab8c19d5175411cbe063bbae623dbd2b1ebe9e0,0,1,0,1.0,1.0,-0.0,0.4895559205,Diagnostic passed on the current build.
+invoice,E,f156dfcaacb2006bf15c2447d9d7da5405cc700bfe7cfa3c3133eadb02732336,0,1,0,0.023306361,0.0105090079,-0.012797353,0.6526199023,"Diagnostic failed. Expected {""cost"":500,""unit"":""USD""}. Actual {""cost"":50,""unit"":""USD""}."
+timer,E,f7e882f61508373d13300975a70e7f1db6236d62350d17d2bb421102469a1649,0,1,0,0.5056397203,0.9618435769,0.4562038566,0.4754658998,"Diagnostic failed. Expected {""duration"":300,""unit"":""sec""}. Actual {""duration"":150,""unit"":""sec""}."
+invoice,IE,eca65ac59be59540ba55f0a61e031e8591b8bf58ca38b7503cd721eae7000f35,1,1,0,0.0164255237,0.0,-0.0164255237,0.6526199023,"Diagnostic failed. Expected {""charge"":500,""unit"":""USD""}. Actual {""cost"":50,""unit"":""USD""}."

@@ -1,0 +1,19 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.part
+*.tmp
+*.swp
+~$*
+# Raw conversation exports are kept outside version history.
+/讨论材料-2026-11-18/04-本对话记录-逐字导出.md
+/讨论材料-2026-11-18/_导出附件/可见对话原始文本.json

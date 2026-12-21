@@ -1,0 +1,13 @@
+kind,phase,eligible_runs,ever_at_grid,never_at_grid,windows,positive,lost
+all,build,96,65,31,130,31,11
+all,integrate,96,36,60,60,35,1
+all,repair,96,96,0,459,141,36
+ledger,build,32,14,18,16,5,1
+ledger,integrate,32,6,26,9,2,0
+ledger,repair,32,32,0,190,61,27
+schedule,build,32,29,3,76,24,7
+schedule,integrate,32,21,11,39,25,0
+schedule,repair,32,32,0,101,48,4
+schema,build,32,22,10,38,2,3
+schema,integrate,32,9,23,12,8,1
+schema,repair,32,32,0,168,32,5
