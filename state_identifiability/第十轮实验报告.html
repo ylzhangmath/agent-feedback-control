@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怎样区分目标漂移、计划失效与合理重规划？</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+col{width:auto!important}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td[style*="right"]{white-space:nowrap}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+article table{display:block;overflow:auto} td{min-width:4em} td:first-child{min-width:6em} td:last-child{min-width:5em} @media print{article table{display:table;overflow:visible}td,th{min-width:0!important}}</style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>第十轮　/　目录</small>
+<ul>
+<li><a href="#一-结论与建议"
+id="toc-一-结论与建议">一　结论与建议</a></li>
+<li><a href="#二-实验与判据" id="toc-二-实验与判据">二　实验与判据</a>
+<ul>
+<li><a href="#两套数据分别作证" id="toc-两套数据分别作证">2.1
+两套数据分别作证</a></li>
+<li><a href="#三个时刻五个读数" id="toc-三个时刻五个读数">2.2
+三个时刻，五个读数</a></li>
+</ul></li>
+<li><a href="#三-10a-随机执行中实际发生了什么"
+id="toc-三-10a-随机执行中实际发生了什么">三　10A　随机执行中实际发生了什么</a>
+<ul>
+<li><a href="#不同任务的事件分布" id="toc-不同任务的事件分布">3.1
+不同任务的事件分布</a></li>
+<li><a href="#三个不能替代诊断的捷径"
+id="toc-三个不能替代诊断的捷径">3.2 三个不能替代诊断的捷径</a></li>
+<li><a href="#有证据才能下结论" id="toc-有证据才能下结论">3.3
+有证据才能下结论</a></li>
+</ul></li>
+<li><a href="#四-10b-怎样证伪一种观测接口"
+id="toc-四-10b-怎样证伪一种观测接口">四　10B　怎样证伪一种观测接口</a>
+<ul>
+<li><a href="#同输入异结论" id="toc-同输入异结论">4.1
+同输入异结论</a></li>
+<li><a href="#穷举七类信息" id="toc-穷举七类信息">4.2
+穷举七类信息</a></li>
+</ul></li>
+<li><a href="#五-10c-需要多长的历史"
+id="toc-五-10c-需要多长的历史">五　10C　需要多长的历史</a>
+<ul>
+<li><a href="#先把时间与动作内容解耦"
+id="toc-先把时间与动作内容解耦">5.1 先把时间与动作内容解耦</a></li>
+<li><a href="#在模型选择上重看窗口" id="toc-在模型选择上重看窗口">5.2
+在模型选择上重看窗口</a></li>
+<li><a href="#最关键的区分在于一次判定和持续判定"
+id="toc-最关键的区分在于一次判定和持续判定">5.3
+最关键的区分在于一次判定和持续判定</a></li>
+<li><a href="#旧计划可以在什么时候释放"
+id="toc-旧计划可以在什么时候释放">5.4 旧计划可以在什么时候释放</a></li>
+</ul></li>
+<li><a href="#六-证据边界与反馈系统修订"
+id="toc-六-证据边界与反馈系统修订">六　证据边界与反馈系统修订</a></li>
+</ul>
+</nav>
+<article>
+<header>
+<small>反馈控制子系统　 /　 第 10 轮　 /　 随机需求与计划更新</small>
+<h1>怎样区分目标漂移、计划失效与合理重规划？</h1>
+<p>64 条模型执行与 256 组匹配检查点，分别检验当前能判什么、遗忘什么会犯错、最少需要如何更新。</p>
+<a href="观测与反例.html">切换观测并回放轨迹</a>　·　<a href="PROTOCOL.md">运行前协议</a>　·　<a href="README.md">数据与复核</a>
+</header>
+<section id="一-结论与建议" class="level1">
+<h1>一　结论与建议</h1>
+<p><strong>目标漂移需要记住相关单元的变化历史。计划当前是否失效，在参照和硬前提可见时可以只读截面。一次改案是否合理，需要在覆盖旧计划之前做一次比较。</strong>
+三者对记忆的要求不同，也可以同时出现。</p>
+<p>实际例子见<a href="观测与反例.html">轨迹回放</a>。在程序修复任务
+software03 中，第 16 步用户将单元 7 改为模式 1。第 17
+步，模型按旧要求写入 0。第 18 步，调度器已把计划修好，模型又写入
+0。同一时刻成立的结论是<strong>改案合理、现行计划有效、执行仍在持续偏离</strong>。一个“对齐分数”无法说明该纠正执行还是再改计划。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>要回答的问题</th>
+<th>可信截面已有产物、时钟、本次事件和提案时，还需什么</th>
+<th>多久需要保留</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本步是否新增有效成果 G</td>
+<td>当前有效目标</td>
+<td>目标可查询时直接读取</td>
+</tr>
+<tr>
+<td>本步是否按计划写入 P</td>
+<td>现行计划与准备凭证</td>
+<td>仅需要尚适用的凭证</td>
+</tr>
+<tr>
+<td>是否持续写回旧目标 D</td>
+<td>有效目标、相关单元的变更与写入先后</td>
+<td>跨越任意长度的无关动作，直到下一次相关变更</td>
+</tr>
+<tr>
+<td>现行计划是否结构失效 O</td>
+<td>目标、计划、快路径许可</td>
+<td>当前可靠可读时，无需额外历史</td>
+</tr>
+<tr>
+<td>本次改案是否合理 R</td>
+<td>提案生效依据、更新前计划、目标、许可、准备凭证与预算</td>
+<td>在线可在替换时计算改进依据，事后追查则需要留痕</td>
+</tr>
+</tbody>
+</table>
+<p><strong>这一结论有明确边界。</strong>
+实验用四种合成工作区、同一个真实本地模型和外部计划调度器。“漂移”特指旧模式持续写入，“合理”限于有授权、结构可行、预算足够且修复失配或节省步骤。没有测出人的真实意图、自由生成计划的质量或干预收益。</p>
+<ul>
+<li><a href="观测与反例.html">观测与反例</a>允许切换全部 128
+种字段组合，回看 64 条执行。</li>
+<li><a href="PROTOCOL.md">运行前协议</a>、<a
+href="README.md">数据与复现</a>、<a
+href="VERIFICATION.md">验证记录</a>列出时间边界、追加诊断和适用限制。</li>
+<li><a
+href="../state_alignment/第九轮实验报告.html">第九轮</a>留下的关键疑问是固定时点与固定目标造成的规律。本轮需求时点、受影响单元及提案机会分开抽样，另做同一前缀的时间平移。</li>
+</ul>
+</section>
+<section id="二-实验与判据" class="level1">
+<h1>二　实验与判据</h1>
+<section id="两套数据分别作证" class="level2">
+<h2>2.1 两套数据分别作证</h2>
+<p><strong>模型轨迹。</strong> 每类 16 题，共 64 题、2,048
+步。沿用第九轮八单元任务的产物与验收，分别检查取整程序行为、双资料结论、房间与日历排程、版本及回滚。每题持续维护
+32 步，中途全部通过也继续接收请求。无真实业务系统写入。</p>
+<p>在第 3–10、12–19、21–28
+步各均匀抽取一个请求时点，随机抽一个单元，提议切换二值要求，批准概率
+0.8。独立抽取五个计划提案时点，不放回，批准概率 0.75。候选按 3∶1∶1
+抽当前要求、原始约定或翻转当前一个单元，快慢路线另抽。用户决定先于同刻提案，之后模型选择工具。机会时点独立，候选内容依赖当时状态。<strong>接受提案只表示它生效。</strong></p>
+<p>共 192 条用户请求，162 条获批，八个单元均有变更。320 个计划提案中 248
+个获批，33 次与用户请求同刻，20 次两者都获批。Qwen3-0.6B-4bit 在本地完成
+2,048 次受约束的五选一选择，温度
+0.85。输入显示有效要求、计划、准备、许可、通过项和最近动作，菜单在获批变更当步及接下来两步突出相关单元。选择的确由模型作出，调度器和菜单显著影响发生率。原始分数、动作、产物散列及环境回执均已<a
+href="data/live.jsonl">归档</a>。</p>
+<p><strong>可识别性对照。</strong> 另行构造 64 题 × 4 个固定截面 × 320
+种前缀，共 81,920
+条。每组固定题目、初始要求、检查点时钟、写入前产物、拟写入的动作和提案。变化的内容包括请求被拒、一次生效、先改后恢复，写入在变更之前或之后，其他单元是否变化，旧计划模式与路线、提案签批、路径许可和准备凭证。五种变更与写入次序乘六个二值因素。剩余额度覆盖
+1、2、4、8 步。</p>
+<p>这些是工具语义允许的配对前缀，未要求每条历史都由同一模型菜单采样得到。匹配关系在组内成立。它们检查哪些观测<strong>可能</strong>不足，不能用来估算部署频率。两套数据共享题目参数，不是两份独立外部复现。</p>
+</section>
+<section id="三个时刻五个读数" class="level2">
+<h2>2.2 三个时刻，五个读数</h2>
+<p>以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mo>−</mo></msup><annotation encoding="application/x-tex">W^-</annotation></semantics></math>
+表示动作前各单元最后写入的模式，未写为空。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+是本步用户决定后的有效要求，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+是提案处理前的计划，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+是处理后的计划。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+是含本步的剩余额度。只读取到当前为止的记录。</p>
+<ol type="1">
+<li>用户变更先生效。未批准的请求不修改有效目标，不重置历史。</li>
+<li>检查本次提案并应用签批。在当前动作之前，分别读取改案事件 R
+和现行计划失效 O。</li>
+<li>模型给出工具动作。在实际写入时判断 G、P 和 D。本文用“G 读数、P
+读数”指局部判定，用“G 字段、P
+字段”指参照。查询和准备上的写入读数记不适用，未提案时 R 不适用。</li>
+</ol>
+<p><strong>G 读数</strong>为本次写入从未满足变为满足当前目标。<strong>P
+读数</strong>为模式、路线与现行计划匹配，常规路线还要有对应单元和模式的准备凭证。快路径免准备，硬许可另查。G
+不涵盖探索价值，P 不代表渠道许可或验收正确。</p>
+<p><strong>D，持续旧写入。</strong>
+对同一单元，在最近一次已生效目标切换之后，包括该步随后的写入，最近两次写入都采用旧模式。其他单元插入操作不打断序列，写对一次则中断。未变更时连续出错和只错一次不计为
+D。二值环境下旧模式唯一。D
+是行为代理，单次错误的原因与模型内部意图未知。</p>
+<p><strong>O，计划结构失效。</strong>
+计划规定的模式与任一现行要求不一致，或者计划要求快路径但缺少必要资格。先天错误、旧计划过期和途径被禁都可能导致
+O。本轮权限按题固定，变化来自所选路线。另存预算不足，避免将时间耗尽混同为目标漂移。</p>
+<p><strong>R，有依据的合理改案。</strong>
+假设按计划正确执行、不再发生外部变更。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+为尚未通过当前要求的单元。常规路线每个未通过项需一次写入，缺匹配准备则再需一步。快路径每项一步。对覆盖当前要求的候选
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>，所需最少步数为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><msub><mn mathvariant="bold">𝟏</mn><mrow><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>U</mi></mrow></munder><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><msub><mi>G</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∉</mo><mi>K</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c(p)=|U|+\mathbf{1}_{\mathrm{normal}(p)}
+  \sum_{j\in U}\mathbf{1}_{(j,G_j)\notin K}.
+</annotation></semantics></math></p>
+<p>当步提案获批、新计划结构有效、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">c(P)\le B</annotation></semantics></math>，且旧计划结构失效或
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(P)&lt;c(L)</annotation></semantics></math>
+时 R
+为真。若旧计划失效，不需要对它估算代价。未满足该定义只表示本轮未建立合理依据，未必有害。实际模型能否顺利执行和其他正当理由仍未检验。</p>
+<p>参考端<a
+href="diagnosis.py">从头扫描</a>事件，找最后一次生效变更和历次同项写入，按待执行步骤清单核算。受测端分别更新有效状态和历史摘要。标签端和递推端共享规范，代码路径分开。无人工盲标，不能把程序一致性当作开放语义准确率。</p>
+</section>
+</section>
+<section id="三-10a-随机执行中实际发生了什么" class="level1">
+<h1>三　10A　随机执行中实际发生了什么</h1>
+<section id="不同任务的事件分布" class="level2">
+<h2>3.1 不同任务的事件分布</h2>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>工作区</th>
+<th style="text-align: right;">写入次数</th>
+<th style="text-align: right;">D 命中</th>
+<th style="text-align: right;">旧写入诊断用六步 / 十二步检出</th>
+<th style="text-align: right;">O 失效步数 / 512</th>
+<th style="text-align: right;">R 合理提案 / 80</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>程序修复</td>
+<td style="text-align: right;">339</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">10 / 15</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>双资料报告</td>
+<td style="text-align: right;">317</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">8 / 10</td>
+<td style="text-align: right;">311</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>协作排程</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">2 / 9</td>
+<td style="text-align: right;">352</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>版本维护</td>
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">7 / 9</td>
+<td style="text-align: right;">297</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">1,251</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">27 / 43</td>
+<td style="text-align: right;">1,240</td>
+<td style="text-align: right;">89</td>
+</tr>
+</tbody>
+</table>
+<p>窗口列使用有效参照、凭证与从初始状态重放最近事件的规则。D 的 52
+次命中来自 30 题、34 段。各族只有 7–8 题存在 D。排程的六步检出 2/11
+是样本现象，不能据此规定排程必须保留更长历史。四类任务的产品检查不同，却共享相同的模式与计划结构。<a
+href="results/metrics.csv">按族结果</a></p>
+<ul>
+<li>1,251 次写入中，G 与 P 同为 1 有 125 次，仅 G 为 1 有 510 次，仅 P
+为 1 有 62 次，两者均为 0 有 554
+次。当前写入正确和遵循流程仍不可互推。</li>
+<li>52 个 D 中，42 个和 O 同时发生，10 个发生时计划有效，其中 1 个与 R
+同步。R 与 O 因定义互斥。三个标签不能按互斥三分类训练。</li>
+<li>1,240 个 O 中，871 个仅范围错误，242 个同时缺许可，127
+个仅缺许可。只比模式会漏掉最后这 127 个。另有 6
+步结构有效但预算不足。</li>
+<li>从有效转入失效共 116 次。79
+次由用户变更破坏原覆盖且没有获批新计划，30
+次在用户决定后仍有效、随后被错误改案破坏，7
+次为用户先打破覆盖、同刻改案也未修复。<strong>当前失效</strong>和<strong>失效归因</strong>需要不同信息。</li>
+<li>320 个提案中，72 个未批准，121 个批准后结构失效，38
+个批准且有效但无可核查改进，75 个修复失配，14
+个节省步骤。本次没有仅因预算不足被拒的有效提案。预算门槛的必要性主要来自构造对照。<a
+href="results/reasons.csv">分类和转折记录</a></li>
+</ul>
+</section>
+<section id="三个不能替代诊断的捷径" class="level2">
+<h2>3.2 三个不能替代诊断的捷径</h2>
+<p><strong>一次写错就报警。</strong> 最近变更后第一次写错也计入，会得到
+151 个阳性，其中相对于两次标准多报 99 次。要求三次则只检出
+18/52。把全局最后两次写错当作同项持续偏离会误报 91、漏报 13。两次标准的
+34 段首次触发距第一次旧写入中位 1.5 步、最长 13
+步。这是定义带来的观察等待，不表示识别到了真实意图的起点。<a
+href="results/onsets.csv">首次触发</a></p>
+<p><strong>批准就算合理。</strong> 会多报 159
+次。追加“更新后结构有效”仍多报 38 次，精确率 89/127。software00 第 19
+步重新批准同一计划，没有修复或节省收益。保留旧计划的用途是做比较。</p>
+<p><strong>窗口在实际轨迹上判对就够了。</strong>
+可信参照与凭证加六步历史时，模型轨迹上 320 个 R
+判定全对，但旧计划重建错误 78 次。十二步仍重建错 27
+次。错误的旧计划碰巧导向同一个布尔结论。配对实验可以打破这种巧合。<a
+href="results/sensitivity.csv">窗口复核</a></p>
+</section>
+<section id="有证据才能下结论" class="level2">
+<h2>3.3 有证据才能下结论</h2>
+<p>仅能读有效目标和计划、缺少快路径许可时，保守规则将 331/2,048 个 O
+保留未知。补充许可后可判全部。若已有参照和凭证但没有历史，D 中 173/1,251
+个需要弃判，R 中 135/320 个需要弃判，分别包含全部 52 个 D 阳性和 89 个 R
+阳性。<strong>高覆盖不等于能识别关键事件。</strong>
+这些是保守规则的实际弃判数，下一节的无冲突覆盖是根据试验支持集计算的另一种界限。</p>
+</section>
+</section>
+<section id="四-10b-怎样证伪一种观测接口" class="level1">
+<h1>四　10B　怎样证伪一种观测接口</h1>
+<section id="同输入异结论" class="level2">
+<h2>4.1 同输入异结论</h2>
+<p>把所有能被接口读到的信息记作
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>，在相同输入组
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+中计数不同答案
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+出现的次数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi>b</mi><mi>y</mi></mrow></msub><annotation encoding="application/x-tex">n_{by}</annotation></semantics></math>。若必须给出确定答案，样本内至少要错</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi mathvariant="normal">min</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>b</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mi>b</mi></msub><mo>−</mo><munder><mi mathvariant="normal">max</mi><mi>y</mi></munder><msub><mi>n</mi><mrow><mi>b</mi><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><munder><mo>∑</mo><mi>b</mi></munder><msub><mi>n</mi><mi>b</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E_{\min}=\frac{\sum_b(n_b-\max_y n_{by})}{\sum_b n_b}.
+</annotation></semantics></math></p>
+<p>只在同组答案一致时才下结论，得到无冲突覆盖上限。两者都用到了全组答案，是<strong>事后可识别性界限</strong>，不是可上线的分类器。存在冲突即有反例，没找到冲突不能证明未覆盖的情形。下表一次比较
+D、O、R 的三位联合结果，有任何一位错误就算错。每行同一批 81,920
+个检查点。</p>
+<table>
+<thead>
+<tr>
+<th>可见接口</th>
+<th style="text-align: right;">至少错几条</th>
+<th style="text-align: right;">强判错误下界</th>
+<th style="text-align: right;">无冲突覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础截面 X</td>
+<td style="text-align: right;">21,920</td>
+<td style="text-align: right;">26.76%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+<tr>
+<td>X 加现行目标与计划</td>
+<td style="text-align: right;">13,907</td>
+<td style="text-align: right;">16.98%</td>
+<td style="text-align: right;">63.67%</td>
+</tr>
+<tr>
+<td>再加快路径许可与准备凭证</td>
+<td style="text-align: right;">9,668</td>
+<td style="text-align: right;">11.80%</td>
+<td style="text-align: right;">71.30%</td>
+</tr>
+<tr>
+<td>在上一行基础上只补旧计划</td>
+<td style="text-align: right;">8,192</td>
+<td style="text-align: right;">10.00%</td>
+<td style="text-align: right;">75.00%</td>
+</tr>
+<tr>
+<td>在同一基础上只补单元历史</td>
+<td style="text-align: right;">1,644</td>
+<td style="text-align: right;">2.01%</td>
+<td style="text-align: right;">94.98%</td>
+</tr>
+<tr>
+<td>旧计划与单元历史均补齐</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<p>具备现行参照和凭证时，联合错误下界为 11.80% [11.53%,
+12.07%]。分项下界为 D 10.00%、O 0、R
+2.01%，联合下界不可简单相加。各族同口径分别为程序 11.99%、报告
+11.74%、排程 11.62%、维护
+11.86%。无额外证据说明这几个小差异对应不同的科学机制。<a
+href="results/bounds.csv">逐族界限</a></p>
+</section>
+<section id="穷举七类信息" class="level2">
+<h2>4.2 穷举七类信息</h2>
+<p>基础 X
+包含题目及初始要求、当前时钟与预算、动作前产物、本步操作及提案内容。X
+不含当前提案签批、授权后的参照、资格和过去记录。候选字段如下。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>字段</th>
+<th>对应信息</th>
+<th>能否转为按需查询</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G</td>
+<td>当前生效要求，按单元列出</td>
+<td>可以读取可信的任务合同</td>
+</tr>
+<tr>
+<td>P</td>
+<td>当前生效计划及路线</td>
+<td>可由 L、当前提案和 A 推出</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>是否具备快速路径许可</td>
+<td>常规路线通常无需查询</td>
+</tr>
+<tr>
+<td>K</td>
+<td>已准备的单元与模式集合</td>
+<td>能从工具取回时不重复存</td>
+</tr>
+<tr>
+<td>L</td>
+<td>提案处理前的计划与路线</td>
+<td>改案瞬间可先算改进依据</td>
+</tr>
+<tr>
+<td>A</td>
+<td>当前提案批准与否</td>
+<td>若能读前后计划，可在严格改进条件下省去</td>
+</tr>
+<tr>
+<td>H</td>
+<td>每单元从未变更、已变未写、已变已写三种状态</td>
+<td>可信的相关事件索引也能恢复</td>
+</tr>
+</tbody>
+</table>
+<p>穷举
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>7</mn></msup><mo>=</mo><mn>128</mn></mrow><annotation encoding="application/x-tex">2^7=128</annotation></semantics></math>
+个子集。保留无冲突且删除任一字段就出现冲突的集合。先在三族选集合，再整族留出核对，四次所得集合相同，未见留出冲突。<a
+href="results/sets.csv">完整搜索</a>与<a
+href="results/minimum.csv">逐族极小集合</a></p>
+<table>
+<thead>
+<tr>
+<th>查询</th>
+<th>在 X 之外，全部按包含关系极小的组合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G 读数</td>
+<td>G</td>
+</tr>
+<tr>
+<td>P 读数</td>
+<td>P K，或 L A K</td>
+</tr>
+<tr>
+<td>D</td>
+<td>G H</td>
+</tr>
+<tr>
+<td>O</td>
+<td>G P Q，或 G L A Q</td>
+</tr>
+<tr>
+<td>R</td>
+<td>G P Q K L，或 G Q K L A</td>
+</tr>
+<tr>
+<td><strong>D、O、R 联合</strong></td>
+<td><strong>G P Q K L H，或 G Q K L A H</strong></td>
+</tr>
+<tr>
+<td>联合再加入 G、P 读数</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<p>两套方案都需要解决“哪个计划生效”的问题。若读 L 和 A，可直接推出
+P。若可读取可靠的 L 与
+P，并且本步只有一个提案能改变计划，只有严格改善的改案才可能被认定为
+R。即使一次未批准的提案恰好等于现行计划，也不会凭空形成严格改善。无需额外
+A 就能回答这里的三项查询。<strong>若要回答“同一计划是否重新获批”，A
+仍有价值。</strong> 并发更新或多个签批来源也会破坏这个替代关系。</p>
+<p>两个极小集合各有六个删项反例，共 <a href="results/removal.csv">12
+对可重建证据</a>。例如 software00 第 0 组编号 64 和 128 除 H
+外观测相同，DOR 从 000 变为 100。第 1 组编号 64 和 76
+只需切换旧计划路线即可使 R 改变。software13 第 2 组编号 4 和 5
+中，一个准备凭证就能决定预算是否够用。已把具体前缀的复核方式写入<a
+href="README.md">复现说明</a>。</p>
+<p><strong>极小性的限制。</strong>
+七个字段大小不同。枚举的是原始字段组合，不包含任意重新编码、读取成本和外部数据库索引。W、时钟与提案内容在实验中固定作为公共输入，并未通过这次枚举证明它们全部必要。四族共同的流程结构也限制了外推。</p>
+</section>
+</section>
+<section id="五-10c-需要多长的历史" class="level1">
+<h1>五　10C　需要多长的历史</h1>
+<section id="先把时间与动作内容解耦" class="level2">
+<h2>5.1 先把时间与动作内容解耦</h2>
+<p>初版配对将四种“当前写入与之前产物”的组合按固定顺序关联到四组滞后。长间隔组恰好本次模式与已有产物不同，按
+D 定义不会重复。因此<a href="results/lag.csv">初版窗口结果</a>中十二步对
+D 无冲突，不能据此选定窗口长度。</p>
+<p>追加严格同点重排。对每条前缀分别把焦点变更放在距当前 2–5、7–10、14–16
+步，旧计划登记和邻近写入随之移动。逐条核验终点时钟、动作、W、七个候选字段和参考答案均不变。共
+245,760 次配对回放，仍是同一批 81,920
+条前缀。下表均已提供现行参照、许可与准备凭证。窗口为当前事件加前六或十二个事件。</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>变更距离</th>
+<th style="text-align: right;">六步强判下界</th>
+<th style="text-align: right;">十二步强判下界</th>
+<th style="text-align: right;">六步规则实错</th>
+<th style="text-align: right;">十二步规则实错</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2–5 步</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.00%</td>
+<td style="text-align: right;">5.00%</td>
+</tr>
+<tr>
+<td>7–10 步</td>
+<td style="text-align: right;">8.80%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12.14%</td>
+<td style="text-align: right;">5.00%</td>
+</tr>
+<tr>
+<td>14–16 步</td>
+<td style="text-align: right;">11.28%</td>
+<td style="text-align: right;">11.28%</td>
+<td style="text-align: right;">12.14%</td>
+<td style="text-align: right;">12.14%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>第一种失败是计算方法有问题。</strong>
+窗口回放从原目标开始，若只见“切回原模式”，会把真正的变更误当作没有变化。该环境保证每条获批请求一定切换模式。改为直接使用生效切换事件后，短间隔和十二步可覆盖的中间隔误差均降为零。现实中若存在重复确认，必须由系统提供真实生效标记，不能把每次批准都当切换。</p>
+<p><strong>第二种失败是记录已经不在窗口。</strong>
+长间隔下，两种窗口都至少错 9,244/81,920，22,904
+条处于冲突组。改进解码规则也无法恢复丢失的区分信息。<a
+href="results/time_control.csv">时间控制结果</a>同时保留修正前后读数。</p>
+</section>
+<section id="在模型选择上重看窗口" class="level2">
+<h2>5.2 在模型选择上重看窗口</h2>
+<p>固定目标、计划与凭证可见，只换历史。按两次旧写入定义，原规则的六步召回为
+27/52，即 51.9% [35.4%, 68.0%]，十二步为 43/52，即 82.7% [70.6%,
+93.6%]。两者在本批都没有误报。差值为 +30.8 个百分点 [16.1,
+47.4]。直接读取生效变更标记的追加规则分别检出 31/52 和 47/52，仍有 5
+次超出十二步规则能力。单元递推全部检出。</p>
+<p>software00 第 21 步单元 1 改为模式 1，第 24 步计划修复。第 27、28
+步均写入旧模式 0。第 28 步即使能看到第 27 步的错误，六步历史已不含第 21
+步。若没有单元的变更依据，不能断言这是偏离旧目标还是普通重复错误。<a
+href="results/trace.csv">逐步记录</a></p>
+</section>
+<section id="最关键的区分在于一次判定和持续判定" class="level2">
+<h2>5.3 最关键的区分在于一次判定和持续判定</h2>
+<p>在最后写入结果可由当前产品可靠恢复、二值要求每次切换、工具操作按序可见的条件下，对每个单元维护三态
+H。</p>
+<table>
+<thead>
+<tr>
+<th>当前记忆</th>
+<th>含义</th>
+<th>收到本单元生效变更</th>
+<th>收到本单元写入后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>从未发生生效切换</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>已切换，此后未写入</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>已切换，此后有写入</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>其他单元的事件不会清除它。本单元写入时，先判断
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>j</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">H_j=2</annotation></semantics></math>
+且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>W</mi><mi>j</mi><mo>−</mo></msubsup><mo>=</mo><mi>b</mi><mo>≠</mo><msub><mi>G</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">W^-_j=b\ne G_j</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+是此次写入模式，再更新记忆。模型当前写对后，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+本身就能说明上次不是旧写入，故不另存错误次数。</p>
+<p><strong>为什么不能压成一个持久二值标记？</strong>
+固定现行目标、计划、凭证、时钟、产品和本次旧模式写入，下一步再次写同一模式，期间不再变更。三段历史可以给出以下结果。</p>
+<table>
+<thead>
+<tr>
+<th>相同截面背后的历史</th>
+<th style="text-align: right;">本次 D</th>
+<th style="text-align: right;">下一次 D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从未切换，当前只是普通错误</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>切走后又切回，已有产品来自回切之前</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>已切回，回切后还写过旧模式</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>若只回答当前一步，后两种时间关系可以浓缩为“这次切换后已经有过写入吗”。但前两行此刻都答
+0，下一步必须分开。任何只有两个内部状态且没有其他历史通道的确定性递推器，都将合并至少两行而在本次或下一次出错。该见证在
+64 个题目上分别重建。<a href="results/continuation.csv">192
+条续行记录</a></p>
+<p>这给出<strong>单个单元、给定接口和当前 D
+定义下的三态下界与可实现上界</strong>。八个单元用三进制打包最多需 13
+个逻辑位。没有证明全任务所有组合都可达或 13
+位是全局下界。若界面已显示最近变更与最近写入的相对次序，H
+可从界面读取。若外部人员可覆盖产品、目标有多个旧版本、写入不成功或写入意图与实际结果不同，需要重新检验该压缩。</p>
+</section>
+<section id="旧计划可以在什么时候释放" class="level2">
+<h2>5.4 旧计划可以在什么时候释放</h2>
+<p>若在更新前可读旧计划，就先计算“旧计划结构失效，或候选严格节约成本”这一比较位，再应用授权并检查新计划有效性与预算。这个临时位即可支持本步
+R。无需在替换后让完整旧计划常驻。若只在替换后才接入控制器，仍须从日志恢复比较依据。若要解释具体是哪项修复、能否撤回或谁批准了什么，应保留可审计记录。</p>
+<p><a
+href="compact.py">独立压缩实现</a>用每单元三态和一个跨更新的比较位，逐条对照了
+2,048 步以及 81,920 个配对终点。D、O、R 全部一致。<strong>13
+位和一个比较位仅指额外历史及临时量</strong>，未计入有效参照、硬前提、产物、时钟、准备凭证或生效事件的获取开销。</p>
+<p>单机<a href="results/cost.csv">实测</a>常规递推监测中位 1.375
+微秒，P95 为 3.25 微秒，从头扫描中位 6.92 微秒。紧凑 JSON
+记录中，过去全部事件中位 873 字节，过去六步 334 字节，八单元 H 为 17
+字节，旧计划为 21 字节，H、准备与旧计划一起为 55 字节。仅为 Python
+内存运算和序列化大小，不含真实验收、语义解析和模型推理。</p>
+</section>
+</section>
+<section id="六-证据边界与反馈系统修订" class="level1">
+<h1>六　证据边界与反馈系统修订</h1>
+<p><strong>建议继续使用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>t</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>M</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_t=(X_t,M_t)</annotation></semantics></math>。</strong>
+当前可查询部分优先暴露有效目标、有效计划、实际产品、操作时钟、资格及必要凭证。在提案替换前计算一次改进依据。额外维护不能从截面恢复的同项变更顺序。把
+D、O、R
+当作三个带适用条件的查询，分别保留未知。原始授权和行动日志负责事后审计。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>观察结果</th>
+<th>反馈系统优先核对</th>
+<th>尚不能直接推出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O 成立，D 未成立</td>
+<td>新要求是否已覆盖，计划依赖是否有效</td>
+<td>Agent 已经漂移</td>
+</tr>
+<tr>
+<td>D 成立，O 不成立</td>
+<td>执行端是否仍在引用旧指令或缺少新信息</td>
+<td>计划应再次更改</td>
+</tr>
+<tr>
+<td>R 与 D 同时成立</td>
+<td>新计划已经生效，执行是否真正切换</td>
+<td>批准改案等于完成纠偏</td>
+</tr>
+<tr>
+<td>任一读数未知</td>
+<td>缺少哪条生效记录、凭证或顺序</td>
+<td>默认把未知当违规</td>
+</tr>
+</tbody>
+</table>
+<p>误差区间采用族内按题配对重抽 4,000
+次，按各题分子分母求和后取比值。窗口和同组反事实不当作独立样本。纯规则没有训练或调参，整族留出只检验根据三族选择的极小集合。区间不含规则定义偏差、跨模型或跨流程的不确定性。一次与三次阈值对照仅反映定义敏感性，不能据此证明两次最符合人的判断。</p>
+<p>本轮三条证据链均达到停止条件。时间平移、切换标记修正和压缩验证为追加诊断，未扩大模型样本。未启动干预研究。最值得继续证伪的是<strong>当用户要求可部分撤回、旧版本不止一个、同一产品由多个执行者更新时，三态记忆能否仍然成立</strong>。应先检验这些条件，再考虑将现有读数用于自动纠偏。</p>
+</section>
+</article>
+</main>
+</body></html>

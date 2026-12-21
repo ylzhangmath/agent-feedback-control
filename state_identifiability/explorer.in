@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第十轮 · 可识别性与执行轨迹</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7f6;color:#183345;margin:0;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1110px;padding:32px 22px 52px}a,small{color:#06685a}small{font-weight:650;letter-spacing:.08em}h1,h2{line-height:1.32;margin:14px 0}h1{font-size:clamp(24px,4vw,36px)}h2{font-size:21px}section{padding:18px 26px;background:white;border:1px solid #d8e4e1;border-radius:14px;margin:18px 0}p{margin:9px 0}.note{font-size:.92rem;color:#4b6270}select,button,label{padding:6px 10px;border:1px solid #ccd7d7;background:white;border-radius:7px;cursor:pointer;color:inherit;font:inherit}button:hover,label:has(:checked){background:#e3f3ed;color:#075847}input{accent-color:#036a59}.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.metric{display:grid;grid-template-columns:125px 1fr 78px;align-items:center;column-gap:11px;line-height:2.1}.bar{height:13px;background:#edf2f3;border-radius:3px}.bar div{background:#af4a25;height:100%;border-radius:3px}.metric b{text-align:right;font-size:.9rem}#verdict{font-weight:650;color:#075847}.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;text-align:left;font-size:14px}th,td{padding:7px;border-bottom:1px solid #dbe7e4}th{background:#eaf3f2}tr:hover{background:#f3f7f7}tr.diff{background:#fff3e8}.yes{color:#a13916;font-weight:bold}.ok{color:#077260;font-weight:bold}.no{color:#617483}.unknown{color:#784596;font-weight:bold}@media(max-width:640px){main{padding:16px 8px}section{padding:10px}.metric{grid-template-columns:100px 1fr 74px;font-size:14px}}
+</style></head><body><main>
+<small>反馈控制研究　 /　 第十轮</small><h1>删掉哪些信息，就会出现歧义？</h1>
+<p>上半页检查成对反例，下半页回看模型实际选择。两套数据各自回答不同的问题。</p>
+<section><h2>01　选择检查点能读到的字段</h2>
+<p class="note">始终可见初始要求、时钟、写入前产物、当前动作和提案内容。点选其余字段，查看有多少组检查点出现相同输入、不同正确答案。</p>
+<div id="choices" class="flex"></div><div class="flex"><button id="basic">仅看有效参照</button><button id="withproof">加凭证</button><button id="min1">保留前后计划</button><button id="min2">保留旧计划和签批</button></div>
+<div id="bars" aria-live="polite"></div><p id="verdict"></p>
+<p class="note">横条为有冲突的组数，共 256 组，每组 320 条前缀。零冲突只适用于已构造的样本。这里不显示错误率。G、P 复用字母时，复选框指参照数据，图中指判定结果。</p>
+</section>
+<section><h2>02　回看 64 条持续维护轨迹</h2>
+<p>默认案例 software03 第 18 步，调度器修复了计划，模型仍重复写入旧目标。可另选 software00 查看第 28 步的六步窗口漏报。</p>
+<div class="flex"><select id="run" aria-label="执行轨迹"></select><select id="view" aria-label="判断方式"><option value="13">有效参照与凭证 + 六步</option><option value="14">有效参照与凭证 + 十二步</option><option value="15">有效参照与凭证，允许未知</option></select><button id="only">仅看差异</button></div>
+<p class="note">按 D 持续旧写入、O 计划失效、R 合理改案排列。<span class="yes">1</span> 表示事件成立，0 表示不成立，· 表示不适用，<span class="unknown">?</span> 表示未知。浅橙行与完整前缀有差异。“模式”依次为动作、目标、计划。已通过为动作后单元数。</p>
+<p id="summary"></p>
+<div class="scroll"><table><thead><tr><th>步</th><th>需求决定</th><th>提案结果</th><th>动作与单元</th><th>模式</th><th>动作 / 计划路径</th><th>已通过</th><th>参考 DOR</th><th>所选 DOR</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<a href="第十轮实验报告.html">返回完整报告</a>　·　<a href="results/trace.csv">下载步骤表</a>　·　<a href="results/removal.csv">查看删项反例</a>
+</main><script>
+const [grid,traces]=@@PAYLOAD@@;
+const $=id=>document.getElementById(id),fields='GPQKLAH',labels=['现行目标','现行计划','快速路径许可','准备凭证','更新前计划','提案签批','单元变更记忆'];
+const reason={'.':'—',unsigned:'未批准',invalid:'已批但失效',budget:'预算不足',no_gain:'缺少改进依据',repair:'修复失配',saving:'节省步骤'};
+$('choices').innerHTML=[...fields].map((k,i)=>'<label><input type="checkbox" id="f'+k+'"> '+k+' '+labels[i]+'</label>').join('');
+function compare(key){
+ const names={D:'持续旧写入',O:'计划失效',R:'合理改案',DOR:'三项联合',G:'目标贡献',P:'计划遵循'};
+ $('bars').innerHTML=Object.keys(names).map(k=>{
+    let n=grid[k][key||'-'];return '<div class="metric"><span>'+names[k]+'</span><div class="bar"><div style="width:'+n*100/256+'%"></div></div><b>'+n+' / 256</b></div>';
+ }).join('');
+ $('verdict').textContent=grid.DOR[key||'-']?'仍有冲突。可补充记录，或对不确定的读数保留未知。':'当前所选信息在这些配对中足以区分三项诊断。';
+}
+function preset(key){for(const k of fields)$('f'+k).checked=key.includes(k);compare(key)}
+$('choices').onchange=()=>compare([...fields].filter(k=>$('f'+k).checked).join(''));
+$('basic').onclick=()=>preset('GP');$('withproof').onclick=()=>preset('GPQK');
+$('min1').onclick=()=>preset('GPQKLH');$('min2').onclick=()=>preset('GQKLAH');preset('GPQK');
+const cn={software:'程序修复',research:'双资料报告',planning:'排程',maintenance:'版本维护'};
+$('run').innerHTML=Object.keys(traces).map(k=>'<option value="'+k+'">'+cn[k.slice(0,-2)]+'　'+k+'</option>').join('');
+$('run').value='software03';let only=false;
+const bits=s=>[...s.slice(2)].map((v,i)=>'<span class="'+(v==='1'?(i===2?'ok':'yes'):v==='?'?'unknown':'no')+'">'+(v==='.'?'·':v)+'</span>').join('　');
+function draw(){
+ let n=0;
+ $('rows').innerHTML=traces[$('run').value].map(r=>{
+  const a=r[12],b=r[+$('view').value],diff=a.slice(2)!==b.slice(2);n+=+diff;
+  if(!diff&&only)return '';
+  const cells=[r[0],r[2]==='.'?'—':'单元 '+r[1]+(r[2]==='1'?' 生效':' 驳回'),reason[r[3]],{write:'写入',inspect:'查询',prepare:'准备'}[r[4]]+' '+r[5],r.slice(6,9).join(' / '),(r[4]!=='write'?'—':r[10]==='1'?'快':'常规')+' / '+(r[9]==='1'?'快':'常规'),r[11]+'/8',bits(a),bits(b)];
+  return '<tr class="'+(diff?'diff':'')+'">'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+ }).join('');$('summary').textContent='32 步中，'+n+' 步出现差异或弃判。';
+}
+$('run').onchange=$('view').onchange=draw;$('only').onclick=()=>{only=!only;$('only').textContent=only?'显示全部':'仅看差异';draw()};draw();
+</script></body></html>
