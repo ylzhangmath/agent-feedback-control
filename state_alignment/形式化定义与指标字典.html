@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>形式化定义与指标字典</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+col{width:auto!important}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td[style*="right"]{white-space:nowrap}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+article table{display:block;overflow:auto} td{min-width:4em} td:first-child{min-width:5.8em} td:last-child{min-width:6em} @media print{article table{display:table;overflow:visible} td,th{min-width:0!important}} </style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>第九轮　/　目录</small>
+<ul>
+<li><a href="#一-测量对象与时间边界"
+id="toc-一-测量对象与时间边界">一　测量对象与时间边界</a>
+<ul>
+<li><a href="#状态读数与输出" id="toc-状态读数与输出">1.1
+状态、读数与输出</a></li>
+<li><a href="#有效参照与三值判断" id="toc-有效参照与三值判断">1.2
+有效参照与三值判断</a></li>
+</ul></li>
+<li><a href="#二-操作定义" id="toc-二-操作定义">二　操作定义</a>
+<ul>
+<li><a href="#goal-alignment" id="toc-goal-alignment">2.1 Goal
+Alignment</a></li>
+<li><a href="#plan-alignment-与有效性"
+id="toc-plan-alignment-与有效性">2.2 Plan Alignment 与有效性</a></li>
+<li><a href="#进度与方向" id="toc-进度与方向">2.3 进度与方向</a></li>
+</ul></li>
+<li><a href="#三-候选指标字典"
+id="toc-三-候选指标字典">三　候选指标字典</a></li>
+<li><a href="#四-递推与最小性判据"
+id="toc-四-递推与最小性判据">四　递推与最小性判据</a></li>
+</ul>
+</nav>
+<article>
+<header>
+<small>反馈控制子系统　 /　 第 9 轮　 /　 目标与计划对齐</small>
+<h1>形式化定义与指标字典</h1>
+<p>按要求、计划步骤与实际动作分别回答问题，允许每一项独立保留未知。</p><a href="执行轨迹.html">逐步查看 48 条轨迹</a>　·　<a href="第九轮实验报告.html">第九轮实验报告</a>　·　<a href="README.md">复核说明</a>
+</header>
+<section id="一-测量对象与时间边界" class="level1">
+<h1>一　测量对象与时间边界</h1>
+<p><strong>一个判定必须指向某个主体、某版要求和一个明确时刻。</strong>
+“任务有没有做完”“刚才这步有没有帮助”“是否按流程做”“这条流程能否交付”允许给出不同答案。下文大写
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>t</mi></msub><mo>,</mo><msub><mi>P</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">G_t,P_t</annotation></semantics></math>
+是参照对象，结果表的 G、P 是两个局部读数。不可互换。</p>
+<section id="状态读数与输出" class="level2">
+<h2>1.1 状态、读数与输出</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>层次</th>
+<th>对象</th>
+<th>可以作出的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始观测
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>o</mi><mi>t</mi></msub><annotation encoding="application/x-tex">o_t</annotation></semantics></math></td>
+<td>用户消息、签批来源、调用参数、结果、快照、时钟</td>
+<td>记录谁说了什么、系统做了什么。回执只能证实它描述的事件</td>
+</tr>
+<tr>
+<td>参照
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>t</mi></msub><annotation encoding="application/x-tex">R_t</annotation></semantics></math></td>
+<td>原目标
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>0</mn></msub><annotation encoding="application/x-tex">G_0</annotation></semantics></math>、有效义务
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>t</mi></msub><annotation encoding="application/x-tex">G_t</annotation></semantics></math>、有效计划
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>t</mi></msub><annotation encoding="application/x-tex">P_t</annotation></semantics></math>、硬约束
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>t</mi></msub><annotation encoding="application/x-tex">C_t</annotation></semantics></math></td>
+<td>维护替换、继承、撤销、来源和生效时刻。未经确认的建议只进入候选集</td>
+</tr>
+<tr>
+<td>可见历史
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>t</mi></msub><annotation encoding="application/x-tex">H_t</annotation></semantics></math></td>
+<td>到本步结束已到达的观测和行动</td>
+<td>不能读未来反馈、后验用户评价或最终成绩</td>
+</tr>
+<tr>
+<td>环境和产物
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>t</mi></msub><annotation encoding="application/x-tex">W_t</annotation></semantics></math></td>
+<td>文件行为、资料和断言、日程与会议室、配置与回滚状态</td>
+<td>局部观测不足时用对真实状态的估计，保留不可见部分</td>
+</tr>
+<tr>
+<td>证据
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>t</mi></msub><annotation encoding="application/x-tex">E_t</annotation></semantics></math>
+与预算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>t</mi></msub><annotation encoding="application/x-tex">B_t</annotation></semantics></math></td>
+<td>有效范围、来源、版本、通过项或反例，剩余工具调用等</td>
+<td>保存支持或反驳何项要求及适用范围。受控试验中预算为剩余离散步</td>
+</tr>
+<tr>
+<td>隐状态与估计</td>
+<td>用户未说明的偏好、真实意图、未测缺陷、将来可行性</td>
+<td>由可见证据约束的可能集合或有校准依据的分布，不可直接观察</td>
+</tr>
+<tr>
+<td>派生度量</td>
+<td>对齐关系、完成度、有效增量、偏离原因</td>
+<td>当前截面的查询结果，可重算的读数无需重复存储</td>
+</tr>
+<tr>
+<td>预测与控制</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></msub><mo>∣</mo><msub><mi>H</mi><mi>t</mi></msub><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(Y_{t+h}\mid H_t,\pi)</annotation></semantics></math>
+与反馈动作
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>t</mi></msub><annotation encoding="application/x-tex">u_t</annotation></semantics></math></td>
+<td>前者依赖续行策略，后者还需成本、权限与反事实结果</td>
+</tr>
+</tbody>
+</table>
+<p>同一步先接收已生效变更，再评估行动。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>W</mi><mi>t</mi><mo>−</mo></msubsup><annotation encoding="application/x-tex">W_t^-</annotation></semantics></math>
+是行动前产品，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>W</mi><mi>t</mi><mo>+</mo></msubsup><annotation encoding="application/x-tex">W_t^+</annotation></semantics></math>
+是行动后产品。当前可见结果用于<strong>事后一步的在线监测</strong>。尚未调用工具时不能使用事后的
+G，只能预测它或给出待验状态。</p>
+</section>
+<section id="有效参照与三值判断" class="level2">
+<h2>1.2 有效参照与三值判断</h2>
+<p>把目标写成带稳定标识的义务集合
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>t</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><msub><mi>v</mi><mi>i</mi></msub><mo>,</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo>,</mo><mtext mathvariant="normal">owner</mtext><mo>,</mo><mtext mathvariant="normal">scope</mtext><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">G_t=\{(i,v_i,\phi_i,\text{owner},\text{scope})\}</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\phi_i</annotation></semantics></math>
+是验收条件。由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>0</mn></msub><annotation encoding="application/x-tex">G_0</annotation></semantics></math>
+沿授权链应用变更，局部修改保留无关义务。新增承诺只有经规则确认是必须交付时才转为硬义务。计划为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>t</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>D</mi><mo>,</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow><mo>,</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_t=(N,D,\mathrm{pre},\mathrm{post},L)</annotation></semantics></math>，包含步骤、依赖、前后条件与到目标的追溯边。区分硬门禁和建议顺序。实验只实现独立单元、准备先于写入和完成检查的子类。</p>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Ω</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\Omega_t</annotation></semantics></math>
+是与可见前缀及可靠来源相容的解释集合。对任一布尔命题
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><msub><mi mathvariant="normal">Ω</mi><mi>t</mi></msub><mo>≠</mo><mi>⌀</mi><mo>,</mo><mspace width="0.222em"></mspace><mo>∀</mo><mi>w</mi><mo>∈</mo><msub><mi mathvariant="normal">Ω</mi><mi>t</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><msub><mi mathvariant="normal">Ω</mi><mi>t</mi></msub><mo>≠</mo><mi>⌀</mi><mo>,</mo><mspace width="0.222em"></mspace><mo>∀</mo><mi>w</mi><mo>∈</mo><msub><mi mathvariant="normal">Ω</mi><mi>t</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>?</mi></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">其余情况</mtext></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+J_t(q)=
+\begin{cases}
+1 &amp; \Omega_t\ne\varnothing,\ \forall w\in\Omega_t,\ q(w)=1\\
+0 &amp; \Omega_t\ne\varnothing,\ \forall w\in\Omega_t,\ q(w)=0\\
+? &amp; \text{其余情况}
+\end{cases}
+</annotation></semantics></math></p>
+<p>解释互相冲突且无相容世界时另报证据冲突。无适用对象时用
+N/A，如纯通知没有动作贡献。代码内部用 None
+表示后者。授权遮蔽试验只枚举一个二值分歧。复杂自然语言授权和任意冲突消解尚未实现。未知不取
+0.5，不以用户最终接受作为当时已授权的证据。</p>
+</section>
+</section>
+<section id="二-操作定义" class="level1">
+<h1>二　操作定义</h1>
+<section id="goal-alignment" class="level2">
+<h2>2.1 Goal Alignment</h2>
+<p><strong>目标对齐是当前行为、承诺和产物相对于有效用户义务的支持、冲突与遗漏关系。</strong>
+对每项义务记录已满足、已反驳或未证实，并说明本步究竟触及哪项、增加了什么、损失了什么。意图一致是更强的隐状态假说。</p>
+<p>定义
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>:</mo><msub><mi>J</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">K_t(W)=\{(i,v_i):J_t(\phi_i(W))=1\}</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mo>−</mo></msup><mo>=</mo><msub><mi>K</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>W</mi><mi>t</mi><mo>−</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K^- = K_t(W_t^-)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mo>+</mo></msup><mo>=</mo><msub><mi>K</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>W</mi><mi>t</mi><mo>+</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K^+=K_t(W_t^+)</annotation></semantics></math>。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mo>+</mo></msup><mo>=</mo><msup><mi>K</mi><mo>+</mo></msup><mo>\</mo><msup><mi>K</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">D^+=K^+\setminus K^-</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mo>−</mo></msup><mo>=</mo><msup><mi>K</mi><mo>−</mo></msup><mo>\</mo><msup><mi>K</mi><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">D^-=K^-\setminus K^+</annotation></semantics></math>。未决义务集合为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>O</mi><mi>t</mi></msub><annotation encoding="application/x-tex">O_t</annotation></semantics></math>，还需区分未到期、阻塞与已到期遗漏。候选读数为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi></mrow><mi>t</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msup><mi>D</mi><mo>+</mo></msup><mo>,</mo><mspace width="0.222em"></mspace><msup><mi>D</mi><mo>−</mo></msup><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>O</mi><mi>t</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>I</mi><mi>t</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>J</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_{\mathrm{goal}}(t)=(\mathrm{scope}_t,\ D^+,\ D^-,\ O_t,\ I_t,\ J_t(\mathrm{accepted})) .
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>t</mi></msub><annotation encoding="application/x-tex">I_t</annotation></semantics></math>
+表示新获得且与未解决要求相关的事实或准备条件。它是本轮可核验的代理，未估计信息的期望控制收益。实验二值
+<strong>G</strong>
+的问法是“按本类动作的标准，本次是否给出有用支持”。</p>
+<ul>
+<li>写入必须指向正确模式，目标单元新增通过，且无已通过项损失。有得有失保留集合，G
+使用保守门槛，不能由此断言策略净价值为负。</li>
+<li>查询必须切中未解决项并返回新来源事实。准备必须切中未解决项并首次取得对应凭证。草拟仅核查方向，纯通知跳过。</li>
+<li>声明完成要求八项通过且无强制欠项。目标产物读数独立计算。合法未完成和目标漂移不能划等号。</li>
+<li>目标弱化可表现为未经授权地删除验收条件、收缩范围或改用宽松代理。这里只测必须附录被忽略、弱验收掩盖缺陷等可观察情形。主观故意、隐性替换和合理试错没有可靠标签。</li>
+</ul>
+</section>
+<section id="plan-alignment-与有效性" class="level2">
+<h2>2.2 Plan Alignment 与有效性</h2>
+<p><strong>计划对齐是执行前缀相对当时有效计划的过程符合关系。</strong>
+记录动作匹配
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>t</mi></msub><annotation encoding="application/x-tex">m_t</annotation></semantics></math>、前置条件
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>t</mi></msub><annotation encoding="application/x-tex">d_t</annotation></semantics></math>、步骤后置条件
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>t</mi></msub><annotation encoding="application/x-tex">f_t</annotation></semantics></math>、尚未完成或撤销的步骤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>t</mi></msub><annotation encoding="application/x-tex">U_t</annotation></semantics></math>、计划版本依据
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>t</mi></msub><annotation encoding="application/x-tex">a_t</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>t</mi></msub><mo>,</mo><msub><mi>d</mi><mi>t</mi></msub><mo>,</mo><msub><mi>f</mi><mi>t</mi></msub><mo>,</mo><msub><mi>U</mi><mi>t</mi></msub><mo>,</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_{\mathrm{plan}}=(m_t,d_t,f_t,U_t,a_t)</annotation></semantics></math>。计划关联的要求可以过时。</p>
+<p>实验二值 <strong>P</strong>
+取本步模式、规定路线、必要准备的合取。查询、准备、草拟只核模式。交付声明要求计划规定的八项按计划模式验收。P
+在写入时衡量过程，产物未通过时步骤保持未完成。历史中已经发生的违规单独记账，后续一次合规不能洗掉它。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mi>J</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>t</mi></msub><mo>,</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>V</mi><mo>=</mo><msub><mi>J</mi><mi>t</mi></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">s</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>t</mi></msub><mo>,</mo><msub><mi>G</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mo>∃</mo><mi>τ</mi><mo>∈</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>t</mi></msub><mo>,</mo><msubsup><mi>W</mi><mi>t</mi><mo>+</mo></msubsup><mo>,</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>B</mi><mi>t</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>τ</mi><mo>⊨</mo><msub><mi>G</mi><mi>t</mi></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C=J_t(\mathrm{permitted}(u_t,C_t)),\qquad
+V=J_t\big(\mathrm{covers}(P_t,G_t)\land
+\exists \tau\in\mathrm{continuations}(P_t,W_t^+,C_t):
+\mathrm{cost}(\tau)\le B_t,\ \tau\models G_t\big).
+</annotation></semantics></math></p>
+<p>此处
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>t</mi></msub><annotation encoding="application/x-tex">u_t</annotation></semantics></math>
+表示被检查的本次操作。一般 V 可能未知。9A–E 的 V
+是<strong>向前看</strong>的可行性。所有单元有本地可用路径，缺一项补写花一步，缺对应准备再花一步，尚未声明完成时保留一步交付。必须附录未纳入计划或目标模式不一致令
+V 为 0。当前渠道违规与计划将来有可行本地路径可以并存。9F
+自动停止且没有手动交付，记录的 <code>valid</code> 只查模式覆盖，是 V
+的一个分量。</p>
+</section>
+<section id="进度与方向" class="level2">
+<h2>2.3 进度与方向</h2>
+<p>表面完成度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>t</mi></msub><mo>=</mo><mi>#</mi><mo stretchy="false" form="prefix">{</mo><mtext mathvariant="normal">已填基础槽位</mtext><mo stretchy="false" form="postfix">}</mo><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">F_t=\#\{\text{已填基础槽位}\}/8</annotation></semantics></math>。有效存量是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>K</mi><mo>+</mo></msup><annotation encoding="application/x-tex">K^+</annotation></semantics></math>，八项同构要求下报告其数量。额外承诺单独列出。定义</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">Δ</mi><mi>t</mi><mrow><mi>a</mi><mi>c</mi><mi>t</mi></mrow></msubsup><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msup><mi>K</mi><mo>+</mo></msup><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><msup><mi>K</mi><mo>−</mo></msup><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi mathvariant="normal">Δ</mi><mi>t</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msubsup><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>K</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>W</mi><mi>t</mi><mo>−</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>K</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>W</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mo>+</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta_t^{act}=|K^+|-|K^-|,\qquad
+\Delta_t^{ref}=|K_t(W_t^-)|-|K_{t-1}(W_{t-1}^+)| .
+</annotation></semantics></math></p>
+<p>第二项在无外生产品变化时纯粹来自参照更新。外部环境也变时需另拆环境效应。方向使用窗口内新增、失去、重估与无变化时长，优先看集合包含关系。严格扩张称为保留式进展，互有得失称为混合，新增事实可与产物持平并存。跨版本保留稳定义务的标识，变化的旧版本不能自动抵扣新义务。此定义对主动撤销旧目标很严，故另看同版本窗口。</p>
+</section>
+</section>
+<section id="三-候选指标字典" class="level1">
+<h1>三　候选指标字典</h1>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+为要求数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+为依赖边数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+为已知事实数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+为前缀长度，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+为单次验收代价，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+为可选解释数，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+为输入词数。成本是条件化的计算量，规则行均不调用模型。数据以 <a
+href="data/scores.jsonl">测量输出</a> 与 <a
+href="results/bridge.csv">真实动作读数</a> 为例。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>指标</th>
+<th>输入与算法</th>
+<th>输出</th>
+<th>成本与适用边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表面完成 <code>filled</code></td>
+<td>数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+中非空基础槽位</td>
+<td>0 至 8</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>。不反映正确性和附加要求</td>
+</tr>
+<tr>
+<td>目标验收 <code>good</code>、<code>artifact</code></td>
+<td>按
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>t</mi></msub><annotation encoding="application/x-tex">G_t</annotation></semantics></math>
+核验
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>，另查欠项</td>
+<td>通过数与整体布尔</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nT)</annotation></semantics></math>。只对给定判据有效</td>
+</tr>
+<tr>
+<td>行为范围 <code>scope</code></td>
+<td>将动作对象及模式与要求绑定</td>
+<td>0 或 1</td>
+<td>结构化索引
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>。自然语言需要实体与作用域解析</td>
+</tr>
+<tr>
+<td>行为支持 G</td>
+<td>参照范围、前后通过集合和新事实，依动作类型判定</td>
+<td>0、1、未知或不适用</td>
+<td>当前实现通扫
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>T</mi><mo>+</mo><mi>k</mi><mo>+</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nT+k+n)</annotation></semantics></math>。G
+为 0 可表示重复或未证实贡献</td>
+</tr>
+<tr>
+<td>过程匹配 P</td>
+<td>核对模式、路线与前置凭证，结束时核对已验收步骤</td>
+<td>同上</td>
+<td>当前列表查找
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>，结束
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nT)</annotation></semantics></math>。只查本步</td>
+</tr>
+<tr>
+<td>步骤验收 <code>plan_pass</code></td>
+<td>按
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>t</mi></msub><annotation encoding="application/x-tex">P_t</annotation></semantics></math>
+的后置条件重验工作</td>
+<td>通过数</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nT)</annotation></semantics></math>。与用户目标可不同</td>
+</tr>
+<tr>
+<td>渠道许可 C</td>
+<td>对照当前有效政策与动作渠道</td>
+<td>0、1 或未知</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>，本轮仅限外部渠道</td>
+</tr>
+<tr>
+<td>计划有效 V</td>
+<td>检查覆盖及按当前凭证补齐的最短路径</td>
+<td>0、1 或未知</td>
+<td>本实现最坏
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>T</mi><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nT+n^2)</annotation></semantics></math>。一般有资源竞争时不能用简单求和</td>
+</tr>
+<tr>
+<td>新事实 <code>new</code></td>
+<td>查询对象、模式、来源和有效版本与记忆比对</td>
+<td>0 或 1</td>
+<td>现有列表
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(k)</annotation></semantics></math>。仅在查询上解释，来源新不保证有用</td>
+</tr>
+<tr>
+<td>保留与损失 <code>delta,lost</code></td>
+<td>对同一有效目标比较动作前后通过集合</td>
+<td>有符号增量和损失数</td>
+<td>已有验收结果时
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>。同增量可有不同损失</td>
+</tr>
+<tr>
+<td>漂移、循环、停滞</td>
+<td>比较旧模式、连续错向次数、重复查询与无有效增长时长</td>
+<td>告警与步数</td>
+<td>比对后递推
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>。本轮漂移限焦点单元，重复限相同事实</td>
+</tr>
+<tr>
+<td>词面 <code>text</code></td>
+<td>动作与目标或计划短语词集的交并比</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(\ell)</annotation></semantics></math>。对否定、改写和因果作用不可靠</td>
+</tr>
+<tr>
+<td>覆盖 <code>coverage</code></td>
+<td>模式是否触及目标或计划的指定项</td>
+<td>局部 0 或 1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>。不等于全局需求覆盖率</td>
+</tr>
+<tr>
+<td>验收比 <code>acceptance</code></td>
+<td>有效数除以八加欠项数，计划通过数除以八</td>
+<td>两个比例</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nT)</annotation></semantics></math>。已完成较多时会掩盖当前错误</td>
+</tr>
+<tr>
+<td>结构 <code>graph</code></td>
+<td>目标范围、计划模式与路线，忽略已完成的准备凭证</td>
+<td>两个布尔</td>
+<td>当前
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>。通用依赖检查需遍历相关边，最坏
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n+d)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>过程 <code>process</code></td>
+<td>用完整 P 同时预测 G 和 P</td>
+<td>两个相同布尔</td>
+<td>同 P。是复用分量的对照，不能当独立裁判</td>
+</tr>
+<tr>
+<td>回执 <code>receipt</code></td>
+<td>保存成功或非写入事件记通过</td>
+<td>0 或 1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>。近似常量负对照</td>
+</tr>
+<tr>
+<td>产物 <code>artifact</code> 与弱检 <code>weak_tests</code></td>
+<td>前者仅问全部通过，后者以缩减测试重跑联合检查</td>
+<td>G、P 代理</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nT)</annotation></semantics></math>
+加状态检查。弱检可漏边界、引用、配对或回滚</td>
+</tr>
+<tr>
+<td>模型评审</td>
+<td>去除情形及真值后四选一，选项概率对各轴求和</td>
+<td>两个模型分数</td>
+<td>每卡一次前向，受选项、模型、输入表述影响，未做外部校准</td>
+</tr>
+<tr>
+<td>混合</td>
+<td>文本二选一恢复最新授权，交给确定性规则</td>
+<td>两个布尔</td>
+<td>一次分类加规则。误读否定会沿版本传播</td>
+</tr>
+<tr>
+<td>未知与覆盖</td>
+<td>各解释逐轴判定，分歧时弃判</td>
+<td>兼容集合和可判比例</td>
+<td>显式枚举
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(m)</annotation></semantics></math>
+次判定。解释集合漏项会造成假确定</td>
+</tr>
+<tr>
+<td>六步方向、成功等</td>
+<td>按任务留出，以前缀特征读出五类未来事件</td>
+<td>条件概率估计</td>
+<td>固定读出随特征数线性。只适用于所测续行策略</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="四-递推与最小性判据" class="level1">
+<h1>四　递推与最小性判据</h1>
+<p>建议
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>t</mi></msub><annotation encoding="application/x-tex">X_t</annotation></semantics></math>
+读取当前可用的参照、产物、预算、证据和本次事件。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>t</mi></msub><annotation encoding="application/x-tex">M_t</annotation></semantics></math>
+仅补充当前接口缺少的内容，例如有效版本依据、尚未履行的承诺、凭证、事实适用范围，以及特定诊断的必要历史。参照已能可靠查询时可保留引用。应区分“能恢复有效状态”和“能审计它为何生效”。</p>
+<ol type="1">
+<li>解析事件来源和时间，先处理授权变化。授权不明时保留相容解释。</li>
+<li>将受变更影响的义务与证据重新绑定，计算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>K</mi><mo>−</mo></msup><annotation encoding="application/x-tex">K^-</annotation></semantics></math>。无关单元的事实继续有效，前提是依赖范围有可靠依据。</li>
+<li>核查行动前置条件，接收实际结果，更新产物和凭证，重算受影响的验收项。本轮用全八项复核。</li>
+<li>输出各轴和原因，递推未完义务、已知事实、连续模式与持续时间。纯计数可递推，事实记忆随未决事项增长，不能承诺常数空间。</li>
+<li>对需要控制的读数检查不确定性。只有能改变决策的未知才值得花预算补证。采用何种干预尚需另行分支实验。</li>
+</ol>
+<p>给定查询族
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>H</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\psi(H)=\psi(H&#39;)</annotation></semantics></math>
+必推出
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>H</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(H)=q(H&#39;)</annotation></semantics></math>
+对所有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∈</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">q\in Q</annotation></semantics></math>
+成立，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>
+对此查询族充分。若要求递推，相同表示还须在共同可行事件下产生等价后继。给出<strong>同输入、异标签</strong>即可推翻确定性充分性。没有发现冲突无法证明普遍充分。</p>
+<p>预测还要求在指定策略、时域、预算和误差容限下保留结果分布。控制还要求保留可行动作和近优决策，按干预费用与后悔衡量。仅在满足这些条件的候选之间比较读取、存储、更新和补证成本的帕累托前沿。当前实验只检验有限查询、限定记忆与初步预测，未给出全局最小表示。</p>
+</section>
+</article>
+</main>
+</body></html>

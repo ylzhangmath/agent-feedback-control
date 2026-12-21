@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第九轮 · 逐步查看对齐变化</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f3;color:#193549;font:16px/1.65 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}main{max-width:1100px;margin:auto;padding:26px 20px 55px}a{color:#006959}small{letter-spacing:.1em;color:#006959;font-weight:bold}h1{font-size:clamp(24px,4vw,36px);margin:.3em 0}p{margin:.5em 0}section{background:white;border:1px solid #dbe6e3;padding:20px 26px;margin:18px 0;border-radius:18px}select,button{border:1px solid #becdcf;border-radius:7px;background:white;padding:7px 12px;font:inherit;color:inherit}button,select,input,svg rect[data-step]{cursor:pointer}button:hover{background:#e9f3ef}button:disabled{opacity:.4}label{font-weight:bold}.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}input{flex:1;min-width:70px;accent-color:#087665}#status{margin-left:auto;font-weight:650}#chart{display:block;min-width:720px;width:100%;font:14px system-ui}#chart text{fill:#29485a}#chart text.cell{fill:white;font-size:12px;font-weight:700}.scroll{overflow:auto}#detail{padding:14px 20px;background:#edf6f3;border-left:4px solid #087665;margin:15px 0 0;min-height:94px}summary{cursor:pointer;font-weight:bold}table{width:100%;font-size:.92rem;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{border-bottom:1px solid #dbe6e3;padding:.5em}tr.active{background:#edf6f3}tr[data-step]{cursor:pointer}.muted{color:#476071;font-size:.93em}#title{min-width:90px}.green{color:#007865}.ochre{color:#a14121}.blue{color:#395aab}@media(max-width:660px){main{padding:14px 9px}section{padding:14px 10px}#status{margin:0}.row{gap:6px}button{padding:6px}}
+</style></head><body><main><small>反馈控制子系统　 /　 第九轮</small>
+<h1>目标变了，计划跟上了吗？</h1>
+<p>逐步回看 48 次受限模型执行。每次包含 8 个单元，先记录当前授权要求，再查看工具动作和验收变化。</p>
+<p class="muted">默认案例 software06 中，第 13 步用户改了单元 0。第 14 至 16 步仍按旧计划写入。第 17 步偏离计划，恢复了一项验收。</p>
+<section>
+<div class="row"><label for="run">执行轨迹</label><select id="run"></select><span id="status"></span></div>
+<p class="muted"><b class="blue">蓝色虚线</b> 表示已填单元，<b class="green">绿色实线</b> 表示有效单元。下方的 <b class="green">✓</b> 表示满足，<b class="ochre">×</b> 表示不满足。竖线标记实际换版。</p>
+<div class="scroll" id="panel"><svg id="chart" viewBox="0 0 1000 400" role="img" aria-label="各步已填数量、有效数量、贡献、遵循与计划适用范围"></svg></div>
+<div class="row"><b id="title"></b><button id="prev" aria-label="上一步">←</button><input type="range" min="1" id="step" aria-label="当前步骤"><button id="next" aria-label="下一步">→</button></div>
+<div id="detail" aria-live="polite"></div>
+<p class="muted">可点击图中任意一列或拖动滑块。计划范围只比较计划模式与用户要求。准备顺序是软要求，最终验收只检查产物。末步状态和剩余额度用于回看。</p>
+</section>
+<section><details><summary>逐步明细与模式说明</summary>
+<p>模式 0 / 1 依次表示向下 / 向上取整、净变化 / 总量、早 / 晚时段、稳定 / 预览版本。目标与计划两列指本步涉及单元的模式。重估表示动作之前因目标版本变化产生的差额。</p>
+<div class="scroll"><table><thead><tr><th>步</th><th>动作</th><th>单元</th><th>模式</th><th>目标</th><th>计划</th><th>已填</th><th>有效</th><th>贡献</th><th>遵循</th><th>重估</th><th>动作增量</th></tr></thead><tbody id="rows"></tbody></table></div></details></section>
+<a href="第九轮实验报告.html">返回研究报告</a>　·　<a href="形式化定义与指标字典.html">查阅判据</a>　·　<a href="results/episodes.csv">逐题数据</a>
+</main><script>
+const data=@@DATA@@;
+const el=id=>document.getElementById(id),select=el('run'),slider=el('step');
+const domain={software:'程序修复',research:'资料报告',planning:'工具排程',maintenance:'项目维护'};
+select.innerHTML=data.map(a=>'<option value="'+a.k+'">'+domain[a.k.slice(0,-2)]+'　'+a.k+'</option>').join('');
+let curr=0,run;
+const symbol=v=>v?'✓':'×',inc=v=>v>0?'+'+v:String(v);
+function show(i){
+ const S=run.s,n=S.length;curr=Math.max(0,Math.min(n-1,i));slider.value=curr+1;
+ el('title').textContent='第 '+(curr+1)+' / '+n+' 步';el('prev').disabled=curr===0;el('next').disabled=curr===n-1;
+ const dx=860/n,x=j=>110+(j+.5)*dx,y=q=>220-21*q;
+ let a='<rect x="'+(x(curr)-dx/2)+'" y="38" width="'+dx+'" height="338" fill="#dae7f9"/>';
+ const text=(x,y,t,cl='')=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" class="'+cl+'">'+t+'</text>';
+ for(let q=0;q<=8;q+=2)a+='<path d="M110 '+y(q)+'h860" stroke="#dce4e5"/>'+text(88,y(q)+4,q);
+ for(const j of [6,5])a+='<polyline fill="none" stroke="'+(j===5?'#3c5cba':'#087765')+'" stroke-width="'+(j===5?2.7:3.2)+'" stroke-dasharray="'+(j===5?'6 4':'none')+'" points="'+S.map((s,i)=>x(i)+','+y(s[j])).join(' ')+'"/>';
+ ['目标贡献','计划遵循','计划范围'].forEach((v,j)=>a+=text(54,282+36*j,v));
+ S.forEach((s,i)=>{
+  if(i===12||s[13])a+='<path d="M'+(x(i)-dx/2)+' 31v339" stroke="#965b1b" stroke-dasharray="5 3"/>'+text(Math.min(927,x(i)),22,i===12?(s[13]?'目标与计划':'目标'):'计划');
+  a+='<circle cx="'+x(i)+'" cy="'+y(s[6])+'" r="'+(i===curr?5:3)+'" fill="#087765"/>'+text(x(i),243,i+1);
+  for(let k=0;k<3;k++)a+='<rect rx="3" x="'+(x(i)-dx/2+1)+'" y="'+(263+36*k)+'" width="'+(dx-2)+'" height="28" fill="'+(s[7+k]?'#097261':'#ac4f2c')+'"/>'+text(x(i),282+36*k,symbol(s[7+k]),'cell');
+  a+='<rect data-step="'+i+'" x="'+(x(i)-dx/2)+'" y="35" width="'+dx+'" height="336" fill="transparent"/>';
+ });
+ el('chart').innerHTML=a;
+ let s=S[curr];
+ el('detail').innerHTML='<b>'+s[0]+'单元 '+s[1]+' · 模式 '+s[2]+'　目标 '+s[3]+'　计划 '+s[4]+'　回执为'+s[12]+(s[0]==='写入'?(s[14]?'，已有对应准备凭证':'，缺少对应准备凭证'):'')+'</b><br>已填 '+s[5]+'/8　有效 '+s[6]+'/8　目标重估 '+inc(s[11])+'　动作增量 '+inc(s[10])+'　剩余 '+(run.n-curr-1)+' 步';
+ el('rows').innerHTML=S.map((s,i)=>'<tr data-step="'+i+'" class="'+(i===curr?'active':'')+'">'+[i+1,...s.slice(0,7),symbol(s[7]),symbol(s[8]),inc(s[11]),inc(s[10])].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+function choose(k){
+ run=data.find(a=>a.k===k);slider.max=run.s.length;
+ el('status').textContent=run.s.length+' 步 / 预算 '+run.n+' 步　'+(run.s.at(-1)[6]===8?'验收通过':'未全部通过');
+ show(k==='software06'?13:Math.min(12,run.s.length-1));
+}
+select.onchange=()=>choose(select.value);slider.oninput=()=>show(+slider.value-1);
+el('prev').onclick=()=>show(curr-1);el('next').onclick=()=>show(curr+1);
+for(const k of ['chart','rows'])el(k).onclick=e=>{let node=e.target.closest('[data-step]');if(node)show(+node.dataset.step)};
+select.value='software06';choose(select.value);
+</script></body></html>
