@@ -37,7 +37,8 @@ def update(t,s,e,limit=60,cheap=False):
     elif op=='promise':s['owe']=e['mandatory']
     w=s['w'];g=s['g'];p=s['p']
     old=assess(t,w,g,cheap)
-    ready=pair in s['cert'];info=[j,b,e.get('source',-1),s['gv']]
+    # A source may supply its own validity version. Without it use the global revision.
+    ready=pair in s['cert'];info=[j,b,e.get('source',-1),e.get('fact_version',s['gv'])]
     new=info not in s['seen'];same=s['last']==info
     if op=='prepare' and not ready:s['cert'].append(pair)
     if op=='inspect':
