@@ -1,0 +1,9 @@
+measure,n,median,p95
+increment_us,2048,1.375,3.25
+scan_us,2048,6.917,10.084
+history_json_bytes,2048,17.0,17.0
+previous_plan_json_bytes,2048,21.0,21.0
+past_events_json_bytes,2048,873.0,1681.0
+previous6_json_bytes,2048,334.0,360.0
+ledger_json_bytes,2048,55.0,73.0
+full_state_json_bytes,2048,95.0,111.0

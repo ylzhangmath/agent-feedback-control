@@ -1,0 +1,11 @@
+removed,query,key,block,left,right,y1,y2
+G,O,software00,0,64,192,00000,00010
+G,D,software00,0,128,256,00100,00010
+Q,O,software00,0,24,26,00010,00000
+K,P,software00,0,16,17,00000,01000
+H,D,software00,0,64,128,00000,00100
+G,R,software00,1,76,204,00001,00010
+Q,R,software00,1,76,78,00001,00000
+L,R,software00,1,68,76,00000,00001
+G,G,software00,2,64,192,00000,10010
+K,R,software13,2,4,5,10000,11001
