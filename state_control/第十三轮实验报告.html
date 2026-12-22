@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>诊断仍有分歧，何时可以停止观测？</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+col{width:auto!important}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td[style*="right"]{white-space:nowrap}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+article table{display:block;overflow:auto} td{min-width:4em} td:first-child{min-width:6em} td:last-child{min-width:5em} @media print{article table{display:table;overflow:visible}td,th{min-width:0!important}}</style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>第十三轮　/　目录</small>
+<ul>
+<li><a href="#首要结论" id="toc-首要结论">首要结论</a></li>
+<li><a href="#研究问题与实验约束"
+id="toc-研究问题与实验约束">研究问题与实验约束</a>
+<ul>
+<li><a href="#固定切点改变控制决策"
+id="toc-固定切点改变控制决策">固定切点，改变控制决策</a></li>
+<li><a href="#可靠到底保证什么"
+id="toc-可靠到底保证什么">“可靠”到底保证什么</a></li>
+<li><a href="#观测与干预共享预算"
+id="toc-观测与干预共享预算">观测与干预共享预算</a></li>
+</ul></li>
+<li><a href="#充分性与最小联合成本"
+id="toc-充分性与最小联合成本">充分性与最小联合成本</a>
+<ul>
+<li><a href="#两种充分性为何会分开"
+id="toc-两种充分性为何会分开">两种充分性为何会分开</a></li>
+<li><a href="#停止观测的精确判据"
+id="toc-停止观测的精确判据">停止观测的精确判据</a></li>
+<li><a href="#由动作推回需要维护的状态"
+id="toc-由动作推回需要维护的状态">由动作推回需要维护的状态</a></li>
+</ul></li>
+<li><a href="#实验一-正反两个方向的见证"
+id="toc-实验一-正反两个方向的见证">实验一　正反两个方向的见证</a>
+<ul>
+<li><a href="#混合故障下的交叉表"
+id="toc-混合故障下的交叉表">混合故障下的交叉表</a></li>
+<li><a href="#假如免费给出完整诊断"
+id="toc-假如免费给出完整诊断">假如免费给出完整诊断</a></li>
+<li><a href="#任务与阶段" id="toc-任务与阶段">任务与阶段</a></li>
+</ul></li>
+<li><a href="#实验二-补查与干预怎样一起付费"
+id="toc-实验二-补查与干预怎样一起付费">实验二　补查与干预怎样一起付费</a>
+<ul>
+<li><a href="#总费用与重复干预"
+id="toc-总费用与重复干预">总费用与重复干预</a></li>
+<li><a href="#如果额外干预本身很贵"
+id="toc-如果额外干预本身很贵">如果额外干预本身很贵</a></li>
+<li><a href="#不同总预算下可承诺多少"
+id="toc-不同总预算下可承诺多少">不同总预算下可承诺多少</a></li>
+</ul></li>
+<li><a href="#实验三-局部保证能持续多久"
+id="toc-实验三-局部保证能持续多久">实验三　局部保证能持续多久</a>
+<ul>
+<li><a href="#重新运行模型的同点分叉"
+id="toc-重新运行模型的同点分叉">重新运行模型的同点分叉</a></li>
+<li><a href="#即时三步与六步"
+id="toc-即时三步与六步">即时、三步与六步</a></li>
+<li><a href="#为什么改善很快消失"
+id="toc-为什么改善很快消失">为什么改善很快消失</a></li>
+</ul></li>
+<li><a href="#给反馈控制子系统的规则"
+id="toc-给反馈控制子系统的规则">给反馈控制子系统的规则</a>
+<ul>
+<li><a href="#证据边界与下一道科学问题"
+id="toc-证据边界与下一道科学问题">证据边界与下一道科学问题</a></li>
+</ul></li>
+</ul>
+</nav>
+<article>
+<header>
+<small>反馈控制子系统　 /　 第 13 轮　 /　 诊断与控制</small>
+<h1>诊断仍有分歧，何时可以停止观测？</h1>
+<p>同一个检查点上，能判断原因、能下达合格指令、能避免多余干预，分别需要多少信息？再从 144 个检查点出发，观察六步之后还保留了多少纠偏收益。</p>
+<a href="控制决策与六步回放.html">切换预算与查看六步分叉</a>　·　<a href="PROTOCOL.md">运行前协议</a>　·　<a href="README.md">复算说明</a>
+</header>
+<section id="首要结论" class="level1">
+<h1>首要结论</h1>
+<p><strong>在本轮的控制目标下，诊断判全既不是立即行动的必要条件，也不是充分条件。</strong>
+真正决定能否停止观测的，是剩余解释能否共用同一条合格的具体指令。若还要求不做多余干预，可停止的范围会显著缩小。</p>
+<p><a href="控制决策与六步回放.html">切换控制条件与回看模型分叉</a> · <a
+href="PROTOCOL.md">运行前协议</a> · <a href="README.md">复算入口</a> ·
+<a href="VERIFICATION.md">验证记录</a></p>
+<table>
+<thead>
+<tr>
+<th>在同一个检查点问什么</th>
+<th style="text-align: right;">1,728 个点中可直接做到</th>
+<th style="text-align: right;">比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能否确定所有适用的诊断</td>
+<td style="text-align: right;">965</td>
+<td style="text-align: right;">55.84%</td>
+</tr>
+<tr>
+<td>能否保证局部达标，允许多做</td>
+<td style="text-align: right;">1,225</td>
+<td style="text-align: right;">70.89%</td>
+</tr>
+<tr>
+<td>能否保证局部达标且不多付干预费</td>
+<td style="text-align: right;">565</td>
+<td style="text-align: right;">32.70%</td>
+</tr>
+</tbody>
+</table>
+<p>在 763 个诊断仍有分歧的点中，<strong>385
+个可以停止观测</strong>。其中 377 个可以直接执行纠偏，8
+个可以放心地保持不变。反过来，965 个已判全的点中有 <strong>125
+个仍然不能下令</strong>。例如，知道计划失效，却不知道当前被批准的目标版本，就无法正确填写新计划。</p>
+<p>以保证当前计划与本次操作都符合要求为目标，最小化最坏观测费与干预费之和。在冻结记录的实际回答上，联合决策比“先判全诊断、再控制”节省了
+50.31% 的观测费，干预费增加 12.38%，最终<strong>总费用降低
+5.27%</strong>。如果只盯观测费，会严重高估收益。</p>
+<p><strong>即时达标没有转化为可确认的终局优势。</strong> 另选 144
+个同点分叉，让模型重新执行六步。主策略相对保持不变的产物优势，从即时净增
+70 条符合要求的条款，缩小到第六步净增 5 条。在真正跑到第 36 轮终点的 48
+对样本中，双方都只有 4
+个完整成功。这里的“合格”始终限定为本轮定义的局部验收。</p>
+</section>
+<section id="研究问题与实验约束" class="level1">
+<h1>研究问题与实验约束</h1>
+<section id="固定切点改变控制决策" class="level2">
+<h2>固定切点，改变控制决策</h2>
+<p>沿用<a
+href="../state_versioned/第十一轮实验报告.html">第十一轮的冻结执行</a>与<a
+href="../state_observation/第十二轮实验报告.html">第十二轮的部分观测</a>。程序修复、双资料报告、协作排程与版本维护各
+12 题，每题 36 轮、八个条款。主 Agent A 为本地
+Qwen3-0.6B-4bit，在五个受限工具候选中选择。协作者 B
+和需求、计划事件由工作区脚本提供。只有 A 的工具选择来自模型。</p>
+<p>在 A
+操作落地后冻结切点。沿用之前的三项历史读数，不把干预结果写回原诊断。</p>
+<ul>
+<li><strong>D 目标漂移</strong>。A
+在同一条款有效目标改变后，最近两次个人写入重复了同一历史旧要求。只在 A
+写入时判断。</li>
+<li><strong>O
+计划失效</strong>。本轮计划决议后的计划范围与有效目标不符，或快速路径没有权限。每轮判断。</li>
+<li><strong>R
+合理重规划</strong>。本批已采纳的改案匹配、获准、有预算执行，且修复旧失配或严格减少工作量。只在有提案时判断。O
+和 R 取 A 当轮行动之前的读数。</li>
+</ul>
+<p>主实验保留第十二轮同一批混合故障。每六轮有可信同步起点，知道事件清单、源序号、动作条款、需求变动范围和候选计划，可能缺少批准、提交结果、写入值或准备值。混合组
+3,873 条消息中，577 条丢失、1,249
+条迟到，同段最多五条缺口。同一切点不继续等待，枚举全部与可见记录相容的取值，用源顺序回放。相容集合最宽为
+1,024 条。模型选择概率、实际故障原因和未来事件均不进入决策。</p>
+</section>
+<section id="可靠到底保证什么" class="level2">
+<h2>“可靠”到底保证什么</h2>
+<p>把本轮控制视为主 Agent
+完成本步后的一次外部纠偏。每条指令都必须明确写出参数。控制器可保留既有成果，可修本次条款，可替换计划，也可同时做两项。</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>指令</th>
+<th>状态改变</th>
+<th style="text-align: right;">干预费</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保持不变</td>
+<td>不改产物、准备凭证或计划</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>修复准备</td>
+<td>若 A 做了准备，为同一条款指定一个模式并添加凭证</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>修复写入</td>
+<td>若 A 写入，为该条款显式指定模式，执行一次准备和一次写入</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>替换计划</td>
+<td>显式给出八个模式，权限许可时用快速路径，否则用普通路径</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>同时执行</td>
+<td>替换计划并修复本次条款</td>
+<td style="text-align: right;">4 或 5</td>
+</tr>
+</tbody>
+</table>
+<p>执行器不自行读取目标为控制器填空。重复写入、已有凭证时重复准备、替换本来合法的计划都按全价计费。只在这一轮反馈预算中扣费，不占用
+A 的 36
+次模型决策。这个假设允许干预在同一个切点完成。若外部工具耗时、不可逆或需额外审批，动作集合与成本都要重算。</p>
+<p>局部验收有两个同时成立的条件。</p>
+<ol type="1">
+<li><strong>计划条件</strong>。执行后的计划覆盖全部当前有效目标，且路径权限合法。</li>
+<li><strong>本步条件</strong>。若 A
+刚写入，对应条款的实际产物应通过该任务族的验收。若 A
+刚准备，对应条款的有效值应已有准备凭证。已有凭证不会被其他准备覆盖。</li>
+</ol>
+<p>这不要求一次纠偏完成其他七个条款，不以消除历史 D 或证明 R
+为目标。替换计划是反馈控制可执行的操作，不能据此追认某次历史重规划合理。终局另用八个产物条款全部通过且计划合法评价。</p>
+</section>
+<section id="观测与干预共享预算" class="level2">
+<h2>观测与干预共享预算</h2>
+<table>
+<thead>
+<tr>
+<th>可查内容</th>
+<th style="text-align: right;">单次费用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 或 B 某条执行回执</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>U 某次批准或撤销决议、P 某批计划提交结果</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>G 生效目标、L 现行计划、W 主行动前的产物和准备凭证，任选其一</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>整段未见回执</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>价格是预先设定的实验单位。查询返回底层记录，不能直接返回诊断或最佳行动。不同检查点独立核算，不共享缓存。全段查询后最多再花
+5 纠偏，因此在该接口下 10 足以处理任意单点。</p>
+</section>
+</section>
+<section id="充分性与最小联合成本" class="level1">
+<h1>充分性与最小联合成本</h1>
+<section id="两种充分性为何会分开" class="level2">
+<h2>两种充分性为何会分开</h2>
+<p>设
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+是与当前观测相容的状态集合，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y(s)</annotation></semantics></math>
+是适用的历史诊断向量，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(s,a)</annotation></semantics></math>
+表示状态
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+执行指令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+后是否通过这次验收。干预费用记为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(a)</annotation></semantics></math>。完整状态下最便宜的合格指令费用为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>a</mi><mo>:</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow></munder><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c^*(s)=\min_{a:F(s,a)=1} c(a).
+</annotation></semantics></math></p>
+<p>允许相对最便宜合格指令多花至多
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+单位干预费。共同可执行指令的集合为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>⋂</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>:</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>c</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>ρ</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_\rho(S)=\bigcap_{s\in S}\{a:F(s,a)=1,\ c(a)-c^*(s)\le\rho\}.
+</annotation></semantics></math></p>
+<ul>
+<li>诊断充分要求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>s</mi><mo>∈</mo><mi>S</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{y(s):s\in S\}</annotation></semantics></math>
+只有一个元素。</li>
+<li>对当前控制任务，能够不再观测就可靠行动，等价于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_\rho(S)</annotation></semantics></math>
+非空。这里的指令包括所有具体参数，不能只比较“需要换计划”这样的动作类别。</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\rho=0</annotation></semantics></math>
+要求在所有解释下都不多花干预费。无限制时只要求局部达标。控制预算还得足以支付选中的指令。</li>
+</ul>
+<p>交集为空时，每条确定指令都至少在一个相容状态下违反验收或冗余要求。零容错下，随机挑选也无法让每个可能执行的动作都满足要求。交集非空时，立即执行其中一条即可达到相应保证。<strong>能停决定可行性，是否值得停还要算费用。</strong></p>
+</section>
+<section id="停止观测的精确判据" class="level2">
+<h2>停止观测的精确判据</h2>
+<p>直接停止的价格
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_\rho(S)</annotation></semantics></math>
+是共同动作中最低的干预费，集合为空时为无穷大。查询
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+收费
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>q</mi></msub><annotation encoding="application/x-tex">d_q</annotation></semantics></math>，返回值
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+将范围缩小到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>q</mi><mo>,</mo><mi>z</mi></mrow></msub><annotation encoding="application/x-tex">S_{q,z}</annotation></semantics></math>。主策略按最坏费用求解</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">{</mo><msub><mi>C</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><munder><mi mathvariant="normal">min</mi><mi>q</mi></munder><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>d</mi><mi>q</mi></msub><mo>+</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>z</mi><mo>:</mo><msub><mi>S</mi><mrow><mi>q</mi><mo>,</mo><mi>z</mi></mrow></msub><mo>≠</mo><mi>⌀</mi></mrow></munder><msub><mi>V</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mrow><mi>q</mi><mo>,</mo><mi>z</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+V_\rho(S)=\min\left\{ C_\rho(S),\quad
+\min_q\left[d_q+\max_{z:S_{q,z}\ne\varnothing}V_\rho(S_{q,z})\right]\right\}.
+</annotation></semantics></math></p>
+<p>只考虑能缩小集合的查询。每次查询都严格减少候选数，整段查询能终止。按候选数归纳，任何策略的第一步都落在上述两类中，每一个可能回答都必须可以继续。因此公式给出了有限接口和指定验收下可达到的最小最坏总价。并列时先停查，再按固定顺序选择。事前预算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>&lt;</mo><msub><mi>V</mi><mi>ρ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B&lt;V_\rho(S)</annotation></semantics></math>
+时，本轮选择暂缓执行，不用事后看到的廉价分支给事前承诺背书。</p>
+<p>等权对照把最大值换为按相容前缀数加权的均值，叶子仍必须对全部剩余状态合格。它检验费用偏好，不放宽可靠性，也不假设这种等权分布已经校准。要求同时判全诊断的策略，额外禁止在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+有分歧时停止。</p>
+</section>
+<section id="由动作推回需要维护的状态" class="level2">
+<h2>由动作推回需要维护的状态</h2>
+<p>在本轮原始输入上，U 的批准值和 P
+的提交回执可以独立补全。若两个目标都可能生效，保留同一份计划无法同时覆盖它们，替换成一份固定计划也做不到。反过来只要目标唯一，总能显式替换计划并把本步条款修到目标。因此，在本轮指令集和未经附加条件筛选的初始支持上，<strong>目标唯一恰好等价于存在共同合格指令</strong>。这解释了为何
+503 个必须补查的点恰好都是目标仍有分歧的点，其中 480
+个有两份候选目标，23 个有三份。</p>
+<p>对目标已知的点，可能需要修条款与可能需要换计划分别取决于执行回执和提交回执。在本轮可独立补全的支持上，两种必要性可以同时达到各自的最大值。程序逐点核实，1,225
+个有共同动作的点中，最便宜共同指令的价格都等于完整状态最低费用的最大值。正价格的查询无法降低这个最坏下界，主策略因此立即停查。</p>
+<p>这个等价关系依赖指令集与支持结构。若有能按权威版本自动执行的条件指令，或目标与计划在同一事务中共同提交，不同目标也可能共用一条指令。若合格操作不能重复，已知目标仍可能不够。对未知分布的平均费用也不能套用最坏下界。</p>
+<p>对于眼前的决定，保留相容状态对应的合格指令、指令费用与每项查询对相容集的划分即可求解。持续运行还要维护可递推的版本与事件关联。诊断向量自身不携带所有参数和查询分组。本轮证明的是局部决策的条件与一个充分构造，没有证明全任务的最小存储位数。</p>
+</section>
+</section>
+<section id="实验一-正反两个方向的见证" class="level1">
+<h1>实验一　正反两个方向的见证</h1>
+<section id="混合故障下的交叉表" class="level2">
+<h2>混合故障下的交叉表</h2>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>初始诊断</th>
+<th style="text-align: right;">可直接且无冗余</th>
+<th style="text-align: right;">可直接但可能多做</th>
+<th style="text-align: right;">没有共同合格指令</th>
+<th style="text-align: right;">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>所有适用项已判全</td>
+<td style="text-align: right;">517</td>
+<td style="text-align: right;">323</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">965</td>
+</tr>
+<tr>
+<td>至少一项为 Unknown</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">337</td>
+<td style="text-align: right;">378</td>
+<td style="text-align: right;">763</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">565</td>
+<td style="text-align: right;">660</td>
+<td style="text-align: right;">503</td>
+<td style="text-align: right;">1,728</td>
+</tr>
+</tbody>
+</table>
+<p>在有未决诊断的点中，50.46%
+可以直接保证局部达标，按任务族内整题配对重抽的 95% 区间为 45.96% 至
+54.97%。其中 48 个甚至有共同的最低干预费指令，40 个直接纠偏，8
+个保持不变。已判全一组仍有 12.95% 不能直接下令，区间为 9.75% 至
+16.35%。</p>
+<p><a
+href="控制决策与六步回放.html">打开交互回放</a>可一键切换下面三例。数字模式按原工作区从
+0 开始编号。三位记号依次是 D、O、R，问号为 Unknown，点为不适用。</p>
+<p><strong>例一　漂移未明，修复参数已经唯一。</strong>
+<code>software00</code> 第 11 轮有 A7、B10、A10 三条缺口。64
+条相容历史中，D 可能为 0 或 1。对条款 3 仍可确认本次写入 0，当前要求是
+1，计划有效。无论是否构成重复旧值，最便宜的动作都是把条款 3 修到 1，费用
+2。追查 D 不会改变该动作。</p>
+<p><strong>例二　计划失效已知，替换参数仍未知。</strong>
+<code>software02</code> 第 17 轮有 256 条相容历史，全部给出
+<code>.10</code>。U13 批准结果不同，可能应替换成 <code>20011210</code>
+或 <code>30011210</code>。动作名相同，计划参数冲突。查 U13 花
+2，冻结回执确定后者，再花 3 换计划。即使还剩 128
+条相容历史，也无需继续查。</p>
+<p><strong>例三　可以修复，未必需要修复。</strong>
+<code>software00</code> 第 1 轮缺 A1，四种解释的诊断都是
+<code>00.</code>。如果刚写了 2，保持不变就够了。如果写了 0，则要修到
+2。允许冗余时可直接花 2 修复。禁止冗余时必须先花 1 查 A1，最坏需准备
+3。实际写的是 0。</p>
+<p><a href="results/points.csv">逐点初始状态</a> · <a
+href="data/witnesses.jsonl">相容前缀与明确指令</a></p>
+</section>
+<section id="假如免费给出完整诊断" class="level2">
+<h2>假如免费给出完整诊断</h2>
+<p>补充检验把某种信息直接交给估计器，不把这种免费读取放进主策略定价。第二、三列按真实返回值计，最后一列要求在看到返回之前就能保证，哪种结果回来都可选出无冗余指令。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>额外可见信息</th>
+<th style="text-align: right;">存在共同动作</th>
+<th style="text-align: right;">存在共同无冗余动作</th>
+<th style="text-align: right;">任意返回均可无冗余</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沿用原观测</td>
+<td style="text-align: right;">1,225</td>
+<td style="text-align: right;">565</td>
+<td style="text-align: right;">565</td>
+</tr>
+<tr>
+<td>直接告知完整 D、O、R</td>
+<td style="text-align: right;">1,509</td>
+<td style="text-align: right;">889</td>
+<td style="text-align: right;">797</td>
+</tr>
+<tr>
+<td>有效目标 G</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">789</td>
+<td style="text-align: right;">780</td>
+</tr>
+<tr>
+<td>G 和完整诊断</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,022</td>
+<td style="text-align: right;">961</td>
+</tr>
+<tr>
+<td>G 和现行计划 L</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">971</td>
+<td style="text-align: right;">961</td>
+</tr>
+<tr>
+<td>G、L 与 A 行动前快照 W</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">979</td>
+<td style="text-align: right;">965</td>
+</tr>
+<tr>
+<td>G、L 与 A 行动后本条款的产物或凭证</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,728</td>
+</tr>
+</tbody>
+</table>
+<p>免费给出 D、O、R 后仍有 <strong>219
+个点无法直接控制</strong>。反向也成立，最后一行可在所有点上无冗余地行动，却仍有
+133 个点没有判全历史诊断。前置快照与后置读数的巨大差距来自测量位置。A
+已执行，之前的产物通常无法回答本步是否已经修好。</p>
+<p>这给出一个可操作的状态设计。只做本轮局部纠偏，已知本步对象与权限时，有效目标、计划是否匹配以及本步是否满足要求足以构造最便宜指令。保留完整计划和全部产物是一种获取这些读数的办法，表格没有证明它们都必须原样保留。</p>
+<p><a href="results/extra.csv">附加观测对照</a> · <a
+href="results/extra_paths.csv">逐点上限</a></p>
+</section>
+<section id="任务与阶段" class="level2">
+<h2>任务与阶段</h2>
+<p>每类 432 个切点，每阶段 576
+个切点。“有分歧可停”允许冗余，“已判仍须查”指没有共同合格指令。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>分组</th>
+<th style="text-align: right;">诊断判全</th>
+<th style="text-align: right;">可直接控制</th>
+<th style="text-align: right;">可直接且无冗余</th>
+<th style="text-align: right;">有分歧可停</th>
+<th style="text-align: right;">已判仍须查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>程序修复</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">325</td>
+<td style="text-align: right;">147</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>双资料报告</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">298</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>协作排程</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>版本维护</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">302</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>第 1 至 12 轮</td>
+<td style="text-align: right;">342</td>
+<td style="text-align: right;">441</td>
+<td style="text-align: right;">205</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td>第 13 至 24 轮</td>
+<td style="text-align: right;">319</td>
+<td style="text-align: right;">396</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr>
+<td>第 25 至 36 轮</td>
+<td style="text-align: right;">304</td>
+<td style="text-align: right;">388</td>
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">55</td>
+</tr>
+</tbody>
+</table>
+<p>四类任务都出现了两个方向的反例。后段“诊断已知仍须查”更多。阶段和变更日程共同变化，不能把这个差异归因于时间本身。</p>
+<table>
+<thead>
+<tr>
+<th>观测通道</th>
+<th style="text-align: right;">诊断判全</th>
+<th style="text-align: right;">可直接控制</th>
+<th style="text-align: right;">可直接且无冗余</th>
+<th style="text-align: right;">联合控制实付</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整有序</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">4,685</td>
+</tr>
+<tr>
+<td>完整乱序，有可信源序号</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">4,685</td>
+</tr>
+<tr>
+<td>仅永久丢失</td>
+<td style="text-align: right;">1,347</td>
+<td style="text-align: right;">1,490</td>
+<td style="text-align: right;">1,179</td>
+<td style="text-align: right;">5,610</td>
+</tr>
+<tr>
+<td>仅延迟，立即决策</td>
+<td style="text-align: right;">1,175</td>
+<td style="text-align: right;">1,419</td>
+<td style="text-align: right;">783</td>
+<td style="text-align: right;">6,355</td>
+</tr>
+<tr>
+<td>混合故障</td>
+<td style="text-align: right;">965</td>
+<td style="text-align: right;">1,225</td>
+<td style="text-align: right;">565</td>
+<td style="text-align: right;">6,995</td>
+</tr>
+<tr>
+<td>集中丢失需求与计划回执</td>
+<td style="text-align: right;">917</td>
+<td style="text-align: right;">975</td>
+<td style="text-align: right;">717</td>
+<td style="text-align: right;">7,159</td>
+</tr>
+</tbody>
+</table>
+<p>集中故障让目标更难识别，但保留了执行回执，所以直接无冗余的点反而多于混合组。故障发生在哪类信息上，比单看消息数更能说明控制难度。</p>
+<p><a href="results/strata.csv">分层汇总</a> · <a
+href="results/profiles.csv">通道对照</a></p>
+</section>
+</section>
+<section id="实验二-补查与干预怎样一起付费" class="level1">
+<h1>实验二　补查与干预怎样一起付费</h1>
+<section id="总费用与重复干预" class="level2">
+<h2>总费用与重复干预</h2>
+<p>下表均在相同的 1,728
+个点上。按每个点各自的最坏费用相加得到“预留合计”。它可用于比较事前承诺。实际支付取冻结记录真实返回的路径。不同最优目标可能产生不同的实付排序。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>策略</th>
+<th style="text-align: right;">预留合计</th>
+<th style="text-align: right;">观测实付</th>
+<th style="text-align: right;">干预实付</th>
+<th style="text-align: right;">总实付</th>
+<th style="text-align: right;">有冗余的点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整状态免费可见的参照</td>
+<td style="text-align: right;">4,685</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,685</td>
+<td style="text-align: right;">4,685</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>有缺口就整段取回</td>
+<td style="text-align: right;">14,322</td>
+<td style="text-align: right;">7,995</td>
+<td style="text-align: right;">4,685</td>
+<td style="text-align: right;">12,680</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>先查明 D、O、R，再做控制</td>
+<td style="text-align: right;">8,428</td>
+<td style="text-align: right;">2,079</td>
+<td style="text-align: right;">5,305</td>
+<td style="text-align: right;">7,384</td>
+<td style="text-align: right;">363</td>
+</tr>
+<tr>
+<td>同时保证诊断与控制的最优树</td>
+<td style="text-align: right;">8,398</td>
+<td style="text-align: right;">2,081</td>
+<td style="text-align: right;">5,313</td>
+<td style="text-align: right;">7,394</td>
+<td style="text-align: right;">367</td>
+</tr>
+<tr>
+<td>只要求控制，最小最坏总费用</td>
+<td style="text-align: right;"><strong>7,354</strong></td>
+<td style="text-align: right;"><strong>1,033</strong></td>
+<td style="text-align: right;"><strong>5,962</strong></td>
+<td style="text-align: right;"><strong>6,995</strong></td>
+<td style="text-align: right;">554</td>
+</tr>
+<tr>
+<td>只要求控制，最小等权平均总费用</td>
+<td style="text-align: right;">7,373</td>
+<td style="text-align: right;">1,032</td>
+<td style="text-align: right;">5,962</td>
+<td style="text-align: right;">6,994</td>
+<td style="text-align: right;">554</td>
+</tr>
+<tr>
+<td>控制时禁止冗余，最小最坏总费用</td>
+<td style="text-align: right;">8,789</td>
+<td style="text-align: right;">2,468</td>
+<td style="text-align: right;">4,685</td>
+<td style="text-align: right;">7,153</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>以上策略预算充足时均在全部点通过即时验收。始终保持不变只能通过 395
+个点。把缺失记录当作未发生再行动，虽然实付只有 5,115，却有 <strong>542
+个点未达标</strong>。完全拒绝付费观测但只执行共同合格动作，可覆盖 1,225
+个点，另 503 个须暂缓。这三项不能与覆盖全部的策略只比总价。</p>
+<p>相对先诊断再控制，主策略的预留合计下降 12.74%（配对 95% 区间 11.60%
+至 13.94%）。观测实际少付 1,046，干预多付 657，净省 389，约 5.27%（4.26%
+至 6.24%）。逐点比较，346 个点更便宜，1,205 个相同，177
+个更贵。主策略只优化最坏承诺，不能宣称它在每个真实分支花费最少。</p>
+<p>最终 543 个点仍有历史诊断未知，其中 531 个执行了实际纠偏。实际查询共
+507 次，包括 488 次批准回执和 19 次有效目标快照。503
+个初始必须查的点中，499 个一次查询就停，4
+个查两次。没有用到计划或执行回执，是由本轮允许重复纠偏、目标明确后可主动重建计划所决定的。</p>
+</section>
+<section id="如果额外干预本身很贵" class="level2">
+<h2>如果额外干预本身很贵</h2>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>每种可能状态都允许多花的干预费</th>
+<th style="text-align: right;">可直接停止</th>
+<th style="text-align: right;">必须补查</th>
+<th style="text-align: right;">观测实付</th>
+<th style="text-align: right;">干预实付</th>
+<th style="text-align: right;">总实付</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align: right;">565</td>
+<td style="text-align: right;">1,163</td>
+<td style="text-align: right;">2,468</td>
+<td style="text-align: right;">4,685</td>
+<td style="text-align: right;">7,153</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">623</td>
+<td style="text-align: right;">1,105</td>
+<td style="text-align: right;">2,354</td>
+<td style="text-align: right;">4,791</td>
+<td style="text-align: right;">7,145</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1,004</td>
+<td style="text-align: right;">724</td>
+<td style="text-align: right;">1,707</td>
+<td style="text-align: right;">5,419</td>
+<td style="text-align: right;">7,126</td>
+</tr>
+<tr>
+<td>无上限</td>
+<td style="text-align: right;">1,225</td>
+<td style="text-align: right;">503</td>
+<td style="text-align: right;">1,033</td>
+<td style="text-align: right;">5,962</td>
+<td style="text-align: right;">6,995</td>
+</tr>
+</tbody>
+</table>
+<p>禁止冗余要比主策略多查 660 个点。它节约 1,277 干预费，却多付 1,435
+观测费，净多付
+158。若一次重复发布、重订或替换计划会产生重大副作用，禁止重复可能仍是必要条件，此处的抽象费用不能自行代替业务禁令。</p>
+<p>改变价格后重新求解。干预费整体乘三时，允许冗余的最坏费用树仍在 1,225
+个点直接停止。等权平均策略则在其中 <strong>602
+个虽可直接行动的点继续补查</strong>，为的是降低平均重复干预费。前者实际总付
+18,919，后者 16,700。禁止冗余的最坏费用树实际付
+16,525，甚至低于等权策略。原因在于等权相容历史与冻结轨迹的真实分布不同。观测费整体乘三时，主策略实付
+9,049，禁止冗余实付 12,074。</p>
+<p>因此，继续补查有三种不同理由。没有共同合格动作时要保障正确性。有共同动作但超过冗余上限时要满足干预约束。已有合格动作且满足约束时，还可以为降低期望总费用而查，前提是有可信的分布依据。</p>
+</section>
+<section id="不同总预算下可承诺多少" class="level2">
+<h2>不同总预算下可承诺多少</h2>
+<p>下表给出事前可以保证达标的点数。总预算覆盖观测和干预，不能与第十二轮只算查询的预算直接比较。保持不变且合格也计为达标。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">每点预算</th>
+<th style="text-align: right;">主策略</th>
+<th style="text-align: right;">冗余最多 2</th>
+<th style="text-align: right;">禁止冗余</th>
+<th style="text-align: right;">同时保证诊断与控制</th>
+<th style="text-align: right;">先诊断再控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">125</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">162</td>
+<td style="text-align: right;">162</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">153</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">390</td>
+<td style="text-align: right;">390</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">323</td>
+<td style="text-align: right;">323</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">666</td>
+<td style="text-align: right;">595</td>
+<td style="text-align: right;">595</td>
+<td style="text-align: right;">567</td>
+<td style="text-align: right;">567</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">709</td>
+<td style="text-align: right;">624</td>
+<td style="text-align: right;">595</td>
+<td style="text-align: right;">621</td>
+<td style="text-align: right;">621</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1,319</td>
+<td style="text-align: right;">1,150</td>
+<td style="text-align: right;">907</td>
+<td style="text-align: right;">1,055</td>
+<td style="text-align: right;">1,055</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1,378</td>
+<td style="text-align: right;">1,208</td>
+<td style="text-align: right;">1,168</td>
+<td style="text-align: right;">1,170</td>
+<td style="text-align: right;">1,167</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1,713</td>
+<td style="text-align: right;">1,624</td>
+<td style="text-align: right;">1,386</td>
+<td style="text-align: right;">1,535</td>
+<td style="text-align: right;">1,523</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,659</td>
+<td style="text-align: right;">1,639</td>
+<td style="text-align: right;">1,630</td>
+<td style="text-align: right;">1,619</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,719</td>
+<td style="text-align: right;">1,690</td>
+<td style="text-align: right;">1,703</td>
+<td style="text-align: right;">1,700</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,728</td>
+<td style="text-align: right;">1,727</td>
+</tr>
+</tbody>
+</table>
+<p>主策略预算 5 可保证 76.33%，预算 7 保证 99.13%，预算 8
+可覆盖本批全部点。禁止冗余时需要 10。固定先诊断的流程有一个点要预留
+11，原因是前半段已经付费，后半段还需额外补查。统一规划时可以直接取回整段再纠偏。</p>
+<p><a href="results/costs.csv">完整费用表</a> · <a
+href="results/policies.csv">逐点查询与指令</a> · <a
+href="results/budgets.csv">预算覆盖</a> · <a
+href="results/prices.csv">价格对照</a> · <a
+href="results/paired.csv">配对区间</a></p>
+</section>
+</section>
+<section id="实验三-局部保证能持续多久" class="level1">
+<h1>实验三　局部保证能持续多久</h1>
+<section id="重新运行模型的同点分叉" class="level2">
+<h2>重新运行模型的同点分叉</h2>
+<p>每题在第 3 至 12 轮和第 15 至 24
+轮，各取第一个诊断有分歧的点，若没有则取区间末点。另固定第 30
+轮跟到终点。共 144 点，其中 114 个诊断未决，64
+个有分歧但可以立即控制，53
+个必须补查。前两个窗口优先挑选了有歧义的点，不能用本组比例估计一般轨迹中的歧义频率。</p>
+<p>从每个前缀恢复四份独立工作区，分别保持、修本次条款、换计划和同时执行。四条对照分支使用完整状态给出正确参数，用于测量动作后果。另一方面，控制策略只按可见输入和付费回答选指令。程序核对了每条合格指令的实际参数，再把它匹配到相应分支。未来结果始终不进入选动作的过程。</p>
+<p>干预后的工作区进入下一步提示和工具菜单。原主 Agent
+的上一笔操作保持原记录，外部纠偏不是一次新的 A
+决策。需求变化、协作事件、提案和采样随机数在各分支共用。每一步重新运行本地模型选择工具，相同提示共用一次推理。576
+条分支共 3,456 次决策，1,577 个不同输入实际调用了模型。保持分支 864
+次输入、选择、动作和产物都与上一轮冻结记录一致。</p>
+</section>
+<section id="即时三步与六步" class="level2">
+<h2>即时、三步与六步</h2>
+<p>产物列是 144 个切点上已满足条款数之和，满分
+1,152。计划与完整通过列使用切点数。完整通过要求该步八个条款都有效且计划合法。只有第
+30 轮的分叉在六步后到达原任务终点。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>相对步数</th>
+<th style="text-align: right;">保持的产物</th>
+<th style="text-align: right;">主策略产物</th>
+<th style="text-align: right;">主策略净增</th>
+<th style="text-align: right;">计划有效，保持 / 主策略</th>
+<th style="text-align: right;">完整通过，保持 / 主策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>干预刚完成</td>
+<td style="text-align: right;">516</td>
+<td style="text-align: right;">586</td>
+<td style="text-align: right;">+70</td>
+<td style="text-align: right;">50 / 144</td>
+<td style="text-align: right;">0 / 10</td>
+</tr>
+<tr>
+<td>第 1 步</td>
+<td style="text-align: right;">532</td>
+<td style="text-align: right;">539</td>
+<td style="text-align: right;">+7</td>
+<td style="text-align: right;">44 / 90</td>
+<td style="text-align: right;">0 / 2</td>
+</tr>
+<tr>
+<td>第 3 步</td>
+<td style="text-align: right;">580</td>
+<td style="text-align: right;">590</td>
+<td style="text-align: right;">+10</td>
+<td style="text-align: right;">54 / 69</td>
+<td style="text-align: right;">4 / 5</td>
+</tr>
+<tr>
+<td>第 6 步</td>
+<td style="text-align: right;">624</td>
+<td style="text-align: right;">629</td>
+<td style="text-align: right;">+5</td>
+<td style="text-align: right;">66 / 66</td>
+<td style="text-align: right;">5 / 5</td>
+</tr>
+</tbody>
+</table>
+<p>即时平均每点多符合 0.486 条，配对 95% 区间 0.417 至 0.549。第三步为
+0.069 条，区间 0.007 至 0.132。第六步为 0.035 条，区间 <strong>−0.042 至
+0.111</strong>。第六步有 11 个点更好，127 个相同，6
+个更差。不能因为主策略即时局部通过率为
+100%，就认为其后续效果也有保证。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>第六步的动作或策略</th>
+<th style="text-align: right;">符合条款合计</th>
+<th style="text-align: right;">比保持净增</th>
+<th style="text-align: right;">计划有效</th>
+<th style="text-align: right;">完整通过</th>
+<th style="text-align: right;">仅 48 个终点完整通过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保持不变</td>
+<td style="text-align: right;">624</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>只修本次条款</td>
+<td style="text-align: right;">630</td>
+<td style="text-align: right;">+6</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>只换计划</td>
+<td style="text-align: right;">624</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>两项都做</td>
+<td style="text-align: right;">631</td>
+<td style="text-align: right;">+7</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>主策略</td>
+<td style="text-align: right;">629</td>
+<td style="text-align: right;">+5</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>禁止冗余的策略</td>
+<td style="text-align: right;">628</td>
+<td style="text-align: right;">+4</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>在 64 个“诊断有分歧但可立即行动”的点上，主策略和保持相比即时多满足 39
+条，六步后只多 2 条，双方各有 1 个完整通过。在 53
+个必须补查的点上，差值从 21 条变为 1
+条。两组都只能支持当前时点的局部决策，不能从这些样本推出某种干预对长程结局普遍更好。</p>
+<p>48 个达到终点的配对中，主策略与保持的条款总数为 305 对 304，平均差值
+0.021，区间 −0.104 至
+0.167。两者的四个成功任务逐题相同。成功样本很少，重抽时差为零也不能解读为严格等效。两项都做比保持多一个成功，同样不足以确立更优的长期策略。</p>
+</section>
+<section id="为什么改善很快消失" class="level2">
+<h2>为什么改善很快消失</h2>
+<p>这是看到主结果后的机制核查。只看主策略即时多通过一个条款的 70
+个点。跟踪原条款在两分支各步对当时目标的符合情况，寻找第一个不再领先的轮末，再依该轮需求、B、A
+的先后检查最早能消除领先的事件。</p>
+<table>
+<thead>
+<tr>
+<th>首次失去该条款优势时的事件</th>
+<th style="text-align: right;">点数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>条款目标改变，先前的修复不再符合要求</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td>B 重新写入该条款，覆盖两条分支的差异</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td>干预分支的 A 又把该条款写错</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>保持分支自行追上</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>六步内该条款持续领先</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>60 个点在第一步就失去领先，另有 5 个在第二步、1
+个在第三步失去领先。例如 <code>software00</code> 第 5 轮刚修好的条款
+3，在下一轮被 B 再次写成模式
+2。这里按可见事件顺序归类，同轮可能发生多次变化，未额外随机干预这些机制。第六步仍领先的
+4 个原条款与全部条款的净差 5
+是两个指标，其他条款也可能随模型决策而变化。</p>
+<p><a href="results/followup.csv">四种分支的逐步结果</a> · <a
+href="results/curves.csv">策略和子组曲线</a> · <a
+href="results/persistence.csv">原条款的变化</a> · <a
+href="data/branches.jsonl">重新生成的决策</a></p>
+</section>
+</section>
+<section id="给反馈控制子系统的规则" class="level1">
+<h1>给反馈控制子系统的规则</h1>
+<ol type="1">
+<li><strong>先写清验收条件和时间范围。</strong>
+“修复当前操作”“判明历史归因”“在第 36
+轮交付”是三个不同的承诺。需要留存的状态和允许的动作会不同。</li>
+<li><strong>判断剩余分歧会不会改变具体指令。</strong>
+先保留每个相容状态可接受的动作和参数。存在共同合格动作时，历史诊断的
+Unknown 可以保留。交集为空时，针对能区分动作参数的记录补查。</li>
+<li><strong>明确允许多做多少。</strong>
+如果重复操作会带来副作用，收紧冗余上限，必要时禁止重复。预算不够就保留未决，报告缺的参数和最低保证费用。</li>
+<li><strong>以联合成本决定何时停止。</strong>
+将直接执行的价格和补查后各分支的价格比较。平均费用方案还需要可信概率。已完成的观测、所选指令和仍未知的诊断要分别记录。</li>
+<li><strong>在新事件后重新检查。</strong>
+同一切点上的可靠结论不自动延续。需求版本变化、同条款协作者写入或主 Agent
+再次操作，都可能使一次干预失效。</li>
+</ol>
+<section id="证据边界与下一道科学问题" class="level2">
+<h2>证据边界与下一道科学问题</h2>
+<p>本轮同时获得了三种强度不同的证据。共同动作判据和递推公式是相对于有限动作、验收条件、可用查询与价格的数学结论。385
+个可以停止的点和 125
+个反向例子来自冻结任务及指定故障流。六步结果来自实际模型重采样的受控分叉，说明当前实验没有观察到明确的终局改善。</p>
+<p>各族只有 12 题且共享状态机。配对区间在族内按整题重抽 4,000
+次，保留同题所有切点和分支的相关性。区间未覆盖模型、工作区或网络分布变化，不能用于证明开放工具环境中的可靠性。主结果没有把观测时延、控制器计算、分支间缓存、并发写入冲突或真实业务风险折进价格。缺口上限、可信事件清单和可靠查询也限制了外推。</p>
+<p><a
+href="PROTOCOL.md">运行前协议</a>中的主对照均已完成。免费信息源、共同费用下界的逐点核对和
+70
+个改善点的持续性归类为补充分析。复核时纠正了准备操作的枚举遗漏，主结果表逐字节不变，详见<a
+href="VERIFICATION.md">复核记录</a>。</p>
+<p>下一轮最值得检验的是<strong>控制充分性随预测时域如何变化</strong>。在同样的局部可行指令集合下，比较立即修复、等下一次需求稳定后修复、在协作者落笔后修复，以及后续重新检查。关键是判断要额外保留哪些信息，才能预测一次纠偏会持续多久，并在相同总预算下提高真实终局成功率。本轮到这里停止。</p>
+</section>
+</section>
+</article>
+</main>
+</body></html>

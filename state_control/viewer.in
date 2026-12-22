@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十三轮 · 控制决策与六步回放</title>
+<style>
+:root{--ink:#173949;--muted:#496172;--rule:#d2e0df;--accent:#006854;--pale:#e6f4ed;--amber:#854700;--sand:#fff1db}
+*{box-sizing:border-box}body{background:#f2f5f3;margin:0;color:var(--ink);font:16px/1.7 system-ui,"PingFang SC",sans-serif}
+main{max-width:1120px;margin:auto;padding:34px 22px 68px}
+a{color:var(--accent);text-underline-offset:4px}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(1.6rem,4vw,2.5rem);margin:10px 0}h2{font-size:1.32rem}h3{font-size:1.05rem}
+p,small,summary{color:var(--muted)}small{display:block;font-size:.91rem}
+section{border-radius:14px;border:1px solid var(--rule);padding:24px;background:white;margin:20px 0}
+select,button{color:inherit;background:white;border:1px solid #a7bdbd;font:inherit;padding:7px 12px;border-radius:8px;cursor:pointer}
+button:hover:not(:disabled),button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button:disabled{opacity:.48;cursor:default}summary{cursor:pointer}strong,b{font-weight:680}code{font-size:1rem}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}.row label{font-weight:600}.examples button{font-size:.9rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.tiles div{background:var(--pale);border-radius:10px;padding:14px}
+.tiles b{display:block;font-size:1.22rem}.tiles .amber{background:var(--sand);color:var(--amber)}
+#trail{margin:12px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#trail div{padding:5px 12px;border-left:3px solid var(--accent);margin-bottom:6px}
+#cut{display:grid;grid-template-columns:repeat(18,1fr);gap:5px;margin:16px 0}#cut button{padding:5px 0;font-size:.92rem;border-radius:6px}
+#cut .sample{background:#ebf3fd;border-color:#809eaf}#cut button.current{background:var(--ink);color:white}
+#range{flex:1;min-width:150px;accent-color:var(--accent)}#b{font-weight:bold;font-variant-numeric:tabular-nums}
+.track{background:#e9efee;border-radius:6px;height:10px;margin:5px 0 10px}.track div{height:100%;border-radius:6px;background:var(--accent)}
+table{border-collapse:collapse;font-size:.95rem;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--rule);padding:8px 9px;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.wrap{overflow:auto;margin:12px 0}tr.chosen{background:var(--pale);font-weight:bold}
+#plot{display:grid;grid-template-columns:repeat(7,1fr);margin:16px 0 10px;align-items:end}
+#plot div{display:grid;text-align:center;justify-items:center}#plot span{border-radius:5px 5px 0 0;background:#3c877b;width:60%}
+#plot b{font-variant-numeric:tabular-nums}#note{padding:10px 12px;background:#edf3f4;border-radius:8px;color:var(--ink)}
+@media(max-width:720px){main{padding:18px 10px}section{padding:16px 12px}.tiles{gap:6px}.tiles div{padding:8px;font-size:.87rem}.tiles b{font-size:1rem}#cut{grid-template-columns:repeat(9,1fr)}button,select{max-width:100%}#plot small{font-size:.78rem}}
+</style></head>
+<body><main>
+<a href="第十三轮实验报告.html">返回研究报告</a>　/　第 13 轮　·　混合故障
+<h1>未知的这一项，会改变你的动作吗？</h1>
+<p>在 1,728 个原始检查点上，比较可直接执行、为避免多余干预而补查，以及为保证正确而补查。点击下一步，按实际收到的回执重放。</p>
+<section>
+<h2>01　设定控制条件</h2>
+<div class="row"><label>任务 <select id="task"></select></label>
+<label>策略 <select id="rule"><option value="safe">保证局部达标</option><option value="plus2">最多多付 2 单位干预费</option><option value="plus1">最多多付 1 单位干预费</option><option value="exact">禁止多余干预</option><option value="joint">诊断与控制同时保证</option><option value="first">先诊断再控制</option></select></label></div>
+<div class="row"><label for="range">观测与干预总预算</label><input id="range" type="range" min="0" max="10" step="1" value="5"><span id="b"></span></div>
+<small id="coverage"></small><div class="track"><div id="fill"></div></div>
+<div id="cut"></div><small>数字代表轮次。深色是当前切点，浅蓝色可看六步模型分叉。更换条件会重置路径。</small>
+<div class="row examples"><button id="uncertain">未判全也能行动</button><button id="insufficient">判全仍需查</button><button id="cost">为了避免多花</button><button id="showfork">查看协作者覆盖</button></div>
+</section>
+<section aria-live="polite">
+<h2 id="where"></h2><p id="gaps"></p>
+<div class="tiles" id="flags"></div>
+<p id="condition"></p>
+<div id="trail"></div><h3 id="advice"></h3>
+<div class="row"><button class="primary" id="next">下一步</button><button id="restart">从头回放</button></div>
+<details id="answer"><summary>展开完整前缀的事后对照</summary><p id="truth"></p></details>
+<details><summary>操作与符号说明</summary>
+<p>三位诊断依次为重复旧值的漂移、计划失效、合理重规划。1 为是，0 为否，问号为 Unknown，点为不适用。初始共同动作表示所有相容历史中都能让计划与本次条款达标的同一条具体命令。无冗余还要求该命令在每条历史中都是最低干预费。</p>
+<p>U 代表需求批准，P 为计划提交，A 与 B 为执行回执，数字指源轮次。G、L、W 是目标、计划、行动前产物与准备凭证。all 是整段补查。数值为条款模式编号。所有价格均为实验单位。若事前最坏总价超出预算，则不启动，不使用事后的便宜分支倒推预算。</p>
+</details>
+</section>
+<section><h2>03　同一切点的四种后续</h2>
+<p id="note"></p><div class="wrap" id="fork"></div><small id="caption"></small>
+</section>
+<section><h2>04　144 个切点的平均变化</h2>
+<p>图中数值是每个切点比不干预多符合的条款数，每个任务共八条。使用同一模型和同一组外部变化，在干预后重新生成动作。</p>
+<div class="row"><label>策略 <select id="chart"><option value="safe">保证局部达标</option><option value="exact">禁止多余干预</option><option value="both">同时执行两项</option><option value="fix">只修复条款</option><option value="plan">只替换计划</option></select></label></div>
+<div id="plot"></div><small id="trend"></small>
+</section></main>
+<script>
+const [points,budgets,curves]=@@JSON@@;
+const el=id=>document.getElementById(id);
+const labels={keep:'保持不变',fix:'只修条款',plan:'只换计划',both:'同时执行'};
+const loss={peer_write:'协作者写入覆盖',target_changed:'该条款目标变化',base_caught_up:'不干预分支赶上',treated_lost:'干预分支再次失配',persists:'六步内一直领先',reversal:'相对优势反转'};
+let k=11,step=0;
+el('task').innerHTML=Object.keys(points).map(n=>'<option>'+n+'</option>').join('');
+function read(){
+ const task=el('task').value,rule=el('rule').value,b=+el('range').value,row=points[task][k-1],path=row[7][rule];
+ return {task,rule,row,path,b,done:step===path.length,ready:path[0][2]<=b}
+}
+function cmd(text,row){
+ const [op,j,permit]=row,[arm,a,b]=text.split('/');
+ let s=[];
+ if(arm==='keep')return '保持不变';
+ if(arm==='plan'||arm==='both')s.push('替换计划为 '+(b||a)+(permit?'（快速）':'（普通）'));
+ if(arm==='fix'||arm==='both')s.push('条款 '+j+(op==='write'?' 准备并写入 ':' 准备 ')+a);
+ return s.join('，');
+}
+function draw(){
+ const {task,rule,row,path,b,done,ready}=read(),[op,j,permit,gaps,flags,truth,oracle,chains,fork,event]=row;
+ const [n,d,v,action,fee,reply]=path[Math.min(step,path.length-1)];
+ el('b').textContent=b+' 单位';
+ const num=budgets[rule][b];el('coverage').textContent='这档预算可事前保证 '+num+' / 1,728 个点达标（'+(num/17.28).toFixed(2)+'%）';
+ el('fill').style.width=num/17.28+'%';
+ el('cut').innerHTML=points[task].map((r,i)=>'<button onclick="reset('+(i+1)+')" class="'+(k===i+1?'current':r[8]?'sample':'')+'">'+(i+1)+'</button>').join('');
+ el('where').textContent='02　'+task+'　·　第 '+k+' 轮';
+ el('gaps').textContent='本步'+(op==='write'?'写入':'准备')+'条款 '+j+'，初始缺口为 '+(gaps.join('、')||'无')+'。';
+ el('flags').innerHTML=[['初始诊断',path[0][1],!path[0][1].includes('?')],['初始共同动作',flags[0]?'存在':'不存在',flags[0]],['初始无冗余动作',flags[1]?'存在':'不存在',flags[1]]].map(([x,y,ok])=>'<div class="'+(ok?'':'amber')+'">'+x+'<b>'+y+'</b></div>').join('');
+ let spent=0;el('trail').innerHTML=path.slice(0,step).map((r,i)=>{
+  spent+=r[4];return '<div>'+(i+1)+'　'+(r[5]===null?cmd(r[3],row):'查 '+r[3]+'，返回 '+JSON.stringify(r[5]))+'　花费 '+r[4]+'</div>'
+ }).join('');
+ el('condition').textContent='起始最坏总价 '+path[0][2]+'，已支付 '+spent+'，剩余预算 '+(b-spent)+'。当前相容历史 '+n+' 条，干预前诊断 '+d+'。';
+ el('advice').textContent=!ready?'预算不足以保证达标，暂停执行。':done?'局部验收通过。诊断保留原切点的读数。':reply===null?'可停止观测。'+cmd(action,row)+'，花费 '+fee+'。':'下一查为 '+action+'，花费 '+fee+'。含后续干预最多还需 '+v+'。';
+ el('next').disabled=!ready||done;el('next').textContent=done?'已完成':reply===null?'执行控制':'补查 '+action;
+ el('truth').textContent='原始诊断 '+truth+'。已知完整状态时最低费用的指令为'+cmd(oracle,row)+'。';
+ const arm=path[path.length-1][3].split('/')[0];
+ el('note').textContent=!fork?'此点只做了即时验收。请切换到浅蓝色轮次查看六步轨迹。':
+  (event?'初始修复优势'+(event[1]===7?'持续了六步。':'在第 '+event[1]+' 步首次消失，记录到'+loss[event[0]]+'。'):'此点无单条款的即时得分提升。')+(done?'绿色行为本次策略所选。':'先完成上方决策，即可对照所选分支。');
+ el('fork').innerHTML=fork?'<table><thead><tr><th>干预</th><th>当下</th>'+[1,2,3,4,5,6].map(i=>'<th>+'+i+'</th>').join('')+'</tr></thead><tbody>'+Object.keys(labels).map(a=>'<tr class="'+(done&&a===arm?'chosen':'')+'"><td>'+labels[a]+'</td>'+fork[a].map(x=>'<td title="产物 '+x[2]+' / 目标 '+x[3]+'">'+x[0]+(x[1]?' ✓':' ×')+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'';
+ el('caption').textContent=fork?'数字为符合要求的条款数。✓ 为计划有效，× 为计划失效。悬停可看产物和目标。四条分支使用完整状态给定参数，仅用于事后比较。':'';
+}
+function chart(){
+ const y=curves[el('chart').value];
+ el('plot').innerHTML=y.map((v,i)=>'<div><b>'+(v/144).toFixed(3)+'</b><span style="height:'+Math.max(0,v)*2+'px"></span><span style="background:#a25720;border-radius:0 0 4px 4px;height:'+Math.max(0,-v)*2+'px;margin-bottom:'+(6-Math.max(0,-v)*2)+'px"></span><small>'+(i?'+'+i+' 步':'干预后')+'</small></div>').join('');
+ el('trend').textContent='全部切点合计，干预后净增 '+y[0]+' 条，第六步净增 '+y[6]+' 条。棕色表示负差值。此处只比较产物，计划有效性另计。';
+}
+function reset(i){k=i;step=0;el('answer').open=false;draw()}
+function jump(id,i,r,b){el('task').value=id;el('rule').value=r;el('range').value=String(b);reset(i)}
+el('next').onclick=()=>{if(!read().done&&read().ready){step++;draw()}};
+el('restart').onclick=()=>reset(k);
+el('task').onchange=el('rule').onchange=el('range').oninput=()=>reset(k);
+el('uncertain').onclick=()=>jump('software00',11,'safe',2);
+el('insufficient').onclick=()=>jump('software02',17,'safe',5);
+el('cost').onclick=()=>jump('software00',1,'exact',3);
+el('showfork').onclick=()=>jump('software00',5,'safe',8);
+el('chart').onchange=chart;el('chart').value='safe';chart();el('uncertain').onclick();
+</script></body></html>
