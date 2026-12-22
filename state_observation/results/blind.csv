@@ -1,0 +1,11 @@
+fault,typ,pairs,different,D,O,R,affected_points
+silent,U,2132,874,132,813,177,856
+silent,B,3660,2,0,0,2,2
+silent,P,1313,279,0,244,35,279
+silent,A,4320,113,107,0,6,111
+silent,all,11425,1268,239,1057,220,932
+unordered,U,384,238,36,222,38,119
+unordered,B,1370,5,0,0,5,3
+unordered,P,546,209,0,179,92,171
+unordered,A,2804,283,283,0,1,145
+unordered,all,5104,735,319,401,136,356
