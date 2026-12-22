@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十一轮 · 记忆下界与协作轨迹</title>
+<style>
+:root{--ink:#1b3443;--muted:#506574;--teal:#006c60;--bg:#f2f6f4;--line:#dbe4e2;--warm:#9c431c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.66 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:30px 22px 64px}h1,h2{line-height:1.34;margin:12px 0}h1{font-size:clamp(25px,4vw,37px)}h2{font-size:22px}p{margin:10px 0}a,small{color:var(--teal)}small{font-size:13px;font-weight:690;letter-spacing:.065em}section{background:white;border-radius:14px;border:1px solid var(--line);padding:18px 26px;margin:21px 0}.row{display:flex;flex-flow:row wrap;gap:12px;align-items:center;margin:16px 0}.note{color:var(--muted);font-size:.94em}button,select{font:inherit;color:var(--ink);background:white;border:1px solid #b9cbca;border-radius:8px;padding:6px 10px;cursor:pointer}button:hover,button:focus{color:var(--teal);background:#eaf5f2}label{font-size:.93em;font-weight:600}label select{display:block;margin-top:4px;font-weight:400}
+#score{background:#e9f5f1;border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:12px 6px;margin:14px 0}#score span{border-right:1px solid #bfdad0}#score span:last-child{border:0}#score b{display:block;color:var(--teal);font-size:29px}.bar{display:grid;align-items:center;grid-template-columns:minmax(150px,215px) 1fr 42px;gap:10px;line-height:2.2}.bar div{height:12px;background:#ecf1f0;border-radius:5px}.bar i{display:block;height:100%;background:#7897ab;border-radius:5px}.bar.active i{background:var(--teal)}.bar.active{color:var(--teal);font-weight:670}.bar b{text-align:right}.scroll{overflow:auto;max-height:570px}table{border-collapse:separate;border-spacing:0;font-size:.89rem;white-space:nowrap;min-width:100%}th{position:sticky;top:0;background:#e8f2f0}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.diff{background:#fff0e3}.hot{font-weight:bold;color:var(--warm)}.ok{font-weight:bold;color:var(--teal)}.panel{background:#eef4fa;border-radius:8px;padding:12px 17px}td:first-child{font-weight:bold}@media(max-width:650px){main{padding:16px 8px}section{padding:12px}.bar{grid-template-columns:145px 1fr 30px;font-size:13px}#score{font-size:.83rem}#score b{font-size:24px}select{max-width:100%}}
+</style></head><body><main>
+<small>反馈控制子系统　 /　 第十一轮</small><h1>有了当前产物，还要记住什么？</h1>
+<p>上半页计算单条款监测所需的最少内部状态。下半页回看两名执行者交替写入时，三态判据为何可能误报或漏报。</p>
+<section><h2>01　改变判断任务与可见信息</h2>
+<div class="row"><label>条款可选值<select id="m"><option>2</option><option>3</option><option selected>4</option></select></label>
+<label>写入者<select id="n"><option value="1">一人</option><option value="2" selected>两人</option></select></label>
+<label>诊断问题<select id="q"><option value="D0">团队重复错误</option><option value="team">团队重复历史要求</option><option value="previous">各人重复上一版</option><option value="A">只监测主执行者的旧要求复现</option><option value="D" selected>分别监测每个人的旧要求复现</option></select></label>
+<label>免费读取的截面<select id="i"><option value="G_only">当前目标</option><option value="GW" selected>目标与产物</option><option value="GW+author">再加最后写入者</option><option value="GW+history_set">目标、产物及生效值集合</option><option value="GW+author+history_set">四项全部可见</option></select></label></div>
+<div id="score" aria-live="polite"></div>
+<div id="bars"></div><p class="note">每条横条为该接口持续判定的最少状态数，按当前最大值缩放。单次指在获知下一笔写入之前，足以回答该笔任意可能写入的历史摘要。位数按固定长度对状态编码，未计公开字段、转移表和撤销账本。</p>
+<p id="why" class="panel"></p></section>
+<section><h2>02　查看实际执行中的反例</h2>
+<div class="row"><select id="run" aria-label="选择任务"></select><button id="fp">协作者造成的误报</button><button id="fn">覆盖造成的漏报</button><button id="nov">从未生效的取值</button><button id="toggle">查看全部步骤</button></div>
+<p class="note">A 为真实模型，B 为脚本。每轮先处理需求，再由 B 写入、处理计划，最后 A 操作。写入列显示条款编号 → 值。对照列只判断 A。橙色标记三态与按人追踪意见不一致的时刻。</p>
+<p id="summary" class="panel"></p>
+<div class="scroll"><table><thead><tr><th>轮</th><th>需求事件</th><th>B 写入</th><th>A 操作</th><th>A 所见要求</th><th>三态 D0</th><th>按人 D</th><th>计划失效</th><th>合理改案</th><th>差异原因</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">“按人 D”要求同一执行者在当前有效目标期间，连续两次对同一条款写回同一旧要求。0 表示不成立，1 表示成立，· 表示不适用。改案归属按实际生效提案标识显示。</p></section>
+<a href="第十一轮实验报告.html">阅读完整报告</a>　·　<a href="results/minimum.csv">状态数表</a>　·　<a href="results/writes.csv">逐笔写入记录</a>
+</main>
+<script>
+const [data,traces]=@@JSON@@,$=id=>document.getElementById(id);
+const names={'G_only':'仅目标','GW':'目标与产物','GW+author':'再加最后写入者','GW+history_set':'改为加生效值集合','GW+author+history_set':'全部四项'};
+function compute(){
+ const m=$('m').value,n=$('n').value,q=$('q').value,i=$('i').value;
+ const key=m+n+(q==='A'&&n==='1'?'D':q), all=data[key], s=all[i];
+ $('score').innerHTML=['单次状态数','持续状态数','持续所需位数'].map((v,j)=>'<span>'+v+'<b>'+s[j]+'</b></span>').join('');
+ const max=Math.max(...Object.values(all).map(x=>x[1]));
+ $('bars').innerHTML=Object.keys(names).map(k=>'<div class="bar '+(k===i?'active':'')+'"><span>'+names[k]+'</span><div><i style="width:'+all[k][1]/max*100+'%"></i></div><b>'+all[k][1]+'</b></div>').join('');
+ $('why').textContent=({D0:'团队连续写错，不要求错误值曾经生效。原三态可利用当前产物恢复前一次写入的值。',team:'要辨认旧要求，需要区分曾经生效与从未生效的取值。',previous:'只核查紧邻的上一版，与追认任意历史要求是不同的任务。',A:'B 仍能覆盖共享产物。只追踪 A 时，可以省去判断 B 是否重复所需的个人记忆。',D:'每个写入者的最近相关动作都可能影响未来判定。读取最后写入者仍可能丢失被覆盖的历史。'})[q];
+}
+for (const id of ['m','n','q','i']) $(id).onchange=compute;
+const groups={software:'程序',research:'报告',planning:'排程',maintenance:'维护'};
+$('run').innerHTML=Object.keys(traces).map(k=>'<option value="'+k+'">'+groups[k.slice(0,-2)]+'　'+k+'</option>').join('');
+let filter=true;
+function draw(){
+ let mis=0,lost=0;
+ $('rows').innerHTML=traces[$('run').value].map(row=>{
+  let [k,evt,b,a,g,d0,d,o,r,c]=row, diff=d0!==d;
+  if(diff){if(d0===1)mis++;else lost++}
+  if(filter&&!diff)return '';
+  return '<tr class="'+(diff?'diff':'')+'">'+[k,evt,b,a,g,d0,d,o,r,c].map((x,j)=>'<td class="'+(j===6&&diff?'hot':j===8&&x!=='·'&&x!=='0'?'ok':'')+'">'+x+'</td>').join('')+'</tr>';
+ }).join('');
+ $('summary').textContent='这条轨迹共 36 轮。相对按人判据，原三态多报 '+mis+' 次，漏报 '+lost+' 次。'+(filter?'当前只显示差异。':'当前显示全部步骤。');
+ $('toggle').textContent=filter?'查看全部步骤':'只看差异';
+}
+$('run').onchange=draw;$('toggle').onclick=()=>{filter=!filter;draw()};
+for(const [id,k] of [['fp','software00'],['fn','software01'],['nov','software03']])$(id).onclick=()=>{$('run').value=k;filter=true;draw()};
+$('run').value='software01';draw();compute();
+</script></body></html>

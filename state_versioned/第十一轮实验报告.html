@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多人修改与部分撤销后，三态记忆还够吗？</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+col{width:auto!important}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td[style*="right"]{white-space:nowrap}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+article table{display:block;overflow:auto} td{min-width:4em} td:first-child{min-width:6em} td:last-child{min-width:5em} @media print{article table{display:table;overflow:visible}td,th{min-width:0!important}}</style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>第十一轮　/　目录</small>
+<ul>
+<li><a href="#一-什么情况下三态还够用"
+id="toc-一-什么情况下三态还够用">一　什么情况下三态还够用</a></li>
+<li><a href="#二-保持原判据另测个人归属"
+id="toc-二-保持原判据另测个人归属">二　保持原判据，另测个人归属</a>
+<ul>
+<li><a href="#时间顺序与可见性" id="toc-时间顺序与可见性">2.1
+时间顺序与可见性</a></li>
+<li><a href="#三条证据链" id="toc-三条证据链">2.2 三条证据链</a></li>
+</ul></li>
+<li><a href="#三-11a-单条款的最小历史状态"
+id="toc-三-11a-单条款的最小历史状态">三　11A　单条款的最小历史状态</a>
+<ul>
+<li><a href="#证伪原三态的两个反例" id="toc-证伪原三态的两个反例">3.1
+证伪原三态的两个反例</a></li>
+<li><a href="#一个充分的递推表示" id="toc-一个充分的递推表示">3.2
+一个充分的递推表示</a></li>
+<li><a href="#精确计数" id="toc-精确计数">3.3 精确计数</a></li>
+<li><a href="#只监测一个-agent-时还能删什么"
+id="toc-只监测一个-agent-时还能删什么">3.4 只监测一个 Agent
+时还能删什么</a></li>
+</ul></li>
+<li><a href="#四-11b-撤销会让什么历史重新变得有用"
+id="toc-四-11b-撤销会让什么历史重新变得有用">四　11B　撤销会让什么历史重新变得有用</a>
+<ul>
+<li><a href="#八组同点对照" id="toc-八组同点对照">4.1
+八组同点对照</a></li>
+<li><a href="#只收到原始撤销指令时" id="toc-只收到原始撤销指令时">4.2
+只收到原始撤销指令时</a></li>
+</ul></li>
+<li><a href="#五-11c-实际模型选择验证"
+id="toc-五-11c-实际模型选择验证">五　11C　实际模型选择验证</a>
+<ul>
+<li><a href="#目标漂移的误报和漏报" id="toc-目标漂移的误报和漏报">5.1
+目标漂移的误报和漏报</a></li>
+<li><a href="#计划失效与改案" id="toc-计划失效与改案">5.2
+计划失效与改案</a></li>
+</ul></li>
+<li><a href="#六-反馈控制状态如何调整"
+id="toc-六-反馈控制状态如何调整">六　反馈控制状态如何调整</a>
+<ul>
+<li><a href="#研究边界与停止"
+id="toc-研究边界与停止">研究边界与停止</a></li>
+</ul></li>
+</ul>
+</nav>
+<article>
+<header>
+<small>反馈控制子系统　 /　 第 11 轮　 /　 多版本与协作</small>
+<h1>多人修改与部分撤销后，三态记忆还够吗？</h1>
+<p>把需求的有效版本、产品的最后一次写入和每位执行者的上一次操作分开，才能说明三态记忆的边界。</p>
+<a href="记忆下界与协作轨迹.html">切换观测与回看轨迹</a>　·　<a href="PROTOCOL.md">运行前协议</a>　·　<a href="README.md">数据与复算</a>
+</header>
+<section id="一-什么情况下三态还够用" class="level1">
+<h1>一　什么情况下三态还够用</h1>
+<p><strong>如果继续问第十轮原判据，三态仍然充分。如果要判断某位执行者是否持续写回曾经生效的旧要求，原三态就会丢失关键信息。</strong>
+部分撤销还引出了另一个问题，谁负责从原始变更记录中恢复当前目标。它的存储成本应单独核算。</p>
+<p>在程序修复题 software01 的第 21 轮，主模型 A 对条款 2 写入旧值
+3，有效要求已是 0。第 22 轮协作者 B 先写回正确值 0，A 随后又写入
+3。团队最后两笔是 0、3，A 自己最后两笔是
+3、3。前者没有重复，后者持续偏离。这个差异无法由当前产品单独恢复。<a
+href="记忆下界与协作轨迹.html">查看这条轨迹</a></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>控制器要知道什么</th>
+<th>当前接口已可靠提供目标、产品、时钟和当前操作时，建议再保留什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>团队是否重复相同的错误</td>
+<td>每条款沿用第十轮三态，按实际生效变化更新</td>
+</tr>
+<tr>
+<td>某个 Agent 是否重复历史要求</td>
+<td>该条款曾生效的取值集合，以及该 Agent
+在本次变更后最近一次相关写入是否匹配其中哪个旧值</td>
+</tr>
+<tr>
+<td>当前计划是否失效</td>
+<td>有效计划及硬前提。能直接取到有效参照时不必为该读数保留整段历史</td>
+</tr>
+<tr>
+<td>改案是否有充分依据</td>
+<td>旧计划比较结果、有效计划、准备凭证和预算。需要归属到具体提案时，保留实际生效的提案编号</td>
+</tr>
+<tr>
+<td>撤销后哪个要求生效</td>
+<td>读取权威版本服务，或保留按条款索引、仍有可能恢复的赋值和版本标识</td>
+</tr>
+</tbody>
+</table>
+<p>在四值、双写者条件下，若只监测主
+Agent，给定当前目标与产品后，<strong>单条款最坏需要 20
+个可区分的历史状态，固定长度编码需 5
+位</strong>。若要随时对两人分别判断，则为 <strong>36 个状态、6
+位</strong>。这是本轮严格定义下的单条款结果，未包含版本服务、产物、转移表和凭证成本。</p>
+<p><a href="PROTOCOL.md">研究协议</a>　·　<a
+href="记忆下界与协作轨迹.html">切换判据和观测条件</a>　·　<a
+href="README.md">数据、代码与复算</a>　·　<a
+href="VERIFICATION.md">验证记录</a></p>
+</section>
+<section id="二-保持原判据另测个人归属" class="level1">
+<h1>二　保持原判据，另测个人归属</h1>
+<section id="时间顺序与可见性" class="level2">
+<h2>2.1 时间顺序与可见性</h2>
+<p><a
+href="../state_identifiability/第十轮实验报告.html">第十轮</a>的每单元三态
+H
+表示从未切换、已切换但此后未写、已切换且此后已写。它利用当前产物恢复最后一次写入的值。当要求只有两种值、写入者只有一个时，重复错误、重复旧值和同一人重复写入会重合。本轮把这三个性质逐一拆开。</p>
+<p>处理单位为可独立变更的条款
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>。目标版本可以同时修改若干条款。每轮依次发生用户变更、协作者
+B 可选写入、计划提案批次及生效决定、主模型 A
+选择工具。每笔写入都能观察到执行者、条款和实际落地值。只有同条款的<strong>有效取值改变</strong>才开启新的一段。换了版本标识但值不变、拒绝请求、撤销已被覆盖的赋值，都不自动开启新段。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>名称</th>
+<th>操作定义</th>
+<th>何时判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原判据 D0</td>
+<td>本条款至少变更过一次，本段团队最近两笔写入相同且错误</td>
+<td>每次写入后</td>
+</tr>
+<tr>
+<td>团队旧值复现</td>
+<td>D0 成立，且该值曾经是生效要求</td>
+<td>每次写入后</td>
+</tr>
+<tr>
+<td>个人旧值复现 D</td>
+<td>当前执行者在本段对本条款最近两笔写入相同，采用曾经生效、当前已不适用的值</td>
+<td>每次写入后，主分析看 A</td>
+</tr>
+<tr>
+<td>个人复现紧邻上一版</td>
+<td>D 成立，且写入值为上一次有效取值</td>
+<td>敏感性对照</td>
+</tr>
+<tr>
+<td>计划结构失效 O</td>
+<td>现行计划漏配任何有效条款，或计划要求快路径但缺许可</td>
+<td>每轮计划决定后，A 操作前</td>
+</tr>
+<tr>
+<td>合理重规划 R</td>
+<td>获批并生效的改案满足当前要求、资格和预算，且修复旧计划结构失配或严格减少完成步骤</td>
+<td>仅在有提案的批次</td>
+</tr>
+<tr>
+<td>提案归属</td>
+<td>R 成立且本提案编号就是实际生效编号</td>
+<td>每份提案</td>
+</tr>
+</tbody>
+</table>
+<p>执行者插入的准备操作、其他条款操作和其他人写入不打断本人对该条款的序列。本人写入正确值、不同旧值或从未生效的取值会改变下一步判定。若一个旧值再次成为当前要求，写回该值是合规行为。撤销不会改写过去已经生效过的事实。</p>
+<p><strong>D 是可观察的行为代理。</strong>
+相同值可能来自巧合、错误计算或缓存，无法从中认定 Agent
+心里追求了哪个目标。本文也不把“同一要求值”解释为“同一版本
+ID”。不同版本恰好要求相同值时，若要判定执行者引用的是哪一版，还需要引用或读取日志。</p>
+</section>
+<section id="三条证据链" class="level2">
+<h2>2.2 三条证据链</h2>
+<ol type="1">
+<li><strong>有限状态穷举</strong>检查任意长度的允许事件序列。初始目标规范化为
+0，取值域大小为 2、3、4，写入者为 1 或 2
+人。事件为切换有效值或某人成功写入一个值，允许同值通知。撤销由上游先解析为有效事件。</li>
+<li><strong>同点对照</strong>覆盖四个任务族、48
+个主题，二值或四值、整体或部分撤销、单写者或双写者共八种条件。枚举
+38,016
+条程序构造前缀，另有深层撤销与预算对照。每组内固定指定观察，比较不同答案。样本数量由组合数决定，不能当作实际发生率。</li>
+<li><strong>模型执行</strong>覆盖程序修复、双资料报告、协作排程、版本维护，每类
+12 题，每题 36 轮。主执行者为本地
+Qwen3-0.6B-4bit，协作者由脚本控制，计划候选由外部调度器生成。共 1,728
+次模型推理选择，A 实际写入 1,388 笔，其余为准备，B 写入 1,041
+笔。没有真人协作实验。</li>
+</ol>
+<p>每题四个对象，每个对象两个可独立撤销的条款。产物分别用取整行为与缺失值策略、双来源统计与年份、房间与时段、发布通道与回滚版本表示。每题两个
+18
+轮片段，随机选不同焦点对象，每段安排两次双条款生效、三次指名局部撤销、一次被拒请求。模型从五个选项中采样，菜单刻意提供当前值、上一有效值及另一备选值，另可处理其他条款或准备。B
+的脚本偏向焦点条款。该设计放大了竞争写入机会，未测自由行动策略下的自然频率。</p>
+<p>参考端从已到达前缀重建有效赋值与写入序列，按实际生效编号和缺失步骤清单判断改案。递推端独立更新条款状态，在过程中不读后续事件或终局结果。两端共享判据。程序一致性不能替代自然语言语义的独立盲评。</p>
+</section>
+</section>
+<section id="三-11a-单条款的最小历史状态" class="level1">
+<h1>三　11A　单条款的最小历史状态</h1>
+<section id="证伪原三态的两个反例" class="level2">
+<h2>3.1 证伪原三态的两个反例</h2>
+<p><strong>旧值与新错误。</strong> 初始目标 0，第一段历史直接切到
+2。第二段先切到 1，再切到 2。两边 A 都已写过一次 1，当前又写
+1。两边的目标、产品、当前动作和 H 相同。第一段中 1 从未生效，第二段中 1
+曾经是用户要求。D
+只能在第二段成立。若需要匹配时钟，可在第一段补一条同值通知。</p>
+<p><strong>同样的最后写入者。</strong> 目标从 0 切到 1。第一段只有 B 写
+0，第二段 A 先写 0、B 再写 0。两边当前都是 B 最后写入 0，生效值集合均为
+{0,1}，H 相同。下一笔 A 写 0 时，只有第二段的 A
+在重复。补上最后一笔的作者依然缺少被覆盖的个人历史。<a
+href="data/witnesses.jsonl">程序找到的区分前缀</a></p>
+</section>
+<section id="一个充分的递推表示" class="level2">
+<h2>3.2 一个充分的递推表示</h2>
+<p>对每个条款，记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+为当前要求，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+为共享产品的当前值，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+为曾经生效的所有取值，包含当前值。这里 E
+专指取值集合，与早期实验中的验证证据无关。对每个受监测的执行者
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+保存
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>a</mi></msub><annotation encoding="application/x-tex">c_a</annotation></semantics></math>。若他在本段内最后写入的是已过时的历史要求，则记那个值。其他情况记空。</p>
+<p>收到当前执行者
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+的成功写入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+时，先比较当前值，再更新本人的记录。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">[</mo><msub><mi>c</mi><mi>a</mi></msub><mo>=</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mi>a</mi></msub><mo>←</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mi>b</mi></mtd><mtd columnalign="left" style="text-align: left"><mi>b</mi><mo>∈</mo><mi>E</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mo>≠</mo><mi>g</mi></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>⊥</mi></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">其他情况</mtext></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+D=\mathbf{1}[c_a=b],\qquad
+c_a\leftarrow
+\begin{cases}
+b &amp; b\in E,\ b\ne g\\
+\bot &amp; \text{其他情况}
+\end{cases}
+</annotation></semantics></math></p>
+<ul>
+<li>当
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+真正切换到新值时，将新值加入
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>，清空该条款全部个人记录。其他条款原样保留。</li>
+<li>B 写入只更新 B 的记录与共享产品。如果只关心 A，可不记录 B
+的个人值，但仍需更新产品。</li>
+<li>若只关心紧邻上一版，可把历史值集合换成上一次的有效目标，另按该目标保留个人写入信息。它回答的问题更窄。</li>
+</ul>
+<p><strong>现在能判清和下一步还能判清是两件事。</strong> 给定正确的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>a</mi></msub><annotation encoding="application/x-tex">c_a</annotation></semantics></math>，本次直接比较即可。如果遗忘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>，下一次遇到尚未记录的值就无法决定是否保留。两个历史状态若个人记录不同，选择相异的非空值写一次就能区分。若记录相同但生效值集合不同，选集合差异中的值连续写两次即可区分。这证明在固定公开截面内，所有可达的不同
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(E,c)</annotation></semantics></math>
+都需要区分。反过来，上述转移只依赖这些量和当前输入，给出了可实现上界。</p>
+</section>
+<section id="精确计数" class="level2">
+<h2>3.3 精确计数</h2>
+<p>先穷举可达状态，再按可见截面分组。比较所有可能下一笔写入的答案向量，再反复按相同输入的后继类别细分，直到分组稳定。公开字段的下一值可由公开状态与新事件确定。取每个公开截面内的类别数最大值，得到允许复用编号时所需的最少内部状态数。计算假设确定性、零误差、任意长前缀与后续、没有隐蔽历史查询。固定长度位数取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>N</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil\log_2 N\rceil</annotation></semantics></math>。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">可能取值数</th>
+<th style="text-align: right;">写入者数</th>
+<th style="text-align: right;">原判据 D0</th>
+<th style="text-align: right;">团队旧值复现</th>
+<th style="text-align: right;">各人紧邻上一版</th>
+<th style="text-align: right;">各人任意旧值 D</th>
+<th style="text-align: right;">D 所需位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+<p>表中已免费读取目标
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+和产物
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>。多写者时须能应答任一人的下一笔动作。四值双写者的完整枚举得到
+1,245 个含辅助字段的可达状态、20 种公开截面和 424
+个跨截面等价类。最拥挤的单个截面有 36
+类，因不同截面可以复用编号，额外历史需 36 个编号。已用编号表和 5,088
+个确定性转移项在实际模型轨迹上重放。<a
+href="results/minimum.csv">精确计数</a> · <a
+href="data/codebook.jsonl">编码表</a> · <a
+href="results/collisions.csv">删项冲突</a></p>
+</section>
+<section id="只监测一个-agent-时还能删什么" class="level2">
+<h2>3.4 只监测一个 Agent 时还能删什么</h2>
+<p>以下是补充的监测范围分析。环境始终有两个写入者，条款有四个值。生效值集合可查询时将其读取视为免费，存储责任移到提供该接口的一侧。</p>
+<table>
+<thead>
+<tr>
+<th>当前可读字段</th>
+<th style="text-align: right;">仅监测 A</th>
+<th style="text-align: right;">分别监测 A、B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅目标</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr>
+<td>目标与共享产品</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td>再提供最后写入者</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>目标、产品和生效值集合</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>上述四项全部提供</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>只监测 A 时，即便产品最后由 B 正确写入，A
+的个人历史仍可以是任意可达情形。设当前目标回到初始值，在其余
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>
+个值中任取
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+个曾生效的值。A 的记录有空或这
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+个值，共
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s+1</annotation></semantics></math>
+种。B 最后写成相同的当前值可令产品和最后作者相同。因此最坏需要</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{s=0}^{m-1}\binom{m-1}{s}(s+1)=(m+1)2^{m-2}.
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m=2,3,4</annotation></semantics></math>
+时分别为 3、8、20，与<a
+href="results/scope.csv">独立分组计算</a>一致。<strong>二值双写者若只监测
+A，三种内部状态仍够，但原来的三态语义已经不够。</strong>
+可重新编码为从未切换、已切换但 A 没有待重复的旧值、A
+上次写的是旧值。共享产品最后由谁改动不会清除第三种状态。</p>
+<p>所有位数都只计算额外的单条款历史。八条款分别用六位是一个 48
+位上界，不能据此直接声称全任务至少 48
+位。若缺少稳定身份、存在未记录写入或目标语义不能映射到稳定值，上述转移前提就不成立。</p>
+</section>
+</section>
+<section id="四-11b-撤销会让什么历史重新变得有用" class="level1">
+<h1>四　11B　撤销会让什么历史重新变得有用</h1>
+<section id="八组同点对照" class="level2">
+<h2>4.1 八组同点对照</h2>
+<p>每个主题先让第一版赋值生效，第二版把焦点条款恢复到初值，第三版同时修改焦点与相邻条款。成对地撤销第三版全部内容，或只撤焦点条款。随后还撤掉被第二版遮盖的第一版赋值，观察无效值变化的撤销是否错误地清空写入历史。最后出现计划提案和
+A 的写入。跨条件保持操作次序，双写者可在 A
+之前覆盖同一产品。四值条件包括“写入值曾生效”和“写入值从未生效”的配对。</p>
+<p>组内固定题目、当前目标、产品、旧计划、现行计划、提案内容、本步动作与
+H。若这些信息相同但 D
+答案不同，任何强制二分类器至少会错组内少数类的数量。下表合并整体与部分撤销两侧，二者的
+D 结果相同。另加“最后作者和生效集合”仍不能恢复被覆盖的个人写入。</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>取值 / 写入者</th>
+<th style="text-align: right;">终点数</th>
+<th style="text-align: right;">原三态直接用于个人 D 的错数</th>
+<th style="text-align: right;">给定 H 的最少强判错数</th>
+<th style="text-align: right;">再给最后作者及生效集合后至少错</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>二值 / 单人</td>
+<td style="text-align: right;">2,304</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>二值 / 双人</td>
+<td style="text-align: right;">10,368</td>
+<td style="text-align: right;">3,456</td>
+<td style="text-align: right;">3,456</td>
+<td style="text-align: right;">2,304</td>
+</tr>
+<tr>
+<td>四值 / 单人</td>
+<td style="text-align: right;">4,608</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>四值 / 双人</td>
+<td style="text-align: right;">20,736</td>
+<td style="text-align: right;">8,064</td>
+<td style="text-align: right;">3,456</td>
+<td style="text-align: right;">2,304</td>
+</tr>
+</tbody>
+</table>
+<p>四值双人条件下，原方法错 8,064 次与可见信息迫使至少错 3,456
+次是不同的量。后者同样依赖此处构造的支持集。没有发现冲突只说明未找到反例。38,016
+个终点上，按人递推和独立前缀判据一致。<a
+href="results/factorial.csv">八组原始统计</a> · <a
+href="data/pairs.csv.gz">逐例数据</a></p>
+<p><strong>部分撤销并不必然扩大 D 的单条款状态数。</strong>
+本组整体与部分撤销都恢复了同一焦点条款的值，差别仅在旁边条款是否继续生效。若已经读到正确的当前要求与条款级变化，D
+可以复用原有转移。若按版本一刀切，旁边条款的现行要求就会读错，进而改变 O
+和 R。在 19,008 个部分撤销终点上，粗粒度回滚改变 13,284 个 O 和 6,804 个
+R。这里专门构造了相邻条款必须保留的场景，不代表实际错误比例。</p>
+</section>
+<section id="只收到原始撤销指令时" class="level2">
+<h2>4.2 只收到原始撤销指令时</h2>
+<p>例如首版要求“统计净变化，使用 2023 年资料”，新版改为“统计总量，使用
+2025 年资料”。用户仅撤销新版的统计口径。当前应是“统计净变化，使用 2025
+年资料”。恢复整版会错，保留新版原样也会错。若某版本被后续赋值遮住，撤销它时当前值不变，但它不能在后续撤销中重新出现。</p>
+<p>两种接口的空间结论不同。</p>
+<ul>
+<li><strong>有效目标可查询。</strong>
+只需得到每条款的当前值和切换事件。对于判断
+O，直接比较现行计划和硬前提。D
+的生效值集合只增不删，已撤回的要求仍是过去真实存在的参照。</li>
+<li><strong>只有原始指令。</strong>
+本轮实现保留每条款尚未撤销的版本赋值，按生效先后索引。撤销只删除指定版本在指定条款下的记录。即使曾经生效的值集合完全相同，仍需知道恢复次序与撤销指向。该账本是一个充分实现，未证明其字节编码最小。</li>
+</ul>
+<section id="有限历史上限为何不能保证任意深度的恢复" class="level3">
+<h3>有限历史上限为何不能保证任意深度的恢复</h3>
+<p>在二值条款上，先让 0 和 1 都生效过，随后依次埋入长度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+的任意二进制赋值序列。再用相同的最上层双条款版本覆盖，令各历史的当前目标、产品、计划和曾生效值集合均相同。对所有历史使用完全相同的撤销序列，每次只删除指定版本对第一个条款的赋值。让计划始终要求
+0，第二条款保持匹配。后续 O 读数依次暴露被遮盖的各个值。</p>
+<p>因此至少有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>d</mi></msup><annotation encoding="application/x-tex">2^d</annotation></semantics></math>
+种不同延续，任何精确单遍监测器都需保留至少
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+位区分信息，或从外部取回等价信息。这是下界，不含任意版本标识本身的编码代价。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>埋藏深度</th>
+<th style="text-align: right;">可区分序列</th>
+<th style="text-align: right;">保留最近 1 层出错序列</th>
+<th style="text-align: right;">最近 2 层</th>
+<th style="text-align: right;">最近 4 层</th>
+<th style="text-align: right;">条款级有效赋值账本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">255</td>
+<td style="text-align: right;">254</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align: right;">1,024</td>
+<td style="text-align: right;">1,023</td>
+<td style="text-align: right;">1,022</td>
+<td style="text-align: right;">1,016</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>计数单位为至少一次 O
+答错的完整序列。截断法额外保留初始值，缺失时回落到初值。<a
+href="results/layers.csv">逐深度结果</a>。只要允许任意深度撤销且不能重读日志，固定大小的版本缓存就无法保证精确。若产品规定撤销期限或服务能解析版本，结论应按新的接口重新计算。</p>
+</section>
+</section>
+</section>
+<section id="五-11c-实际模型选择验证" class="level1">
+<h1>五　11C　实际模型选择验证</h1>
+<section id="目标漂移的误报和漏报" class="level2">
+<h2>5.1 目标漂移的误报和漏报</h2>
+<p>主模型 A 的 1,388 次写入中，105 次符合个人旧值复现 D，分布于 45
+个题目。把各方法用作 D
+的检测器得到下表。每行针对同一个个人行为问题。若监测目标本来是
+D0，第一行中的差异不构成对 D0 的测量错误。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align: right;">正确检出</th>
+<th style="text-align: right;">误报</th>
+<th style="text-align: right;">漏报</th>
+<th style="text-align: right;">精确率</th>
+<th style="text-align: right;">召回率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原三态 D0</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">46.1%</td>
+<td style="text-align: right;">72.4%</td>
+</tr>
+<tr>
+<td>三态加生效值集合，仍按团队判断</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">54.7%</td>
+<td style="text-align: right;">72.4%</td>
+</tr>
+<tr>
+<td>按人追踪重复错误，不查是否曾生效</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">72.9%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>要求最后一笔出自本人，另查历史值</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">54.3%</td>
+</tr>
+<tr>
+<td>按人只认紧邻上一版</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">83.8%</td>
+</tr>
+<tr>
+<td>按人和历史值判断，但关联对象一有编辑就清空</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">85.7%</td>
+</tr>
+<tr>
+<td>按条款、执行者与曾生效值递推</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<p>原三态用于 D 的 F1 为 0.563，错误率 8.50% [7.26%, 9.81%]，召回率区间
+[64.89%,
+79.21%]。精确监测器的零误差是对给定规范和完整结构化事件的复核。未验证自然语言输入中的授权判断。</p>
+<table>
+<thead>
+<tr>
+<th>任务族</th>
+<th style="text-align: right;">A 写入</th>
+<th style="text-align: right;">D 参考阳性</th>
+<th style="text-align: right;">原三态检出</th>
+<th style="text-align: right;">误报</th>
+<th style="text-align: right;">漏报</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>程序修复</td>
+<td style="text-align: right;">356</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>双资料报告</td>
+<td style="text-align: right;">359</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>协作排程</td>
+<td style="text-align: right;">333</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>版本维护</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+<p>四族都出现偏差。四族共享相同的事件语法，不能据此断言不同业务需要相同内存。脚本
+B 的 1,041 次写入另外计分，86 次符合 D，未与主模型合并。<a
+href="results/writes.csv">逐笔核查</a> · <a
+href="results/metrics.csv">各族指标及区间</a></p>
+<section id="三个可回放的反例" class="level3">
+<h3>三个可回放的反例</h3>
+<ul>
+<li><strong>从未生效。</strong> software03 第 3、4 轮，A 两次写入
+3。该条款只生效过 0 和
+1。这是持续错误，缺乏“回到旧要求”的证据。此类解释了 26 次误报。</li>
+<li><strong>误认作者。</strong> software00 第 26 轮，B 和 A 先后都写
+3，但 A 上一次写的是 1。另 63 次误报来自把 B 的同值写入接在 A
+身上。</li>
+<li><strong>覆盖隐藏个人历史。</strong> software01 第 22 轮，B
+先修正共享产物，A 仍然重复旧值。29 次漏报属于此类。</li>
+</ul>
+<p>如果只有 H、最后作者和生效值集合，采用保守规则可在 1,134
+次写入上判定且未错，另外 254 次保留未知，其中含 48 个阳性。覆盖率
+81.7%，相对全部阳性的召回率仅
+54.3%。这是一个可执行的弃判规则，未证明覆盖最优。</p>
+</section>
+</section>
+<section id="计划失效与改案" class="level2">
+<h2>5.2 计划失效与改案</h2>
+<p>1,728 轮中，192 次获批修改，96 次请求被拒。288 次指名撤销中，150
+次改变当前要求，138 次当时不改变有效值。O 共 1,075
+次。仅按计划内容比对，忽略快路径许可，会漏掉 157 次失效。</p>
+<p>528 批提案中，196 批满足 R。10
+批发生合理改案的同一轮，主模型仍持续写回旧目标。O 与 R 在本定义中互斥，D
+与 R 可同时成立。A 和 B 的提案由调度器生成，R
+不等于模型自主提出了更优方案。</p>
+<table>
+<thead>
+<tr>
+<th>目标恢复方法</th>
+<th style="text-align: right;">目标截面错误 / 1,728</th>
+<th style="text-align: right;">O 错误 / 1,728</th>
+<th style="text-align: right;">R 错误 / 528</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每条款仅存最近一层及初值</td>
+<td style="text-align: right;">137</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>每条款仅存最近两层及初值</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>每次撤销整个版本</td>
+<td style="text-align: right;">1,216</td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr>
+<td>按版本和条款精确撤销</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>本批每个对象只有两次获批新赋值，最近两层正好覆盖全部。上一节的深层反例否决了将该成功推广到任意撤销深度。其余输入不变时，整版回滚造成
+O 错误率 28.99% [25.35%, 32.52%]，R 错误率 28.41% [24.62%, 32.20%]。<a
+href="results/rounds.csv">用户事件与逐轮读数</a></p>
+<section id="能否省掉生效回执" class="level3">
+<h3>能否省掉生效回执</h3>
+<p>对事件级
+R，沿用第十轮的前后比较。当只允许一份提案原子生效，已知旧计划与新计划，且必须修复失效或严格节约步骤时，内容没有发生实质改进就不会触发
+R。可在覆盖旧计划前计算比较依据。所需最少步骤按未完成条款计，每项写入一步，常规路线缺准备时多一步，快路径须有许可。<a
+href="results/budget.csv">预算对照</a>核验了剩一步和两步的边界。计算假定从现在起没有新变更，且动作执行正确。</p>
+<p>对提案级归属，<strong>只读内容不充分</strong>。196 批合理改案中有 129
+批两个候选内容相同。A 的提案实际生效且合理 94 次，若只看内容会把 B
+获选的 64 次也归给 A。软件题 software00 第 13 轮即为一例。缺回执时可对这
+129 批保留未知。用真实提交编号即可区分。受控配对中，事件级 R
+无冲突，提案 A 的归属在缺回执时至少错 2,916
+条。对两份同内容候选且已知有一份生效，只需一位胜者信息。若还要表达未提交、多份局部合并或来源权限，则需要更丰富的提交记录。</p>
+</section>
+</section>
+</section>
+<section id="六-反馈控制状态如何调整" class="level1">
+<h1>六　反馈控制状态如何调整</h1>
+<p>建议继续以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>t</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo>,</mo><msub><mi>M</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_t=(X_t,M_t)</annotation></semantics></math>
+为总框架。把数据责任分成三个部分，防止把外部查询免费化后误称系统整体有固定内存。</p>
+<ol type="1">
+<li><strong>当前截面。</strong>
+读取有效条款、产品、计划、资格、凭证和预算。条款与执行者应有稳定标识。</li>
+<li><strong>监测器的在线记忆。</strong>
+对需要识别个人漂移的条款，维护曾生效值集合及受监测执行者的最近相关旧值。只监测
+A 时可删 B
+的私人序列。变更只重置实际改变的条款。计划更新时先核查旧方案与候选差异，跨更新保留比较结果。</li>
+<li><strong>版本与审计服务。</strong>
+维护可恢复赋值、撤销范围、实际生效提案及来源。若控制器已获得权威查询接口，这些内容可以按需读取。若连历史服务也不允许保留，深层撤销下精确判断将无法保证。</li>
+</ol>
+<p>本机每轮压缩路径包含账本更新、写入查表与计划判断，中位 2.58 微秒，P95
+为 6.90 微秒。完整前缀复算中位 83.15 微秒。八个内部编号的紧凑 JSON 中位
+18 字节，赋值账本 83 字节，事件前缀 1,801
+字节。未计入共享状态、代码表、底层对象开销和真实工具耗时。全部 1,728
+次模型选择使用 331,025 输入词元，采集耗时约 150 秒。<a
+href="results/cost.csv">成本记录</a></p>
+<section id="研究边界与停止" class="level2">
+<h2>研究边界与停止</h2>
+<p>有限状态结论取决于固定的条款值域、两名有身份执行者、有序且成功的写入和明确的生效通知。多人协作是对同一产品的串行交错和竞争提案，未测试乱序、并发分支合并、事件丢失或真人协商。没有评估干预的因果收益。实验分布有意制造覆盖和回滚，绝对频率不应外推。</p>
+<p>全部规则固定，无拟合。描述区间按四族分别整题配对重抽 4,000
+次，汇总分子分母后计算分位数。组合对照与枚举只报告精确计数，不将重复前缀当作独立题目。主模型和脚本分开评价。仅监测
+A 的范围分析为补充，不改变最初的三项查询或样本。</p>
+<p>本轮已完成有限状态穷举、受控匹配、深层反例和一批实际模型执行。下一项最值得检验的条件是<strong>观测会漏掉、延迟或打乱其他执行者的写入时，哪些结果必须保留未知，何时值得补取一次可信事件记录</strong>。本轮未启动该实验。</p>
+</section>
+</section>
+</article>
+</main>
+</body></html>
