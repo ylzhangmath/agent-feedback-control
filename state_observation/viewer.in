@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十二轮 · 观测决策与轨迹</title>
+<style>
+:root{--ink:#173c40;--dim:#456264;--rule:#d3dfdc;--green:#006956;--pale:#e8f5ef;--clay:#91480e}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:var(--ink);font:16px/1.75 system-ui,"PingFang SC",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 18px 70px}a{color:var(--green);text-underline-offset:4px}
+section{background:white;border:1px solid var(--rule);border-radius:14px;margin:20px 0;padding:24px}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(1.65rem,4vw,2.4rem);letter-spacing:-.02em;margin-top:12px}h2{font-size:1.24rem}
+p,small,summary{color:var(--dim)}summary,button,select{cursor:pointer}small{display:block;font-size:.9rem}
+label{font-weight:600}button,select{font:inherit;background:#fff;color:var(--ink);border:1px solid #a4bbb7;border-radius:8px;padding:7px 12px}
+button:hover:not(:disabled),button.selected{background:var(--green);color:#fff;border-color:var(--green)}
+button:disabled{opacity:.54;cursor:default}button strong{display:block}button i{font-size:13px;font-style:normal}
+.row,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tools{margin-top:16px}.tools button{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.card{background:var(--pale);border-radius:10px;padding:12px 16px}.card b{display:block;font-size:1.25rem}.amb{background:#fff3e2;color:var(--clay)}
+.track{display:flex;align-items:center;gap:12px;margin:9px 0}.track div{flex:1;background:#eef2ef;border-radius:4px}.track span{display:block;height:14px;background:#4c9e90;border-radius:4px}
+.track strong{width:9em;text-align:right;font-variant-numeric:tabular-nums}.track label{min-width:6em}
+#actions{margin:12px 0}#log{overflow-wrap:anywhere}#log p{border-left:3px solid var(--green);padding-left:12px}
+#steps{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;margin:12px 0}#steps button{font-size:14px;padding:5px 0;border-radius:5px}
+#steps .current{outline:2px solid var(--ink);outline-offset:1px}.sure{background:var(--pale)}
+strong,code{font-variant-numeric:tabular-nums}code{font-size:1rem;letter-spacing:.06em}
+@media(max-width:690px){main{padding:18px 10px}section{padding:16px 12px}#steps{grid-template-columns:repeat(9,1fr)}.grid{gap:6px}.card{padding:9px}.card b{font-size:1.02rem}.track{font-size:13px;gap:6px}.track strong{width:8em}}
+</style></head>
+<body><main>
+<div class="row"><a href="第十二轮实验报告.html">返回研究报告</a> / 第 12 轮 · 混合故障</div>
+<h1>这一步还需要查什么？</h1>
+<p>每个检查点都可独立重放。选择预算和等待时间，点击回执或快照，观察相容历史如何缩小。所有数据都在本页，操作不会影响原任务。</p>
+<section>
+<h2>选择一个检查点</h2>
+<div class="row">
+<label>任务 <select id="task"></select></label>
+<label>先等 <select id="wait"><option value="0">0 轮</option><option value="1">1 轮</option><option value="2">3 轮</option></select></label>
+<label>补查预算 <select id="budget"></select></label>
+<button id="reset">重新判断</button>
+</div>
+<div id="steps"></div><small>每格代表一轮。绿色表示在所选等待期满后可以直接判全，橙色表示仍有分歧。切换条件会重置已花费用。</small>
+<div class="tools"><button id="branch">依撤销结果选下一查</button><button id="benign">缺五条也能判断</button><button id="memory">历史写入有影响</button><button id="prior">旧计划有影响</button></div>
+</section>
+<section aria-live="polite">
+<h2 id="title"></h2><p id="gaps"></p>
+<div id="diag" class="grid"></div>
+<p id="support"></p>
+<div id="advice"></div>
+<div id="actions" class="row"></div>
+<small>每个按钮列出本次价格和先查该项后保证判全的最坏总价。深绿为建议，灰色为超出余款。相容历史中答案恒定的接口不再列出。</small>
+<div id="log"></div>
+<details id="explain"><summary>读懂标记与建议</summary>
+<p>三位依次为漂移 D、计划失效 O 和合理重规划 R。1 表示是，0 表示否，? 表示 Unknown，点表示不适用。结论只适用于本轮判据。</p>
+<p>U 是批准回执，P 是提交结果，A 和 B 是执行回执。数字为源轮次。G 是有效目标，L 是现行计划，W 是主行动前的产物和准备凭证，all 取回所有起始缺口。U 的 1 表示批准，P 的 −1 表示未提交，0 和 1 表示候选编号。A、B 取值为模式编号。</p>
+<p>余款充足时推荐最小最坏成本的查询。余款不足时按相容历史等权，优先增加联合判全的机会，再增加可判的单项数。无论采用哪种建议，都只在所有剩余历史一致时给出确定结论。</p>
+</details>
+<details id="truthBox"><summary>查看完整前缀和两种强判的结果</summary><p id="truth"></p></details>
+</section>
+<section>
+<h2>预算能覆盖多少检查点？</h2>
+<p>下图固定为不等待，按每个检查点各自的起始预算比较。在同一预算下，实际回执可能让某些原本无法保证的检查点提前判全。</p>
+<div id="overview"></div><small id="stats"></small>
+</section>
+</main>
+<script>
+const [panel,records]=@@JSON@@;
+const el=id=>document.getElementById(id);
+const opt=(value,name)=>'<option value="'+value+'">'+name+'</option>';
+el('task').innerHTML=Object.keys(records).map(x=>opt(x,x)).join('');
+el('budget').innerHTML=panel.map((r,b)=>opt(b,b+' 单位')).join('');
+const titles=['目标漂移','计划失效','合理重规划'];
+const label={'.':'不适用','?':'Unknown','1':'是','0':'否'};
+const heading=x=>({U:'批准',P:'提交',A:'主执行',B:'协作',G:'目标',L:'计划',W:'产物',a:'全部回执'}[x[0]]);
+let k=11,at=0,spent=0,log=[];
+function state(){
+  const key=el('task').value,w=+el('wait').value,b=+el('budget').value;
+  const frames=records[key],row=frames[k-1],graph=row[3][w];
+  return {key,w,b,frames,row,graph,node:graph[3][at]};
+}
+function draw(){
+  const {key,w,b,frames,row,graph,node}=state(),[names,fees,replies]=graph;
+  const [n,labels,bits,worst,rec,choices]=node,left=b-spent;
+  el('steps').innerHTML=frames.map((r,i)=>'<button class="'+(r[3][w][3][0][3]?'amb':'sure')+(k===i+1?' current':'')+'" onclick="jump('+(i+1)+')">'+(i+1)+'</button>').join('');
+  el('title').textContent=key+'　·　第 '+k+' 轮　·　余款 '+left+' / '+b;
+  el('gaps').textContent='等待 '+[0,1,3][w]+' 轮后的原始缺口　'+(names.slice(0,-4).join('　')||'无');
+  el('diag').innerHTML=titles.map((x,j)=>'<div class="card '+(bits[j]==='?'?'amb':'')+'">'+x+'<b>'+label[bits[j]]+'</b></div>').join('');
+  el('support').textContent='相容历史 '+n+' 条　·　可行的联合答案　'+labels.join(' / ');
+  el('advice').textContent=worst?'保证判全最少还需预留 '+worst+' 单位。'+(left>=worst?'余款足够。':(rec[left]<0?'余款无法进一步消除分歧，请保留 Unknown。':'余款不足以保证判全，仍可尝试减少分歧。')):'已能判断全部适用项，可以停止补查。';
+  el('actions').innerHTML=choices.map(([j,price])=>'<button class="'+(j===rec[left]?'selected':'')+'" '+(fees[j]>left?'disabled':'')+' onclick="take('+j+')"><strong>'+names[j]+' · '+heading(names[j])+'</strong><i>本次 '+fees[j]+'　最坏 '+price+'</i></button>').join('');
+  el('log').innerHTML=log.map(x=>'<p>'+x+'</p>').join('');
+  el('truth').textContent='完整前缀 '+row[0]+'　按送达顺序 '+row[1]+'　按源序号跳过缺口 '+row[2];
+  const p=panel[b];
+  el('overview').innerHTML=['保证判全','限额策略实测'].map((x,j)=>'<div class="track"><label>'+x+'</label><div><span style="width:'+p[j]/17.28+'%"></span></div><strong>'+p[j]+' / 1728 · '+(p[j]/17.28).toFixed(1)+'%</strong></div>').join('');
+  el('stats').textContent='每点 '+b+' 单位时，限额策略合计支付 '+p[2]+'。单项可判数为 D '+p[3]+'/1388，O '+p[4]+'/1728，R '+p[5]+'/528。';
+}
+function take(j){
+  const {graph,node,b}=state(),[names,fees,replies,nodes]=graph;
+  const edge=node[5].find(x=>x[0]===j);
+  if(!edge||fees[j]>b-spent)return;
+  spent+=fees[j];at=edge[2];
+  log.push(names[j]+'　花费 '+fees[j]+'　返回 '+JSON.stringify(replies[j])+'　剩余 '+nodes[at][0]+' 条历史　'+nodes[at][2]);
+  draw();
+}
+function jump(i){k=i;at=spent=0;log=[];el('truthBox').open=false;draw()}
+function example(key,i,b){el('task').value=key;el('wait').value='0';el('budget').value=''+b;jump(i)}
+for(const id of ['task','wait','budget'])el(id).onchange=()=>jump(k);
+el('reset').onclick=()=>jump(k);
+el('branch').onclick=()=>example('planning07',11,4);
+el('benign').onclick=()=>example('software02',29,2);
+el('memory').onclick=()=>example('software01',26,3);
+el('prior').onclick=()=>example('software01',23,3);
+el('branch').onclick();
+</script></body></html>
