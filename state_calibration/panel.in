@@ -1,0 +1,86 @@
+<style>
+article a{overflow-wrap:anywhere}article table{display:block;overflow-x:auto;line-height:1.65}
+article td:first-child{min-width:6em}td:not(:first-child),th{min-width:5em}
+.interact{background:var(--wash);border:1px solid var(--rule);border-radius:15px;padding:20px;margin:20px 0}
+.interact h3{margin:0 0 10px}.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opts label{display:flex;align-items:center;gap:6px;max-width:100%;font-size:.9rem}
+.interact select{max-width:100%;min-width:0;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:7px;font:inherit;padding:6px}
+.interact input{width:100%;accent-color:var(--accent)}
+.interact p{font-size:.9em;line-height:1.6}
+#curve{display:grid;grid-template-columns:minmax(220px,1fr) 1.1fr;gap:12px;margin:18px 0 6px}
+#curve svg{width:100%;height:auto;background:var(--surface);border-radius:10px}
+#curve text{font:12px system-ui;fill:var(--ink)}
+.bins{font-size:.85rem;align-self:center}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:right;padding:6px 0;border-bottom:1px solid var(--rule)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stats div{flex:1;padding:10px 12px;color:var(--dim);font-size:.84rem;border-radius:8px;background:var(--surface);min-width:96px}
+.stats b{display:block;font-size:1.3em;color:var(--head)}
+.tline{display:flex;gap:2px;height:15px;overflow:hidden;border-radius:5px;background:var(--surface)}
+.tline span:nth-child(1){background:#138276}.tline span:nth-child(2){background:#87969d}.tline span:nth-child(3){background:#c77845}
+@media(max-width:700px){#curve{display:block}.interact{padding:12px}.bins{margin-top:10px}#curve svg{max-height:290px}}
+@media print{.interact{display:none}article table{display:table}article td:first-child,td:not(:first-child),th{min-width:0}}
+</style>
+<section class="interact" id="calibration">
+<h3>看校准曲线 · 相同预测区间里有多少实际发生</h3>
+<div class="opts">
+<label>样本<select id="env"><option value="A">A 依赖工作区</option><option value="B">B 随机变更</option><option value="C" selected>C 多版本协作</option><option value="M">M 同组缺失</option><option value="O">O ALFWorld</option><option value="S">S ScienceWorld</option><option value="X">X TextWorldExpress</option></select></label>
+<label>方法<select id="method"><option value="repair">独立后修复</option><option value="simple">简单输入联合</option><option value="joint">联合</option><option value="temp">温度校准</option><option value="bias" selected>温度与偏置</option><option value="history">联合加历史</option></select></label>
+<label>事件<select id="event"><option value="terminal">终局成功</option><option value="ever">预算内达标</option><option value="transient">曾达标但终局未保住</option><option value="by3">三步内达标</option><option value="by10">十步内达标</option><option value="by20">二十步内达标</option><option value="gain">十步后进展</option><option value="hold">十步后保持</option><option value="loss">十步后回退</option></select></label>
+</div>
+<div id="report" aria-live="polite"></div>
+<div id="curve"></div>
+<p>横轴是平均预测，纵轴是实际比例。点在虚线下方表示高估。圆面积近似该档权重，表中点数未加权。区间从 0 开始，每档宽 20%，空档省略。相邻点可能来自同一次执行。</p>
+</section>
+@@SPLIT@@
+<section class="interact" id="case">
+<h3>同一条新执行 · 三个趋势与五个达标概率</h3>
+<div class="opts">
+<label>案例<select id="run"><option value="A">依赖任务</option><option value="B">随机变更</option><option value="C" selected>协作任务</option><option value="M">同一协作任务，缺失</option></select></label>
+<label>读数<select id="source"><option value="joint">联合</option><option value="bias" selected>温度与偏置</option><option value="temp">温度校准</option><option value="history">联合加历史</option><option value="repair">独立后修复</option></select></label>
+</div>
+<p id="pos"></p><input type="range" min="0" value="0" aria-label="选择合格预测检查点" id="at">
+<div id="detail" aria-live="polite"></div>
+<p>只展示还有后续操作且当前未全部通过的步末。绿色、灰色、橙色对应进展、保持、回退。下方结果来自事后验收，未供预测器读取。显示值有舍入。</p>
+</section>
+<script>
+'use strict';
+const book=@@PAYLOAD@@;
+const $=key=>document.getElementById(key),pct=x=>(100*x).toFixed(1)+'%',fmt=x=>Number(x).toFixed(4);
+const boxes=(names,vals)=>'<div class="stats">'+names.map((name,i)=>'<div>'+name+'<b>'+vals[i]+'</b></div>').join('')+'</div>';
+function curve(){
+  const p=$('env').value,t=$('event').value,j=$('method').value;
+  const key=[p,t,j].join('/'),[n,g,loss,err,rate,mean,ok]=book.scores[key],bins=book.bins[key];
+  $('report').innerHTML=boxes(['Brier','五档 ECE','平均预测','实际比例'],[fmt(loss),fmt(err),pct(mean),pct(rate)])+
+    '<p>'+n+' 点 · '+g+' 个任务簇。'+(ok?'':'事件支持度不足，仅供描述。')+('SX'.includes(p)?'进退用环境分数。':p==='O'?'进退看回执槽位，达标看独立分数。':'进退以验收项集合为准。')+'</p>';
+  let svg='<svg viewBox="0 0 300 280" role="img" aria-label="分档预测概率与实测频率"><path d="M40 244H276M40 244V12" stroke="var(--dim)" fill="none"/><path d="M40 244L272 12" stroke="var(--dim)" stroke-dasharray="5 5"/>';
+  for(let k=0;k<=4;k++){
+    const x=40+k*58,y=244-k*58;
+    svg+='<text x="'+x+'" y="264" text-anchor="middle">'+25*k+'%</text><text x="35" y="'+(y+4)+'" text-anchor="end">'+25*k+'%</text>';
+  }
+  let rows='<div class="bins"><div class="quad"><b>档位</b><b>预测</b><b>实际</b><b>点数</b></div>';
+  for(const [index,count,w,x,y] of bins){
+    svg+='<circle cx="'+(40+x*232)+'" cy="'+(244-y*232)+'" r="'+(3+Math.sqrt(w)*10)+'" fill="var(--accent)" fill-opacity=".74"><title>'+pct(x)+' → '+pct(y)+'</title></circle>';
+    rows+='<div class="quad"><span>第 '+(index+1)+' 档</span><span>'+pct(x)+'</span><span>'+pct(y)+'</span><span>'+count+'</span></div>';
+  }
+  $('curve').innerHTML=svg+'</svg>'+rows+'</div>';
+}
+function slide(){
+  const rows=book.cases[$('run').value],item=rows[Number($('at').value)],q=item[$('source').value];
+  const labels=['进展','保持','回退'];
+  $('pos').textContent=item.rid+'　·　第 '+item.k+' 步，剩余 '+item.left+' 步';
+  const first=['之后未达标','之后 1–3 步内达标','之后第 4–10 步首次达标','之后第 11–20 步首次达标','20 步后才达标'][item.label[1]];
+  const strip='<div class="tline">'+q.slice(0,3).map(x=>'<span style="width:'+100*x+'%"></span>').join('')+'</div>';
+  $('detail').innerHTML=strip+boxes(labels,q.slice(0,3).map(pct))+
+    boxes(['三步内','十步内','二十步内','预算内','终局'],q.slice(3).map(pct))+
+    '<p>实测趋势为'+labels[item.label[0]]+'。'+first+'。终局'+(item.label[2]?'全过':'未全过')+'。</p>';
+}
+function pick(){
+  const a=book.cases[$('run').value];
+  $('at').max=a.length-1;
+  $('at').value=Math.max(0,a.findIndex(v=>v.left<=10&&v.label[1]>0));
+  slide();
+}
+for(const k of ['env','method','event'])$(k).onchange=curve;
+$('run').onchange=pick;$('source').onchange=slide;$('at').oninput=slide;
+curve();pick();
+</script>
