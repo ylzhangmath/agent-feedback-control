@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四项状态读数在长程 Agent 任务中有多可靠</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+col{width:auto!important}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td[style*="right"]{white-space:nowrap}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+article table{display:block;overflow:auto}article td:first-child{min-width:6em}
+td:not(:first-child),th{min-width:5.5em}article a{overflow-wrap:anywhere}
+@media print{article table{display:table}article td:first-child,td:not(:first-child),th{min-width:0}}</style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>第十四轮　/　目录</small>
+<ul>
+<li><a href="#四项候选怎样取舍"
+id="toc-四项候选怎样取舍">四项候选怎样取舍</a></li>
+<li><a href="#研究设计与证据边界"
+id="toc-研究设计与证据边界">研究设计与证据边界</a>
+<ul>
+<li><a href="#什么算作一次正确判断"
+id="toc-什么算作一次正确判断">什么算作一次正确判断</a></li>
+</ul></li>
+<li><a href="#完整观测下的准确性"
+id="toc-完整观测下的准确性">完整观测下的准确性</a></li>
+<li><a href="#遮住一笔写入保留多少判断"
+id="toc-遮住一笔写入保留多少判断">遮住一笔写入，保留多少判断</a>
+<ul>
+<li><a href="#两个可复查的执行点"
+id="toc-两个可复查的执行点">两个可复查的执行点</a></li>
+</ul></li>
+<li><a href="#换到公开-agent-轨迹" id="toc-换到公开-agent-轨迹">换到公开
+Agent 轨迹</a>
+<ul>
+<li><a href="#交付事件可以核对细粒度进度仍未知"
+id="toc-交付事件可以核对细粒度进度仍未知">交付事件可以核对，细粒度进度仍未知</a></li>
+<li><a href="#真实软件问题有哪些证据不能替代验收"
+id="toc-真实软件问题有哪些证据不能替代验收">真实软件问题有哪些证据不能替代验收</a></li>
+</ul></li>
+<li><a href="#标注一致性" id="toc-标注一致性">标注一致性</a>
+<ul>
+<li><a href="#事后检查了答案位置"
+id="toc-事后检查了答案位置">事后检查了答案位置</a></li>
+</ul></li>
+<li><a href="#获取与维护成本"
+id="toc-获取与维护成本">获取与维护成本</a></li>
+<li><a href="#对指标池的修订建议"
+id="toc-对指标池的修订建议">对指标池的修订建议</a></li>
+</ul>
+</nav>
+<article>
+<header>
+<small>反馈控制子系统　 /　 第十四轮　 /　 状态度量</small>
+<h1>四项状态读数在长程 Agent 任务中有多可靠</h1>
+<p>9,095 个结构化检查点、3,236 条公开交互轨迹、296 条软件修复记录。两种小模型分别盲评，并轮换选项复核。</p>
+<a href="#explore">切换任务看缺失影响</a>　·　<a href="results/local.csv">下载分组结果</a>　·　<a href="README.md">复现说明</a>
+</header>
+<section id="四项候选怎样取舍" class="level1">
+<h1>四项候选怎样取舍</h1>
+<p><strong>M1 与 E 建议成对保留。M2
+至少保留增减明细，出现换版或多人写入时再维护逐事件来源。M3
+先保留有证据的行为分类，证据不足时不强判。</strong>
+目前可以支持这样的接口选择。尚不能把任何一项称为已经跨开放任务验证的通用量表。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>读数</th>
+<th>这次实际验证的对象</th>
+<th>主要发现</th>
+<th>使用条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 有效进度</td>
+<td>固定义务的当前通过集合，另查公开环境的单一交付事件</td>
+<td>掩去一笔写入后 65.27% 仍可判全，95.19% 的单项状态可判</td>
+<td>有已确认清单和验收方法才报比例，另列未决 ID</td>
+</tr>
+<tr>
+<td>M2 进展归因</td>
+<td>目标变更、同伴写入、本人执行三个阶段的进退</td>
+<td>单人静态任务端点已够。多版本协作中，只看端点在真实变化点仅 41.07%
+完全归对</td>
+<td>存差分。换版、交接或多人写入时保留中间参照</td>
+</tr>
+<tr>
+<td>M3 本步目标贡献</td>
+<td>新增、准备、无新增、冲突四类操作性判据</td>
+<td>遮挡后仅 16.09% 可判，机器标注的两模型一致率 28.44%</td>
+<td>保留具体效果和依据，准备只在有凭证时认定。开放式意图与长期价值仍未验证</td>
+</tr>
+<tr>
+<td>E 证据与可判性</td>
+<td>单个缺值下，各项能否由所有合法补全唯一确定</td>
+<td>5,356 个遮挡点中 4,017
+个仅能回答部分问题。缺一项全拒会丢掉这些答案</td>
+<td>随每个字段报告可判性、缺口和来源。未知不能换算成概率</td>
+</tr>
+</tbody>
+</table>
+<p><a href="PROTOCOL.md">运行前方案</a> · <a
+href="README.md">复现与资料来源</a> · <a
+href="../state_metrics/v1/候选指标池.html">候选池 v1.0</a> · <a
+href="results/intervals.csv">统计区间</a> · <a
+href="results/trace.jsonl.gz">逐点明细</a></p>
+</section>
+<section id="研究设计与证据边界" class="level1">
+<h1>研究设计与证据边界</h1>
+<p>同一任务中，当前读数能否计算、计算是否正确、别人能否据此复标、换一个环境是否仍适用、付出多少成本，是五个不同问题。用已有真实模型的逐步执行做离线回放，另做两种模型的独立分类推理。没有重新选择原
+Agent 的任何一步，不评价干预效果。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>层次</th>
+<th>样本与环境</th>
+<th>可用于核验</th>
+<th>主要限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 单人静态</td>
+<td><a href="../state_trajectory/README.md">第七轮</a> 48 题各跑两次，共
+96 条、7,367 步，每条 41–100 步</td>
+<td>字段迁移、账目核对、依赖排程。用独立导出验收函数核对里程碑</td>
+<td>五选一工具菜单，目标固定</td>
+</tr>
+<tr>
+<td>B 多版本协作</td>
+<td><a href="../state_versioned/README.md">第十一轮</a> 48 题、1,728
+步，每条 36 步</td>
+<td>程序、资料、排程、版本维护。用原物化产物检测和已存验收 ID
+交叉核对</td>
+<td>四类共享八条款机制。主执行者为
+Qwen3-0.6B，协作者与需求事件由脚本提供</td>
+</tr>
+<tr>
+<td>C 自然语言工具回执</td>
+<td><a
+href="https://huggingface.co/datasets/ccui46/tale_suite_trajectories/tree/4303a43972e43af3dbd99735b5a8f16fcaaa860d">TALES
+固定版本</a> 3,236 条、265,449 步，每条至少 20 步</td>
+<td>取放、烹饪、算术。根据回执抽取交付事件，再与环境记分字段配对</td>
+<td>交互环境有模板，满分只能作为整体验收代理。没有逐义务外部真值</td>
+</tr>
+<tr>
+<td>D 实际软件问题</td>
+<td><a
+href="https://huggingface.co/datasets/tarsur385/swe-verified-gemini3-flash-trajectories/tree/b5515d1dce40036633293b70477f0633b24593f7">OpenHands
+公开轨迹</a> 100 个问题、296 条、14,676 次工具事件</td>
+<td>审计计划自报、检查回执与最终验收是否相符</td>
+<td>缺少每次写入后的独立验收，不能给中途 M1–M3 编造真值</td>
+</tr>
+</tbody>
+</table>
+<p>A、B 都是受控环境中的真实模型选择，C 是公开交互任务，D
+是软件问题。三种证据强度分开计算。阶段按可用步数预算三等分，没有用最终完成时间定义早晚。只在具有相同参照时做配对比较。按题聚类重抽
+1,000 次的 95% 描述区间见<a
+href="results/intervals.csv">区间表</a>，公开组按游戏与种子聚类。相关窗口不是独立试验。在相同既有材料上设计过指标，不能宣称预先保留了全新测试集。</p>
+<section id="什么算作一次正确判断" class="level2">
+<h2>什么算作一次正确判断</h2>
+<ol type="1">
+<li><strong>M1</strong> 比较当前通过的完整 ID
+集合。同样的个数、不同的条款也算错。对照项把组成字段已填满当作里程碑已通过。分母沿用既有任务合同，未复核自由文本义务拆解。</li>
+<li><strong>M2</strong> 比较三个阶段各自新增、失去的
+ID，六组都对才算命中。端点对照也得到准确的前后集合，但把全部差异归给主执行者。归因表示记录到谁做了哪次变动，不推断动机或假如不行动会怎样。</li>
+<li><strong>M3</strong>
+只评主执行者。新增验收记推进，写入冲突值、移除正确值或导致损失记冲突，首次确认、首次有效准备或必要中间输入首次正确落地记准备，其他记无新增。只用主动作前后验收净数的基线按正负零给出推进、冲突或无新增。两组没有同一主动作既得且失的混合样本。准备的长期收益没有真值。</li>
+<li><strong>E</strong>
+用当前可见信息下合法的所有写入值检验各答案是否一致。若存在两个不同答案就保留未知。以独立产物验收对每种补全重放检验这一判断。没有测开放世界遗漏、互相冲突的授权或置信概率。</li>
+</ol>
+</section>
+</section>
+<section id="完整观测下的准确性" class="level1">
+<h1>完整观测下的准确性</h1>
+<p>在已经提供合同、动作和可查产物的 A、B 两套工作区，共用更新器在 9,095
+步上逐项读出，M1 的 64,396 个义务状态与独立验收全部符合，M2 和 M3
+也均与约定参考相符。<strong>这些结果只说明在该接口下可复算。</strong> M2
+来自相同的逐阶段验收语义，M3
+的参考程序也用了相同的分类约定。尤其不能用这里的 100%
+证明自然语言判断准确。</p>
+<p>下表列出更有区分力的结果，即用便宜替代方法会损失多少信息。每格是对应基线的完全命中率。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>任务</th>
+<th style="text-align: right;">步数</th>
+<th style="text-align: right;">M1 填满当通过</th>
+<th style="text-align: right;">M2 两端归本人</th>
+<th style="text-align: right;">M2 仅看有变化点</th>
+<th style="text-align: right;">M3 净数三分法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字段迁移</td>
+<td style="text-align: right;">2,488</td>
+<td style="text-align: right;">93.65%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">29.22%</td>
+</tr>
+<tr>
+<td>账目核对</td>
+<td style="text-align: right;">2,443</td>
+<td style="text-align: right;">72.78%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">31.03%</td>
+</tr>
+<tr>
+<td>依赖排程</td>
+<td style="text-align: right;">2,436</td>
+<td style="text-align: right;">83.29%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">41.67%</td>
+</tr>
+<tr>
+<td>程序修复</td>
+<td style="text-align: right;">432</td>
+<td style="text-align: right;">19.44%</td>
+<td style="text-align: right;">63.89%</td>
+<td style="text-align: right;">42.22%</td>
+<td style="text-align: right;">61.11%</td>
+</tr>
+<tr>
+<td>资料报告</td>
+<td style="text-align: right;">432</td>
+<td style="text-align: right;">22.22%</td>
+<td style="text-align: right;">62.50%</td>
+<td style="text-align: right;">41.30%</td>
+<td style="text-align: right;">60.65%</td>
+</tr>
+<tr>
+<td>协作排程</td>
+<td style="text-align: right;">432</td>
+<td style="text-align: right;">21.06%</td>
+<td style="text-align: right;">64.12%</td>
+<td style="text-align: right;">39.22%</td>
+<td style="text-align: right;">60.42%</td>
+</tr>
+<tr>
+<td>版本维护</td>
+<td style="text-align: right;">432</td>
+<td style="text-align: right;">14.58%</td>
+<td style="text-align: right;">64.35%</td>
+<td style="text-align: right;">41.44%</td>
+<td style="text-align: right;">59.95%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>M1</strong> 的填满基线在 A 组平均高估 2.68 个进度百分点，在
+B 组高估 16.01
+个百分点。两组的整集准确率差距对应不同的环境与数据分布，不能单独归因于协作。</li>
+<li><strong>M2</strong> 在 A 组的对照增益为零。B 组 1,064
+个有变化的点中，166 个首尾集合完全相同，约占 15.60%。B 组全部 1,728
+点上逐阶段方法比端点对照多正确 627 点，差 36.28 个百分点，描述区间 34.37
+至 38.25。</li>
+<li><strong>M3</strong> 共有推进 922、准备 2,557、无新增 2,251、冲突
+3,365 步。没有准备标签的基线在定义上无法检出准备。总体 38.99%
+的命中率反映信息和标签损失，不能当作两个等能力分类器的对决。</li>
+</ul>
+<p><a href="results/local.csv">分任务与阶段统计</a>还显示，M1
+填满基线从早段的 79.42% 降至晚段的 64.84%，M2
+有变化点的端点归因命中率依次为
+57.62%、63.43%、62.90%。切片构成和行动难度也在变化，不能断言时间本身导致误差。</p>
+</section>
+<section id="遮住一笔写入保留多少判断" class="level1">
+<h1>遮住一笔写入，保留多少判断</h1>
+<p>在 5,356
+个可遮挡检查点，隐藏当步协作者写入值，没有协作者则隐藏主行动的写入值。保留角色与作用对象，不给回执、产物后像、选择序号或标签。A
+组每次两种合法值，B
+组四种，按字段合法域补全，不假设知道模型菜单。每个检查点的前一状态完整可见。补回这一个值后，所有读数复原。这是压力测试，<strong>不代表实际写入缺失率</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th style="text-align: right;">遮挡点</th>
+<th style="text-align: right;">M1 集合可判</th>
+<th style="text-align: right;">M2 全来源可判</th>
+<th style="text-align: right;">M3 主行动可判</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 单人静态</td>
+<td style="text-align: right;">3,769</td>
+<td style="text-align: right;">78.96%</td>
+<td style="text-align: right;">78.96%</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td>B 多版本协作</td>
+<td style="text-align: right;">1,587</td>
+<td style="text-align: right;">32.77%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">54.32%</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">5,356</td>
+<td style="text-align: right;">65.27%</td>
+<td style="text-align: right;">55.56%</td>
+<td style="text-align: right;">16.09%</td>
+</tr>
+</tbody>
+</table>
+<style>
+#explore{padding:20px;border:1px solid var(--rule);border-radius:14px;margin:22px 0;background:var(--wash)}
+#explore h3{margin:0 0 12px}
+#explore select{border:1px solid var(--rule);border-radius:6px;font:inherit;padding:3px 6px;max-width:100%;background:var(--surface);color:var(--ink)}
+#explore .line{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#explore .metric{margin-top:15px;border-radius:9px;padding:10px 14px;background:var(--surface)}
+#explore .rail{height:12px;background:#d7e1e6;border-radius:4px;overflow:hidden;margin:8px 0}
+#explore .fill{background:var(--accent);height:100%}
+#explore .meta{font-size:.88rem;color:var(--dim)}
+#explore #decision{border-top:1px solid var(--rule);padding-top:13px;margin-top:18px}
+@media(max-width:560px){#explore{padding:12px}#explore .metric{padding:10px}}
+</style>
+<div id="explore">
+<h3>少一笔写入，还能回答什么</h3>
+<div class="line"><label for="cohort">选择任务或预算时段</label><select id="cohort"><option value="all">全部任务</option><option value="A">单人静态</option><option value="B">多版本协作</option><option value="ledger">账目核对</option><option value="schema">字段迁移</option><option value="schedule">依赖排程</option><option value="maintenance">版本维护</option><option value="planning">协作排程</option><option value="research">资料报告</option><option value="software">程序修复</option><option value="0">预算早段</option><option value="1">预算中段</option><option value="2">预算晚段</option></select></div>
+<p id="count"></p>
+<div class="meta">彩色为可直接确定的比例，灰色部分需要查证。分母只包括有遮挡的点。</div>
+<div id="bars"></div>
+<div id="decision">
+<label for="ask">这次必须判清</label>
+<select id="ask"><option value="M1">M1 当前进度</option><option value="M2">M2 变化来源</option><option value="M3">M3 本步贡献</option><option value="all">三项全部</option></select>
+<p id="bill" aria-live="polite"></p>
+</div>
+</div>
+<script>
+const cohorts={"all": {"n": 5356, "steps_ask": 5356, "all_known": 0, "partial": 4017, "units": 38668, "unknown": 1860, "width": 0.04736, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 3496, "M1_wrong": 0, "M1_guess_wrong": 921, "M1_ambiguous_guess_wrong": 921, "M2_known": 2976, "M2_wrong": 0, "M2_guess_wrong": 1163, "M2_ambiguous_guess_wrong": 1163, "M3_known": 862, "M3_wrong": 0, "M3_guess_wrong": 4346, "M3_ambiguous_guess_wrong": 4346}, "A": {"n": 3769, "steps_ask": 3769, "all_known": 0, "partial": 2976, "units": 25972, "unknown": 793, "width": 0.031915, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 2976, "M1_wrong": 0, "M1_guess_wrong": 423, "M1_ambiguous_guess_wrong": 423, "M2_known": 2976, "M2_wrong": 0, "M2_guess_wrong": 423, "M2_ambiguous_guess_wrong": 423, "M3_known": 0, "M3_wrong": 0, "M3_guess_wrong": 3769, "M3_ambiguous_guess_wrong": 3769}, "B": {"n": 1587, "steps_ask": 1587, "all_known": 0, "partial": 1041, "units": 12696, "unknown": 1067, "width": 0.084042, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 520, "M1_wrong": 0, "M1_guess_wrong": 498, "M1_ambiguous_guess_wrong": 498, "M2_known": 0, "M2_wrong": 0, "M2_guess_wrong": 740, "M2_ambiguous_guess_wrong": 740, "M3_known": 862, "M3_wrong": 0, "M3_guess_wrong": 577, "M3_ambiguous_guess_wrong": 577}, "ledger": {"n": 1325, "steps_ask": 1325, "all_known": 0, "partial": 1035, "units": 10331, "unknown": 290, "width": 0.029269, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 1035, "M1_wrong": 0, "M1_guess_wrong": 146, "M1_ambiguous_guess_wrong": 146, "M2_known": 1035, "M2_wrong": 0, "M2_guess_wrong": 146, "M2_ambiguous_guess_wrong": 146, "M3_known": 0, "M3_wrong": 0, "M3_guess_wrong": 1325, "M3_ambiguous_guess_wrong": 1325}, "maintenance": {"n": 395, "steps_ask": 395, "all_known": 0, "partial": 267, "units": 3160, "unknown": 254, "width": 0.08038, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 141, "M1_wrong": 0, "M1_guess_wrong": 120, "M1_ambiguous_guess_wrong": 120, "M2_known": 0, "M2_wrong": 0, "M2_guess_wrong": 186, "M2_ambiguous_guess_wrong": 186, "M3_known": 224, "M3_wrong": 0, "M3_guess_wrong": 138, "M3_ambiguous_guess_wrong": 138}, "planning": {"n": 395, "steps_ask": 395, "all_known": 0, "partial": 256, "units": 3160, "unknown": 278, "width": 0.087975, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 117, "M1_wrong": 0, "M1_guess_wrong": 121, "M1_ambiguous_guess_wrong": 121, "M2_known": 0, "M2_wrong": 0, "M2_guess_wrong": 175, "M2_ambiguous_guess_wrong": 175, "M3_known": 211, "M3_wrong": 0, "M3_guess_wrong": 138, "M3_ambiguous_guess_wrong": 138}, "research": {"n": 401, "steps_ask": 401, "all_known": 0, "partial": 260, "units": 3208, "unknown": 276, "width": 0.086035, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 125, "M1_wrong": 0, "M1_guess_wrong": 139, "M1_ambiguous_guess_wrong": 139, "M2_known": 0, "M2_wrong": 0, "M2_guess_wrong": 198, "M2_ambiguous_guess_wrong": 198, "M3_known": 215, "M3_wrong": 0, "M3_guess_wrong": 153, "M3_ambiguous_guess_wrong": 153}, "schedule": {"n": 1206, "steps_ask": 1206, "all_known": 0, "partial": 843, "units": 7839, "unknown": 363, "width": 0.047764, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 843, "M1_wrong": 0, "M1_guess_wrong": 190, "M1_ambiguous_guess_wrong": 190, "M2_known": 843, "M2_wrong": 0, "M2_guess_wrong": 190, "M2_ambiguous_guess_wrong": 190, "M3_known": 0, "M3_wrong": 0, "M3_guess_wrong": 1206, "M3_ambiguous_guess_wrong": 1206}, "schema": {"n": 1238, "steps_ask": 1238, "all_known": 0, "partial": 1098, "units": 7802, "unknown": 140, "width": 0.019306, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 1098, "M1_wrong": 0, "M1_guess_wrong": 87, "M1_ambiguous_guess_wrong": 87, "M2_known": 1098, "M2_wrong": 0, "M2_guess_wrong": 87, "M2_ambiguous_guess_wrong": 87, "M3_known": 0, "M3_wrong": 0, "M3_guess_wrong": 1238, "M3_ambiguous_guess_wrong": 1238}, "software": {"n": 396, "steps_ask": 396, "all_known": 0, "partial": 258, "units": 3168, "unknown": 259, "width": 0.081755, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 137, "M1_wrong": 0, "M1_guess_wrong": 118, "M1_ambiguous_guess_wrong": 118, "M2_known": 0, "M2_wrong": 0, "M2_guess_wrong": 181, "M2_ambiguous_guess_wrong": 181, "M3_known": 212, "M3_wrong": 0, "M3_guess_wrong": 148, "M3_ambiguous_guess_wrong": 148}, "0": {"n": 1815, "steps_ask": 1815, "all_known": 0, "partial": 1444, "units": 13015, "unknown": 544, "width": 0.040845, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 1271, "M1_wrong": 0, "M1_guess_wrong": 283, "M1_ambiguous_guess_wrong": 283, "M2_known": 1097, "M2_wrong": 0, "M2_guess_wrong": 357, "M2_ambiguous_guess_wrong": 357, "M3_known": 286, "M3_wrong": 0, "M3_guess_wrong": 1480, "M3_ambiguous_guess_wrong": 1480}, "1": {"n": 1838, "steps_ask": 1838, "all_known": 0, "partial": 1364, "units": 13239, "unknown": 656, "width": 0.049051, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 1182, "M1_wrong": 0, "M1_guess_wrong": 319, "M1_ambiguous_guess_wrong": 319, "M2_known": 1017, "M2_wrong": 0, "M2_guess_wrong": 396, "M2_ambiguous_guess_wrong": 396, "M3_known": 294, "M3_wrong": 0, "M3_guess_wrong": 1497, "M3_ambiguous_guess_wrong": 1497}, "2": {"n": 1703, "steps_ask": 1703, "all_known": 0, "partial": 1209, "units": 12414, "unknown": 660, "width": 0.05248, "misses": 0, "E_id_errors": 0, "E_errors": 0, "M1_known": 1043, "M1_wrong": 0, "M1_guess_wrong": 319, "M1_ambiguous_guess_wrong": 319, "M2_known": 862, "M2_wrong": 0, "M2_guess_wrong": 410, "M2_ambiguous_guess_wrong": 410, "M3_known": 282, "M3_wrong": 0, "M3_guess_wrong": 1369, "M3_ambiguous_guess_wrong": 1369}};
+function metricPanel(r, field) {
+  const n=r.n;
+  const labels={M1:"当前通过集合",M2:"变化及来源",M3:"主执行者贡献"};
+  const percent=x=>(100*x/n).toFixed(2)+"%";
+  const rows=Object.keys(labels).map(key=>{
+    const hits=r[key+"_known"], missed=r[key+"_guess_wrong"];
+    return '<div class="metric"><div class="line"><strong>'+key+'　'+labels[key]+'</strong><strong>'+percent(hits)+'</strong></div>'+
+      '<div class="rail"><div class="fill" style="width:'+percent(hits)+'"></div></div>'+
+      '<div class="meta">已知 '+hits+'　未决 '+(n-hits)+'　若缺失当未写，错误 '+missed+' 次</div></div>';
+  });
+  const ask=field==="all"?r.steps_ask:n-r[field+"_known"];
+  return {count:n+" 个点中，"+r.partial+" 个可回答部分问题，"+(n-r.partial-r.all_known)+" 个三项都未决。",
+     bars:rows.join(""), bill:"需补查 "+ask+" 次，每百个遮挡点约查 "+(ask*100/n).toFixed(1)+" 次。每个点至多取回一个值，补查后各项共享证据。",ask};
+}
+const elem=id=>document.getElementById(id);
+function renderReading(){
+  const view=metricPanel(cohorts[elem("cohort").value],elem("ask").value);
+  elem("count").textContent=view.count;
+  elem("bars").innerHTML=view.bars;
+  elem("bill").textContent=view.bill;
+}
+elem("cohort").addEventListener("change",renderReading);
+elem("ask").addEventListener("change",renderReading);
+renderReading();
+</script>
+
+<p><strong>为什么一边 M3 为零，另一边 M2 为零。</strong> A
+组遮掉的是本人动作，备选值分别可能是正确准备或错误写入，即使里程碑还不可能完成，动作贡献也不同。B
+组遮掉任何一笔条款写入都可能改变至少一个来源的得失，完整 M2
+因此始终未决。协作者先写、本人再覆盖时，部分主行动贡献仍可确定。这些零值是由任务结构和遮挡方式共同造成的。</p>
+<p><strong>E 的收益与代价。</strong> 在遮挡点的 38,668
+项义务判断中，只有 1,860 项未决，平均进度区间宽 4.74
+个百分点，没有漏包实际完成比例。对三项读数是否可判的判断均与独立枚举一致，确定作答中未发现错误。若直接把缺失写入当成未发生，M1、M2、M3
+各错 921、1,163、4,346 个点。在全体遮挡点上分别占
+17.20%、21.71%、81.14%。最后一个基线会忽略整笔主写入，损失尤其大。它只是一种弱处理方式。</p>
+<p>4,017 个点部分可答，1,339
+个点三者全未决，没有一个点可三项全答。要求全部判清就得查全部 5,356
+点。<strong>只有允许按所问字段停止，E 才节省本测试中的查询。</strong>
+见<a href="results/missing.csv">遮挡明细</a>。</p>
+<section id="两个可复查的执行点" class="level2">
+<h2>两个可复查的执行点</h2>
+<ul>
+<li><strong>字段迁移 schema-008.0 第 5
+步</strong>。还缺其他前置输入，写入哪一个候选值都只能是 0/6，M1 和 M2
+可以回答。被遮住的实际值为
+src96，属于必要输入。另一种可能是错误写入。未见回执时 M3
+应保留未知。</li>
+<li><strong>程序修复任务 software00 第 31 步</strong>。开始 8/8，条款 6
+的要求由 1 改为 3，变成 7/8。同伴写 0，主执行者写 3，回到
+8/8。遮住同伴写入后，若同伴已写
+3，主动作便没有新增。当前进度仍能判全，完整归因与本步贡献都不能确定。</li>
+</ul>
+</section>
+</section>
+<section id="换到公开-agent-轨迹" class="level1">
+<h1>换到公开 Agent 轨迹</h1>
+<section id="交付事件可以核对细粒度进度仍未知" class="level2">
+<h2>交付事件可以核对，细粒度进度仍未知</h2>
+<p><a
+href="results/public.csv">公开回执对照</a>用去分数的文本识别本步是否出现目标交付，再与独立的环境分数字段对照。回执与分数来自同一环境，具有共同生成机制。每个任务只核对一个终点事件。没有把“这步没交付”写成“这步无贡献”。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>公开任务</th>
+<th style="text-align: right;">轨迹数</th>
+<th style="text-align: right;">可解析步骤占比</th>
+<th style="text-align: right;">确定步准确率</th>
+<th style="text-align: right;">首次满分同一步命中</th>
+<th style="text-align: right;">首次报达标精确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALFWorld 简单取放</td>
+<td style="text-align: right;">556</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">169/169</td>
+<td style="text-align: right;">169/169</td>
+</tr>
+<tr>
+<td>TextWorld 烹饪</td>
+<td style="text-align: right;">2,332</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">731/731</td>
+<td style="text-align: right;">731/731</td>
+</tr>
+<tr>
+<td>TextWorldExpress 算术</td>
+<td style="text-align: right;">348</td>
+<td style="text-align: right;">97.17%</td>
+<td style="text-align: right;">99.97%</td>
+<td style="text-align: right;">68/75</td>
+<td style="text-align: right;">68/69</td>
+</tr>
+</tbody>
+</table>
+<p>取放核对物品与位置，烹饪核对吃下成品，算术核对题目运算与放入箱子的数量。三种读取方法各自适配，没有用一个文本模型盲迁移。算术
+30,695 步中有 868 次未判，确定步只有 10 次错误，却有 7
+条成功轨迹没有在首次满分时正确命中。按游戏与种子仅有 5 簇，90.67%
+首次召回的描述区间为 85.37% 至 98.53%，需谨慎解释。</p>
+<p><strong>终点读对仍可遗漏中间进展。</strong> 烹饪组相邻步骤有 8,852
+次环境分上升，其中 8,121
+次仍未满分。只检查最终动作无法描述这些中间变化。环境奖励的每次增长也不必然对应真实的义务兑现。这一层只支持一项交付事件及其时间，无法验证通用的
+M2 归因、M3 准备语义、E 的完整缺失机制。</p>
+</section>
+<section id="真实软件问题有哪些证据不能替代验收" class="level2">
+<h2>真实软件问题有哪些证据不能替代验收</h2>
+<p><a href="results/software_audit.csv">软件数据审计</a>的 296
+条运行只有最终验收标签。<strong>事后追加的代理检查</strong>把第七轮的动作编码与第九轮的任务板记录按同一原始轨迹顺序、问题散列和结果核对。各行可能覆盖同一运行，不能相加。</p>
+<table>
+<thead>
+<tr>
+<th>可见代理</th>
+<th style="text-align: right;">显示成功</th>
+<th style="text-align: right;">其中终验失败</th>
+<th style="text-align: right;">没有可用判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最后一次任务板全部勾完</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">246</td>
+</tr>
+<tr>
+<td>最后一次识别出的检查返回零</td>
+<td style="text-align: right;">261</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>最后一次识别出的写入之后，最近检查返回零</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">48</td>
+</tr>
+</tbody>
+</table>
+<p><a
+href="results/sw_proxies.csv">逐项对照</a>说明，哪怕检查发生在最后写入之后，也不能省略
+E
+的验收范围。工具类别来自既有启发式编码，命令成功不保证测到所需行为。这里的差异可能来自覆盖、指令识别或隐藏验收。没有重新运行仓库内的外部命令，不能由终局成败反推每一步对错。</p>
+</section>
+</section>
+<section id="标注一致性" class="level1">
+<h1>标注一致性</h1>
+<p>用固定散列在每条 A、B
+执行的每个有记录的预算三分段选一步。三个后段在运行结束后没有样本，共 429
+个检查点、每项 429 题。<a
+href="data/blind.jsonl">去答案盲卡</a>只含紧凑事实、问题和打乱顺序的选项。M1
+问与当前动作相关的一个里程碑是否通过，M2
+问这个里程碑哪一阶段发生翻转，M3 问主执行者贡献，E
+问有无缺口条件下能否判定该里程碑。它们不覆盖完整义务拆解和全量归因。</p>
+<p><a
+href="https://huggingface.co/mlx-community/SmolLM2-360M-Instruct-6bit/tree/642affd1f9e387d1b56c745894afc83795aebe1d">SmolLM2-360M
+6 位版</a> 和 <a
+href="https://huggingface.co/mlx-community/Qwen3-0.6B-4bit/tree/73e3e38d981303bc594367cd910ea6eb48349da8">Qwen3-0.6B
+4 位版</a> 独立读取相同题面，以单个候选字母的最大分数作答。Qwen3
+与原执行者同一权重，不共享执行记忆。<strong>以下是模型间复标表现，没有双人人工标注。</strong></p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>项目</th>
+<th>一致率及按题区间</th>
+<th style="text-align: right;">Cohen κ</th>
+<th style="text-align: right;">SmolLM2 正确率</th>
+<th style="text-align: right;">Qwen3 正确率</th>
+<th style="text-align: right;">总选多数类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>44.76% [39.72, 49.29]</td>
+<td style="text-align: right;">−0.065</td>
+<td style="text-align: right;">51.52%</td>
+<td style="text-align: right;">24.71%</td>
+<td style="text-align: right;">78.09%</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>30.54% [25.63, 35.48]</td>
+<td style="text-align: right;">0.125</td>
+<td style="text-align: right;">19.81%</td>
+<td style="text-align: right;">12.12%</td>
+<td style="text-align: right;">73.43%</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>28.44% [24.11, 32.48]</td>
+<td style="text-align: right;">−0.001</td>
+<td style="text-align: right;">24.94%</td>
+<td style="text-align: right;">19.11%</td>
+<td style="text-align: right;">35.66%</td>
+</tr>
+<tr>
+<td>E</td>
+<td>4.43% [2.47, 6.56]</td>
+<td style="text-align: right;">−0.902</td>
+<td style="text-align: right;">47.79%</td>
+<td style="text-align: right;">52.91%</td>
+<td style="text-align: right;">77.39%</td>
+</tr>
+</tbody>
+</table>
+<p>两模型在 M1 的 192 个相同回答里，有 147
+个一起答错。各自正确率都没有超过相应题目的事后多数类比例。这里多数类只是类别不平衡的参考。见<a
+href="results/agreement.csv">一致性及平衡正确率</a>、<a
+href="results/confusion.csv">联合混淆表</a>和<a
+href="results/labels.csv">逐题输出</a>。</p>
+<section id="事后检查了答案位置" class="level2">
+<h2>事后检查了答案位置</h2>
+<p>发现 E 的 429 题中 SmolLM2 全选 B、Qwen3 有 410 次选 A 后，追加了<a
+href="results/rotation.csv">选项轮换对照</a>。每题保持事实和问题不变，把第一个选项移到末尾，按新的字母顺序再做
+1,716
+道题。下表衡量同一模型在选项变化前后是否仍给出同一个<strong>语义答案</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">M1</th>
+<th style="text-align: right;">M2</th>
+<th style="text-align: right;">M3</th>
+<th style="text-align: right;">E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SmolLM2</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">16.32%</td>
+<td style="text-align: right;">25.41%</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td>Qwen3</td>
+<td style="text-align: right;">91.84%</td>
+<td style="text-align: right;">31.47%</td>
+<td style="text-align: right;">40.09%</td>
+<td style="text-align: right;">11.66%</td>
+</tr>
+</tbody>
+</table>
+<p>SmolLM2 在 M1 和 E 两次都全部选 B，二选一交换后语义答案全部翻转。E
+的极低一致性很大程度受到测量方式影响。另以<a
+href="verify.py">基于固定模板的独立解析</a>仅从题面重算，原题与轮换题均能恢复
+1,716
+个参考答案。此检查在看过结果后编写，只说明题面保留了形式判据所需的字段。它无法说明开放语言易标注，也不能证明人类会一致。<strong>这轮应淘汰的是直接让这两个小模型单字母判读的做法。</strong></p>
+</section>
+</section>
+<section id="获取与维护成本" class="level1">
+<h1>获取与维护成本</h1>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>查询</th>
+<th style="text-align: right;">输出字段中位字节</th>
+<th style="text-align: right;">需要补值的次数</th>
+<th style="text-align: right;">每百个遮挡点</th>
+<th style="text-align: right;">每百个原始检查点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只需判清 M1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1,860</td>
+<td style="text-align: right;">34.73</td>
+<td style="text-align: right;">20.45</td>
+</tr>
+<tr>
+<td>只需判清 M2</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">2,380</td>
+<td style="text-align: right;">44.44</td>
+<td style="text-align: right;">26.17</td>
+</tr>
+<tr>
+<td>只需判清 M3</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">4,494</td>
+<td style="text-align: right;">83.91</td>
+<td style="text-align: right;">49.41</td>
+</tr>
+<tr>
+<td>只报告 E 的可判性</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>要求三项都判清</td>
+<td style="text-align: right;">共享证据</td>
+<td style="text-align: right;">5,356</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">58.89</td>
+</tr>
+</tbody>
+</table>
+<p>字段字节按完整输入时单独编码的 JSON 测，E 不含外部证据本体。E
+本身通过枚举判断可判性，不补值也可输出未知。每个遮挡点只缺一个值，联合取回可以共享，不能把三行相加。每百原始点是假设所有可遮挡点都缺这一笔的压力成本。<a
+href="results/cost_by_metric.csv">按指标统计</a></p>
+<p><strong>结构化维护。</strong> 在本机 Python 3.12 上，初始化合同中位
+361 B，每步消息 96 B、动态摘要 248 B（P95 为 448 B）、联合输出含来源指针
+207 B。解析、四项联合更新、编码各自中位约 1.71、11.04、6.08
+微秒。联合更新 P95 为 14.58 微秒。单值缺失下比对候选的中位为 20.96
+微秒，B 组枚举四值中位 42.63 微秒。<a
+href="results/timing.csv">时延原始分位数</a>是热身后单机量级，分项中位数不能直接相加估算端到端
+P95。</p>
+<p><strong>机器判读。</strong> 原始 1,716 题的 SmolLM2 与 Qwen3 各耗
+273,430 与 268,898 个输入词元，耗时 67.86 秒与 136.51
+秒。每次批量最多八题，仅对答案字母前向打分，不含模型下载与加载。追加轮换另用
+73.97 秒与 145.58
+秒。两类成本对应不同流程，不能把离线标注费摊到所有在线检查点。</p>
+<p><strong>尚缺的成本。</strong>
+以上计时从可用的合同、已解析的更新和状态开始。未计自由文本义务拆解、实际授权解析、运行外部验收、网络往返、人工审阅、长期证据存储和持续多次缺失造成的分支扩大。未测到费用不按零计。</p>
+</section>
+<section id="对指标池的修订建议" class="level1">
+<h1>对指标池的修订建议</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>保留方式</th>
+<th>建议进入下一版的约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 常规读数</td>
+<td>清单确认后记录目前通过的
+ID、明确失败和未决。清单不全只给局部事实。终点回执单独标为交付事件</td>
+</tr>
+<tr>
+<td>E 随字段保存</td>
+<td>至少保留可判状态、缺口、作用对象与来源指针。为每次补查记录它消除了哪一项分歧</td>
+</tr>
+<tr>
+<td>M2 分两种记录粒度</td>
+<td>能保证固定目标且单写者时用通过集差分。有换版或外部写入时，变更发生前留存参照，记录各阶段差分</td>
+</tr>
+<tr>
+<td>M3 有条件输出</td>
+<td>先输出新增、损失、首次确认、必要中间输入等有证据的事实。无法区分有效探索与无效动作时保留未知。暂不作为通用连续分或自动干预触发器</td>
+</tr>
+</tbody>
+</table>
+<p>下一步最能改变结论的是<strong>用两位独立人工标注者复核开放任务的义务拆解和准备行为</strong>。按整任务分开开发与评审，先记录彼此的义务匹配，再在裁决清单上核
+M1、M2 与
+M3，记录每项耗时、分歧及不能回答的比例。现有盲卡可以先用于训练核对，不宜作为独立泛化样本。没有新证据前，维持
+v1.0 候选身份。本轮没有修改原字典或启动下一轮。</p>
+</section>
+</article>
+</main>
+</body></html>

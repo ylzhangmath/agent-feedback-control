@@ -1,0 +1,51 @@
+<style>
+#explore{padding:20px;border:1px solid var(--rule);border-radius:14px;margin:22px 0;background:var(--wash)}
+#explore h3{margin:0 0 12px}
+#explore select{border:1px solid var(--rule);border-radius:6px;font:inherit;padding:3px 6px;max-width:100%;background:var(--surface);color:var(--ink)}
+#explore .line{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#explore .metric{margin-top:15px;border-radius:9px;padding:10px 14px;background:var(--surface)}
+#explore .rail{height:12px;background:#d7e1e6;border-radius:4px;overflow:hidden;margin:8px 0}
+#explore .fill{background:var(--accent);height:100%}
+#explore .meta{font-size:.88rem;color:var(--dim)}
+#explore #decision{border-top:1px solid var(--rule);padding-top:13px;margin-top:18px}
+@media(max-width:560px){#explore{padding:12px}#explore .metric{padding:10px}}
+</style>
+<div id="explore">
+<h3>少一笔写入，还能回答什么</h3>
+<div class="line"><label for="cohort">选择任务或预算时段</label><select id="cohort">@@CHOICES@@</select></div>
+<p id="count"></p>
+<div class="meta">彩色为可直接确定的比例，灰色部分需要查证。分母只包括有遮挡的点。</div>
+<div id="bars"></div>
+<div id="decision">
+<label for="ask">这次必须判清</label>
+<select id="ask"><option value="M1">M1 当前进度</option><option value="M2">M2 变化来源</option><option value="M3">M3 本步贡献</option><option value="all">三项全部</option></select>
+<p id="bill" aria-live="polite"></p>
+</div>
+</div>
+<script>
+const cohorts=@@DATA@@;
+function metricPanel(r, field) {
+  const n=r.n;
+  const labels={M1:"当前通过集合",M2:"变化及来源",M3:"主执行者贡献"};
+  const percent=x=>(100*x/n).toFixed(2)+"%";
+  const rows=Object.keys(labels).map(key=>{
+    const hits=r[key+"_known"], missed=r[key+"_guess_wrong"];
+    return '<div class="metric"><div class="line"><strong>'+key+'　'+labels[key]+'</strong><strong>'+percent(hits)+'</strong></div>'+
+      '<div class="rail"><div class="fill" style="width:'+percent(hits)+'"></div></div>'+
+      '<div class="meta">已知 '+hits+'　未决 '+(n-hits)+'　若缺失当未写，错误 '+missed+' 次</div></div>';
+  });
+  const ask=field==="all"?r.steps_ask:n-r[field+"_known"];
+  return {count:n+" 个点中，"+r.partial+" 个可回答部分问题，"+(n-r.partial-r.all_known)+" 个三项都未决。",
+     bars:rows.join(""), bill:"需补查 "+ask+" 次，每百个遮挡点约查 "+(ask*100/n).toFixed(1)+" 次。每个点至多取回一个值，补查后各项共享证据。",ask};
+}
+const elem=id=>document.getElementById(id);
+function renderReading(){
+  const view=metricPanel(cohorts[elem("cohort").value],elem("ask").value);
+  elem("count").textContent=view.count;
+  elem("bars").innerHTML=view.bars;
+  elem("bill").textContent=view.bill;
+}
+elem("cohort").addEventListener("change",renderReading);
+elem("ask").addEventListener("change",renderReading);
+renderReading();
+</script>
