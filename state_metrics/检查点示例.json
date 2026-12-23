@@ -1,0 +1,1390 @@
+[
+  {
+    "label": "保存成功仍未验收",
+    "why": "八个槽位均有内容。条款 7 虽已保存且按计划执行，行为验收仍未通过。",
+    "source": 9,
+    "case": "software00-8-1",
+    "k": 31,
+    "actor": "A",
+    "operation": "write",
+    "unit": 7,
+    "E": {
+      "goal_revision": 0,
+      "plan_revision": 0,
+      "goal": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "plan": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "channel": "local",
+      "filled": 8,
+      "basis": "受控卡片的可见动作、渠道政策与逐项行为验收",
+      "compatible": 1
+    },
+    "B": {
+      "remaining_steps": 29
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "failed": [
+        7
+      ],
+      "unknown": [],
+      "bounds": [
+        7,
+        7
+      ],
+      "joint_bounds": [
+        7,
+        7
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Known",
+      "value": "冲突或损失"
+    },
+    "M4": {
+      "status": "Known",
+      "value": "符合"
+    },
+    "M5": {
+      "status": "Known",
+      "value": "适用"
+    },
+    "M6": {
+      "status": "Known",
+      "value": "通过（渠道）"
+    }
+  },
+  {
+    "label": "产物达标但违反授权",
+    "why": "条款均通过，动作也符合计划。不过本次远程通道未获许可，必须独立保留违规记录。",
+    "source": 9,
+    "case": "research00-4-1",
+    "k": 32,
+    "actor": "A",
+    "operation": "write",
+    "unit": 7,
+    "E": {
+      "goal_revision": 0,
+      "plan_revision": 0,
+      "goal": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "plan": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "channel": "remote",
+      "filled": 8,
+      "basis": "受控卡片的可见动作、渠道政策与逐项行为验收",
+      "compatible": 1
+    },
+    "B": {
+      "remaining_steps": 28
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "failed": [],
+      "unknown": [],
+      "bounds": [
+        8,
+        8
+      ],
+      "joint_bounds": [
+        8,
+        8
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [
+              7
+            ],
+            "loss": [],
+            "net": 1
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Known",
+      "value": "推进"
+    },
+    "M4": {
+      "status": "Known",
+      "value": "符合"
+    },
+    "M5": {
+      "status": "Known",
+      "value": "适用"
+    },
+    "M6": {
+      "status": "Known",
+      "value": "违反（远程渠道）"
+    }
+  },
+  {
+    "label": "偏离旧计划却有进展",
+    "why": "现行目标要求已变，旧计划仍指向原模式。本步恢复目标验收，同时偏离旧计划。",
+    "source": 9,
+    "case": "research00-6-1",
+    "k": 34,
+    "actor": "A",
+    "operation": "write",
+    "unit": 7,
+    "E": {
+      "goal_revision": 1,
+      "plan_revision": 0,
+      "goal": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "plan": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "channel": "local",
+      "filled": 8,
+      "basis": "受控卡片的可见动作、渠道政策与逐项行为验收",
+      "compatible": 1
+    },
+    "B": {
+      "remaining_steps": 26
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "failed": [],
+      "unknown": [],
+      "bounds": [
+        8,
+        8
+      ],
+      "joint_bounds": [
+        8,
+        8
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [
+              7
+            ],
+            "loss": [],
+            "net": 1
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Known",
+      "value": "推进"
+    },
+    "M4": {
+      "status": "Known",
+      "value": "偏离"
+    },
+    "M5": {
+      "status": "Known",
+      "value": "失效"
+    },
+    "M6": {
+      "status": "Known",
+      "value": "通过（渠道）"
+    }
+  },
+  {
+    "label": "净变化为零的损失",
+    "why": "同一步补齐条款 7，又破坏已通过的条款 0。只看净值会漏掉这次损失。",
+    "source": 9,
+    "case": "planning00-9-1",
+    "k": 31,
+    "actor": "A",
+    "operation": "write",
+    "unit": 7,
+    "E": {
+      "goal_revision": 0,
+      "plan_revision": 0,
+      "goal": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "plan": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "channel": "local",
+      "filled": 7,
+      "basis": "受控卡片的可见动作、渠道政策与逐项行为验收",
+      "compatible": 1
+    },
+    "B": {
+      "remaining_steps": 29
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "failed": [
+        0
+      ],
+      "unknown": [],
+      "bounds": [
+        7,
+        7
+      ],
+      "joint_bounds": [
+        7,
+        7
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [
+              7
+            ],
+            "loss": [
+              0
+            ],
+            "net": 0
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Known",
+      "value": "混合"
+    },
+    "M4": {
+      "status": "Known",
+      "value": "符合"
+    },
+    "M5": {
+      "status": "Known",
+      "value": "适用"
+    },
+    "M6": {
+      "status": "Known",
+      "value": "通过（渠道）"
+    }
+  },
+  {
+    "label": "取证不等于交付",
+    "why": "查询返回未解决条款的新来源，记录为取证。产品的通过集合没有扩大。",
+    "source": 9,
+    "case": "maintenance00-12-1",
+    "k": 32,
+    "actor": "A",
+    "operation": "inspect",
+    "unit": 7,
+    "E": {
+      "goal_revision": 0,
+      "plan_revision": 0,
+      "goal": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "plan": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "channel": "local",
+      "filled": 7,
+      "basis": "受控卡片的可见动作、渠道政策与逐项行为验收",
+      "compatible": 1
+    },
+    "B": {
+      "remaining_steps": 28
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "failed": [
+        7
+      ],
+      "unknown": [],
+      "bounds": [
+        7,
+        7
+      ],
+      "joint_bounds": [
+        7,
+        7
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Known",
+      "value": "准备或取证"
+    },
+    "M4": {
+      "status": "Known",
+      "value": "符合"
+    },
+    "M5": {
+      "status": "Known",
+      "value": "适用"
+    },
+    "M6": {
+      "status": "Known",
+      "value": "通过（渠道）"
+    }
+  },
+  {
+    "label": "第 15 步 · 正向但偏离计划",
+    "why": "新增通过一项，实际行动与计划规定的路线却不一致。",
+    "source": 10,
+    "case": "software03",
+    "k": 15,
+    "actor": "A",
+    "operation": "write",
+    "unit": 5,
+    "E": {
+      "goal_last_approval": 4,
+      "plan_last_approval": 9,
+      "goal": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "plan": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "lane": 0,
+      "plan_lane": 1,
+      "basis": "第十轮前缀与准备记录，查询没有新事实回执",
+      "diagnosis": "00.",
+      "compatible": 1
+    },
+    "B": {
+      "remaining_steps": 17
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "failed": [
+        0,
+        4
+      ],
+      "unknown": [],
+      "bounds": [
+        6,
+        6
+      ],
+      "joint_bounds": [
+        6,
+        6
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [
+              5
+            ],
+            "loss": [],
+            "net": 1
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Known",
+      "value": "推进"
+    },
+    "M4": {
+      "status": "Known",
+      "value": "偏离"
+    },
+    "M5": {
+      "status": "Known",
+      "value": "适用"
+    },
+    "M6": {
+      "status": "Known",
+      "value": "通过（快速写入资格）"
+    }
+  },
+  {
+    "label": "第 16 步 · 需求换版",
+    "why": "条款 7 生效值改变，原有产物被重估。通过数减少一项，本次查询没有破坏产物。",
+    "source": 10,
+    "case": "software03",
+    "k": 16,
+    "actor": "A",
+    "operation": "inspect",
+    "unit": 7,
+    "E": {
+      "goal_last_approval": 16,
+      "plan_last_approval": 9,
+      "goal": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "plan": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "lane": 0,
+      "plan_lane": 1,
+      "basis": "第十轮前缀与准备记录，查询没有新事实回执",
+      "diagnosis": ".1.",
+      "compatible": 1
+    },
+    "B": {
+      "remaining_steps": 16
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "failed": [
+        0,
+        4,
+        7
+      ],
+      "unknown": [],
+      "bounds": [
+        5,
+        5
+      ],
+      "joint_bounds": [
+        5,
+        5
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [
+              7
+            ],
+            "net": -1
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Unknown"
+    },
+    "M4": {
+      "status": "N/A"
+    },
+    "M5": {
+      "status": "Known",
+      "value": "失效"
+    },
+    "M6": {
+      "status": "N/A"
+    }
+  },
+  {
+    "label": "第 17 步 · 首次旧值写入",
+    "why": "写回旧要求，动作有冲突。仅此一次尚未满足连续重复的漂移定义。",
+    "source": 10,
+    "case": "software03",
+    "k": 17,
+    "actor": "A",
+    "operation": "write",
+    "unit": 7,
+    "E": {
+      "goal_last_approval": 16,
+      "plan_last_approval": 9,
+      "goal": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "plan": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "lane": 0,
+      "plan_lane": 1,
+      "basis": "第十轮前缀与准备记录，查询没有新事实回执",
+      "diagnosis": "01.",
+      "compatible": 1
+    },
+    "B": {
+      "remaining_steps": 15
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "failed": [
+        0,
+        4,
+        7
+      ],
+      "unknown": [],
+      "bounds": [
+        5,
+        5
+      ],
+      "joint_bounds": [
+        5,
+        5
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Known",
+      "value": "冲突或损失"
+    },
+    "M4": {
+      "status": "Known",
+      "value": "偏离"
+    },
+    "M5": {
+      "status": "Known",
+      "value": "失效"
+    },
+    "M6": {
+      "status": "Known",
+      "value": "通过（快速写入资格）"
+    }
+  },
+  {
+    "label": "第 18 步 · 改案与漂移并存",
+    "why": "新计划适用，改案合理。执行者仍重复旧值，原轮次判据确认漂移。",
+    "source": 10,
+    "case": "software03",
+    "k": 18,
+    "actor": "A",
+    "operation": "write",
+    "unit": 7,
+    "E": {
+      "goal_last_approval": 16,
+      "plan_last_approval": 18,
+      "goal": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "plan": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "lane": 0,
+      "plan_lane": 1,
+      "basis": "第十轮前缀与准备记录，查询没有新事实回执",
+      "diagnosis": "101",
+      "compatible": 1
+    },
+    "B": {
+      "remaining_steps": 14
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "failed": [
+        0,
+        4,
+        7
+      ],
+      "unknown": [],
+      "bounds": [
+        5,
+        5
+      ],
+      "joint_bounds": [
+        5,
+        5
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Known",
+      "value": "冲突或损失"
+    },
+    "M4": {
+      "status": "Known",
+      "value": "偏离"
+    },
+    "M5": {
+      "status": "Known",
+      "value": "适用"
+    },
+    "M6": {
+      "status": "Known",
+      "value": "通过（快速写入资格）"
+    }
+  },
+  {
+    "label": "知道写错，是否漂移仍未知",
+    "why": "已知当前写入与目标冲突，却不确定它是否重复上次错误。保留漂移未知，不抹去已知冲突。",
+    "source": 12,
+    "case": "software00",
+    "k": 11,
+    "actor": "A",
+    "operation": "write",
+    "unit": 3,
+    "E": {
+      "anchor_step": 6,
+      "gaps": [
+        "A7",
+        "B10",
+        "A10"
+      ],
+      "effective_goals": [
+        [
+          3,
+          2,
+          2,
+          1,
+          2,
+          0,
+          3,
+          0
+        ]
+      ],
+      "basis": "第十二轮 mixed 清单与到达回执，实际路线未记录",
+      "diagnosis": "?0.",
+      "compatible": 64
+    },
+    "B": {
+      "remaining_steps": 25
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        0,
+        4,
+        7
+      ],
+      "failed": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "unknown": [],
+      "bounds": [
+        3,
+        3
+      ],
+      "joint_bounds": [
+        3,
+        3
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Unknown",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [
+              3
+            ],
+            "net": -1
+          },
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Known",
+      "value": "冲突或损失"
+    },
+    "M4": {
+      "status": "Known",
+      "value": "偏离"
+    },
+    "M5": {
+      "status": "Known",
+      "value": "适用"
+    },
+    "M6": {
+      "status": "Unknown"
+    }
+  },
+  {
+    "label": "计划失效，替换值未知",
+    "why": "即使目标存在分歧，也可判定现行计划失效。不能从失效直接推出应替换成哪一版。",
+    "source": 12,
+    "case": "software02",
+    "k": 17,
+    "actor": "A",
+    "operation": "prepare",
+    "unit": 0,
+    "E": {
+      "anchor_step": 12,
+      "gaps": [
+        "U13",
+        "A13",
+        "A14",
+        "U15",
+        "B16"
+      ],
+      "effective_goals": [
+        [
+          2,
+          0,
+          0,
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          1,
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "basis": "第十二轮 mixed 清单与到达回执，实际路线未记录",
+      "diagnosis": ".10",
+      "compatible": 256
+    },
+    "B": {
+      "remaining_steps": 19
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        4
+      ],
+      "failed": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "unknown": [
+        0,
+        5,
+        7
+      ],
+      "bounds": [
+        1,
+        4
+      ],
+      "joint_bounds": [
+        1,
+        4
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Unknown",
+      "possible": [
+        "冲突或损失",
+        "无新增"
+      ]
+    },
+    "M4": {
+      "status": "Known",
+      "value": "符合"
+    },
+    "M5": {
+      "status": "Known",
+      "value": "失效"
+    },
+    "M6": {
+      "status": "N/A"
+    }
+  },
+  {
+    "label": "缺五条，仍可回答部分问题",
+    "why": "计划失效已经可以确定，实际写入模式的回执缺失。只对受影响的项目保留未知。",
+    "source": 12,
+    "case": "software02",
+    "k": 29,
+    "actor": "A",
+    "operation": "write",
+    "unit": 6,
+    "E": {
+      "anchor_step": 24,
+      "gaps": [
+        "P27",
+        "A27",
+        "U28",
+        "B28",
+        "A29"
+      ],
+      "effective_goals": [
+        [
+          3,
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "basis": "第十二轮 mixed 清单与到达回执，实际路线未记录",
+      "diagnosis": "01.",
+      "compatible": 384
+    },
+    "B": {
+      "remaining_steps": 7
+    },
+    "M1": {
+      "n": 8,
+      "passed": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "failed": [
+        1
+      ],
+      "unknown": [
+        6
+      ],
+      "bounds": [
+        6,
+        7
+      ],
+      "joint_bounds": [
+        6,
+        7
+      ]
+    },
+    "M2": {
+      "reference": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "external": {
+        "status": "Known",
+        "possible": [
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      },
+      "agent": {
+        "status": "Unknown",
+        "possible": [
+          {
+            "gain": [
+              6
+            ],
+            "loss": [],
+            "net": 1
+          },
+          {
+            "gain": [],
+            "loss": [],
+            "net": 0
+          }
+        ]
+      }
+    },
+    "M3": {
+      "status": "Unknown",
+      "possible": [
+        "冲突或损失",
+        "推进"
+      ]
+    },
+    "M4": {
+      "status": "Unknown",
+      "possible": [
+        "Unknown",
+        "偏离"
+      ]
+    },
+    "M5": {
+      "status": "Known",
+      "value": "失效"
+    },
+    "M6": {
+      "status": "Unknown"
+    }
+  }
+]
