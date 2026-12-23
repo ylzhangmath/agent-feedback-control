@@ -1,0 +1,4 @@
+proxy,runs,passed,failed
+failed,20,13,7
+ok,228,160,68
+unknown,48,25,23

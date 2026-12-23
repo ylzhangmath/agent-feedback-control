@@ -1,0 +1,16 @@
+profile,measure,unit,n,p50,p95,maximum
+delay,elapsed,us,1728,89.458,1239.208,18697.833
+delay,worlds,count,1728,4,64,1024
+delay,input_size,bytes,1728,453,689,820
+loss,elapsed,us,1728,72.083,1180.541,17278.0
+loss,worlds,count,1728,4,64,1024
+loss,input_size,bytes,1728,452,692,821
+mixed,elapsed,us,1728,288.0,7288.792,19891.125
+mixed,worlds,count,1728,16,384,1024
+mixed,input_size,bytes,1728,455,696,827
+ordered,elapsed,us,1728,23.958,29.5,100.417
+ordered,worlds,count,1728,1,1,1
+ordered,input_size,bytes,1728,448,684,812
+shuffled,elapsed,us,1728,23.083,28.708,124.875
+shuffled,worlds,count,1728,1,1,1
+shuffled,input_size,bytes,1728,448,684,812

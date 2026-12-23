@@ -1,0 +1,5 @@
+phase,n,runs,write,check,no_rc,invalidated,check_positive,check_unknown,return_nonzero,repeated
+all,14676,296,3050,3243,4943,1287,6978,5929,2004,42
+early,4987,296,880,806,1776,244,1591,2871,675,8
+late,4796,296,960,1273,1407,420,2797,1378,702,17
+middle,4893,296,1210,1164,1760,623,2590,1680,627,17

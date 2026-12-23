@@ -1,0 +1,261 @@
+{
+  "$defs": {
+    "Datum": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "receipt",
+            "rule",
+            "proxy",
+            "human",
+            "acceptance",
+            "bound"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "bounds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Limits"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "known",
+            "unknown",
+            "partial",
+            "conflict",
+            "na"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "items": {
+                "items": {
+                  "items": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "enum": [
+                "prep",
+                "gain",
+                "harm",
+                "none"
+              ],
+              "type": "string"
+            },
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status",
+        "basis",
+        "reason",
+        "source"
+      ],
+      "title": "Datum",
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "certain": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Certain",
+          "type": "array"
+        },
+        "hi": {
+          "minimum": 0,
+          "title": "Hi",
+          "type": "integer"
+        },
+        "lo": {
+          "minimum": 0,
+          "title": "Lo",
+          "type": "integer"
+        },
+        "possible": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Possible",
+          "type": "array"
+        }
+      },
+      "required": [
+        "lo",
+        "hi",
+        "certain",
+        "possible"
+      ],
+      "title": "Limits",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "minimum": 0,
+      "title": "As Of",
+      "type": "integer"
+    },
+    "cap": {
+      "minimum": 1,
+      "title": "Cap",
+      "type": "integer"
+    },
+    "channel": {
+      "title": "Channel",
+      "type": "string"
+    },
+    "components": {
+      "minimum": 1,
+      "title": "Components",
+      "type": "integer"
+    },
+    "denominator": {
+      "minimum": 1,
+      "title": "Denominator",
+      "type": "integer"
+    },
+    "fields": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Datum"
+      },
+      "propertyNames": {
+        "enum": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "B",
+          "D02",
+          "D03",
+          "D04",
+          "D05a",
+          "D05b",
+          "D06",
+          "D15"
+        ]
+      },
+      "title": "Fields",
+      "type": "object"
+    },
+    "gaps": {
+      "minimum": 0,
+      "title": "Gaps",
+      "type": "integer"
+    },
+    "goal_revision": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Goal Revision"
+    },
+    "plan_revision": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Plan Revision"
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "run": {
+      "minLength": 1,
+      "title": "Run",
+      "type": "string"
+    },
+    "schema_id": {
+      "const": "afc/2.0-rc1/structured",
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "step": {
+      "minimum": 1,
+      "title": "Step",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_id",
+    "run",
+    "step",
+    "as_of",
+    "revision",
+    "goal_revision",
+    "plan_revision",
+    "denominator",
+    "components",
+    "cap",
+    "channel",
+    "gaps",
+    "fields"
+  ],
+  "title": "State",
+  "type": "object"
+}

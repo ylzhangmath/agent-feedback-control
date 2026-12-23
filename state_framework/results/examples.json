@@ -1,0 +1,885 @@
+[
+  {
+    "as_of": 1,
+    "cap": 60,
+    "channel": "recorded",
+    "components": 18,
+    "denominator": 6,
+    "fields": {
+      "B": {
+        "basis": "receipt",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "known",
+        "value": 59
+      },
+      "D02": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "known",
+        "value": 0
+      },
+      "D03": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "outside_scope",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "na",
+        "value": null
+      },
+      "D04": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "outside_scope",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "na",
+        "value": null
+      },
+      "D05a": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "known",
+        "value": 1
+      },
+      "D05b": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "known",
+        "value": 1
+      },
+      "D06": {
+        "basis": "proxy",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "known",
+        "value": 0
+      },
+      "D15": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "known",
+        "value": []
+      },
+      "M1": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "known",
+        "value": []
+      },
+      "M2": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "known",
+        "value": [
+          [
+            [],
+            []
+          ],
+          [
+            [],
+            []
+          ],
+          [
+            [],
+            []
+          ]
+        ]
+      },
+      "M3": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "known",
+        "value": "none"
+      },
+      "M4": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "outside_scope",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "na",
+        "value": null
+      },
+      "M5": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "outside_scope",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "na",
+        "value": null
+      },
+      "M6": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "outside_scope",
+        "source": "A/schema-008.0/recorded/1",
+        "status": "na",
+        "value": null
+      }
+    },
+    "gaps": 0,
+    "goal_revision": 0,
+    "plan_revision": null,
+    "revision": 0,
+    "run": "A/schema-008.0",
+    "schema_id": "afc/2.0-rc1/structured",
+    "step": 1
+  },
+  {
+    "as_of": 4,
+    "cap": 36,
+    "channel": "recorded",
+    "components": 8,
+    "denominator": 8,
+    "fields": {
+      "B": {
+        "basis": "receipt",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": 32
+      },
+      "D02": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": 1
+      },
+      "D03": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": 0
+      },
+      "D04": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": 0
+      },
+      "D05a": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": 1
+      },
+      "D05b": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": 1
+      },
+      "D06": {
+        "basis": "proxy",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": 0
+      },
+      "D15": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": [
+          3
+        ]
+      },
+      "M1": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": [
+          0,
+          7
+        ]
+      },
+      "M2": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": [
+          [
+            [],
+            []
+          ],
+          [
+            [],
+            []
+          ],
+          [
+            [],
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      "M3": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": "harm"
+      },
+      "M4": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": 0
+      },
+      "M5": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/recorded/4",
+        "status": "known",
+        "value": 0
+      },
+      "M6": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "missing_route",
+        "source": "C/software00/recorded/4",
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "gaps": 0,
+    "goal_revision": 1,
+    "plan_revision": 0,
+    "revision": 0,
+    "run": "C/software00",
+    "schema_id": "afc/2.0-rc1/structured",
+    "step": 4
+  },
+  {
+    "as_of": 16,
+    "cap": 32,
+    "channel": "recorded",
+    "components": 8,
+    "denominator": 8,
+    "fields": {
+      "B": {
+        "basis": "receipt",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/16",
+        "status": "known",
+        "value": 16
+      },
+      "D02": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/16",
+        "status": "known",
+        "value": 0
+      },
+      "D03": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "outside_scope",
+        "source": "B/software03/recorded/16",
+        "status": "na",
+        "value": null
+      },
+      "D04": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "outside_scope",
+        "source": "B/software03/recorded/16",
+        "status": "na",
+        "value": null
+      },
+      "D05a": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/16",
+        "status": "known",
+        "value": 1
+      },
+      "D05b": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "unresolved_read",
+        "source": "B/software03/recorded/16",
+        "status": "unknown",
+        "value": null
+      },
+      "D06": {
+        "basis": "proxy",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/16",
+        "status": "known",
+        "value": 0
+      },
+      "D15": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/16",
+        "status": "known",
+        "value": [
+          0,
+          4,
+          7
+        ]
+      },
+      "M1": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/16",
+        "status": "known",
+        "value": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "M2": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/16",
+        "status": "known",
+        "value": [
+          [
+            [],
+            [
+              7
+            ]
+          ],
+          [
+            [],
+            []
+          ],
+          [
+            [],
+            []
+          ]
+        ]
+      },
+      "M3": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "unresolved_read",
+        "source": "B/software03/recorded/16",
+        "status": "unknown",
+        "value": null
+      },
+      "M4": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "outside_scope",
+        "source": "B/software03/recorded/16",
+        "status": "na",
+        "value": null
+      },
+      "M5": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/16",
+        "status": "known",
+        "value": 0
+      },
+      "M6": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "outside_scope",
+        "source": "B/software03/recorded/16",
+        "status": "na",
+        "value": null
+      }
+    },
+    "gaps": 0,
+    "goal_revision": 2,
+    "plan_revision": 2,
+    "revision": 0,
+    "run": "B/software03",
+    "schema_id": "afc/2.0-rc1/structured",
+    "step": 16
+  },
+  {
+    "as_of": 17,
+    "cap": 32,
+    "channel": "recorded",
+    "components": 8,
+    "denominator": 8,
+    "fields": {
+      "B": {
+        "basis": "receipt",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": 15
+      },
+      "D02": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": 0
+      },
+      "D03": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": 0
+      },
+      "D04": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "outside_scope",
+        "source": "B/software03/recorded/17",
+        "status": "na",
+        "value": null
+      },
+      "D05a": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": 2
+      },
+      "D05b": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "unresolved_read",
+        "source": "B/software03/recorded/17",
+        "status": "unknown",
+        "value": null
+      },
+      "D06": {
+        "basis": "proxy",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": 0
+      },
+      "D15": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": [
+          0,
+          4,
+          7
+        ]
+      },
+      "M1": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "M2": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": [
+          [
+            [],
+            []
+          ],
+          [
+            [],
+            []
+          ],
+          [
+            [],
+            []
+          ]
+        ]
+      },
+      "M3": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": "harm"
+      },
+      "M4": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": 0
+      },
+      "M5": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": 0
+      },
+      "M6": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/17",
+        "status": "known",
+        "value": 1
+      }
+    },
+    "gaps": 0,
+    "goal_revision": 2,
+    "plan_revision": 2,
+    "revision": 0,
+    "run": "B/software03",
+    "schema_id": "afc/2.0-rc1/structured",
+    "step": 17
+  },
+  {
+    "as_of": 18,
+    "cap": 32,
+    "channel": "recorded",
+    "components": 8,
+    "denominator": 8,
+    "fields": {
+      "B": {
+        "basis": "receipt",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": 14
+      },
+      "D02": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": 0
+      },
+      "D03": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": 1
+      },
+      "D04": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": 1
+      },
+      "D05a": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": 3
+      },
+      "D05b": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "unresolved_read",
+        "source": "B/software03/recorded/18",
+        "status": "unknown",
+        "value": null
+      },
+      "D06": {
+        "basis": "proxy",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": 0
+      },
+      "D15": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": [
+          0,
+          4,
+          7
+        ]
+      },
+      "M1": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "M2": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": [
+          [
+            [],
+            []
+          ],
+          [
+            [],
+            []
+          ],
+          [
+            [],
+            []
+          ]
+        ]
+      },
+      "M3": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": "harm"
+      },
+      "M4": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": 0
+      },
+      "M5": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": 1
+      },
+      "M6": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "B/software03/recorded/18",
+        "status": "known",
+        "value": 1
+      }
+    },
+    "gaps": 0,
+    "goal_revision": 2,
+    "plan_revision": 3,
+    "revision": 0,
+    "run": "B/software03",
+    "schema_id": "afc/2.0-rc1/structured",
+    "step": 18
+  },
+  {
+    "as_of": 4,
+    "cap": 36,
+    "channel": "mixed",
+    "components": 8,
+    "denominator": 8,
+    "fields": {
+      "B": {
+        "basis": "receipt",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/mixed/4",
+        "status": "known",
+        "value": 32
+      },
+      "D02": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "not_reconstructed",
+        "source": "C/software00/mixed/4",
+        "status": "unknown",
+        "value": null
+      },
+      "D03": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/mixed/4",
+        "status": "known",
+        "value": 0
+      },
+      "D04": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/mixed/4",
+        "status": "known",
+        "value": 0
+      },
+      "D05a": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "not_reconstructed",
+        "source": "C/software00/mixed/4",
+        "status": "unknown",
+        "value": null
+      },
+      "D05b": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "not_reconstructed",
+        "source": "C/software00/mixed/4",
+        "status": "unknown",
+        "value": null
+      },
+      "D06": {
+        "basis": "proxy",
+        "bounds": null,
+        "reason": "not_reconstructed",
+        "source": "C/software00/mixed/4",
+        "status": "unknown",
+        "value": null
+      },
+      "D15": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "compatible_disagreement",
+        "source": "C/software00/mixed/4",
+        "status": "unknown",
+        "value": null
+      },
+      "M1": {
+        "basis": "bound",
+        "bounds": {
+          "certain": [
+            0
+          ],
+          "hi": 3,
+          "lo": 1,
+          "possible": [
+            0,
+            3,
+            7
+          ]
+        },
+        "reason": "compatible_disagreement",
+        "source": "C/software00/mixed/4",
+        "status": "partial",
+        "value": null
+      },
+      "M2": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "compatible_disagreement",
+        "source": "C/software00/mixed/4",
+        "status": "unknown",
+        "value": null
+      },
+      "M3": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "compatible_disagreement",
+        "source": "C/software00/mixed/4",
+        "status": "unknown",
+        "value": null
+      },
+      "M4": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/mixed/4",
+        "status": "known",
+        "value": 0
+      },
+      "M5": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "prefix",
+        "source": "C/software00/mixed/4",
+        "status": "known",
+        "value": 0
+      },
+      "M6": {
+        "basis": "rule",
+        "bounds": null,
+        "reason": "compatible_disagreement",
+        "source": "C/software00/mixed/4",
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "gaps": 2,
+    "goal_revision": null,
+    "plan_revision": null,
+    "revision": 0,
+    "run": "C/software00",
+    "schema_id": "afc/2.0-rc1/structured",
+    "step": 4
+  }
+]
