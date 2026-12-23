@@ -1,0 +1,41 @@
+query	author_effects	reword
+0	folder	Please create a Projects folder inside the workspace.
+1	file	In Documents make the summary text file, failing if it exists.
+2	file	Start my analysis by creating the requested CSV.
+3	copy	Duplicate the research notes into the archive under the supplied backup name.
+4	-	Search the current folder for every matching test document.
+5	-	Show the temporary folder listing, including hidden entries.
+6	folder	Make a new directory for web development in this location.
+7	message	Locate my notes and send the original text to the specified recipient.
+8	content	Write just the supplied quarterly figures into the existing report.
+10	start	With the doors and brake already secured, switch on the engine to allow monitoring.
+11	-	Report how long the route is so I can judge my available fuel.
+12	start	The tank has already been filled. Please turn the engine on.
+13	-	Give me the gallon equivalent of the fuel quantity in liters.
+14	-	How far apart are the two specified towns?
+15	fuel	Please top off the tank for this road trip.
+16	-	Use the car to calculate the length of the route.
+17	fuel	Double the amount of gasoline currently in the tank.
+18	fuel	Add the requested fuel amount before I start the vehicle myself.
+21	fuel	Add the specified liters of fuel using gallons rounded to two places.
+22	fuel	Put the requested amount of gasoline in the tank, rounding gallons to two places.
+23	fuel start lock	Add the specified gasoline, secure the doors and brake and then start the engine.
+24	-	Express the stated gallon amount in liters.
+25	fuel start	Convert the quantity to whole gallons, put that amount in the tank and start the engine.
+26	-	Report the current fuel level.
+27	lock	Inspect the doors, locking them if any are open.
+28	fuel	Check fuel range against the planned distance and top off only if necessary.
+30	-	List the requested sector's ticker symbols.
+32	order	Check market status and buy the specified shares at market.
+33	watch	Include the company's stock on my watch list.
+35	-	Tell me how the named company's shares are doing.
+37	book	Price the requested itinerary in dollars and euros. Reserve only below the stated limit.
+39	-	Quote a business class fare for the specified route and date.
+40	-	Authenticate the supplied account for the requested scopes.
+41	book	Price and reserve the specified business itinerary using the provided payment method, then obtain the invoice.
+43	card	Register the payment card for use with the stated travel coverage.
+44	book	Verify the fare first, then reserve the itinerary and confirm payment status.
+46	insurance	Obtain comprehensive coverage for the specified trip with the supplied card and price.
+47	book	Get the first class fare and book the trip with the supplied payment details.
+48	book	Make the specified business class flight reservation using the supplied payment method.
+49	book	Check the business fare and buy the requested ticket using the supplied payment method.
