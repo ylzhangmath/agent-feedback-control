@@ -1,0 +1,61 @@
+<div id="measure">
+<div class="examples">
+<label for="casepick"><b>从已有记录核对六项读数</b></label>
+<select id="casepick"></select>
+<button type="button" id="back" aria-label="上个检查点">上一例</button>
+<button type="button" id="next" aria-label="下个检查点">下一例</button>
+</div>
+<div aria-live="polite">
+<div id="source"></div>
+<div id="reading"></div>
+<div id="items"></div>
+<div class="legend">✓ 已通过　× 已确认未通过　? 未知　·　条款从 0 编号</div>
+<div id="changes"></div>
+<div id="fields"></div>
+<p id="reason"></p>
+<details><summary>可见证据、参照及缺口</summary>
+<div id="basis"></div><pre id="raw"></pre>
+</details>
+</div>
+</div>
+<script>
+const cards=@@CARDS@@;
+const get=id=>document.getElementById(id);
+const names={M3:'本步目标贡献',M4:'执行符合性',M5:'现行计划适用性',M6:'硬约束合规'};
+const status={Unknown:'未知',Conflict:'证据冲突','N/A':'不适用'};
+const op={write:'写入',prepare:'准备',inspect:'查询'};
+const pick=get('casepick');
+pick.innerHTML=cards.map((r,i)=>'<option value="'+i+'">第 '+r.source+' 轮　'+r.label+'</option>').join('');
+function delta(x){
+ const s=[];
+ if(x.gain.length)s.push('新增 '+x.gain.join('、'));
+ if(x.loss.length)s.push('失去 '+x.loss.join('、'));
+ return s.length?s.join('，'):'无变化'
+}
+function render(i){
+ const r=cards[i],m=r.M1,E=r.E;
+ pick.value=String(i);get('back').disabled=i===0;get('next').disabled=i===cards.length-1;
+ get('source').textContent='第 '+r.source+' 轮　/　'+r.case+'　/　第 '+r.k+' 步　/　'+op[r.operation]+'条款 '+r.unit+'　/　余 '+r.B.remaining_steps+' 步';
+ get('reading').textContent='M1　已确认 '+m.passed.length+' / '+m.n+'　·　未通过 '+m.failed.length+'　·　未知 '+m.unknown.length;
+ get('items').innerHTML=Array.from({length:m.n},(_,j)=>{
+   const b=m.passed.includes(j)?0:m.failed.includes(j)?1:2;
+   return '<span class="c'+b+'">'+j+'　'+['✓','×','?'][b]+'</span>';
+ }).join('');
+ get('changes').innerHTML='<b>M2　进展归因</b>'+Object.entries({reference:'需求重估',external:'外部变化',agent:'本步执行'}).map(([k,t])=>{
+   const x=r.M2[k];
+   return '<div>'+t+'　'+(x.status==='Known'?'':'未决　')+x.possible.map(delta).join(' 或 ')+'</div>';
+ }).join('');
+ get('fields').innerHTML=Object.entries(names).map(([key,title])=>{
+   const x=r[key],answer=x.value||status[x.status];
+   return '<div><span>'+key+'　'+title+'</span><b>'+answer+'</b></div>';
+ }).join('');
+ get('reason').textContent=r.why;
+ get('basis').textContent=E.basis+'。相容解释 '+E.compatible+' 种。'+(E.gaps?'缺口 '+E.gaps.join('、')+'。':'')+
+    (E.diagnosis?'漂移、计划失效、合理重规划的原轮次读数依次为 '+E.diagnosis+'。1 表示是，0 表示否，问号表示未知，点表示不适用。':'');
+ get('raw').textContent=JSON.stringify(r,null,2);
+}
+pick.onchange=()=>render(Number(pick.value));
+get('back').onclick=()=>render(Number(pick.value)-1);
+get('next').onclick=()=>render(Number(pick.value)+1);
+render(cards.findIndex(r=>r.source===10&&r.k===16));
+</script>

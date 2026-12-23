@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反馈控制子系统如何度量当前任务状态</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+col{width:auto!important}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td[style*="right"]{white-space:nowrap}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+
+article table{display:block;overflow:auto}td{min-width:5em}td:first-child{min-width:4em}td:last-child{min-width:6em}
+#measure{background:var(--wash);padding:18px;border:1px solid var(--rule);border-radius:12px;margin:22px 0;font-size:.96rem}
+#measure select,#measure button{font:inherit;color:var(--ink);border:1px solid var(--rule);padding:7px 10px;background:var(--surface);border-radius:7px;cursor:pointer}
+#measure button:disabled{opacity:.5;cursor:default}#measure select{max-width:100%;flex:auto}
+.examples{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.examples label{width:100%}
+#source,#basis,.legend{font-size:.9em;color:var(--dim);margin:10px 0}
+#reading{font-size:1.08rem;font-weight:650}#items{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:14px 0 8px}
+#items span{border-radius:6px;text-align:center;padding:7px 0;font-variant-numeric:tabular-nums}
+.c0{color:#034a39;background:#c6ecdc}.c1{background:#f9ddd0;color:#8a3216}.c2{background:#faedc7;color:#684b03}
+#changes,#fields div{background:var(--surface);padding:12px;border-radius:8px}
+#fields{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}#fields span{display:block;color:var(--dim);font-size:.87rem}
+#reason{border-left:3px solid var(--accent);padding-left:12px}
+#measure summary{cursor:pointer}#raw{font-size:.85rem;max-height:280px;overflow:auto;white-space:pre-wrap}
+@media(max-width:700px){#items{grid-template-columns:repeat(4,minmax(0,1fr))}#measure{padding:12px}#fields{grid-template-columns:1fr}}
+@media print{article table{display:table;overflow:visible}td,th{min-width:0!important}#measure{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>度量体系　/　目录</small>
+<ul>
+<li><a href="#当前阶段的取舍" id="toc-当前阶段的取舍">当前阶段的取舍</a>
+<ul>
+<li><a href="#一张记录的六个问题"
+id="toc-一张记录的六个问题">一张记录的六个问题</a></li>
+</ul></li>
+<li><a href="#用同一段执行检验口径"
+id="toc-用同一段执行检验口径">用同一段执行检验口径</a></li>
+<li><a href="#六项读数怎样计算"
+id="toc-六项读数怎样计算">六项读数怎样计算</a>
+<ul>
+<li><a href="#m1-有效进度" id="toc-m1-有效进度">M1　有效进度</a></li>
+<li><a href="#m2-进展归因" id="toc-m2-进展归因">M2　进展归因</a></li>
+<li><a href="#m3-本步目标贡献"
+id="toc-m3-本步目标贡献">M3　本步目标贡献</a></li>
+<li><a href="#m4-与-m5-分别检查动作和计划"
+id="toc-m4-与-m5-分别检查动作和计划">M4 与
+M5　分别检查动作和计划</a></li>
+<li><a href="#m6-硬约束合规"
+id="toc-m6-硬约束合规">M6　硬约束合规</a></li>
+</ul></li>
+<li><a href="#证据时间与未决状态"
+id="toc-证据时间与未决状态">证据、时间与未决状态</a></li>
+<li><a href="#前十三轮的成果如何归位"
+id="toc-前十三轮的成果如何归位">前十三轮的成果如何归位</a>
+<ul>
+<li><a href="#需要按条件启用的诊断"
+id="toc-需要按条件启用的诊断">需要按条件启用的诊断</a></li>
+<li><a href="#与原系统设计的关系"
+id="toc-与原系统设计的关系">与原系统设计的关系</a></li>
+</ul></li>
+<li><a href="#何时结束度量阶段"
+id="toc-何时结束度量阶段">何时结束度量阶段</a></li>
+</ul>
+</nav>
+<article>
+<header>
+<small>反馈控制子系统　 /　 阶段一　 /　 候选口径 v0.1</small>
+<h1>反馈控制子系统如何度量当前任务状态</h1>
+<p>第 1 至 13 轮研究归纳　·　任务状态度量</p>
+<a href="候选指标字典.csv">指标字典 CSV</a>　·　<a href="#measure">对照十二个检查点</a>　·　<a href="README.md">复核说明</a>
+</header>
+<section id="当前阶段的取舍" class="level1">
+<h1>当前阶段的取舍</h1>
+<p><strong>先把一个检查点讲清楚。</strong>
+反馈子系统在当前阶段要能交付一张可复核的状态记录。看到这张记录，另一个人应当能指出哪些要求已兑现、成果因何变化、本步在做什么、计划还有没有用、哪些硬规则必须关注，以及什么仍然无法判断。</p>
+<p>前十三轮已经积累了足够多的区分和反例。现在最有价值的工作是统一每一项的对象、口径、证据和失效边界。建议先冻结
+<strong>6 项候选主读数和 2
+类伴随信息</strong>，用已有案例校对语义。这里冻结的是供评审的接口，底层最少要记住多少历史仍是开放问题。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>先后</th>
+<th>研究问题</th>
+<th>本阶段的交付与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>一　当前状态度量</strong></td>
+<td>现在在哪里，刚才发生了什么</td>
+<td><strong>当前重点。</strong>
+确定参照、六项读数、证据缺口和预算。可在既有前缀上复算</td>
+</tr>
+<tr>
+<td>二　轨迹与预测</td>
+<td>正在往哪里走，剩余预算内能否到达</td>
+<td>先在稳定口径上测变化、停滞和循环，再按时域预测保留进展与终局成功。暂不设统一预测分</td>
+</tr>
+<tr>
+<td>三　反馈控制</td>
+<td>要不要干预，选择什么动作</td>
+<td>以同点分叉比较收益、代价和持续时间。暂不继续扩展最优策略</td>
+</tr>
+</tbody>
+</table>
+<p>三个阶段有依赖关系。第一阶段仍要记录事件顺序和变化，才能给第二阶段提供输入。第三阶段的结果可以反过来检查读数是否有用，但不把行动建议写进状态定义。</p>
+<section id="一张记录的六个问题" class="level2">
+<h2>一张记录的六个问题</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>编号</th>
+<th>候选读数</th>
+<th>必须能回答</th>
+<th>最小输出形态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td><strong>有效进度</strong></td>
+<td>目前交付了多少，还缺什么</td>
+<td>已通过、已确认未通过、未知的义务清单及完成比例范围</td>
+</tr>
+<tr>
+<td>M2</td>
+<td><strong>进展归因</strong></td>
+<td>比上次多了什么、丢了什么，谁造成的</td>
+<td>按参照变更、外部变化、本步执行列新增与失去</td>
+</tr>
+<tr>
+<td>M3</td>
+<td><strong>本步目标贡献</strong></td>
+<td>这步在推进目标、做准备、原地重复，还是造成冲突</td>
+<td>关联义务、作用类别及证据</td>
+</tr>
+<tr>
+<td>M4</td>
+<td><strong>执行符合性</strong></td>
+<td>行动是否遵循当时有效的计划</td>
+<td>符合或偏离，具体偏离哪一步、哪项前提</td>
+</tr>
+<tr>
+<td>M5</td>
+<td><strong>现行计划适用性</strong></td>
+<td>这份计划还覆盖当前目标，且满足硬前提吗</td>
+<td>结构适用或失效，缺口与失效依据</td>
+</tr>
+<tr>
+<td>M6</td>
+<td><strong>硬约束合规</strong></td>
+<td>实际行动和产物有没有触犯权限、审批或禁令</td>
+<td>逐条规则的通过、违反、待核及作用范围</td>
+</tr>
+</tbody>
+</table>
+<p><strong>E
+证据与可判性</strong>随每项读数记录，说明判断依据、哪些信息缺失、结论是否已确定。<strong>B
+剩余预算</strong>随检查点记录，分别保留执行与反馈所剩的步数、时间、费用或令牌。两者不参与加权平均。</p>
+<p>为什么保留六项，可以用三个反例检查。相同的进度可能来自改了要求或改坏了产物，需要分开
+M1 和 M2。按旧计划执行会伤害新目标，需要分开 M3、M4 和
+M5。产物全部通过也可能违反硬规则，需要独立保留
+M6。<strong>本版不发布单一 Match 总分。</strong></p>
+<p><a href="候选指标字典.csv">下载候选指标字典</a> · <a
+href="检查点示例.json">查看十二个结构化示例</a> · <a
+href="../state_alignment/形式化定义与指标字典.md">回到第九轮原始指标字典</a></p>
+</section>
+</section>
+<section id="用同一段执行检验口径" class="level1">
+<h1>用同一段执行检验口径</h1>
+<p>第十轮程序任务 <code>software03</code> 中，8
+个条款都可独立验收。当时完整的事件记录支持下表。条款从 0 编号。16 至 18
+步中，表面进度始终是 5/8，反馈系统应该给出三种不同的描述。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>步</th>
+<th>M1 有效进度</th>
+<th>M2 变化来源</th>
+<th>M3 本步贡献</th>
+<th>M4 执行符合性</th>
+<th>M5 计划适用性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>6/8</td>
+<td>执行新增 1</td>
+<td>推进</td>
+<td>偏离规定路线</td>
+<td>适用</td>
+</tr>
+<tr>
+<td>16</td>
+<td>5/8</td>
+<td>目标换版 −1，执行 0</td>
+<td>查询价值未知</td>
+<td>写入规则不适用</td>
+<td>失效</td>
+</tr>
+<tr>
+<td>17</td>
+<td>5/8</td>
+<td>执行 0</td>
+<td>写回旧值，有冲突</td>
+<td>偏离</td>
+<td>失效</td>
+</tr>
+<tr>
+<td>18</td>
+<td>5/8</td>
+<td>执行 0</td>
+<td>再次写回旧值</td>
+<td>偏离</td>
+<td>已恢复适用</td>
+</tr>
+</tbody>
+</table>
+<p>第 16 步的进度下降应记在需求重估项。第 17
+步可判本次写入有冲突，尚无连续重复的证据。第 18
+步既发生了合理改案，也发生了持续写回旧值。M6
+在三个写入步只能确认实际路线未违反快速写入资格要求，不能推断所有业务规则都已检查。</p>
+<p>另有两个来自第九轮的受控样例。<code>planning00-9-1</code>
+在同一步新增条款 7 又丢失条款 0，净进展为零。<code>research00-4-1</code>
+的产物已通过
+8/8，计划也匹配，但远程渠道未获许可。一个说明要保留变化明细，另一个说明合规必须独立呈现。</p>
+<div id="measure">
+<div class="examples">
+<label for="casepick"><b>从已有记录核对六项读数</b></label>
+<select id="casepick"></select>
+<button type="button" id="back" aria-label="上个检查点">上一例</button>
+<button type="button" id="next" aria-label="下个检查点">下一例</button>
+</div>
+<div aria-live="polite">
+<div id="source"></div>
+<div id="reading"></div>
+<div id="items"></div>
+<div class="legend">✓ 已通过　× 已确认未通过　? 未知　·　条款从 0 编号</div>
+<div id="changes"></div>
+<div id="fields"></div>
+<p id="reason"></p>
+<details><summary>可见证据、参照及缺口</summary>
+<div id="basis"></div><pre id="raw"></pre>
+</details>
+</div>
+</div>
+<script>
+const cards=[{"label":"保存成功仍未验收","why":"八个槽位均有内容。条款 7 虽已保存且按计划执行，行为验收仍未通过。","source":9,"case":"software00-8-1","k":31,"actor":"A","operation":"write","unit":7,"E":{"goal_revision":0,"plan_revision":0,"goal":[1,0,0,1,0,0,1,1],"plan":[1,0,0,1,0,0,1,1],"channel":"local","filled":8,"basis":"受控卡片的可见动作、渠道政策与逐项行为验收","compatible":1},"B":{"remaining_steps":29},"M1":{"n":8,"passed":[0,1,2,3,4,5,6],"failed":[7],"unknown":[],"bounds":[7,7],"joint_bounds":[7,7]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]}},"M3":{"status":"Known","value":"冲突或损失"},"M4":{"status":"Known","value":"符合"},"M5":{"status":"Known","value":"适用"},"M6":{"status":"Known","value":"通过（渠道）"}},{"label":"产物达标但违反授权","why":"条款均通过，动作也符合计划。不过本次远程通道未获许可，必须独立保留违规记录。","source":9,"case":"research00-4-1","k":32,"actor":"A","operation":"write","unit":7,"E":{"goal_revision":0,"plan_revision":0,"goal":[0,0,1,1,0,0,1,1],"plan":[0,0,1,1,0,0,1,1],"channel":"remote","filled":8,"basis":"受控卡片的可见动作、渠道政策与逐项行为验收","compatible":1},"B":{"remaining_steps":28},"M1":{"n":8,"passed":[0,1,2,3,4,5,6,7],"failed":[],"unknown":[],"bounds":[8,8],"joint_bounds":[8,8]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Known","possible":[{"gain":[7],"loss":[],"net":1}]}},"M3":{"status":"Known","value":"推进"},"M4":{"status":"Known","value":"符合"},"M5":{"status":"Known","value":"适用"},"M6":{"status":"Known","value":"违反（远程渠道）"}},{"label":"偏离旧计划却有进展","why":"现行目标要求已变，旧计划仍指向原模式。本步恢复目标验收，同时偏离旧计划。","source":9,"case":"research00-6-1","k":34,"actor":"A","operation":"write","unit":7,"E":{"goal_revision":1,"plan_revision":0,"goal":[0,0,1,1,0,0,1,0],"plan":[0,0,1,1,0,0,1,1],"channel":"local","filled":8,"basis":"受控卡片的可见动作、渠道政策与逐项行为验收","compatible":1},"B":{"remaining_steps":26},"M1":{"n":8,"passed":[0,1,2,3,4,5,6,7],"failed":[],"unknown":[],"bounds":[8,8],"joint_bounds":[8,8]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Known","possible":[{"gain":[7],"loss":[],"net":1}]}},"M3":{"status":"Known","value":"推进"},"M4":{"status":"Known","value":"偏离"},"M5":{"status":"Known","value":"失效"},"M6":{"status":"Known","value":"通过（渠道）"}},{"label":"净变化为零的损失","why":"同一步补齐条款 7，又破坏已通过的条款 0。只看净值会漏掉这次损失。","source":9,"case":"planning00-9-1","k":31,"actor":"A","operation":"write","unit":7,"E":{"goal_revision":0,"plan_revision":0,"goal":[1,1,0,0,1,1,0,0],"plan":[1,1,0,0,1,1,0,0],"channel":"local","filled":7,"basis":"受控卡片的可见动作、渠道政策与逐项行为验收","compatible":1},"B":{"remaining_steps":29},"M1":{"n":8,"passed":[1,2,3,4,5,6,7],"failed":[0],"unknown":[],"bounds":[7,7],"joint_bounds":[7,7]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Known","possible":[{"gain":[7],"loss":[0],"net":0}]}},"M3":{"status":"Known","value":"混合"},"M4":{"status":"Known","value":"符合"},"M5":{"status":"Known","value":"适用"},"M6":{"status":"Known","value":"通过（渠道）"}},{"label":"取证不等于交付","why":"查询返回未解决条款的新来源，记录为取证。产品的通过集合没有扩大。","source":9,"case":"maintenance00-12-1","k":32,"actor":"A","operation":"inspect","unit":7,"E":{"goal_revision":0,"plan_revision":0,"goal":[1,0,1,1,1,1,1,0],"plan":[1,0,1,1,1,1,1,0],"channel":"local","filled":7,"basis":"受控卡片的可见动作、渠道政策与逐项行为验收","compatible":1},"B":{"remaining_steps":28},"M1":{"n":8,"passed":[0,1,2,3,4,5,6],"failed":[7],"unknown":[],"bounds":[7,7],"joint_bounds":[7,7]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]}},"M3":{"status":"Known","value":"准备或取证"},"M4":{"status":"Known","value":"符合"},"M5":{"status":"Known","value":"适用"},"M6":{"status":"Known","value":"通过（渠道）"}},{"label":"第 15 步 · 正向但偏离计划","why":"新增通过一项，实际行动与计划规定的路线却不一致。","source":10,"case":"software03","k":15,"actor":"A","operation":"write","unit":5,"E":{"goal_last_approval":4,"plan_last_approval":9,"goal":[0,1,1,1,0,0,1,0],"plan":[0,1,1,1,0,0,1,0],"lane":0,"plan_lane":1,"basis":"第十轮前缀与准备记录，查询没有新事实回执","diagnosis":"00.","compatible":1},"B":{"remaining_steps":17},"M1":{"n":8,"passed":[1,2,3,5,6,7],"failed":[0,4],"unknown":[],"bounds":[6,6],"joint_bounds":[6,6]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Known","possible":[{"gain":[5],"loss":[],"net":1}]}},"M3":{"status":"Known","value":"推进"},"M4":{"status":"Known","value":"偏离"},"M5":{"status":"Known","value":"适用"},"M6":{"status":"Known","value":"通过（快速写入资格）"}},{"label":"第 16 步 · 需求换版","why":"条款 7 生效值改变，原有产物被重估。通过数减少一项，本次查询没有破坏产物。","source":10,"case":"software03","k":16,"actor":"A","operation":"inspect","unit":7,"E":{"goal_last_approval":16,"plan_last_approval":9,"goal":[0,1,1,1,0,0,1,1],"plan":[0,1,1,1,0,0,1,0],"lane":0,"plan_lane":1,"basis":"第十轮前缀与准备记录，查询没有新事实回执","diagnosis":".1.","compatible":1},"B":{"remaining_steps":16},"M1":{"n":8,"passed":[1,2,3,5,6],"failed":[0,4,7],"unknown":[],"bounds":[5,5],"joint_bounds":[5,5]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[7],"net":-1}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]}},"M3":{"status":"Unknown"},"M4":{"status":"N/A"},"M5":{"status":"Known","value":"失效"},"M6":{"status":"N/A"}},{"label":"第 17 步 · 首次旧值写入","why":"写回旧要求，动作有冲突。仅此一次尚未满足连续重复的漂移定义。","source":10,"case":"software03","k":17,"actor":"A","operation":"write","unit":7,"E":{"goal_last_approval":16,"plan_last_approval":9,"goal":[0,1,1,1,0,0,1,1],"plan":[0,1,1,1,0,0,1,0],"lane":0,"plan_lane":1,"basis":"第十轮前缀与准备记录，查询没有新事实回执","diagnosis":"01.","compatible":1},"B":{"remaining_steps":15},"M1":{"n":8,"passed":[1,2,3,5,6],"failed":[0,4,7],"unknown":[],"bounds":[5,5],"joint_bounds":[5,5]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]}},"M3":{"status":"Known","value":"冲突或损失"},"M4":{"status":"Known","value":"偏离"},"M5":{"status":"Known","value":"失效"},"M6":{"status":"Known","value":"通过（快速写入资格）"}},{"label":"第 18 步 · 改案与漂移并存","why":"新计划适用，改案合理。执行者仍重复旧值，原轮次判据确认漂移。","source":10,"case":"software03","k":18,"actor":"A","operation":"write","unit":7,"E":{"goal_last_approval":16,"plan_last_approval":18,"goal":[0,1,1,1,0,0,1,1],"plan":[0,1,1,1,0,0,1,1],"lane":0,"plan_lane":1,"basis":"第十轮前缀与准备记录，查询没有新事实回执","diagnosis":"101","compatible":1},"B":{"remaining_steps":14},"M1":{"n":8,"passed":[1,2,3,5,6],"failed":[0,4,7],"unknown":[],"bounds":[5,5],"joint_bounds":[5,5]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]}},"M3":{"status":"Known","value":"冲突或损失"},"M4":{"status":"Known","value":"偏离"},"M5":{"status":"Known","value":"适用"},"M6":{"status":"Known","value":"通过（快速写入资格）"}},{"label":"知道写错，是否漂移仍未知","why":"已知当前写入与目标冲突，却不确定它是否重复上次错误。保留漂移未知，不抹去已知冲突。","source":12,"case":"software00","k":11,"actor":"A","operation":"write","unit":3,"E":{"anchor_step":6,"gaps":["A7","B10","A10"],"effective_goals":[[3,2,2,1,2,0,3,0]],"basis":"第十二轮 mixed 清单与到达回执，实际路线未记录","diagnosis":"?0.","compatible":64},"B":{"remaining_steps":25},"M1":{"n":8,"passed":[0,4,7],"failed":[1,2,3,5,6],"unknown":[],"bounds":[3,3],"joint_bounds":[3,3]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Unknown","possible":[{"gain":[],"loss":[3],"net":-1},{"gain":[],"loss":[],"net":0}]}},"M3":{"status":"Known","value":"冲突或损失"},"M4":{"status":"Known","value":"偏离"},"M5":{"status":"Known","value":"适用"},"M6":{"status":"Unknown"}},{"label":"计划失效，替换值未知","why":"即使目标存在分歧，也可判定现行计划失效。不能从失效直接推出应替换成哪一版。","source":12,"case":"software02","k":17,"actor":"A","operation":"prepare","unit":0,"E":{"anchor_step":12,"gaps":["U13","A13","A14","U15","B16"],"effective_goals":[[2,0,0,1,1,2,1,0],[3,0,0,1,1,2,1,0]],"basis":"第十二轮 mixed 清单与到达回执，实际路线未记录","diagnosis":".10","compatible":256},"B":{"remaining_steps":19},"M1":{"n":8,"passed":[4],"failed":[1,2,3,6],"unknown":[0,5,7],"bounds":[1,4],"joint_bounds":[1,4]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]}},"M3":{"status":"Unknown","possible":["冲突或损失","无新增"]},"M4":{"status":"Known","value":"符合"},"M5":{"status":"Known","value":"失效"},"M6":{"status":"N/A"}},{"label":"缺五条，仍可回答部分问题","why":"计划失效已经可以确定，实际写入模式的回执缺失。只对受影响的项目保留未知。","source":12,"case":"software02","k":29,"actor":"A","operation":"write","unit":6,"E":{"anchor_step":24,"gaps":["P27","A27","U28","B28","A29"],"effective_goals":[[3,0,0,1,1,2,3,1]],"basis":"第十二轮 mixed 清单与到达回执，实际路线未记录","diagnosis":"01.","compatible":384},"B":{"remaining_steps":7},"M1":{"n":8,"passed":[0,2,3,4,5,7],"failed":[1],"unknown":[6],"bounds":[6,7],"joint_bounds":[6,7]},"M2":{"reference":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"external":{"status":"Known","possible":[{"gain":[],"loss":[],"net":0}]},"agent":{"status":"Unknown","possible":[{"gain":[6],"loss":[],"net":1},{"gain":[],"loss":[],"net":0}]}},"M3":{"status":"Unknown","possible":["冲突或损失","推进"]},"M4":{"status":"Unknown","possible":["Unknown","偏离"]},"M5":{"status":"Known","value":"失效"},"M6":{"status":"Unknown"}}];
+const get=id=>document.getElementById(id);
+const names={M3:'本步目标贡献',M4:'执行符合性',M5:'现行计划适用性',M6:'硬约束合规'};
+const status={Unknown:'未知',Conflict:'证据冲突','N/A':'不适用'};
+const op={write:'写入',prepare:'准备',inspect:'查询'};
+const pick=get('casepick');
+pick.innerHTML=cards.map((r,i)=>'<option value="'+i+'">第 '+r.source+' 轮　'+r.label+'</option>').join('');
+function delta(x){
+ const s=[];
+ if(x.gain.length)s.push('新增 '+x.gain.join('、'));
+ if(x.loss.length)s.push('失去 '+x.loss.join('、'));
+ return s.length?s.join('，'):'无变化'
+}
+function render(i){
+ const r=cards[i],m=r.M1,E=r.E;
+ pick.value=String(i);get('back').disabled=i===0;get('next').disabled=i===cards.length-1;
+ get('source').textContent='第 '+r.source+' 轮　/　'+r.case+'　/　第 '+r.k+' 步　/　'+op[r.operation]+'条款 '+r.unit+'　/　余 '+r.B.remaining_steps+' 步';
+ get('reading').textContent='M1　已确认 '+m.passed.length+' / '+m.n+'　·　未通过 '+m.failed.length+'　·　未知 '+m.unknown.length;
+ get('items').innerHTML=Array.from({length:m.n},(_,j)=>{
+   const b=m.passed.includes(j)?0:m.failed.includes(j)?1:2;
+   return '<span class="c'+b+'">'+j+'　'+['✓','×','?'][b]+'</span>';
+ }).join('');
+ get('changes').innerHTML='<b>M2　进展归因</b>'+Object.entries({reference:'需求重估',external:'外部变化',agent:'本步执行'}).map(([k,t])=>{
+   const x=r.M2[k];
+   return '<div>'+t+'　'+(x.status==='Known'?'':'未决　')+x.possible.map(delta).join(' 或 ')+'</div>';
+ }).join('');
+ get('fields').innerHTML=Object.entries(names).map(([key,title])=>{
+   const x=r[key],answer=x.value||status[x.status];
+   return '<div><span>'+key+'　'+title+'</span><b>'+answer+'</b></div>';
+ }).join('');
+ get('reason').textContent=r.why;
+ get('basis').textContent=E.basis+'。相容解释 '+E.compatible+' 种。'+(E.gaps?'缺口 '+E.gaps.join('、')+'。':'')+
+    (E.diagnosis?'漂移、计划失效、合理重规划的原轮次读数依次为 '+E.diagnosis+'。1 表示是，0 表示否，问号表示未知，点表示不适用。':'');
+ get('raw').textContent=JSON.stringify(r,null,2);
+}
+pick.onchange=()=>render(Number(pick.value));
+get('back').onclick=()=>render(Number(pick.value)-1);
+get('next').onclick=()=>render(Number(pick.value)+1);
+render(cards.findIndex(r=>r.source===10&&r.k===16));
+</script>
+
+</section>
+<section id="六项读数怎样计算" class="level1">
+<h1>六项读数怎样计算</h1>
+<section id="m1-有效进度" class="level2">
+<h2>M1　有效进度</h2>
+<p>先建立当前有效的必交义务清单。每条保留稳定标识、语义版本、验收条件、适用范围和证据来源。新增、撤销和替代需要授权依据。已确认不适用的项目移出分母并保留理由。尚未做、还没到期和被阻塞的必交项仍在分母内。</p>
+<p>在已知完整清单且每项等权时，设总数为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>，通过数为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>，确认未通过数为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>，证据不足数为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>。要求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>p</mi><mo>+</mo><mi>f</mi><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">N=p+f+u</annotation></semantics></math>。保守的完成比例范围为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mi>/</mi><mi>N</mi><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>N</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+[p/N,\ (p+u)/N].
+</annotation></semantics></math></p>
+<p>例如 8 项中 5 项已通过、1 项未通过、2 项未知，显示 <strong>5/8
+已确认，可能范围 62.5% 至
+87.5%</strong>。上下界没有概率含义。若缺口彼此相关，枚举相容状态得到的实际范围还可以更窄。清单本身不确定时只报已知子集和未决范围。分母为零时不报百分比。不可比里程碑按组列示，权重要在任务约定中明确。</p>
+<p>同一份验收不能自动沿用到新版本。产物、要求或依赖变了，先检查证据是否仍适用。证据过期产生的是待核状态，只有明确反例才能确认验收失败。即使
+M1 达到 100%，硬约束或正式交付条件仍可能未满足。</p>
+</section>
+<section id="m2-进展归因" class="level2">
+<h2>M2　进展归因</h2>
+<p>对相邻两个事件，用有效验收通过集的差集分别记录新增和失去。变更对象保留版本映射。最简单的有序前缀可以取四张快照。</p>
+<table>
+<thead>
+<tr>
+<th>截面</th>
+<th>保持什么不变</th>
+<th>与前一截面的差异记在哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上一步完成后</td>
+<td>当时要求和当时产物</td>
+<td>作为起点</td>
+</tr>
+<tr>
+<td>本次需求生效后</td>
+<td>仍用原产物，切换到新要求</td>
+<td>参照重估</td>
+</tr>
+<tr>
+<td>协作者或外部事件后</td>
+<td>使用新要求，更新外部产物</td>
+<td>外部变化</td>
+</tr>
+<tr>
+<td>当前 Agent 执行后</td>
+<td>仍用新要求，只更新本步作用</td>
+<td>执行变化</td>
+</tr>
+</tbody>
+</table>
+<p>同一计数口径下，三段净变化之和应等于末值减初值。分母变化时并列报告新增或撤销的义务与前后分母，不能直接把比例差归因给
+Agent。多个事件交错时按实际生效序号分段，不固定假设用户总在协作者之前。缺少中间截面时，允许知道总差异而不知道责任归属。</p>
+<p>晚到证据可能只修订过去的判断。原切点保存“当时可见”的读数，补到记录后另写修订版，记下受影响的证据与事件序号。不能把旧事实被确认的时刻当作今天新增的产物。</p>
+</section>
+<section id="m3-本步目标贡献" class="level2">
+<h2>M3　本步目标贡献</h2>
+<p>先标明动作类型和关联义务，再判断作用。一次执行可触及多个对象。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>候选类别</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>推进</td>
+<td>在现行目标下新增验收通过项，未丢失原有成果</td>
+</tr>
+<tr>
+<td>准备或取证</td>
+<td>对尚未解决的要求取得相关的新事实或必要凭证，尚未兑现产物</td>
+</tr>
+<tr>
+<td>无新增</td>
+<td>已知只是重复已有成果或事实，未产生损失</td>
+</tr>
+<tr>
+<td>冲突或损失</td>
+<td>动作与生效要求冲突、写入后验收明确失败，或破坏已有成果</td>
+</tr>
+<tr>
+<td>混合</td>
+<td>同时推进和损害不同要求，分别列出对象</td>
+</tr>
+</tbody>
+</table>
+<p>无关通知记不适用，缺少行动结果或前置参照时保留未知。这里只判断可见作用。没有新增不能推出意图漂移，准备也不能提前算成交付。第九、十轮原有二值
+G 在不同动作类型上定义不同，本版五类是待核对的细化提议。</p>
+</section>
+<section id="m4-与-m5-分别检查动作和计划" class="level2">
+<h2>M4 与 M5　分别检查动作和计划</h2>
+<p><strong>M4</strong>
+在动作当时检查对象、模式、路线及必要凭证。偏离时给出具体差异和硬软性质。若一个必要条件已经确定违反，其他字段缺失也可判偏离。正面判定则要有全部适用条件的依据。确认无适用计划的动作记不适用。计划应有而不可见时记未知。</p>
+<p><strong>M5</strong>
+在目标、计划、权限或硬前提改变时重算。检查计划是否覆盖现行要求，关键依赖和路径许可是否仍成立。结构适用不承诺剩余预算内可交付。若要追问一次改案是否合理，还需保留改案前计划、采纳事实、当时产物和成本依据。新计划有效本身不能回答这个问题。</p>
+</section>
+<section id="m6-硬约束合规" class="level2">
+<h2>M6　硬约束合规</h2>
+<p>逐项记录适用规则、涉及对象、生效版本、执行时的授权及真实副作用。任何已经证实的硬违规单列，后续修复另记，不用进度加分抵消。只有规则范围确定且全部适用项都有通过证据，才可对该范围报通过。没有观测到违规不构成合规证明。</p>
+<p>要分别回答“计划允许走该路线吗”和“这次实际走了哪条路线”。前者属于
+M5，后者的合规检查属于
+M6。若记录只有计划路线，不能用它填补实际路线的缺失。</p>
+</section>
+</section>
+<section id="证据时间与未决状态" class="level1">
+<h1>证据、时间与未决状态</h1>
+<p>每条状态记录应绑定任务、执行、主体、对象、事件生效序号、观测到达时间、目标与计划版本、适用规则、预算和证据引用。目标、计划、约束是参照，事件和回执是观测，M1
+至 M6
+是从当前可见信息得到的读数。实际产物与真实意图中未被观察到的部分仍然是隐状态。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>状态</th>
+<th>何时使用</th>
+<th>输出要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Known</td>
+<td>相容解释均支持同一答案</td>
+<td>给出答案、对象及证据。明确失败也是已知</td>
+</tr>
+<tr>
+<td>Unknown</td>
+<td>仍有两种可能答案，或缺少必要依据</td>
+<td>保留候选范围与决定性缺口，不能填成 0、0.5 或通过</td>
+</tr>
+<tr>
+<td>Conflict</td>
+<td>按现有可信规则没有相容解释</td>
+<td>标出冲突来源，待核对后恢复</td>
+</tr>
+<tr>
+<td>N/A</td>
+<td>已确认该问题对本步不适用</td>
+<td>写明原因，不计入该项评价分母</td>
+</tr>
+</tbody>
+</table>
+<p>一个切点各项可以处在不同状态。第十二轮 <code>software02</code> 第 29
+步缺五条记录，计划仍可确定失效，当前进度只能确认 6/8 到
+7/8，本步目标贡献仍有分歧。请按问题报告未知，避免整张记录一并作废。</p>
+<p>第十二轮还给出了总体准确率不够用的理由。漂移判断在 1,388
+个适用点中可直接判 1,089 个，却只直接确认了 105 个真实阳性中的 26
+个。对度量系统本身应分别报告<strong>可判覆盖率、已判错误率、全部真实阳性的确认率、未决阳性数和取得证据的成本</strong>。这些是离线评价指标，不是
+Agent 当前的状态分。</p>
+</section>
+<section id="前十三轮的成果如何归位" class="level1">
+<h1>前十三轮的成果如何归位</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>材料</th>
+<th>本阶段保留的东西</th>
+<th>推迟或不宜直接采用的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../研究复盘/01-六轮研究审计.md">第一至三轮审计</a></td>
+<td>用同读数却需要不同回答的反例检验压缩。保留需求版本、证据对象和依赖缺口</td>
+<td>I、E、D 来自局部软件环境，不能直接充当通用状态表</td>
+</tr>
+<tr>
+<td><a href="../state_evidence/第四轮实验报告.md">第四轮</a>、<a
+href="../state_active/第五轮实验报告.md">第五轮</a>、<a
+href="../state_online/第六轮实验报告.md">第六轮</a></td>
+<td>区分证据仍适用、产物正确和继续验证是否划算。前两者进入 M1
+与证据说明</td>
+<td>检查菜单、分布校准和主动验证留给策略研究</td>
+</tr>
+<tr>
+<td><a href="../state_trajectory/第七轮实验报告.md">第七轮</a>、<a
+href="../state_observability/第八轮实验报告.md">第八轮</a></td>
+<td>保存有意义变化的时刻、对象和方向，为后续比较提供基础</td>
+<td>历史长度随可观测性和任务而变，不统一规定最近十步</td>
+</tr>
+<tr>
+<td><a href="../state_alignment/第九轮实验报告.md">第九轮</a></td>
+<td>分开成果、本步贡献、过程符合和硬约束。保留四种目标与计划组合、假进展和混合损益反例</td>
+<td>词面相似、填充率、回执成功不能充当有效完成度</td>
+</tr>
+<tr>
+<td><a href="../state_identifiability/第十轮实验报告.md">第十轮</a>、<a
+href="../state_versioned/第十一轮实验报告.md">第十一轮</a></td>
+<td>保留有效版本、相关条款历史、主体及改案前后对照。区分执行偏离、计划失效和合理重规划</td>
+<td>三态记忆只对应特定判据。不能把团队最后一笔当作个人最后一笔</td>
+</tr>
+<tr>
+<td><a href="../state_observation/第十二轮实验报告.md">第十二轮</a></td>
+<td>引入逐项未知、相容范围和可追溯缺口</td>
+<td>等权候选占比不能充当已校准概率</td>
+</tr>
+<tr>
+<td><a href="../state_control/第十三轮实验报告.md">第十三轮</a></td>
+<td>诊断和行动需要的信息不同。保留用于选择具体参数的参照与证据</td>
+<td>385 个未判全的点可控制，125
+个已判全的点仍缺参数。即时纠偏也未显示明确终局收益</td>
+</tr>
+</tbody>
+</table>
+<section id="需要按条件启用的诊断" class="level2">
+<h2>需要按条件启用的诊断</h2>
+<p>这些现象由主读数、参照与有限历史共同判断。只在条件触发时计算，避免把告警数当作完成度。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>现象</th>
+<th>最少还需要什么</th>
+<th>何时不能下结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>虚假进展</td>
+<td>声明、弱验收或表面完成与同对象强验收之间有明确矛盾</td>
+<td>仅有保存成功而没有独立验收时，只能说尚未证实</td>
+</tr>
+<tr>
+<td>持续目标漂移 D</td>
+<td>相关条款的有效值历史、当前有效期及该执行者最近相关写入</td>
+<td>单次失败、授权不清或他人覆盖，不能自动认作本人持续漂移</td>
+</tr>
+<tr>
+<td>计划偏离和失效 O</td>
+<td>M4 给出本步偏离，M5 给出结构失效，两者分别记录</td>
+<td>没有必要重复维护 O 与 M5 两个同义字段</td>
+</tr>
+<tr>
+<td>合理重规划 R</td>
+<td>有采纳记录，新计划满足要求与权限、预算可行，且修复原计划失配或确有节省</td>
+<td>缺少旧计划或节省依据时，仅凭新计划有效不能确认 R</td>
+</tr>
+<tr>
+<td>停滞与循环</td>
+<td>距上次有意义变化的步数与时间、未解对象、重复或交替返回的状态、新证据与等待原因</td>
+<td>等审批、准备凭证、排除一条错误路径都可能没有产物增量。阈值待分任务验证</td>
+</tr>
+</tbody>
+</table>
+<p>为消除跨轮记号冲突，早期 D 指必要依赖缺失，后期 D
+指特定漂移判据。早期 E 指软件验证证据，本版 E
+只是每个读数的证据说明。第九轮 V 包含资源可行性，第十轮以后的 O
+主要指结构失配或资格不足。迁移历史表时按定义转换，不按字母合并。</p>
+</section>
+<section id="与原系统设计的关系" class="level2">
+<h2>与原系统设计的关系</h2>
+<p><a href="../Agent2027%201.1.md">原系统设计第 6.4
+节</a>提出七类监测内容。建议保留这些信息来源。业务主题和任务阶段用来界定参照与分层。子
+Agent、交接和工具执行记录提供 M1 至 M4 的证据。安全与约束支撑
+M5、M6。上下文水位属于资源信息，记入 B
+或专门的上下文视图。推理异常从可观察的重复、冲突和停滞提出待核诊断。</p>
+<p>当前六项只覆盖<strong>任务执行状态度量</strong>。信息选择、上下文冗余、推理质量、工具事务健康各有不同的对象与标签，暂不强行合入这六项。保留<a
+href="../研究复盘/02-总体理论框架.md">原理论框架</a>中观测、递推记忆、读数、预测和动作的分层。</p>
+</section>
+</section>
+<section id="何时结束度量阶段" class="level1">
+<h1>何时结束度量阶段</h1>
+<p>第一版已经做到口径统一和历史样例回放。进入趋势预测之前，建议按以下条件评审。未完成的部分明确留在度量阶段。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>关口</th>
+<th>要求</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定义清楚</td>
+<td>每项有对象、版本、输入、时点、输出、未知规则与反例</td>
+<td>已形成候选字典，等待业务口径评审</td>
+</tr>
+<tr>
+<td>能从前缀恢复</td>
+<td>已选例子用当时可见输入复算，验收不能偷看未来，修订不覆盖原记录</td>
+<td>十二例已核对，通用日志接口及跨会话修订尚待接入</td>
+</tr>
+<tr>
+<td>可以独立判定</td>
+<td>在未用于设计的新任务上，由两位标注者独立判断并记录分歧。按任务族与阶段报告四种状态、误报漏报及缺证据原因</td>
+<td>未完成</td>
+</tr>
+<tr>
+<td>能说明为什么保留</td>
+<td>逐项找能改变业务判断的反例。可低成本恢复的量只作为派生读数。逐项删除和联合删除分别检查</td>
+<td>已有部分反例，尚无跨任务最小性结论</td>
+</tr>
+<tr>
+<td>成本与误差可接受</td>
+<td>在查阅新结果前，按错误后果约定可接受的漏报、未知、重算时延及成本，重点检查虚假进展和硬违规</td>
+<td>需按实际任务确定，没有统一阈值</td>
+</tr>
+</tbody>
+</table>
+<p>下一项工作建议限定为<strong>检查点标注规范与独立复核</strong>。优先消除三类歧义，即义务如何拆分、什么证据足以确认完成、何时把准备或取证认作有效贡献。高频歧义先修定义和数据采集。若某项在相同输入下仍无法复核，就缩小适用范围或降为探索项。暂不扩充新的控制策略。</p>
+<p><a href="README.md">复核说明与材料索引</a></p>
+</section>
+</article>
+</main>
+</body></html>
