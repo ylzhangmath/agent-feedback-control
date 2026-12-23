@@ -1,0 +1,23 @@
+{
+  "alfworld": {
+    "joined": 4572,
+    "maximum": 1,
+    "revision": "4303a43972e43af3dbd99735b5a8f16fcaaa860d",
+    "sha256": "d9cb387f2a9addc562dfab2a84f3551ee41d706e62523883be865c1dc88547fe",
+    "source_rows": 4572
+  },
+  "scienceworld": {
+    "joined": 11429,
+    "maximum": 100,
+    "revision": "4303a43972e43af3dbd99735b5a8f16fcaaa860d",
+    "sha256": "2524e234fb62510c642a195ae37d265b10c8e26d8891401c27d9c4c2ed55fbb8",
+    "source_rows": 11429
+  },
+  "textworldexpress": {
+    "joined": 6096,
+    "maximum": 100,
+    "revision": "4303a43972e43af3dbd99735b5a8f16fcaaa860d",
+    "sha256": "7c763bab5c7f03475622e77b57d82383dbdf261ecab7c314b0a8e1c7b9f58e9c",
+    "source_rows": 6096
+  }
+}
