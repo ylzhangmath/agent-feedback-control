@@ -1,0 +1,65 @@
+<style>
+article table{display:block;overflow-x:auto;line-height:1.6}article table td:first-child{min-width:6.5em}article td,article th{min-width:5em}article a{overflow-wrap:anywhere}
+#explore{margin:22px 0;padding:22px;border:1px solid var(--rule);border-radius:15px;background:var(--wash)}
+#explore h3{margin-top:0}
+#choose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#choose label{display:block;font-size:.85em;color:var(--dim)}
+#choose select{display:block;font:inherit;font-size:1rem;color:var(--ink);border:1px solid var(--rule);border-radius:.45em;width:100%;background:var(--surface);padding:.48em}
+#explore p{font-size:.92em;line-height:1.55}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.cards div{background:var(--surface);border-radius:8px;padding:10px;font-size:.85rem;color:var(--dim)}
+.cards b{display:block;color:var(--head);font-size:1.4rem}
+.strip{display:flex;border-radius:7px;overflow:hidden;height:17px;margin-top:12px}
+#explore table{font-size:.84em;margin:12px 0 0}#explore th,#explore td{padding:.55em .75em;text-align:right;white-space:nowrap}#explore td:first-child{text-align:left}
+#explore tr.selected{background:var(--surface)}
+@media(max-width:620px){#explore{padding:12px}#choose{grid-template-columns:1fr}.cards div{padding:7px}.cards b{font-size:1.05rem}}
+@media print{#explore{display:none}article table{display:table}article table td:first-child,article td,article th{min-width:0}}
+</style>
+<section id="explore">
+<h3>同一决策时刻，有多少概率可以参考？</h3>
+<div id="choose">
+<label>任务和留出方式<select id="task">
+<option value="A/fresh">A · 依赖工作区</option><option value="B/fresh">B · 随机变更</option><option value="C/fresh">C · 多版本协作</option>
+<option value="O/seed">O · ALFWorld 新种子</option><option value="S/seed" selected>S · ScienceWorld 新种子</option><option value="X/seed">X · TextWorldExpress 新种子</option>
+<option value="O/game">O · 未见游戏</option><option value="S/game">S · 未见游戏</option><option value="X/game">X · 未见游戏</option>
+</select></label>
+<label>决策时刻<select id="when"><option value="first">首次读数</option><option value="step10" selected>完成第 10 步</option><option value="left10">还剩 10 步</option><option value="all">持续监控</option><option value="change">观察到增减时</option></select></label>
+<label>事件<select id="what"><option value="terminal">终局成功</option><option value="ever">预算内达标</option><option value="gain">十步末进展</option><option value="hold">十步末保持</option><option value="loss">十步末回退</option></select></label>
+<label>容忍偏差<select id="tol"><option value="5">5 个百分点</option><option value="10" selected>10 个百分点</option><option value="15">15 个百分点</option></select></label>
+</div>
+<div id="readout" aria-live="polite"></div>
+<p>上方覆盖率按需要估计的事件计算，排除逻辑上必为零的回退。下表展示所有合格点的原始预测，包括 Unknown。高亮行为预先选定的审查对象。ECE 和 Brier 越小越好，空白或横线表示无可用样本。</p>
+<div id="scores"></div>
+</section>
+<script>
+'use strict';
+const data=@@DATA@@;
+const el=k=>document.getElementById(k),pct=x=>x===null?'—':(x*100).toFixed(1)+'%',fmt=x=>x===null?'—':x.toFixed(4);
+const names={run:'执行等权',recal:'只改校准权重',point:'读数等权',phase:'按阶段',budget:'按余额',matched:'按时点'};
+function draw(){
+ const values=['task','when','what'].map(k=>el(k).value);
+ const rec=data[values.join('/')],chosen=values[1]==='all'?'phase':'matched';
+ if(!rec){
+   el('readout').innerHTML='<p>没有需要经验估计的回退样本。当前没有可丢成果时，回退概率由定义确定为零。</p>';
+   el('scores').innerHTML='';return;
+ }
+ const [n,a,floor,novel,back,small,wide,good,unknown,bad,soft,softErr]=rec.policy[el('tol').value];
+ let text='<div class="cards"><div>参考覆盖率<b>'+pct(a/n)+'</b></div><div>放行 ECE<b>'+fmt(good)+'</b></div><div>Unknown ECE<b>'+fmt(unknown)+'</b></div></div>';
+ text+='<div class="strip" aria-hidden="true">'+[a,novel,back,small,wide].map((x,j)=>'<span style="width:'+100*x/n+'%;background:'+['#138276','#b56c3e','#9781ab','#80929c','#cba75d'][j]+'"></span>').join('')+'</div>';
+ text+='<p>共 '+n+' 次估计，绿色部分可参考 '+a+' 次，Unknown 共 '+(n-a)+' 次。另有 '+floor+' 次结构性零值。</p>';
+ text+='<p>按色带顺序，未覆盖的任务族 '+novel+' 次，校准样本不足而退回全局模型 '+back+' 次，审查支持不足 '+small+' 次，偏差或不确定性过大 '+wide+' 次。</p>';
+ if(a)text+='<p>放行读数中有 '+pct(bad)+' 落在实测偏差超出容忍度的分档内。各折分别核算，合并档位仍可能掩盖具体任务的偏差。</p>';
+ if(novel)text+='<p>若只做统计筛选，忽略任务族是否有审查记录，会放行 '+soft+' 次，其 ECE 为 '+fmt(softErr)+'。</p>';
+ if(!rec.methods[chosen][4])text+='<p>本组独立任务或正负结果支持不足，仅作描述。</p>';
+ el('readout').innerHTML=text;
+ let rows='<table><thead><tr><th>方法</th><th>平均预测</th><th>实测</th><th>ECE</th><th>Brier</th></tr></thead><tbody>';
+ for(const [key,title] of Object.entries(names)){
+   if(!rec.methods[key])continue;
+   const [pred,obs,err,risk]=rec.methods[key];
+   rows+='<tr class="'+(key===chosen?'selected':'')+'"><td>'+title+'</td><td>'+pct(pred)+'</td><td>'+pct(obs)+'</td><td>'+fmt(err)+'</td><td>'+fmt(risk)+'</td></tr>';
+ }
+ el('scores').innerHTML=rows+'</tbody></table>';
+}
+for(const id of ['task','when','what','tol'])el(id).onchange=draw;
+draw();
+</script>
