@@ -1,0 +1,52 @@
+<style>
+.study{padding:20px;border:1px solid var(--rule);border-radius:12px;margin:22px 0;background:var(--wash)}
+.study h3{margin:0 0 10px}
+.study select,.study button{border:1px solid var(--rule);border-radius:6px;font:inherit;padding:4px 8px;max-width:100%;background:var(--surface);color:var(--ink);cursor:pointer}
+.study .ctrl{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.study button:disabled{opacity:.48;cursor:default}
+.study small{letter-spacing:0;color:var(--dim);font-weight:400;font-size:.89em;margin:6px 0}
+.study .rail{height:12px;background:#cddadf;border-radius:4px;overflow:hidden;margin:5px 0 10px}
+.study .bar{height:100%;background:var(--accent)}
+.study .other{background:#b27631}
+.study .box{background:var(--surface);border-radius:8px;margin-top:14px;padding:13px}
+.study input{width:100%;accent-color:var(--accent)}
+.study output{display:block;font-weight:600;color:var(--accent);font-size:1.13em}
+@media(max-width:580px){.study{padding:11px}.study .box{padding:10px}}
+</style>
+<div class="study" id="transfer">
+<h3>换成一类没见过的任务会怎样</h3>
+<div class="ctrl"><label>任务 <select id="domain">@@DOMAIN@@</select></label>
+<label>判据 <select id="method">@@METHOD@@</select></label></div>
+<div id="metricbars" aria-live="polite"></div>
+<small>上条按问题五折，下条整类留出。条长均为 0 至 1。中性召回的分母只含专家判为中性的步骤。</small>
+</div>
+<script>
+const stats=@@STATS@@;
+const $id=k=>document.getElementById(k);
+function changeGroup(){
+ const data=stats[$id("domain").value][$id("method").value];
+ const bars=["fold","group"].map((k,i)=>{
+   const x=data[k], n=x.t1p0+x.t1p1+x.t1p2;
+   return '<div class="box"><strong>'+(i?'整类留出':'同类新题')+'　宏 F1 '+x.macro.toFixed(3)+'</strong>'+
+    '<div class="rail"><div class="bar '+(i?'other':'')+'" style="width:'+100*x.macro+'%"></div></div>'+
+    '<span>中性召回 '+x.t1p1+' / '+n+'　'+(100*x.neutral_recall).toFixed(1)+'%</span>'+
+    '<small>共 '+x.n+' 步　专家中性被判为有贡献 '+x.t1p2+' 步，判为错误 '+x.t1p0+' 步。</small></div>';
+ });
+ $id("metricbars").innerHTML=bars.join("");
+}
+$id("domain").addEventListener("change",changeGroup);
+$id("method").addEventListener("change",changeGroup);
+changeGroup();
+const replay=@@REPLAY@@;
+function trace(){
+ const i=Number($id("step").value)-1;
+ const count=replay.slots[i];
+ const events={p:"拿取目标物品",L:"移走已放好的物品",G:"放入一个合格物品",F:"收到无效果回执",R:"连续重复且无效果",x:"其他拿取或处理"};
+ const raw=replay.codes.slice(0,i+1).split("G").length-1;
+ $id("state").textContent="第 "+(i+1)+" 步　"+(events[replay.codes[i]]||"未观察到验收变化")+"　当前 "+count+" / 2";
+ $id("detail").textContent="此前累计出现 "+raw+" 次合格放入。"+(raw>Number(count)?"存在回退，累计次数已高估当前成果。":"此时累计次数与当前保留数相同。");
+}
+$id("step").addEventListener("input",trace);
+for(const b of document.querySelectorAll("[data-jump]"))b.addEventListener("click",()=>{$id("step").value=b.dataset.jump;trace();});
+trace();
+</script>
