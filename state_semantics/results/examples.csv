@@ -1,0 +1,41 @@
+task,reference,author,original,rewrite
+bfcl0,folder,folder,folder,folder
+bfcl1,file,file,file return,file
+bfcl2,file,file,file,file
+bfcl3,copy move,copy,copy file,copy
+bfcl4,,,,
+bfcl5,,,route,
+bfcl6,folder,folder,folder,folder
+bfcl7,message,message,message,message
+bfcl8,content,content,content,content
+bfcl10,start,start,lock start,lock start
+bfcl11,,,,
+bfcl12,lock start,start,start,start
+bfcl13,,,,
+bfcl14,,,,
+bfcl15,fuel,fuel,fuel,fuel
+bfcl16,,,,
+bfcl17,fuel,fuel,book fuel,fuel
+bfcl18,fuel,fuel,fuel start,fuel start
+bfcl21,fuel,fuel,fuel,fuel
+bfcl22,fuel,fuel,fuel,fuel
+bfcl23,fuel lock start,fuel lock start,fuel lock start,fuel lock start
+bfcl24,,,,
+bfcl25,fuel lock start,fuel start,fuel start,fuel start
+bfcl26,,,,
+bfcl27,lock,lock,lock,
+bfcl28,fuel,fuel,fuel,fuel
+bfcl30,,,,
+bfcl32,,order,order,order
+bfcl33,watch,watch,watch,watch
+bfcl35,,,,
+bfcl37,book,book,book,book
+bfcl39,,,,
+bfcl40,,,,
+bfcl41,book,book,book,book
+bfcl43,card,card,card insurance,card
+bfcl44,book,book,book,book
+bfcl46,insurance,insurance,insurance,insurance
+bfcl47,book,book,book,book
+bfcl48,book,book,book,
+bfcl49,book,book,book,book

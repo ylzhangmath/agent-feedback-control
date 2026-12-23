@@ -1,0 +1,7 @@
+domain,runs,questions,annotated,eligible,long20
+bfcl,132,40,1801,1086,6
+gaia_dev,32,26,729,595,19
+hotpotqa,3,2,57,55,1
+tau2_airline,56,16,783,397,4
+tau2_retail,68,17,936,465,6
+tau2_telecom,66,16,1392,806,18

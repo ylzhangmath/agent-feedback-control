@@ -1,0 +1,7 @@
+test,n,pos,neutral,error,neutral_rate,pos_rate
+seen_call,683,146,44,493,0.064422,0.213763
+seen_call_and_receipt,443,36,31,376,0.069977,0.081264
+consecutive_call_seen_receipt,114,6,5,103,0.04386,0.052632
+no_novel_terms,784,221,64,499,0.081633,0.281888
+positive_receipt_read,2054,1195,147,712,0.071568,0.581792
+new_information_read,1556,1093,105,358,0.067481,0.702442
