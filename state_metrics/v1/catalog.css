@@ -1,0 +1,47 @@
+article table{display:block;overflow-x:auto}
+td:first-child{min-width:6em}
+td:not(:first-child){min-width:8em}
+article a{overflow-wrap:anywhere}
+.jump{display:inline-block;background:var(--accent);color:var(--surface);border-radius:7px;padding:6px 15px;text-decoration:none;margin:3px 10px 3px 0}
+.jump:hover{color:var(--surface);text-decoration:underline}
+#pool{margin:25px 0;scroll-margin-top:10px}
+#tools{background:var(--wash);border:1px solid var(--rule);border-radius:11px;padding:15px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#tools label{font-size:.86rem;color:var(--dim)}
+#tools input,#tools select,#tools button{appearance:auto;display:block;font:inherit;min-width:0;width:100%;padding:5px 7px;height:38px;border:1px solid var(--rule);color:var(--ink);background:var(--surface);border-radius:6px}
+#tools select,#tools button,summary{cursor:pointer}
+#tools .status{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tools output{color:var(--accent);margin-right:auto;font-weight:650}
+#tools button{width:auto;font-size:.87rem;padding:1px 10px}
+#tools button:hover{border-color:var(--accent)}
+#tools :focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#catalog{margin:16px 0;max-height:74vh;overflow:auto;border:1px solid var(--rule);border-radius:10px;scrollbar-gutter:stable}
+#catalog:empty{display:none}
+.card{border-bottom:1px solid var(--rule);padding:0 14px}
+.card:last-child{border-bottom:0}
+.card summary{padding:10px 0;color:var(--head);font-weight:600}
+.card summary::marker{color:var(--accent)}
+.card summary b{display:inline-block;min-width:3.1em;color:var(--accent);font-variant-numeric:tabular-nums}
+.card summary span{font-weight:400;display:block;font-size:.83rem;color:var(--dim);margin-left:1.45em;line-height:1.6}
+.card[open]{background:var(--wash);padding-bottom:12px}
+.card[open] summary{border-bottom:1px solid var(--rule)}
+.card dl{display:grid;grid-template-columns:8em minmax(0,1fr);margin:12px 0 0;font-size:.94rem;gap:8px}
+.card dt{font-weight:550;color:var(--accent)}
+.card dd{margin:0;overflow-wrap:anywhere}
+.card dd a{display:block;font-size:.91rem;margin-bottom:6px}
+#evidence{margin-top:12px;border:1px solid var(--rule);border-radius:10px}
+#evidence p{margin:.5em 0}
+#evidence .card summary{font-size:.96rem}
+@media(max-width:720px){
+ #tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+ #tools input,#tools select{font-size:16px}
+ #tools output{width:100%}
+ #catalog{max-height:none;overflow:visible}
+ .card dl{display:block}.card dt{margin-top:10px}
+ .card{padding:0 10px}
+}
+@media print{
+ #tools,.jump,#empty{display:none}
+ #catalog{max-height:none;overflow:visible}
+ article table{display:table}td,td:first-child,td:not(:first-child){min-width:0}
+ .card{break-inside:avoid}
+}

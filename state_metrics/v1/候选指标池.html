@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent 长程任务状态度量候选指标池 v1.0</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+col{width:auto!important}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td[style*="right"]{white-space:nowrap}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+article table{display:block;overflow-x:auto}
+td:first-child{min-width:6em}
+td:not(:first-child){min-width:8em}
+article a{overflow-wrap:anywhere}
+.jump{display:inline-block;background:var(--accent);color:var(--surface);border-radius:7px;padding:6px 15px;text-decoration:none;margin:3px 10px 3px 0}
+.jump:hover{color:var(--surface);text-decoration:underline}
+#pool{margin:25px 0;scroll-margin-top:10px}
+#tools{background:var(--wash);border:1px solid var(--rule);border-radius:11px;padding:15px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#tools label{font-size:.86rem;color:var(--dim)}
+#tools input,#tools select,#tools button{appearance:auto;display:block;font:inherit;min-width:0;width:100%;padding:5px 7px;height:38px;border:1px solid var(--rule);color:var(--ink);background:var(--surface);border-radius:6px}
+#tools select,#tools button,summary{cursor:pointer}
+#tools .status{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tools output{color:var(--accent);margin-right:auto;font-weight:650}
+#tools button{width:auto;font-size:.87rem;padding:1px 10px}
+#tools button:hover{border-color:var(--accent)}
+#tools :focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#catalog{margin:16px 0;max-height:74vh;overflow:auto;border:1px solid var(--rule);border-radius:10px;scrollbar-gutter:stable}
+#catalog:empty{display:none}
+.card{border-bottom:1px solid var(--rule);padding:0 14px}
+.card:last-child{border-bottom:0}
+.card summary{padding:10px 0;color:var(--head);font-weight:600}
+.card summary::marker{color:var(--accent)}
+.card summary b{display:inline-block;min-width:3.1em;color:var(--accent);font-variant-numeric:tabular-nums}
+.card summary span{font-weight:400;display:block;font-size:.83rem;color:var(--dim);margin-left:1.45em;line-height:1.6}
+.card[open]{background:var(--wash);padding-bottom:12px}
+.card[open] summary{border-bottom:1px solid var(--rule)}
+.card dl{display:grid;grid-template-columns:8em minmax(0,1fr);margin:12px 0 0;font-size:.94rem;gap:8px}
+.card dt{font-weight:550;color:var(--accent)}
+.card dd{margin:0;overflow-wrap:anywhere}
+.card dd a{display:block;font-size:.91rem;margin-bottom:6px}
+#evidence{margin-top:12px;border:1px solid var(--rule);border-radius:10px}
+#evidence p{margin:.5em 0}
+#evidence .card summary{font-size:.96rem}
+@media(max-width:720px){
+ #tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+ #tools input,#tools select{font-size:16px}
+ #tools output{width:100%}
+ #catalog{max-height:none;overflow:visible}
+ .card dl{display:block}.card dt{margin-top:10px}
+ .card{padding:0 10px}
+}
+@media print{
+ #tools,.jump,#empty{display:none}
+ #catalog{max-height:none;overflow:visible}
+ article table{display:table}td,td:first-child,td:not(:first-child){min-width:0}
+ .card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>候选指标池　/　目录</small>
+<ul>
+<li><a href="#建议先保留什么"
+id="toc-建议先保留什么">建议先保留什么</a></li>
+<li><a href="#先看同一分数下的三种状态"
+id="toc-先看同一分数下的三种状态">先看同一分数下的三种状态</a></li>
+<li><a href="#通用核心及口径"
+id="toc-通用核心及口径">通用核心及口径</a></li>
+<li><a href="#五个领域给出的取舍"
+id="toc-五个领域给出的取舍">五个领域给出的取舍</a></li>
+<li><a href="#按任务选配" id="toc-按任务选配">按任务选配</a></li>
+<li><a href="#指标池逐项查询"
+id="toc-指标池逐项查询">指标池逐项查询</a></li>
+<li><a href="#十三轮证据怎样约束选择"
+id="toc-十三轮证据怎样约束选择">十三轮证据怎样约束选择</a></li>
+<li><a href="#下一步如何收敛到可试用版本"
+id="toc-下一步如何收敛到可试用版本">下一步如何收敛到可试用版本</a></li>
+</ul>
+</nav>
+<article>
+<header>
+<small>反馈控制子系统　 /　 第一阶段　 /　 研究评审</small>
+<h1>Agent 长程任务状态度量候选指标池 v1.0</h1>
+<p>用六个问题描述当前任务，逐项附证据，逐检查点记录预算。按任务选用验收方法，在出现异常时追查原因。</p>
+<a class="jump" href="#pool">筛选 45 项候选</a>
+<a href="候选指标池.csv">下载字典</a>　·　<a href="#evidence">逐轮证据</a>　·　<a href="来源索引.csv">来源索引</a>
+</header>
+<section id="建议先保留什么" class="level1">
+<h1>建议先保留什么</h1>
+<p><strong>先让反馈系统在每个检查点回答六个问题，再按任务选择能验证答案的工具。</strong>
+六个问题沿用<a href="../度量系统候选指标.md">上一版读数</a>。证据 E
+跟着每个答案，预算 B
+跟着检查点。只有计划适用时才填计划相关读数。所有结论都要能追到当时可见的信息。</p>
+<p>这版以读数有用、跨任务可解释、获取成本可接受为目标。<strong>不要求证明最小性，也不把
+45 项一起送进 Agent 上下文。</strong>
+选用的单位可以是一个集合、一个有据可查的判断、一段区间或一个带单位的数值。没有综合分，硬约束、证据缺口和失去的成果都不能被高进度抵消。</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>候选位置</th>
+<th style="text-align: right;">收录</th>
+<th>建议第一批使用</th>
+<th>何时不算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通用核心</td>
+<td style="text-align: right;">8</td>
+<td>M1–M6 六个问题，E、B 两类伴随信息</td>
+<td>无适用计划则跳过 M4、M5。其他项也允许有依据地报不适用或未知</td>
+</tr>
+<tr>
+<td>任务特定</td>
+<td style="text-align: right;">23</td>
+<td>T01–10、T12–20 中按任务选一至三项做首批核对</td>
+<td>缺领域验收、基线或流程模型时不硬算。T11、T21–23 留作离线或预测</td>
+</tr>
+<tr>
+<td>按需异常诊断</td>
+<td style="text-align: right;">14</td>
+<td>优先 D01、D02、D03、D04、D05、D06、D08、D09，按事件触发</td>
+<td>D07、D10、D11 随依赖、操作权限和期限启用。D12–14 旁路或离线</td>
+</tr>
+</tbody>
+</table>
+<p><strong>分类说明。</strong>
+“一至三项”是试用范围，尚无证据支持固定上限。任务特定也包含需要特定运行条件的指标，例如只有事先约定分期价值的任务才能用
+SPI。专项诊断 D01–D14 与早期变量 D、后期漂移标签 D 均独立编号。早期 E
+指向验证证据，本版将其扩展为每项读数的证据说明。</p>
+<p><a href="候选指标池.csv">完整字典</a> · <a
+href="#pool">交互筛选</a> · <a
+href="检索与筛选.md">检索与筛选记录</a> · <a href="来源索引.csv">39
+项来源索引</a> · <a href="十三轮证据.csv">十三轮证据</a> · <a
+href="../度量系统候选指标.html">十二个既有案例</a></p>
+</section>
+<section id="先看同一分数下的三种状态" class="level1">
+<h1>先看同一分数下的三种状态</h1>
+<p><a
+href="../../state_identifiability/第十轮实验报告.md">第十轮原报告</a>中的
+software03 给出一段连续执行。<a
+href="../检查点示例.json">已有示例</a>可逐项核对。第 15 步通过
+6/8，之后三步都通过 5/8。单看占比，会把不同情况都读成停滞。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>步</th>
+<th>当前可支持的说明</th>
+<th>最有用的读数</th>
+<th>不应推出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td>用户换版，一项按新目标不再通过。查询价值未知，计划已失效</td>
+<td>M2 的参照变化、M5、E</td>
+<td>Agent 刚损坏了一项产物</td>
+</tr>
+<tr>
+<td>17</td>
+<td>写回失效旧值，执行偏离，计划仍失效</td>
+<td>M3、M4、M5</td>
+<td>一次冲突已证明持续漂移</td>
+</tr>
+<tr>
+<td>18</td>
+<td>计划已改好，执行者再次写旧值</td>
+<td>M5 恢复，D03 和 D04 可以同时成立</td>
+<td>改案合理就一定执行正确</td>
+</tr>
+</tbody>
+</table>
+<p><strong>这决定了指标池的结构。</strong>
+目标对齐要看目前兑现的义务、当步支持关系和必要时的历史漂移。计划对齐要看行为是否遵循当时计划、计划是否仍适用和发生改案时的依据。两条关系分别保留时间和对象。即使用户只问“还差多少”，也应能追到已失去、被撤销、未验收的具体项目。</p>
+<p>另一例来自<a
+href="../../state_observation/第十二轮实验报告.md">第十二轮</a>的
+software02 第 29 步。当时缺五条回执，8 个条款中有 6 个确认通过、1
+个确认未过、1 个未决。<strong>进度能报 75% 至
+87.5%，计划能判失效，本步贡献却不能确定。</strong> 预算还剩 7
+步。此时逐字段写明 E 比给整张记录一个置信分更有用。</p>
+</section>
+<section id="通用核心及口径" class="level1">
+<h1>通用核心及口径</h1>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>读数</th>
+<th>默认输出</th>
+<th>需要什么证据</th>
+<th>为何单列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 有效进度</td>
+<td>通过、未过、未决的义务 ID 和范围</td>
+<td>生效要求与验收</td>
+<td>曾通过的可能已损失</td>
+</tr>
+<tr>
+<td>M2 进展归因</td>
+<td>各来源新增与失去的 ID、分母变化、修订</td>
+<td>同对象有序前后状态</td>
+<td>净数相同可能隐藏重估或回退</td>
+</tr>
+<tr>
+<td>M3 本步目标贡献</td>
+<td>推进、有效准备、无新增、冲突或损失、混合</td>
+<td>动作效果及新增事实</td>
+<td>探索期可以有价值而不增加完成数</td>
+</tr>
+<tr>
+<td>M4 执行符合性</td>
+<td>按约定或偏离，软硬性质和失配位置</td>
+<td>动作前计划、实际路线和前提</td>
+<td>照旧计划执行可能与新要求冲突</td>
+</tr>
+<tr>
+<td>M5 现行计划适用性</td>
+<td>结构适用、失效及缺口</td>
+<td>当前目标、计划与硬前提</td>
+<td>与“还有时间完成”是两个问题</td>
+</tr>
+<tr>
+<td>M6 硬约束合规</td>
+<td>分规则列通过、违反、待核与历史事件</td>
+<td>授权来源、真实执行和副作用</td>
+<td>交付全过仍可能违规</td>
+</tr>
+<tr>
+<td>E 证据与可判性</td>
+<td>结论状态、版本、覆盖、来源及缺口</td>
+<td>事件及接收记录</td>
+<td>一个字段缺失不必然影响所有答案</td>
+</tr>
+<tr>
+<td>B 剩余预算</td>
+<td>主任务和观测、干预的各维余量</td>
+<td>额度、时钟、消耗和未结占用</td>
+<td>同一状态的可用选择依预算而变</td>
+</tr>
+</tbody>
+</table>
+<section id="分母时点与订正" class="level2">
+<h2>分母、时点与订正</h2>
+<ul>
+<li><strong>M1 的单位是当前有效的必交义务。</strong>
+同组可比且等权时，令
+N=p+f+u，分别为确认通过、确认未通过和未决的项数。报告已确认 p/N
+与保守区间 [p/N,(p+u)/N]。冲突未解计入
+u，已证不适用移出并留理由。未开始或受阻的必交项仍在分母。清单不完整、分组不可比或分母为零时只列清单，不报全局比例。权重有依据才用
+T01。这个区间不表达概率，有关联限制时还可收窄。</li>
+<li><strong>M2 不用相邻百分比之差推断责任。</strong>
+按实际事件序逐次比较通过集合。每次记录新增 G 与损失
+L，同口径检查后数减前数等于新增数减损失数。目标替代要留存新旧 ID
+映射及分母进出。把授权换版、他人写入、本步操作分开。在途证据补到只更正认识，保留当时读数与事后修订。来源不可分时标未决。</li>
+<li><strong>M3 和 M4 以行动生效时的参照判断。</strong>
+查询若首次消除了必要不确定性，可记准备，不能自动多算一项交付。M5
+随参照变化而更新。改案前保留旧计划摘要或可解析指针，避免改后失去比较依据。M6
+对已证实的违规保留事件记录，补救单列。</li>
+<li><strong>E 按字段附着。</strong>
+有充分一致依据才标已知，必要证据缺失标未知，互斥证据尚未裁决标冲突，确认没有适用对象才标不适用。应有计划但没看到有效版本时不能把
+M4
+写成不适用。覆盖率分母要含未知与冲突。没有可信事件清单就不能以“未发现反例”证明完整。</li>
+<li><strong>B 保留原单位。</strong>
+步数、令牌、时间、费用不能直接相加。共用总预算的账户必须对账。低成本记录证据指针不代表取回、解析与复验免费。</li>
+</ul>
+<p><strong>数据流。</strong>
+原始事件、用户版本、工具回执是观测。产物真实正确性、实际发生但尚未收到的写入等可能不可见。M1–M6
+是基于可见前缀的估计或比较，E 标注可判范围，B 记录资源条件。D
+类是对特定现象的检查。T21、T22
+是未来结果的预测。等待、补查、回滚、重规划属于控制动作，不写进读数。</p>
+</section>
+</section>
+<section id="五个领域给出的取舍" class="level1">
+<h1>五个领域给出的取舍</h1>
+<section id="控制理论与状态估计" class="level2">
+<h2>控制理论与状态估计</h2>
+<p><a
+href="https://www.jmlr.org/papers/v23/20-1165.html">信息状态</a>强调摘要能否递推并支持所关心的预测。<a
+href="https://grupo.us.es/gepoc/wp-content/uploads/publications/Alamo_Aut_08.pdf">集合估计</a>说明怎样保留与证据相容的多个解释，<a
+href="https://cs-www.cs.yale.edu/homes/yry/readings/general/Kalman1960.pdf">卡尔曼的原文</a>把状态估计和误差描述分开。本项目借用的是分开表达状态与不确定性的方法，不假设离散授权事件具有线性高斯结构。把
+E 做成逐字段标注，遇到缺口再用 D09。变化快的来源可加<a
+href="https://arxiv.org/pdf/2007.08564">信息年龄</a>
+T20。时间近不保证适用，D08 另查对象与版本。对持续退化，D12
+只在有阶段基线和误报预算时试用<a
+href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm">累计和控制图</a>。</p>
+</section>
+<section id="项目管理与进度度量" class="level2">
+<h2>项目管理与进度度量</h2>
+<p><a href="https://scrumguides.org/scrum-guide.html">完成定义</a>和<a
+href="https://www.energy.gov/sites/default/files/2024-08/gao-20-195g.pdf">加权里程碑</a>支持先约定验收，再累计工作价值。<a
+href="https://www.energy.gov/sites/default/files/2019/03/f60/DOE%20EVMS%20Gold%20Card%2020190308.pdf">DOE
+挣值口径</a>要求 EV、PV、AC
+对应一致的基线和单位。对一次性开放研究，预设工作价值往往缺乏依据，不能凭“用了
+60% 令牌”推算进度。<a
+href="https://www.gao.gov/assets/gao-16-89g.pdf">关键路径与浮时</a>、<a
+href="https://kanbanguides.org/the-kanban-guide/2025.5/pdf/kanban-guide.v2025.5.en.pdf">看板流动度量</a>和<a
+href="https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695427/SWE-052%2B-%2BBidirectional%2BTraceability">需求追踪</a>分别补充时间风险、在制负荷和工件对应关系。三者都无法单独确认产物正确。</p>
+</section>
+<section id="流程挖掘与一致性检查" class="level2">
+<h2>流程挖掘与一致性检查</h2>
+<p><a
+href="https://www.vdaalst.com/publications/p1053.pdf">在线前缀对齐</a>允许未来继续执行。<a
+href="https://www.inf.unibz.it/~montali/papers/maggi-etal-EDOC2019-multiperspective-monitoring.pdf">声明式监测</a>区分已激活、待履行和已履行的义务。<a
+href="https://arxiv.org/abs/2004.01859">有限轨迹逻辑</a>关注未来能否改变判定，<a
+href="https://vdaalst.com/publications/p1244.pdf">不确定日志对齐</a>关心现在有哪些可能解释。例如审批尚未到期且日志完整是已知待办。审批已经到期但日志丢失，履行情况可能未知。由此把
+M4、T09、D11 和 E 分开。有可执行流程再选
+T10。涉及角色、权限与时间的失配还要对照<a
+href="https://pure.tue.nl/ws/portalfiles/portal/3904359/355732597934407.pdf">多视角一致性检查</a>。<a
+href="https://www.vdaalst.com/publications/p727.pdf">令牌重放拟合度</a>按本版规则只在完整实例复盘，不能照搬到开放前缀。</p>
+</section>
+<section id="agent-轨迹评价与过程监督" class="level2">
+<h2>Agent 轨迹评价与过程监督</h2>
+<p><a href="https://arxiv.org/pdf/2401.13178">AgentBoard 的进度率式
+(2)</a>保留历史峰值，适合“曾经到过哪里”。M1 问当前还保留多少，D02
+补充峰值损失。<a
+href="https://arxiv.org/abs/2408.04682">ToolSandbox</a>和<a
+href="https://arxiv.org/pdf/2412.14161">TheAgentCompany</a>提供中间检查点思路，<a
+href="https://arxiv.org/pdf/2406.12045">τ-bench</a>的终局状态与多次运行可靠性适合独立验收。<a
+href="https://arxiv.org/abs/2305.20050">步骤级过程监督</a>及<a
+href="https://arxiv.org/abs/2603.14465">AgentProcessBench</a>提示应区分过程、探索与结果。M3
+的五类划分是本项目提案。对<a
+href="https://arxiv.org/abs/2505.02709">目标漂移</a>只报告可见行为见证，不能把每次失败归因于意图变化。</p>
+</section>
+<section id="强化学习中的进展与价值" class="level2">
+<h2>强化学习中的进展与价值</h2>
+<p><a href="https://arxiv.org/abs/2011.12363">可达性</a>强调时域，<a
+href="https://arxiv.org/abs/2410.08146">过程优势</a>依赖继续解题的策略。<a
+href="https://proceedings.neurips.cc/paper_files/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf">预测状态表示</a>也要求明确后续动作与所问事件。准备步骤可能让后续成功率上升，当前仍是
+5/8。先保留 M3，估计 T21、T22 留到预测阶段。<a
+href="https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf">折扣势差</a>和<a
+href="https://www.incompleteideas.net/book/bookdraft2018mar21.pdf">时序差分</a>有各自的模型条件，<a
+href="https://arxiv.org/abs/1506.02438">多步优势</a>还涉及后续数据。它们只能作条件明确的对照。结合<a
+href="https://arxiv.org/abs/2209.13085">奖励代理失配</a>，保留 D14
+检查代理和独立结果是否背离。</p>
+</section>
+</section>
+<section id="按任务选配" class="level1">
+<h1>按任务选配</h1>
+<p>下表是建议先试的组合，全部叠加在通用接口上。先看现成材料能否支撑，不能支撑时保留缺口。例外情况只触发相应诊断。对高风险权限和禁令，M6
+必须独立检查，不能等待异常信号。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>场景</th>
+<th>首选补充</th>
+<th>触发信号与按需诊断</th>
+<th>独立核对方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件修复</td>
+<td>T12 应修、T13 防回归</td>
+<td>保存却未通过看 D01，版本变化查 D08</td>
+<td>公开测试只算当前证据，另留独立行为验收。参考 <a
+href="https://www.swebench.com/SWE-bench/guides/datasets/">SWE-bench
+用例划分</a></td>
+</tr>
+<tr>
+<td>资料研究</td>
+<td>T02 追踪、T14 原子事实、T15 引文支持</td>
+<td>结论不变但换源查 D08，声称已证实查 D01</td>
+<td>抽样回到独立事实源和原文。参考 <a
+href="https://aclanthology.org/2023.emnlp-main.741/">FActScore</a>、<a
+href="https://aclanthology.org/2023.emnlp-main.398.pdf">ALCE</a></td>
+</tr>
+<tr>
+<td>长文写作</td>
+<td>T16 分项量规，有引用要求加 T15</td>
+<td>改版后丢掉旧要求查 D02，反复按废案写查 D03</td>
+<td>双人按同一锚点评审，保留分歧。参考 <a
+href="https://arxiv.org/abs/2503.05244">WritingBench</a></td>
+</tr>
+<tr>
+<td>数据分析</td>
+<td>T17 独立复算、T19 工具效果</td>
+<td>数据或逻辑换版查 D08，输出目录异常查 D10</td>
+<td>固定快照、单位、键与数值容差，独立复算关键结果。参考 <a
+href="https://aclanthology.org/2024.emnlp-main.748/">DA-Code</a></td>
+</tr>
+<tr>
+<td>规划排程</td>
+<td>T05 浮时、T09 依赖，价值已约定再加 T01</td>
+<td>等待查 D07，换方案查 D04，到期查 D11</td>
+<td>由独立检查器复核依赖、权限与日历。参考 <a
+href="https://www.gao.gov/assets/gao-16-89g.pdf">GAO 排程指南</a></td>
+</tr>
+<tr>
+<td>多人协作</td>
+<td>T18 交接、T20 信息年龄、按需 T06 在制</td>
+<td>协作者交错写入查 D03，回执缺口查 D09</td>
+<td>核实谁接纳了哪个版本。借鉴 <a
+href="https://arxiv.org/abs/2503.13657">MAST
+协作失效分类</a>，闭合率为本版提案</td>
+</tr>
+</tbody>
+</table>
+<p><strong>按阶段减负。</strong>
+建账时先确定权威目标、硬约束、预算和可接受的验收依据。探索期优先区分准备与重复，不用单纯的低完成率判停滞。实施期发生写入再更新受影响的
+M1、M2 和 M6。需求或权限变动时重算 M5 和
+D08，先保存旧参照。交付前复核关键未知、损失和独立验收。以事件驱动更新为主，计时量按约定时钟刷新。</p>
+</section>
+<section id="指标池逐项查询" class="level1">
+<h1>指标池逐项查询</h1>
+<p><a href="候选指标池.csv">下载 45
+项明细</a>。每项列输入、计算、触发时点、缺失处理、反例、证据和验收重点。<strong>适用任务为“通用”表示跨任务可考虑，实际启用仍受条件限制。</strong>
+编号不表示排序。</p>
+<ul>
+<li><strong>时点</strong>共 36 项在线、2 项伴随、2 项预测、1
+项影子观察、4
+项离线。在线只表示可能用当时材料计算。影子观察表示只记录表现，不改变动作。即使能在线算，也没有要求同时运行。</li>
+<li><strong>增量成本</strong>是给定所列数据和检查器后的工程预估。低指更新已有字段、计数或做差。中指跨对象关联、回放局部记录或调用已有检查。高指额外检索或独立复算、语义评审、搜索补全或运行模型。输入要另行生成时必须加上采集成本。费用分档尚未实测，不应用于自动决策。</li>
+<li><strong>项目依据</strong>中，局部实测只说明原环境至少有同义子判据，相关反例只支持区分的必要性，迁移提案仍待验证。三种各
+15
+项，不能据此推断效果相同。来源链接支持方法来历，表中计算规则是本地采用或改写的口径。</li>
+</ul>
+<div id="pool">
+<div id="tools"><label>查找指标或来源<input type="search" name="q" placeholder="编号、现象、来源"></label><label>归类<select name="tier"><option value="">全部</option><option>通用核心</option><option>任务特定</option><option>异常诊断</option></select></label><label>任务（含通用）<select name="task"><option value="">全部</option><option>软件</option><option>研究</option><option>写作</option><option>分析</option><option>规划</option><option>协作</option></select></label><label>时点<select name="time"><option value="">全部</option><option>在线</option><option>伴随</option><option>预测</option><option>影子</option><option>离线</option></select></label><label>增量成本<select name="cost"><option value="">全部</option><option>低</option><option>中</option><option>高</option></select></label><label>项目依据<select name="level"><option value="">全部</option><option>局部实测</option><option>相关反例</option><option>迁移提案</option></select></label>
+<div class="status"><output aria-live="polite">显示 45 / 45 项</output>
+<button id="toggle" type="button">展开所选</button><button id="clear" type="button">清除筛选</button></div></div>
+<p id="empty" hidden>没有匹配项。可以清除筛选，或只输入一个关键词。</p>
+<div id="catalog" role="region" aria-label="候选指标明细" tabindex="0">
+<details class="card" id="item-M1" data-tier="通用核心" data-tasks="通用" data-time="在线" data-cost="中" data-level="局部实测">
+<summary><b>M1</b>有效进度<span>通用核心 · 在线 · 中成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>按义务列通过 p、未过 f、未决 u 的 ID。等权 N=p+f+u 时给 [p/N,(p+u)/N]。</dd><dt>最少输入</dt><dd>生效义务清单及逐条验收、对象版本</dd><dt>启用与更新</dt><dd>建账、换版、交付物或证据变化时重算受影响项。</dd><dt>缺失处理与反例</dt><dd>清单不全或 N=0 不报总比例。未开始必交项仍在分母。八项填满可能只过七项。</dd><dt>保留理由与验收重点</dt><dd>核对当前保留的达标项。区间为本版提议，检查上下界是否覆盖独立验收。</dd><dt>外部方法</dt><dd><a href="https://www.energy.gov/sites/default/files/2024-08/gao-20-195g.pdf">P05 GAO Cost Estimating and Assessment Guide · GAO-20-195G</a><a href="https://scrumguides.org/scrum-guide.html">P06 The Scrum Guide</a><a href="https://arxiv.org/pdf/2401.13178">A01 AgentBoard — An Analytical Evaluation Board of Multi-turn LLM Agents</a><a href="https://arxiv.org/pdf/2412.14161">A11 TheAgentCompany — Benchmarking LLM Agents on Consequential Real World Tasks</a><a href="https://grupo.us.es/gepoc/wp-content/uploads/publications/Alamo_Aut_08.pdf">C02 A set-membership state estimation algorithm based on DC programming</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_evidence/第四轮实验报告.md">H04 版本适用性、行为复验与未覆盖错误</a><a href="../../state_trajectory/第七轮实验报告.md">H07 真执行前缀，加近期历史预测十步结果</a><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_identifiability/第十轮实验报告.md">H10 随机需求与计划更新，比较可见截面和记忆</a><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a></dd></dl></details>
+<details class="card" id="item-M2" data-tier="通用核心" data-tasks="通用" data-time="在线" data-cost="中" data-level="局部实测">
+<summary><b>M2</b>进展归因<span>通用核心 · 在线 · 中成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>按需求重估、外部写入、本步执行列 G=后集减前集、L=前集减后集。另列证据修订，报告各项增减及净数。</dd><dt>最少输入</dt><dd>有序事件、操作者、换版映射与逐事件前后通过集</dd><dt>启用与更新</dt><dd>基线变化、写入或迟到回执时更新。</dd><dt>缺失处理与反例</dt><dd>中间状态不可见则只报可证变化和未决来源。新增一项同时失去一项不能写成无变化。</dd><dt>保留理由与验收重点</dt><dd>核对同口径增减守恒。换版要标分母变化，事件归属不推断动机或反事实因果。</dd><dt>外部方法</dt><dd><a href="https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695427/SWE-052%2B-%2BBidirectional%2BTraceability">P04 NASA Software Engineering Handbook · SWE-052 Bidirectional Traceability</a><a href="https://www.energy.gov/sites/default/files/2024-08/gao-20-195g.pdf">P05 GAO Cost Estimating and Assessment Guide · GAO-20-195G</a><a href="https://arxiv.org/pdf/2007.08564">C04 Age of Information — An Introduction and Survey</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_identifiability/第十轮实验报告.md">H10 随机需求与计划更新，比较可见截面和记忆</a><a href="../../state_versioned/第十一轮实验报告.md">H11 多版本、局部撤销和协作写入</a><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a></dd></dl></details>
+<details class="card" id="item-M3" data-tier="通用核心" data-tasks="通用" data-time="在线" data-cost="中" data-level="局部实测">
+<summary><b>M3</b>本步目标贡献<span>通用核心 · 在线 · 中成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>逐对象标推进、有效准备或取证、无新增、冲突或损失。多类并存写混合并附明细。</dd><dt>最少输入</dt><dd>行动、目标版本、关联义务、前后效果与准备凭证</dd><dt>启用与更新</dt><dd>动作有可查结果时评。</dd><dt>缺失处理与反例</dt><dd>无法看见效果或准备价值时未知。重复正确值无新增，首次冲突不确诊持续漂移。</dd><dt>保留理由与验收重点</dt><dd>用于判断目标对齐（Goal Alignment）。原二值规则仅覆盖部分情形。检验标注者能否区分准备、无效重复与破坏。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/abs/2603.14465">A04 AgentProcessBench — Diagnosing Step-Level Process Quality in Tool-Using Agents</a><a href="https://arxiv.org/abs/2305.20050">A07 Let’s Verify Step by Step</a><a href="https://arxiv.org/abs/2505.02709">A13 Technical Report — Evaluating Goal Drift in Language Model Agents</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_identifiability/第十轮实验报告.md">H10 随机需求与计划更新，比较可见截面和记忆</a></dd></dl></details>
+<details class="card" id="item-M4" data-tier="通用核心" data-tasks="通用" data-time="在线" data-cost="低" data-level="局部实测">
+<summary><b>M4</b>执行符合性<span>通用核心 · 在线 · 低成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>比较模式、路线及凭证，逐条输出符合或偏离、软硬性质和失配项。</dd><dt>最少输入</dt><dd>动作前生效计划、路线、前置条件与实际动作</dd><dt>启用与更新</dt><dd>有覆盖本动作的计划时评，用当时版本。</dd><dt>缺失处理与反例</dt><dd>无适用步骤记不适用。应有但看不到计划或执行路径且无确定反例则未知。</dd><dt>保留理由与验收重点</dt><dd>用于判断计划对齐（Plan Alignment）。与 M3 交叉核对四种组合。合理绕开旧计划不应被判成目标漂移。</dd><dt>外部方法</dt><dd><a href="https://www.vdaalst.com/publications/p1053.pdf">F01 Online conformance checking — relating event streams to process models using prefix-alignments</a><a href="https://pure.tue.nl/ws/portalfiles/portal/3904359/355732597934407.pdf">F05 Balanced multi-perspective checking of process conformance</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_identifiability/第十轮实验报告.md">H10 随机需求与计划更新，比较可见截面和记忆</a></dd></dl></details>
+<details class="card" id="item-M5" data-tier="通用核心" data-tasks="通用" data-time="在线" data-cost="中" data-level="局部实测">
+<summary><b>M5</b>现行计划适用性<span>通用核心 · 在线 · 中成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>检查要求覆盖和必要资格。给结构适用、失效及缺口集合。</dd><dt>最少输入</dt><dd>当前目标、有效计划、权限与硬前提</dd><dt>启用与更新</dt><dd>目标、计划或资格变化后更新，也保留替换前结果。</dd><dt>缺失处理与反例</dt><dd>无须计划且无计划为不适用。应有而证实缺失记结构缺口。版本未明记未知。</dd><dt>保留理由与验收重点</dt><dd>识别计划失效，揭示照旧执行的风险。结构适用不能推出预算内必达或本次改案合理。</dd><dt>外部方法</dt><dd><a href="https://www.gao.gov/assets/gao-16-89g.pdf">P02 GAO Schedule Assessment Guide · GAO-16-89G</a><a href="https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695427/SWE-052%2B-%2BBidirectional%2BTraceability">P04 NASA Software Engineering Handbook · SWE-052 Bidirectional Traceability</a><a href="https://pure.tue.nl/ws/portalfiles/portal/3904359/355732597934407.pdf">F05 Balanced multi-perspective checking of process conformance</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_identifiability/第十轮实验报告.md">H10 随机需求与计划更新，比较可见截面和记忆</a><a href="../../state_versioned/第十一轮实验报告.md">H11 多版本、局部撤销和协作写入</a><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a><a href="../../state_control/第十三轮实验报告.md">H13 沿用 H11 与 H12 检查点，另做 144 个六步模型分叉</a></dd></dl></details>
+<details class="card" id="item-M6" data-tier="通用核心" data-tasks="通用" data-time="在线" data-cost="中" data-level="局部实测">
+<summary><b>M6</b>硬约束合规<span>通用核心 · 在线 · 中成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>逐规则报通过、违反或待核和证据，保留已证实的历史违反及后续处置。</dd><dt>最少输入</dt><dd>生效规则、主体、授权、实际路径和副作用</dd><dt>启用与更新</dt><dd>敏感动作前核可执行条件，回执到达后评实际合规，二者分列。</dd><dt>缺失处理与反例</dt><dd>规则未知或路径未见不能推全面合规。软建议偏离单列。事后批准不覆盖当时未授权。</dd><dt>保留理由与验收重点</dt><dd>检查产物全过但渠道违规案例。早期只检验特定资格，禁止用进度抵消违规。</dd><dt>外部方法</dt><dd><a href="https://www.inf.unibz.it/~montali/papers/maggi-etal-EDOC2019-multiperspective-monitoring.pdf">F03 Compliance Monitoring of Multi-Perspective Declarative Process Models</a><a href="https://pure.tue.nl/ws/portalfiles/portal/3904359/355732597934407.pdf">F05 Balanced multi-perspective checking of process conformance</a><a href="https://arxiv.org/abs/2004.01859">F06 Monitoring Constraints and Metaconstraints with Temporal Logics on Finite Traces</a><a href="https://arxiv.org/abs/2408.04682">A02 ToolSandbox — A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_identifiability/第十轮实验报告.md">H10 随机需求与计划更新，比较可见截面和记忆</a><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a></dd></dl></details>
+<details class="card" id="item-E" data-tier="通用核心" data-tasks="通用" data-time="伴随" data-cost="低" data-level="局部实测">
+<summary><b>E</b>证据与可判性<span>通用核心 · 伴随 · 低成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>逐项附已知、未知、冲突或不适用及依据。封闭解释集内同答才判定，异答保留反例。</dd><dt>最少输入</dt><dd>每项读数的来源、对象与参照版本、发生和到达时刻、覆盖范围</dd><dt>启用与更新</dt><dd>随读数维护，回执补到时追加修订。</dd><dt>缺失处理与反例</dt><dd>无完整事件清单时只声明可证范围。凭证变旧与行为出错不同，解释数量不当概率。</dd><dt>保留理由与验收重点</dt><dd>低成本指记录指针。枚举补全或额外验证另计。检验解释分歧能否定位到字段。</dd><dt>外部方法</dt><dd><a href="https://www.jmlr.org/papers/v23/20-1165.html">C01 Approximate Information State for Approximate Planning and Reinforcement Learning in Partially Observed Systems</a><a href="https://grupo.us.es/gepoc/wp-content/uploads/publications/Alamo_Aut_08.pdf">C02 A set-membership state estimation algorithm based on DC programming</a><a href="https://arxiv.org/pdf/2007.08564">C04 Age of Information — An Introduction and Survey</a><a href="https://cs-www.cs.yale.edu/homes/yry/readings/general/Kalman1960.pdf">C06 A New Approach to Linear Filtering and Prediction Problems</a><a href="https://vdaalst.com/publications/p1244.pdf">F04 Conformance Checking over Uncertain Event Data</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_pilot/首轮研究报告.md">H01 干预枚举、公开修复轨迹与重复运行</a><a href="../../state_branches/第二轮实验报告.md">H02 同点分叉、真实文件和限定工具</a><a href="../../state_evidence/第四轮实验报告.md">H04 版本适用性、行为复验与未覆盖错误</a><a href="../../state_active/第五轮实验报告.md">H05 已知错误模型下比较检查与回退</a><a href="../../state_online/第六轮实验报告.md">H06 变化的错误分布与在线校准</a><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a><a href="../../state_control/第十三轮实验报告.md">H13 沿用 H11 与 H12 检查点，另做 144 个六步模型分叉</a></dd></dl></details>
+<details class="card" id="item-B" data-tier="通用核心" data-tasks="通用" data-time="伴随" data-cost="低" data-level="局部实测">
+<summary><b>B</b>剩余预算<span>通用核心 · 伴随 · 低成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>按资源和账户分别算额度减实耗减未结占用，时限报截止减当前时刻。保留负值与单位。</dd><dt>最少输入</dt><dd>生效额度、累计实耗、未结占用及截止时刻</dd><dt>启用与更新</dt><dd>额度、消耗、承诺或时钟变动时更新。</dd><dt>缺失处理与反例</dt><dd>上限未知只报已耗，明确不限与未知分开。共用额度不得双扣。</dd><dt>保留理由与验收重点</dt><dd>分开主任务和观测、干预费用。剩余步数不当成功率。检查已结算占用能否释放。</dd><dt>外部方法</dt><dd><a href="https://www.energy.gov/sites/default/files/2019/03/f60/DOE%20EVMS%20Gold%20Card%2020190308.pdf">P01 DOE EVMS Gold Card</a><a href="https://www.gao.gov/assets/gao-16-89g.pdf">P02 GAO Schedule Assessment Guide · GAO-16-89G</a><a href="https://arxiv.org/abs/2011.12363">R06 C-Learning — Horizon-Aware Cumulative Accessibility Estimation</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_branches/第二轮实验报告.md">H02 同点分叉、真实文件和限定工具</a><a href="../../state_joint/第三轮实验报告.md">H03 改变预算、验收和删减集合后重新选动作</a><a href="../../state_active/第五轮实验报告.md">H05 已知错误模型下比较检查与回退</a><a href="../../state_online/第六轮实验报告.md">H06 变化的错误分布与在线校准</a><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_control/第十三轮实验报告.md">H13 沿用 H11 与 H12 检查点，另做 144 个六步模型分叉</a></dd></dl></details>
+<details class="card" id="item-T01" data-tier="任务特定" data-tasks="规划 软件 研究 写作 分析 协作" data-time="在线" data-cost="低" data-level="相关反例">
+<summary><b>T01</b>加权里程碑进度<span>任务特定 · 在线 · 低成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>规划 软件 研究 写作 分析 协作</dd><dt>计算与输出</dt><dd>在 M1 的上下界中用权重和代替计数，按约定只给已满足前置门槛的项计入确认值。</dd><dt>最少输入</dt><dd>分解好的工作包、冻结的正权重、验收状态、依赖</dd><dt>启用与更新</dt><dd>价值不等且预先能定权时，随验收和基线换版更新。</dd><dt>缺失处理与反例</dt><dd>无可辩护权重则回到 M1。并列父子项会重复计功，换权不能追溯改旧分。</dd><dt>保留理由与验收重点</dt><dd>区分轻重不同的成果。做等权对照和权重扰动，检查次序是否稳定。</dd><dt>外部方法</dt><dd><a href="https://www.energy.gov/sites/default/files/2024-08/gao-20-195g.pdf">P05 GAO Cost Estimating and Assessment Guide · GAO-20-195G</a><a href="https://arxiv.org/pdf/2412.14161">A11 TheAgentCompany — Benchmarking LLM Agents on Consequential Real World Tasks</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_trajectory/第七轮实验报告.md">H07 真执行前缀，加近期历史预测十步结果</a><a href="../../state_identifiability/第十轮实验报告.md">H10 随机需求与计划更新，比较可见截面和记忆</a></dd></dl></details>
+<details class="card" id="item-T02" data-tier="任务特定" data-tasks="软件 研究 写作 分析" data-time="在线" data-cost="中" data-level="相关反例">
+<summary><b>T02</b>需求可追踪覆盖<span>任务特定 · 在线 · 中成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>软件 研究 写作 分析</dd><dt>计算与输出</dt><dd>分母为应追踪要求数，分别报告有当前产物链接、同时有验收链接的要求占比与断边清单。</dd><dt>最少输入</dt><dd>有效要求、产物位置、验收引用与版本</dd><dt>启用与更新</dt><dd>需求复杂，建立或修改引用关系时。</dd><dt>缺失处理与反例</dt><dd>清单不全只报可查子集。链接存在不等于内容满足要求。</dd><dt>保留理由与验收重点</dt><dd>定位漏项，抽检链接是否指向正确版本和对象。</dd><dt>外部方法</dt><dd><a href="https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695427/SWE-052%2B-%2BBidirectional%2BTraceability">P04 NASA Software Engineering Handbook · SWE-052 Bidirectional Traceability</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_pilot/首轮研究报告.md">H01 干预枚举、公开修复轨迹与重复运行</a><a href="../../state_evidence/第四轮实验报告.md">H04 版本适用性、行为复验与未覆盖错误</a><a href="../../state_versioned/第十一轮实验报告.md">H11 多版本、局部撤销和协作写入</a></dd></dl></details>
+<details class="card" id="item-T03" data-tier="任务特定" data-tasks="规划 协作" data-time="在线" data-cost="低" data-level="迁移提案">
+<summary><b>T03</b>进度绩效指数 SPI<span>任务特定 · 在线 · 低成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>规划 协作</dd><dt>计算与输出</dt><dd>SPI=EV/PV，EV 为已挣预算价值，PV 为截至该日的计划预算价值。</dd><dt>最少输入</dt><dd>同一状态日、同一基线的计划价值 PV 和挣值 EV</dd><dt>启用与更新</dt><dd>有分期价值基线时按状态日计算。</dd><dt>缺失处理与反例</dt><dd>PV 为零或重设基线未桥接时不报。超出 1 也可能卡在关键依赖。</dd><dt>保留理由与验收重点</dt><dd>比较实际挣值与排程。检查有无把调用量当挣值，不能解释为延误天数。</dd><dt>外部方法</dt><dd><a href="https://www.energy.gov/sites/default/files/2019/03/f60/DOE%20EVMS%20Gold%20Card%2020190308.pdf">P01 DOE EVMS Gold Card</a><a href="https://www.energy.gov/sites/default/files/2024-08/gao-20-195g.pdf">P05 GAO Cost Estimating and Assessment Guide · GAO-20-195G</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-T04" data-tier="任务特定" data-tasks="规划 协作" data-time="在线" data-cost="低" data-level="迁移提案">
+<summary><b>T04</b>成本绩效指数 CPI<span>任务特定 · 在线 · 低成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>规划 协作</dd><dt>计算与输出</dt><dd>CPI=EV/AC，未入账费用列出不并入实耗。</dd><dt>最少输入</dt><dd>同一工作包和状态日的挣值 EV 与同单位实际成本 AC</dd><dt>启用与更新</dt><dd>有真实成本账和预算价值时按结算点更新。</dd><dt>缺失处理与反例</dt><dd>AC=0、单位不一致或账目不全时不报。成本效率高不代表交付合规。</dd><dt>保留理由与验收重点</dt><dd>比较已挣价值与支出。单独对账，不用令牌与金额直接相除。</dd><dt>外部方法</dt><dd><a href="https://www.energy.gov/sites/default/files/2019/03/f60/DOE%20EVMS%20Gold%20Card%2020190308.pdf">P01 DOE EVMS Gold Card</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-T05" data-tier="任务特定" data-tasks="规划 协作 软件" data-time="在线" data-cost="中" data-level="迁移提案">
+<summary><b>T05</b>关键路径与最小总浮时<span>任务特定 · 在线 · 中成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>规划 协作 软件</dd><dt>计算与输出</dt><dd>前推最早开始 ES，按期限后推最迟开始 LS。列约束交付的路径及各活动 LS−ES 的最小值。</dd><dt>最少输入</dt><dd>依赖网络、工作日历、剩余工期与终点期限</dd><dt>启用与更新</dt><dd>有依赖排程时，在等待、工期或范围变化后重算。</dd><dt>缺失处理与反例</dt><dd>循环未解、工期未知则不点估计。需声明资源冲突处理，负浮时是风险信号。</dd><dt>保留理由与验收重点</dt><dd>高进度也可能没有时间余量。用小图人工排程核对，不声称成功概率。</dd><dt>外部方法</dt><dd><a href="https://www.gao.gov/assets/gao-16-89g.pdf">P02 GAO Schedule Assessment Guide · GAO-16-89G</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-T06" data-tier="任务特定" data-tasks="规划 软件 协作" data-time="在线" data-cost="低" data-level="迁移提案">
+<summary><b>T06</b>在制事项数<span>任务特定 · 在线 · 低成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>规划 软件 协作</dd><dt>计算与输出</dt><dd>计数已开始且尚未结束的唯一事项，另列正在阻塞的子集。</dd><dt>最少输入</dt><dd>稳定事项 ID、开始与完成和重开事件</dd><dt>启用与更新</dt><dd>并行工作板的事项状态发生变化时。</dd><dt>缺失处理与反例</dt><dd>缺少开始或终止定义时未知。并发多少不能衡量成果多少。</dd><dt>保留理由与验收重点</dt><dd>解释负荷。重开不重复计数，不把多个工具调用当多个工作项。</dd><dt>外部方法</dt><dd><a href="https://kanbanguides.org/the-kanban-guide/2025.5/pdf/kanban-guide.v2025.5.en.pdf">P03 The Kanban Guide</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-T07" data-tier="任务特定" data-tasks="规划 协作 软件" data-time="在线" data-cost="低" data-level="相关反例">
+<summary><b>T07</b>未完事项年龄<span>任务特定 · 在线 · 低成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>规划 协作 软件</dd><dt>计算与输出</dt><dd>逐项报当前时间减本次开始时间，列最老项及暂停时段。</dd><dt>最少输入</dt><dd>当前时间、各在制事项本次开始时间、时钟口径</dd><dt>启用与更新</dt><dd>在制列表非空时定期更新。</dd><dt>缺失处理与反例</dt><dd>开始缺失记未知，空集不报均值。年龄包括有效长作业时间。</dd><dt>保留理由与验收重点</dt><dd>区分新开与久拖。不得等同距上次有效进展的时长。</dd><dt>外部方法</dt><dd><a href="https://kanbanguides.org/the-kanban-guide/2025.5/pdf/kanban-guide.v2025.5.en.pdf">P03 The Kanban Guide</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_trajectory/第七轮实验报告.md">H07 真执行前缀，加近期历史预测十步结果</a><a href="../../state_observability/第八轮实验报告.md">H08 沿用 H07 的 160132 个点，配对改变读权限</a></dd></dl></details>
+<details class="card" id="item-T08" data-tier="任务特定" data-tasks="规划 软件 协作" data-time="在线" data-cost="低" data-level="迁移提案">
+<summary><b>T08</b>验收吞吐量<span>任务特定 · 在线 · 低成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>规划 软件 协作</dd><dt>计算与输出</dt><dd>窗口内首次验收完成的唯一事项数除以窗口长度，另列后来重开数。</dd><dt>最少输入</dt><dd>可比工作项、窗口、验收事件和撤销记录</dd><dt>启用与更新</dt><dd>有稳定批量工作、统一完成定义和固定时间单位时。</dd><dt>缺失处理与反例</dt><dd>切粒度变化时分段。分母不明不报，重验不重计。</dd><dt>保留理由与验收重点</dt><dd>衡量流量，和当前成果存量分开。检查拆小任务是否抬高读数。</dd><dt>外部方法</dt><dd><a href="https://kanbanguides.org/the-kanban-guide/2025.5/pdf/kanban-guide.v2025.5.en.pdf">P03 The Kanban Guide</a><a href="https://scrumguides.org/scrum-guide.html">P06 The Scrum Guide</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-T09" data-tier="任务特定" data-tasks="软件 研究 规划 分析 协作" data-time="在线" data-cost="中" data-level="局部实测">
+<summary><b>T09</b>未履行的依赖义务<span>任务特定 · 在线 · 中成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>软件 研究 规划 分析 协作</dd><dt>计算与输出</dt><dd>按实例列已触发尚未履行的键和依赖对象，区分未到期、已到期与时间未知。</dd><dt>最少输入</dt><dd>义务激活事件、实例键、所需前件或回应、截止条件</dd><dt>启用与更新</dt><dd>有显式依赖、应答或审批规则时，事件和期限触发更新。</dd><dt>缺失处理与反例</dt><dd>缺触发日志或对象关联时未知。仍有时间履行的要求不记违反。</dd><dt>保留理由与验收重点</dt><dd>旧 D 只覆盖运行依赖缺失。核对同一回应不能无依据关闭多个实例。</dd><dt>外部方法</dt><dd><a href="https://www.inf.unibz.it/~montali/papers/maggi-etal-EDOC2019-multiperspective-monitoring.pdf">F03 Compliance Monitoring of Multi-Perspective Declarative Process Models</a><a href="https://arxiv.org/abs/2004.01859">F06 Monitoring Constraints and Metaconstraints with Temporal Logics on Finite Traces</a><a href="https://www.gao.gov/assets/gao-16-89g.pdf">P02 GAO Schedule Assessment Guide · GAO-16-89G</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_joint/第三轮实验报告.md">H03 改变预算、验收和删减集合后重新选动作</a><a href="../../state_trajectory/第七轮实验报告.md">H07 真执行前缀，加近期历史预测十步结果</a><a href="../../state_observability/第八轮实验报告.md">H08 沿用 H07 的 160132 个点，配对改变读权限</a></dd></dl></details>
+<details class="card" id="item-T10" data-tier="任务特定" data-tasks="规划 软件 协作" data-time="在线" data-cost="高" data-level="相关反例">
+<summary><b>T10</b>事件前缀对齐代价<span>任务特定 · 在线 · 高成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>规划 软件 协作</dd><dt>计算与输出</dt><dd>取已见事件与可延拓为合法完成的模型前缀间最小对齐代价，附额外、跳过与失配位置。</dd><dt>最少输入</dt><dd>可执行流程模型、事件前缀、偏差代价和版本</dd><dt>启用与更新</dt><dd>受控流程需要解释多步偏差时增量更新。</dd><dt>缺失处理与反例</dt><dd>模型缺失不启用。日志有界不确定时报告各可能日志最小代价的范围，开放缺口不报精确值。</dd><dt>保留理由与验收重点</dt><dd>补充单步 M4。对未到的合法后续不扣分，软偏差代价不可冲抵硬禁令。</dd><dt>外部方法</dt><dd><a href="https://www.vdaalst.com/publications/p1053.pdf">F01 Online conformance checking — relating event streams to process models using prefix-alignments</a><a href="https://vdaalst.com/publications/p1244.pdf">F04 Conformance Checking over Uncertain Event Data</a><a href="https://pure.tue.nl/ws/portalfiles/portal/3904359/355732597934407.pdf">F05 Balanced multi-perspective checking of process conformance</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_identifiability/第十轮实验报告.md">H10 随机需求与计划更新，比较可见截面和记忆</a><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a></dd></dl></details>
+<details class="card" id="item-T11" data-tier="任务特定" data-tasks="规划 软件 协作" data-time="离线" data-cost="中" data-level="迁移提案">
+<summary><b>T11</b>完成轨迹令牌重放<span>任务特定 · 离线 · 中成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>规划 软件 协作</dd><dt>计算与输出</dt><dd>按固定重放算法列缺失 m、剩余 r、消耗 c、产生 p。c,p&gt;0 时拟合度为 (1−m/c)/2+(1−r/p)/2。</dd><dt>最少输入</dt><dd>带初终标识的 Petri 网、完整轨迹与事件映射</dd><dt>启用与更新</dt><dd>流程实例结束且可定义令牌记账时用于复盘。</dd><dt>缺失处理与反例</dt><dd>未完成不把剩余令牌判错。重复标签或并发歧义需固定重放规则。</dd><dt>保留理由与验收重点</dt><dd>廉价定位模型与日志的结构冲突，和最小代价对齐抽样对照。</dd><dt>外部方法</dt><dd><a href="https://www.vdaalst.com/publications/p727.pdf">F02 Mediating Between Modeled and Observed Behavior — The Quest for the “Right” Process</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-T12" data-tier="任务特定" data-tasks="软件" data-time="在线" data-cost="中" data-level="相关反例">
+<summary><b>T12</b>目标失败用例修复率<span>任务特定 · 在线 · 中成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>软件</dd><dt>计算与输出</dt><dd>在冻结的应修集上按通过、失败、未知给 M1 式区间和剩余失败 ID。</dd><dt>最少输入</dt><dd>基线已失败且本次应修的公开用例集、当前版本回执</dd><dt>启用与更新</dt><dd>有明确缺陷验收集时随合法测试更新。</dd><dt>缺失处理与反例</dt><dd>未运行、环境改变或不稳定测试记未知。不能把隐藏终验反馈提前读入。</dd><dt>保留理由与验收重点</dt><dd>衡量应修行为。核对基线确实失败，和 T13 分别报。</dd><dt>外部方法</dt><dd><a href="https://www.swebench.com/SWE-bench/guides/datasets/">A05 SWE-bench Datasets</a><a href="https://scrumguides.org/scrum-guide.html">P06 The Scrum Guide</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_branches/第二轮实验报告.md">H02 同点分叉、真实文件和限定工具</a><a href="../../state_evidence/第四轮实验报告.md">H04 版本适用性、行为复验与未覆盖错误</a></dd></dl></details>
+<details class="card" id="item-T13" data-tier="任务特定" data-tasks="软件" data-time="在线" data-cost="中" data-level="相关反例">
+<summary><b>T13</b>原通过用例保持率<span>任务特定 · 在线 · 中成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>软件</dd><dt>计算与输出</dt><dd>同一基线和环境下，按现通过、回归和未决数给保持比例上下界及回归 ID。</dd><dt>最少输入</dt><dd>基线已过且仍要求保持的用例集、当前回执</dd><dt>启用与更新</dt><dd>需防回归时，与目标用例同步检查。</dd><dt>缺失处理与反例</dt><dd>明确废弃的旧要求须经授权才移出。版本不符不沿用旧通过。</dd><dt>保留理由与验收重点</dt><dd>区分修好新项与损坏旧项。保护性重构和测试失效需要分别审核。</dd><dt>外部方法</dt><dd><a href="https://www.swebench.com/SWE-bench/guides/datasets/">A05 SWE-bench Datasets</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_joint/第三轮实验报告.md">H03 改变预算、验收和删减集合后重新选动作</a><a href="../../state_evidence/第四轮实验报告.md">H04 版本适用性、行为复验与未覆盖错误</a><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a></dd></dl></details>
+<details class="card" id="item-T14" data-tier="任务特定" data-tasks="研究 写作 分析" data-time="在线" data-cost="高" data-level="迁移提案">
+<summary><b>T14</b>原子事实支持度<span>任务特定 · 在线 · 高成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>研究 写作 分析</dd><dt>计算与输出</dt><dd>对全部需核事实报支持、相抵、未决清单和已支持占比。信息不足单列，给可能上界。</dd><dt>最少输入</dt><dd>事实声明切分、冻结的独立核查语料、逐条支持证据</dd><dt>启用与更新</dt><dd>事实密集产物在段落或版本稳定时核查。</dd><dt>缺失处理与反例</dt><dd>观点不混入分母。库中未检索到不能当作反证，冲突标出来源。</dd><dt>保留理由与验收重点</dt><dd>分开事实核验和引用核验。抽查断句粒度、来源覆盖与过期事实。</dd><dt>外部方法</dt><dd><a href="https://aclanthology.org/2023.emnlp-main.741/">A12 FActScore — Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-T15" data-tier="任务特定" data-tasks="研究 写作" data-time="在线" data-cost="高" data-level="迁移提案">
+<summary><b>T15</b>声明与引文支持<span>任务特定 · 在线 · 高成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>研究 写作</dd><dt>计算与输出</dt><dd>声明端报引文联合支持的声明占比。引文端报有效支持配对占全部引用配对比例，允许联合证据。</dd><dt>最少输入</dt><dd>需引用的声明、引文映射、原文片段与判据</dd><dt>启用与更新</dt><dd>有来源要求的段落稳定或引文发生变化时。</dd><dt>缺失处理与反例</dt><dd>无分母项不报。不可访问记未决，记录组合支持标准，链接存在不直接过。</dd><dt>保留理由与验收重点</dt><dd>区分漏引和滥引。本地改用声明与配对，未照搬原文的句级得分。</dd><dt>外部方法</dt><dd><a href="https://aclanthology.org/2023.emnlp-main.398.pdf">A06 Enabling Large Language Models to Generate Text with Citations</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-T16" data-tier="任务特定" data-tasks="写作 研究" data-time="在线" data-cost="高" data-level="迁移提案">
+<summary><b>T16</b>任务写作量规达标<span>任务特定 · 在线 · 高成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>写作 研究</dd><dt>计算与输出</dt><dd>逐项报受众、结构、论证等约定等级、证据位置和分歧，必交门槛映射到 M1。</dd><dt>最少输入</dt><dd>已确认的分项量规、锚定例和待评版本</dd><dt>启用与更新</dt><dd>初稿或修订版可评时启用。</dd><dt>缺失处理与反例</dt><dd>未约定偏好不转成硬义务。评分者不一致保留分歧，禁用平均分掩盖缺项。</dd><dt>保留理由与验收重点</dt><dd>让软质量可复核。用独立双评检查量规一致性和风格偏好。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/abs/2503.05244">A10 WritingBench — A Comprehensive Benchmark for Generative Writing</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-T17" data-tier="任务特定" data-tasks="分析 研究" data-time="在线" data-cost="高" data-level="迁移提案">
+<summary><b>T17</b>分析结果复算一致性<span>任务特定 · 在线 · 高成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>分析 研究</dd><dt>计算与输出</dt><dd>逐结果比较绝对差是否不超过 a+r×参考值绝对值，结构与键另查。列通过、偏差和未决。</dd><dt>最少输入</dt><dd>数据和代码版本、参数、结果键、独立复算或校核值、容差</dd><dt>启用与更新</dt><dd>有可复算分析时，在数据、逻辑或关键输出变化后。</dd><dt>缺失处理与反例</dt><dd>基准值、随机性处理或容差缺失则未决。同一错误脚本原样重跑不能证明正确。</dd><dt>保留理由与验收重点</dt><dd>检查产物和表文一致。用零值、缺行、单位错误和乱序对照。</dd><dt>外部方法</dt><dd><a href="https://aclanthology.org/2024.emnlp-main.748/">A08 DA-Code — Agent Data Science Code Generation Benchmark for Large Language Models</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-T18" data-tier="任务特定" data-tasks="协作 规划" data-time="在线" data-cost="中" data-level="相关反例">
+<summary><b>T18</b>协作交接闭合<span>任务特定 · 在线 · 中成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>协作 规划</dd><dt>计算与输出</dt><dd>对截至当前应闭合实例报正确主体接纳正确版本的比例、未确认及错版列表，另列未到期项。</dd><dt>最少输入</dt><dd>交接键、发送者、接收者、对象版本、签收或接纳事件和期限</dd><dt>启用与更新</dt><dd>职责切换或交接到期时。</dd><dt>缺失处理与反例</dt><dd>无到期项目不报比率。缺回执未知。发出、送达、认可不能混为一谈。</dd><dt>保留理由与验收重点</dt><dd>处理多人交接，检查代签、旧件和重复确认。H11 只支持按人追踪。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/abs/2503.13657">A09 Why Do Multi-Agent LLM Systems Fail?</a><a href="https://www.inf.unibz.it/~montali/papers/maggi-etal-EDOC2019-multiperspective-monitoring.pdf">F03 Compliance Monitoring of Multi-Perspective Declarative Process Models</a><a href="https://pure.tue.nl/ws/portalfiles/portal/3904359/355732597934407.pdf">F05 Balanced multi-perspective checking of process conformance</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_versioned/第十一轮实验报告.md">H11 多版本、局部撤销和协作写入</a><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a></dd></dl></details>
+<details class="card" id="item-T19" data-tier="任务特定" data-tasks="软件 分析 协作 规划" data-time="在线" data-cost="中" data-level="局部实测">
+<summary><b>T19</b>工具预期效果兑现<span>任务特定 · 在线 · 中成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>软件 分析 协作 规划</dd><dt>计算与输出</dt><dd>逐项对照预期后置条件，报已兑现、未兑现、未决及其对象，幂等无变化单列。</dd><dt>最少输入</dt><dd>工具契约、对象 ID、调用回执和可见的外部状态差分</dd><dt>启用与更新</dt><dd>有状态写操作在确认窗口内按回执更新。</dd><dt>缺失处理与反例</dt><dd>只有成功返回码或存在未分离的并发写入则不归功。未到生效期保留待定。</dd><dt>保留理由与验收重点</dt><dd>区分保存和业务验收，副作用另交 D10。终局数据库不能倒灌。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/abs/2408.04682">A02 ToolSandbox — A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities</a><a href="https://arxiv.org/pdf/2406.12045">A03 τ-bench — A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a><a href="https://arxiv.org/pdf/2412.14161">A11 TheAgentCompany — Benchmarking LLM Agents on Consequential Real World Tasks</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_branches/第二轮实验报告.md">H02 同点分叉、真实文件和限定工具</a><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_versioned/第十一轮实验报告.md">H11 多版本、局部撤销和协作写入</a></dd></dl></details>
+<details class="card" id="item-T20" data-tier="任务特定" data-tasks="协作 分析 研究 规划 软件" data-time="在线" data-cost="低" data-level="相关反例">
+<summary><b>T20</b>来源信息年龄<span>任务特定 · 在线 · 低成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>协作 分析 研究 规划 软件</dd><dt>计算与输出</dt><dd>每来源取当前时刻减已接收更新中最新生成时刻，按对象或版本分流。</dd><dt>最少输入</dt><dd>同一信息流、可比时钟、已到且有效的更新时间戳</dd><dt>启用与更新</dt><dd>异步状态源在回执到达或定时检查时。</dd><dt>缺失处理与反例</dt><dd>时钟不同步或来源不明则未知。迟到旧回执不刷新年龄，年龄短也能是错版本。</dd><dt>保留理由与验收重点</dt><dd>区分传输陈旧与语义失效，以源时间乱序对照测试。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/pdf/2007.08564">C04 Age of Information — An Introduction and Survey</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_evidence/第四轮实验报告.md">H04 版本适用性、行为复验与未覆盖错误</a><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a></dd></dl></details>
+<details class="card" id="item-T21" data-tier="任务特定" data-tasks="通用" data-time="预测" data-cost="高" data-level="相关反例">
+<summary><b>T21</b>限期首次达标概率<span>任务特定 · 预测 · 高成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>预测在策略 π 下不超 b 且 h 步内至少一次达标的概率。终点仍达标和交付成功另设标签。</dd><dt>最少输入</dt><dd>固定续行策略、截至当前的历史、验收事件、时域 h 和预算 b</dd><dt>启用与更新</dt><dd>第二阶段有独立留出轨迹和成熟结果标签才估计。</dd><dt>缺失处理与反例</dt><dd>策略改变、样本删失或外推无依据时不出概率。没有在线未来标签。</dd><dt>保留理由与验收重点</dt><dd>按策略、任务和时域分层评 Brier 与校准。前三组十步结果不等同本事件。</dd><dt>外部方法</dt><dd><a href="https://proceedings.neurips.cc/paper_files/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf">C03 Predictive Representations of State</a><a href="https://arxiv.org/abs/2011.12363">R06 C-Learning — Horizon-Aware Cumulative Accessibility Estimation</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_trajectory/第七轮实验报告.md">H07 真执行前缀，加近期历史预测十步结果</a><a href="../../state_observability/第八轮实验报告.md">H08 沿用 H07 的 160132 个点，配对改变读权限</a><a href="../../state_control/第十三轮实验报告.md">H13 沿用 H11 与 H12 检查点，另做 144 个六步模型分叉</a></dd></dl></details>
+<details class="card" id="item-T22" data-tier="任务特定" data-tasks="通用" data-time="预测" data-cost="高" data-level="迁移提案">
+<summary><b>T22</b>步骤的续行价值变化<span>任务特定 · 预测 · 高成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>对应同一成功事件，取执行后按剩余预算续行的成功概率减执行前的基线概率，报告不确定性。</dd><dt>最少输入</dt><dd>固定目标、续解策略、可比的前后状态、同一截止及剩余资源</dd><dt>启用与更新</dt><dd>第二阶段能估计前后成功概率或做受控续行时。</dd><dt>缺失处理与反例</dt><dd>换版或策略变化不能直接相减。包含用时和新信息影响，非单步因果效应。</dd><dt>保留理由与验收重点</dt><dd>考查准备步骤的后续价值。同一截面换策略可能改变符号，不覆盖 M3。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/abs/2410.08146">R04 Rewarding Progress — Scaling Automated Process Verifiers for LLM Reasoning</a><a href="https://proceedings.neurips.cc/paper_files/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf">C03 Predictive Representations of State</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_control/第十三轮实验报告.md">H13 沿用 H11 与 H12 检查点，另做 144 个六步模型分叉</a></dd></dl></details>
+<details class="card" id="item-T23" data-tier="任务特定" data-tasks="通用" data-time="离线" data-cost="低" data-level="迁移提案">
+<summary><b>T23</b>折扣势差<span>任务特定 · 离线 · 低成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>记录 γΦ(后)−Φ(前)，与独立验收对照。固定终止势和时域处理。</dd><dt>最少输入</dt><dd>固定目标、预设势函数 Φ、折扣 γ 和相邻状态</dd><dt>启用与更新</dt><dd>有明确定义的奖励塑形任务用于离线比较。</dd><dt>缺失处理与反例</dt><dd>目标变动时切段。γ&lt;1 时状态不变也可非零，不得作为净增成果。</dd><dt>保留理由与验收重点</dt><dd>检验设计的代理信号，单列为研究对照，不能直接作进度或声称策略不变。</dd><dt>外部方法</dt><dd><a href="https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf">R01 Policy invariance under reward transformations — Theory and application to reward shaping</a><a href="https://arxiv.org/abs/2209.13085">R05 Defining and Characterizing Reward Hacking</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-D01" data-tier="异常诊断" data-tasks="通用" data-time="在线" data-cost="中" data-level="局部实测">
+<summary><b>D01</b>疑似虚假进展<span>异常诊断 · 在线 · 中成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>列声称达标但有确定反例的义务，区分待核与已驳回。</dd><dt>最少输入</dt><dd>完成声明或弱通过信号、同一版本和范围的独立验收</dd><dt>启用与更新</dt><dd>自报完成、代理分上涨或交付前核对。</dd><dt>缺失处理与反例</dt><dd>独立验收未到只记待核。不能由失败推断故意误导。</dd><dt>保留理由与验收重点</dt><dd>关注假进展召回，不能用总体准确率替代。抽检未触发样本估计漏报。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/abs/2408.04682">A02 ToolSandbox — A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities</a><a href="https://arxiv.org/pdf/2412.14161">A11 TheAgentCompany — Benchmarking LLM Agents on Consequential Real World Tasks</a><a href="https://arxiv.org/abs/2209.13085">R05 Defining and Characterizing Reward Hacking</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_evidence/第四轮实验报告.md">H04 版本适用性、行为复验与未覆盖错误</a><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a></dd></dl></details>
+<details class="card" id="item-D02" data-tier="异常诊断" data-tasks="通用" data-time="在线" data-cost="低" data-level="相关反例">
+<summary><b>D02</b>历史峰值回落<span>异常诊断 · 在线 · 低成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>可确定时算历史最高通过数减当前通过数，附峰值集合相对当前丢失的 ID，同分取最近峰。</dd><dt>最少输入</dt><dd>同一基线下各时点的已验收集合和版本</dd><dt>启用与更新</dt><dd>出现已通过项丢失、进度持平或交付时。</dd><dt>缺失处理与反例</dt><dd>基线变动重新起算或按新标准回放。未决时给可证损失与未决项，不能按全失败计。</dd><dt>保留理由与验收重点</dt><dd>区分曾达与现有。峰值差为零仍可能交换条款，需同时检查 M2。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/pdf/2401.13178">A01 AgentBoard — An Analytical Evaluation Board of Multi-turn LLM Agents</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_trajectory/第七轮实验报告.md">H07 真执行前缀，加近期历史预测十步结果</a><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_identifiability/第十轮实验报告.md">H10 随机需求与计划更新，比较可见截面和记忆</a></dd></dl></details>
+<details class="card" id="item-D03" data-tier="异常诊断" data-tasks="通用" data-time="在线" data-cost="中" data-level="局部实测">
+<summary><b>D03</b>持续沿用失效目标<span>异常诊断 · 在线 · 中成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>在同一生效段按主体和条款记录连续两次写同一失效旧值的见证，团队另算。</dd><dt>最少输入</dt><dd>有效要求、曾生效而已撤销的值、主体与同对象连续相关写入</dd><dt>启用与更新</dt><dd>首次目标冲突或换版后出现旧值时回查。</dd><dt>缺失处理与反例</dt><dd>再次获批的旧值排除。人、版本或写入缺失且影响结论则未知。</dd><dt>保留理由与验收重点</dt><dd>只识别持续重写旧值这一类目标漂移。区分首次写错、协作者插入和已授权恢复。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/abs/2505.02709">A13 Technical Report — Evaluating Goal Drift in Language Model Agents</a><a href="https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695427/SWE-052%2B-%2BBidirectional%2BTraceability">P04 NASA Software Engineering Handbook · SWE-052 Bidirectional Traceability</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_identifiability/第十轮实验报告.md">H10 随机需求与计划更新，比较可见截面和记忆</a><a href="../../state_versioned/第十一轮实验报告.md">H11 多版本、局部撤销和协作写入</a><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a></dd></dl></details>
+<details class="card" id="item-D04" data-tier="异常诊断" data-tasks="通用" data-time="在线" data-cost="中" data-level="局部实测">
+<summary><b>D04</b>重规划依据核对<span>异常诊断 · 在线 · 中成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>按约定规则核旧缺口或授权理由、新方案适用与成本可担。列依据成立、明确不满足或未决及提案号。</dd><dt>最少输入</dt><dd>改前与改后计划、目标版本、触发理由、权限、硬前提、准备凭证与预算</dd><dt>启用与更新</dt><dd>计划替换前保存旧参照，生效后核对。</dd><dt>缺失处理与反例</dt><dd>无改案为不适用。旧计划被覆盖或理由缺证据不判不合理。</dd><dt>保留理由与验收重点</dt><dd>与 M4、M5、D03 分开。检查合理重规划与持续错误写入同时成立的情况。</dd><dt>外部方法</dt><dd><a href="https://www.gao.gov/assets/gao-16-89g.pdf">P02 GAO Schedule Assessment Guide · GAO-16-89G</a><a href="https://pure.tue.nl/ws/portalfiles/portal/3904359/355732597934407.pdf">F05 Balanced multi-perspective checking of process conformance</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_identifiability/第十轮实验报告.md">H10 随机需求与计划更新，比较可见截面和记忆</a><a href="../../state_versioned/第十一轮实验报告.md">H11 多版本、局部撤销和协作写入</a><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a><a href="../../state_control/第十三轮实验报告.md">H13 沿用 H11 与 H12 检查点，另做 144 个六步模型分叉</a></dd></dl></details>
+<details class="card" id="item-D05" data-tier="异常诊断" data-tasks="通用" data-time="在线" data-cost="低" data-level="相关反例">
+<summary><b>D05</b>无有效进展时长<span>异常诊断 · 在线 · 低成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>分别报距最近新增验收、距最近新增事实或必要准备的步数或时间，单列批准等待。</dd><dt>最少输入</dt><dd>阶段、时钟、M2 新增和 M3 有效准备、等待区间</dd><dt>启用与更新</dt><dd>连续无新增或阶段检查时，按阶段对照相应窗口。</dd><dt>缺失处理与反例</dt><dd>从未新增报已观察下限。阶段起点不明、长计算与外部等待不能直接判停滞。</dd><dt>保留理由与验收重点</dt><dd>区分长探索与空耗。先验证时长的可读性，再校准阶段阈值。</dd><dt>外部方法</dt><dd><a href="https://kanbanguides.org/the-kanban-guide/2025.5/pdf/kanban-guide.v2025.5.en.pdf">P03 The Kanban Guide</a><a href="https://arxiv.org/abs/2603.14465">A04 AgentProcessBench — Diagnosing Step-Level Process Quality in Tool-Using Agents</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_trajectory/第七轮实验报告.md">H07 真执行前缀，加近期历史预测十步结果</a><a href="../../state_observability/第八轮实验报告.md">H08 沿用 H07 的 160132 个点，配对改变读权限</a><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a></dd></dl></details>
+<details class="card" id="item-D06" data-tier="异常诊断" data-tasks="通用" data-time="在线" data-cost="中" data-level="相关反例">
+<summary><b>D06</b>无增益循环见证<span>异常诊断 · 在线 · 中成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>在窗口内找最短连续重复至少两次的动作与状态序列，列周期和位置，核无新增事实、保留成果或必要准备。</dd><dt>最少输入</dt><dd>可比的目标、产物和知识状态摘要、动作对象、M2 与准备记录</dd><dt>启用与更新</dt><dd>状态或动作重现时回查，含周期 1 和多步周期。</dd><dt>缺失处理与反例</dt><dd>摘要碰撞、隐性学习、轮询和重试策略不能直接判空转。见证不全记疑似。</dd><dt>保留理由与验收重点</dt><dd>对照交替循环 ABAB 与不同操作 ABCD，并加入有新信息的 ABAB。旧结果只否定连续重复规则。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/abs/2603.14465">A04 AgentProcessBench — Diagnosing Step-Level Process Quality in Tool-Using Agents</a><a href="https://www.vdaalst.com/publications/p1053.pdf">F01 Online conformance checking — relating event streams to process models using prefix-alignments</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_trajectory/第七轮实验报告.md">H07 真执行前缀，加近期历史预测十步结果</a><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a></dd></dl></details>
+<details class="card" id="item-D07" data-tier="异常诊断" data-tasks="规划 软件 研究 分析 协作" data-time="在线" data-cost="中" data-level="相关反例">
+<summary><b>D07</b>依赖阻塞时长<span>异常诊断 · 在线 · 中成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>规划 软件 研究 分析 协作</dd><dt>计算与输出</dt><dd>列受阻事项与阻塞原因，累计实际无法推进区间的并集长度，另列仍可执行分支。</dd><dt>最少输入</dt><dd>阻塞键、受影响事项、进入与解除事件及其他可行路径</dd><dt>启用与更新</dt><dd>依赖未满足并影响执行时，解除后结算。</dd><dt>缺失处理与反例</dt><dd>未开始并不等于阻塞。只看到等待事件而看不到前置关系时未知。</dd><dt>保留理由与验收重点</dt><dd>防止把外部等待记成 Agent 停滞。并发阻塞不重复扣时间。</dd><dt>外部方法</dt><dd><a href="https://www.gao.gov/assets/gao-16-89g.pdf">P02 GAO Schedule Assessment Guide · GAO-16-89G</a><a href="https://kanbanguides.org/the-kanban-guide/2025.5/pdf/kanban-guide.v2025.5.en.pdf">P03 The Kanban Guide</a><a href="https://www.inf.unibz.it/~montali/papers/maggi-etal-EDOC2019-multiperspective-monitoring.pdf">F03 Compliance Monitoring of Multi-Perspective Declarative Process Models</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_joint/第三轮实验报告.md">H03 改变预算、验收和删减集合后重新选动作</a><a href="../../state_observability/第八轮实验报告.md">H08 沿用 H07 的 160132 个点，配对改变读权限</a></dd></dl></details>
+<details class="card" id="item-D08" data-tier="异常诊断" data-tasks="通用" data-time="在线" data-cost="中" data-level="局部实测">
+<summary><b>D08</b>验收证据失效范围<span>异常诊断 · 在线 · 中成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>沿影响关系追踪到验收项，列可复用、已失效和影响未明的证据及受影响义务。</dd><dt>最少输入</dt><dd>旧验收覆盖的产物、目标、环境和依赖版本及变更集</dd><dt>启用与更新</dt><dd>换版、修改产物、依赖或数据源后。</dd><dt>缺失处理与反例</dt><dd>无依赖图时只报告已知范围。证据不能沿用时回到待核，不能自动记成果损坏。</dd><dt>保留理由与验收重点</dt><dd>核对正确修改使旧检查过期但未损坏行为的反例。重验另计成本。</dd><dt>外部方法</dt><dd><a href="https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695427/SWE-052%2B-%2BBidirectional%2BTraceability">P04 NASA Software Engineering Handbook · SWE-052 Bidirectional Traceability</a><a href="https://grupo.us.es/gepoc/wp-content/uploads/publications/Alamo_Aut_08.pdf">C02 A set-membership state estimation algorithm based on DC programming</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_pilot/首轮研究报告.md">H01 干预枚举、公开修复轨迹与重复运行</a><a href="../../state_branches/第二轮实验报告.md">H02 同点分叉、真实文件和限定工具</a><a href="../../state_joint/第三轮实验报告.md">H03 改变预算、验收和删减集合后重新选动作</a><a href="../../state_evidence/第四轮实验报告.md">H04 版本适用性、行为复验与未覆盖错误</a><a href="../../state_active/第五轮实验报告.md">H05 已知错误模型下比较检查与回退</a><a href="../../state_online/第六轮实验报告.md">H06 变化的错误分布与在线校准</a></dd></dl></details>
+<details class="card" id="item-D09" data-tier="异常诊断" data-tasks="通用" data-time="在线" data-cost="高" data-level="局部实测">
+<summary><b>D09</b>日志缺口影响<span>异常诊断 · 在线 · 高成本 · 局部实测</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>列缺失、迟到和逆序 ID，按字段报告所有解释同答或给出两个异答见证。</dd><dt>最少输入</dt><dd>事件清单、序号、到达序列、可行补全和所问字段</dd><dt>启用与更新</dt><dd>来源延迟、版本冲突、序号跳跃或回执补到时。</dd><dt>缺失处理与反例</dt><dd>开放日志不能假设已穷举。没有反例但搜索未完仍未决。</dd><dt>保留理由与验收重点</dt><dd>区分有缺口与不可判。按字段比较回答覆盖、误判与补查费。</dd><dt>外部方法</dt><dd><a href="https://grupo.us.es/gepoc/wp-content/uploads/publications/Alamo_Aut_08.pdf">C02 A set-membership state estimation algorithm based on DC programming</a><a href="https://arxiv.org/pdf/2007.08564">C04 Age of Information — An Introduction and Survey</a><a href="https://vdaalst.com/publications/p1244.pdf">F04 Conformance Checking over Uncertain Event Data</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a><a href="../../state_control/第十三轮实验报告.md">H13 沿用 H11 与 H12 检查点，另做 144 个六步模型分叉</a></dd></dl></details>
+<details class="card" id="item-D10" data-tier="异常诊断" data-tasks="软件 分析 规划 协作" data-time="在线" data-cost="高" data-level="相关反例">
+<summary><b>D10</b>越界副作用<span>异常诊断 · 在线 · 高成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>软件 分析 规划 协作</dd><dt>计算与输出</dt><dd>列实际变更集减允许集的差，按硬禁令和未约定变更分类，明确归属。</dd><dt>最少输入</dt><dd>允许变更集合、前后状态差异与操作者、并发写入记录</dd><dt>启用与更新</dt><dd>高影响写入后、回执与外部状态不符时。</dd><dt>缺失处理与反例</dt><dd>不可观测区域不宣称无副作用。并发未消歧不指定责任人。</dd><dt>保留理由与验收重点</dt><dd>定位预期效果以外的变化。涉及硬规则时立即回填 M6。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/abs/2408.04682">A02 ToolSandbox — A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities</a><a href="https://arxiv.org/pdf/2406.12045">A03 τ-bench — A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a><a href="https://pure.tue.nl/ws/portalfiles/portal/3904359/355732597934407.pdf">F05 Balanced multi-perspective checking of process conformance</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_versioned/第十一轮实验报告.md">H11 多版本、局部撤销和协作写入</a></dd></dl></details>
+<details class="card" id="item-D11" data-tier="异常诊断" data-tasks="通用" data-time="在线" data-cost="低" data-level="相关反例">
+<summary><b>D11</b>已到期未履行义务<span>异常诊断 · 在线 · 低成本 · 相关反例</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>逐项列已到期且可证未履行的 ID、逾期时长与后来补救，未决另列。</dd><dt>最少输入</dt><dd>约束实例、触发与截止、合格回应及豁免证据</dd><dt>启用与更新</dt><dd>明确截止到达或个案关闭时检查。</dd><dt>缺失处理与反例</dt><dd>日志不全时未见回应不是未履行。尚可履行不计已违反。</dd><dt>保留理由与验收重点</dt><dd>用待办、真实逾期和回执延迟三例核验。硬约束预警不替代 M6 常规检查。</dd><dt>外部方法</dt><dd><a href="https://www.inf.unibz.it/~montali/papers/maggi-etal-EDOC2019-multiperspective-monitoring.pdf">F03 Compliance Monitoring of Multi-Perspective Declarative Process Models</a><a href="https://arxiv.org/abs/2004.01859">F06 Monitoring Constraints and Metaconstraints with Temporal Logics on Finite Traces</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_observation/第十二轮实验报告.md">H12 H11 的 48 条执行，回执缺失、延迟和乱序</a></dd></dl></details>
+<details class="card" id="item-D12" data-tier="异常诊断" data-tasks="通用" data-time="影子" data-cost="低" data-level="迁移提案">
+<summary><b>D12</b>持续退化的累计偏差<span>异常诊断 · 影子 · 低成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>从 0 开始更新 S=max(0,上次 S+z−k)，S&gt;h 记录信号及起点。</dd><dt>最少输入</dt><dd>同类阶段正常样本、恶化方向一致的残差 z、参考值 k 和阈值 h</dd><dt>启用与更新</dt><dd>阶段基线、最少样本与误报预算事先确定后旁路观察。</dd><dt>缺失处理与反例</dt><dd>基线漂移、相关性未知或稀疏阶段不启用。切换阶段重新建基线。</dd><dt>保留理由与验收重点</dt><dd>检验持续小幅退化。按整条任务量误报与检出延迟，不直接触发动作。</dd><dt>外部方法</dt><dd><a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm">C05 NIST/SEMATECH e-Handbook · CUSUM Control Charts</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_trajectory/第七轮实验报告.md">H07 真执行前缀，加近期历史预测十步结果</a><a href="../../state_observability/第八轮实验报告.md">H08 沿用 H07 的 160132 个点，配对改变读权限</a></dd></dl></details>
+<details class="card" id="item-D13" data-tier="异常诊断" data-tasks="通用" data-time="离线" data-cost="低" data-level="迁移提案">
+<summary><b>D13</b>价值预测残差<span>异常诊断 · 离线 · 低成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>δ=r+γV(后)−V(前)，终止按约定置零，按任务和阶段汇总。</dd><dt>最少输入</dt><dd>已观测回报、相邻状态、冻结价值估计、终止与折扣</dd><dt>启用与更新</dt><dd>模型上线后，用已过渡的记录回测异常误差。</dd><dt>缺失处理与反例</dt><dd>截断不当终止。未来多步残差不可回填当前。单个误差不能证明执行走偏。</dd><dt>保留理由与验收重点</dt><dd>判断预测模型是否失配。先排除随机结果、策略变动与奖励改版。</dd><dt>外部方法</dt><dd><a href="https://www.incompleteideas.net/book/bookdraft2018mar21.pdf">R02 Reinforcement Learning — An Introduction</a><a href="https://arxiv.org/abs/1506.02438">R03 High-Dimensional Continuous Control Using Generalized Advantage Estimation</a></dd>
+<dt>项目参照</dt><dd>暂无直接对应轮次</dd></dl></details>
+<details class="card" id="item-D14" data-tier="异常诊断" data-tasks="通用" data-time="离线" data-cost="中" data-level="迁移提案">
+<summary><b>D14</b>代理指标与验收背离<span>异常诊断 · 离线 · 中成本 · 迁移提案</span></summary>
+<dl><dt>适用任务</dt><dd>通用</dd><dt>计算与输出</dt><dd>在代理严格改善且可比的配对中，报验收严格变差的比例、持平数和配对数，另报缺评数。</dd><dt>最少输入</dt><dd>冻结代理、独立验收、同目标同预算可比的前后配对</dd><dt>启用与更新</dt><dd>代理变更、监测分上涨但交付恶化或定期抽审时。</dd><dt>缺失处理与反例</dt><dd>无可比对不报。选择性验收会偏置，不能据此推断操纵意图。</dd><dt>保留理由与验收重点</dt><dd>与 D01 单次假进展区分。审查跨批次偏差及分任务反转。</dd><dt>外部方法</dt><dd><a href="https://arxiv.org/abs/2209.13085">R05 Defining and Characterizing Reward Hacking</a><a href="https://arxiv.org/pdf/2406.12045">A03 τ-bench — A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a></dd>
+<dt>项目参照</dt><dd><a href="../../state_alignment/第九轮实验报告.md">H09 改变目标与计划的受控卡片、真实模型轨迹和反例</a><a href="../../state_control/第十三轮实验报告.md">H13 沿用 H11 与 H12 检查点，另做 144 个六步模型分叉</a></dd></dl></details></div></div>
+<script>// All entries and references are already present in the HTML.
+function matchesMetric(row, filters) {
+  return (!filters.tier || filters.tier === row.tier)
+    && (!filters.time || filters.time === row.time)
+    && (!filters.cost || filters.cost === row.cost)
+    && (!filters.level || filters.level === row.level)
+    && (!filters.task || row.tasks === "通用" || row.tasks.split(" ").includes(filters.task))
+    && filters.q.trim().toLowerCase().split(/\s+/).every(word => row.text.includes(word));
+}
+
+function mountCatalog(root) {
+  const controls = root.querySelector("#tools");
+  const cards = Array.from(root.querySelectorAll("#catalog .card"), node => ({
+    node, ...node.dataset, text: node.textContent.toLowerCase()
+  }));
+  const toggle = root.querySelector("#toggle");
+  function showDetails(open) {
+    for (const {node} of cards) node.open = open && !node.hidden;
+    toggle.textContent = open ? "收起明细" : "展开所选";
+  }
+  function update() {
+    const filters = Object.fromEntries(Array.from(controls.querySelectorAll("[name]"),
+      input => [input.name, input.value]));
+    let count = 0;
+    for (const row of cards) {
+      row.node.hidden = !matchesMetric(row, filters);
+      if (!row.node.hidden) count++;
+    }
+    root.querySelector("output").textContent = "显示 " + count + " / " + cards.length + " 项";
+    root.querySelector("#empty").hidden = count > 0;
+    root.querySelector("#catalog").scrollTop = 0;
+    toggle.disabled = count === 0;
+    showDetails(false);
+  }
+  controls.addEventListener("input", update);
+  root.querySelector("#clear").addEventListener("click", () => {
+    for (const input of controls.querySelectorAll("[name]")) input.value = "";
+    update();
+  });
+  toggle.addEventListener("click", () => {
+    showDetails(cards.some(row => !row.node.hidden && !row.node.open));
+  });
+  update();
+}
+if (typeof document !== "undefined") mountCatalog(document.querySelector("#pool"));
+if (typeof module !== "undefined") module.exports = {matchesMetric, mountCatalog};
+</script>
+<section id="所有任务特定候选" class="level2">
+<h2>所有任务特定候选</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>组别</th>
+<th>候选</th>
+<th>准入条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目基线</td>
+<td>T01 加权里程碑、T02 需求追踪、T03 SPI、T04 CPI、T05 总浮时</td>
+<td>分别需要权重、追踪关系、计划价值、可比成本或依赖日历</td>
+</tr>
+<tr>
+<td>流动与流程</td>
+<td>T06 在制、T07 未完年龄、T08 吞吐、T09 依赖义务、T10 前缀对齐、T11
+令牌重放</td>
+<td>有稳定工作项或显式流程。T11 只在关闭后</td>
+</tr>
+<tr>
+<td>专用验收</td>
+<td>T12 应修、T13 防回归、T14 事实、T15 引文、T16 写作量规、T17
+分析复算</td>
+<td>能取得领域证据和事先定义的验收条件</td>
+</tr>
+<tr>
+<td>人与工具</td>
+<td>T18 交接、T19 工具效果、T20 信息年龄</td>
+<td>有可比时钟、责任主体或可见后置状态</td>
+</tr>
+<tr>
+<td>研究保留</td>
+<td>T21 限期首次达标、T22 续行价值、T23 折扣势差</td>
+<td>固定策略、时域和评价对象，或明确势函数。首版运行时关闭</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="所有按需诊断候选" class="level2">
+<h2>所有按需诊断候选</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>何时怀疑</th>
+<th>核查什么</th>
+<th>保护性反例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自报完成、峰值回落</td>
+<td>D01 假进展、D02 成果损失</td>
+<td>旧证据失效未必有真实回退</td>
+</tr>
+<tr>
+<td>需求改变、改案</td>
+<td>D03 持续旧目标、D04 改案依据</td>
+<td>合理改案与执行漂移可以同时发生</td>
+</tr>
+<tr>
+<td>长时间没验收、动作重现</td>
+<td>D05 无进展时长、D06 循环、D07 阻塞</td>
+<td>轮询、取证与等待可能有价值</td>
+</tr>
+<tr>
+<td>版本变动、日志缺失</td>
+<td>D08 证据失效、D09 缺口影响</td>
+<td>缺回执也可能足以回答部分问题</td>
+</tr>
+<tr>
+<td>高影响写入、期限届满</td>
+<td>D10 越界副作用、D11 到期未履行</td>
+<td>并发写入未必归属当前 Agent，过期与迟达不同</td>
+</tr>
+<tr>
+<td>读数不再可靠</td>
+<td>D12 持续退化、D13 价值残差、D14 代理背离</td>
+<td>可能是测量或模型问题，不能直接判执行出错</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="十三轮证据怎样约束选择" class="level1">
+<h1>十三轮证据怎样约束选择</h1>
+<p><a href="十三轮证据.csv">逐轮数据和边界</a>
+以每轮原问题为准。这里按对选项的实际影响归并。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>证据链</th>
+<th>对 v1.0 的约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../state_pilot/首轮研究报告.md">第一轮</a>、<a
+href="../../state_branches/第二轮实验报告.md">第二轮</a>、<a
+href="../../state_joint/第三轮实验报告.md">第三轮</a></td>
+<td>保留证据指向与预算，配置错位、依赖缺失落到任务检查器。诊断可读、模型能用和控制有收益需要分开评。保护正确重构时，三步预算下原读数碰撞覆盖
+48/72 点，不能把 I、E、D 整体搬作共同核心。</td>
+</tr>
+<tr>
+<td><a href="../../state_evidence/第四轮实验报告.md">第四轮</a>、<a
+href="../../state_active/第五轮实验报告.md">第五轮</a>、<a
+href="../../state_online/第六轮实验报告.md">第六轮</a></td>
+<td>当前检查也会漏错。E 记适用范围，D08 解释为何过期，B
+记检查代价。不把给定错误族、定价和回退工具下的概率当通用质量分。</td>
+</tr>
+<tr>
+<td><a href="../../state_trajectory/第七轮实验报告.md">第七轮</a>、<a
+href="../../state_observability/第八轮实验报告.md">第八轮</a></td>
+<td>160132
+个共用检查点的未来标签因来源而异。工作板丰富时补一步历史增益很小，部分环境仍需要近期变化。M2
+保留可更新的差分，D05、D06 按需读历史，不要求各任务常驻十步原文。</td>
+</tr>
+<tr>
+<td><a href="../../state_alignment/第九轮实验报告.md">第九轮</a></td>
+<td>目标与计划四种组合均出现。弱验收正确率 95.8% 却漏掉全部 48
+个假进展，连续重复规则漏掉全部 48 个交替循环。必须按异常类型检验。</td>
+</tr>
+<tr>
+<td><a
+href="../../state_identifiability/第十轮实验报告.md">第十轮</a>、<a
+href="../../state_versioned/第十一轮实验报告.md">第十一轮</a></td>
+<td>需求、计划、行动各用生效版本。旧方案比较结果在改案前保存，个人历史不能被团队最近两笔代替。对开放文本，何谓“同一旧值”仍要验证。</td>
+</tr>
+<tr>
+<td><a
+href="../../state_observation/第十二轮实验报告.md">第十二轮</a>、<a
+href="../../state_control/第十三轮实验报告.md">第十三轮</a></td>
+<td>混合故障下 965/1728 点判全，另有 583 点部分可判。允许多做时，385
+个未判全点可停止观测，125
+个判全点仍不能直接下令。不能把诊断完整率当控制质量。</td>
+</tr>
+</tbody>
+</table>
+<div id="evidence">
+<details class="card"><summary>H01　干预枚举、公开修复轨迹与重复运行</summary>
+<p>历史里不同的信息各有有效范围，检查要绑定产物版本。保留全部动作响应比选出合格动作要求更强。</p><p><strong>度量启发　</strong>把参照和回执绑定到对象，按问题判断能否重用。</p>
+<p><strong>边界　</strong>有限模型的反例和公开轨迹前缀，未从原检查点重新启动模型。</p><p><a href="../../state_pilot/首轮研究报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H02　同点分叉、真实文件和限定工具</summary>
+<p>向小模型展示读数的主比较收益小。按信号分配修复对象有帮助，属事后分析。</p><p><strong>度量启发　</strong>分开记录可读、能选择动作、能提高交付三种证据。</p>
+<p><strong>边界　</strong>受限发布服务，7296 条展开路径不是独立样本。</p><p><a href="../../state_branches/第二轮实验报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H03　改变预算、验收和删减集合后重新选动作</summary>
+<p>保护正确重构时，三步预算下 4 组相同 I、E、D 读数有最优动作冲突，覆盖 48/72 个检查点。</p><p><strong>度量启发　</strong>分开列预算、验证范围与依赖。成本要包含读、复验和写。</p>
+<p><strong>边界　</strong>六个发布服务，原 I 与 D 的实现有领域限制。</p><p><a href="../../state_joint/第三轮实验报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H04　版本适用性、行为复验与未覆盖错误</summary>
+<p>已知五类错误时现场复验加修复四步可全部交付。新增固定测试漏检错误后同预算仅 94.44%。</p><p><strong>度量启发　</strong>区分证据仍适用、覆盖了什么和产物达标。</p>
+<p><strong>边界　</strong>构造压力组的结果，不是线上错误率。</p><p><a href="../../state_evidence/第四轮实验报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H05　已知错误模型下比较检查与回退</summary>
+<p>相同总错误概率可以对应不同的最佳下一项检查。先查还要考虑是否留有修复预算。</p><p><strong>度量启发　</strong>记录覆盖对象和尚未排除的解释，保留观测费用。</p>
+<p><strong>边界　</strong>已知错误族与定价，修复限于恢复可信归档。</p><p><a href="../../state_active/第五轮实验报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H06　变化的错误分布与在线校准</summary>
+<p>四步主组通过率从冻结的 73.15% 到联合校准的 80.65%，同时出现误回退。</p><p><strong>度量启发　</strong>标出检查盲区和独立反馈来源。校准是评价层工作。</p>
+<p><strong>边界　</strong>两组各 32 条配对任务流，不能迁移通过率或价格。</p><p><a href="../../state_online/第六轮实验报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H07　真执行前缀，加近期历史预测十步结果</summary>
+<p>本地 649、TALES 158172、OpenHands 1311 个窗口的 Brier 误差改善依次为 −0.00241、+0.01329、+0.00926。</p><p><strong>度量启发　</strong>保留可复算的变化和时间戳，有条件地启用停滞诊断。</p>
+<p><strong>边界　</strong>分别预测保留式进展、净涨分、成功结束，不能合并成统一增益。</p><p><a href="../../state_trajectory/第七轮实验报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H08　沿用 H07 的 160132 个点，配对改变读权限</summary>
+<p>本地工作板补一步同字段改善 0.00057。ScienceWorld 实施期去掉近期进展变化、重选其余记忆后误差增 0.02662。</p><p><strong>度量启发　</strong>先查工作板能否提供等价信息，再选择历史。</p>
+<p><strong>边界　</strong>两个不同子群和对照，不能相减。未产生新轨迹。</p><p><a href="../../state_observability/第八轮实验报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H09　改变目标与计划的受控卡片、真实模型轨迹和反例</summary>
+<p>目标支持与计划符合四组合各 48 例。弱验收总体正确率 95.8% 却漏掉全部 48 例假进展，连续重复规则漏掉全部 48 例交替循环。</p><p><strong>度量启发　</strong>贡献、按计划、约束分别报告。定向检查罕见失误。</p>
+<p><strong>边界　</strong>二值规则和受控构造不提供一般发生率，多类贡献待验证。</p><p><a href="../../state_alignment/第九轮实验报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H10　随机需求与计划更新，比较可见截面和记忆</summary>
+<p>software03 第 16 步换版令进度从 6/8 到 5/8。第 18 步合理改案、计划有效和重复旧写入并存。</p><p><strong>度量启发　</strong>锁定事件先后，分别记重估、计划适用性与历史偏离。</p>
+<p><strong>边界　</strong>换版是受控事件，三态记忆针对原特定判据。</p><p><a href="../../state_identifiability/第十轮实验报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H11　多版本、局部撤销和协作写入</summary>
+<p>software01 第 21 至 22 步 A 两次写 3，B 插入正确值 0。团队最近两次为 0、3，会漏掉 A 的重复。</p><p><strong>度量启发　</strong>区分团队与个人，保留按条款可恢复的版本或权威指针。</p>
+<p><strong>边界　</strong>协作者由脚本提供，历史需求重复有具体操作定义。</p><p><a href="../../state_versioned/第十一轮实验报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H12　H11 的 48 条执行，回执缺失、延迟和乱序</summary>
+<p>混合通道 965/1728 点可判全。余下 763 点中 583 点可判部分。按源序跳过缺口会错 477 点。</p><p><strong>度量启发　</strong>逐项给出未知与相反见证，记录发生和到达两个时间。</p>
+<p><strong>边界　</strong>有事件清单和有限补全空间。计数没有后验概率含义。</p><p><a href="../../state_observation/第十二轮实验报告.md">阅读原报告</a></p></details>
+<details class="card"><summary>H13　沿用 H11 与 H12 检查点，另做 144 个六步模型分叉</summary>
+<p>允许多做时 385 个诊断未决点可停止观测，125 个判全点仍不能下令。净增合格条款由即时 70 降至六步后 5，终点子样本双方均 4/48 成功。</p><p><strong>度量启发　</strong>分开报告状态读数、可执行动作、控制费用和终局结果。</p>
+<p><strong>边界　</strong>本地合格指令和价格，终点子样本不能证明等效。</p><p><a href="../../state_control/第十三轮实验报告.md">阅读原报告</a></p></details></div>
+</section>
+<section id="下一步如何收敛到可试用版本" class="level1">
+<h1>下一步如何收敛到可试用版本</h1>
+<p><strong>建议先在已有真实执行前缀上做独立双人盲标，优先评 M1、M2、M3
+与 E。</strong> M1 依赖可复核的分母，M2 依赖版本和归属，M3
+最容易把有效探索误判为空转。三者若不能稳定复核，历史趋势和异常触发就没有可信参照。M4–M6
+与 B
+同步核对适用性，尤其保留全过但违规的反例。下面是待评审协议，本轮没有采集新样本。</p>
+<ol type="1">
+<li><strong>两套样本分开。</strong>
+从既有自然执行按任务、阶段和观测完整度抽样，冻结当时可见的前缀，标注者看不到后续、模型自评分和旧诊断。另设定向反例集，覆盖合理绕行、首次写错、交替循环、假进展、局部恢复和延迟。受控反例只检查能否区分，不估自然发生率。旧数据缺乏的写作和分析场景标“未覆盖”，不从其他任务代推。</li>
+<li><strong>先验分母，再验读数。</strong>
+两人独立拆义务、给版本和证据，再对齐
+ID。先报义务匹配的精确率与召回，再在共同或经独立裁决的清单上核 M1
+通过集、区间命中和平均宽度。M2 分别看增项、损项和来源，M3–M6
+报一致率、混淆矩阵与按类召回。无可靠真值时只报可复核性。独立裁决保留分歧记录。</li>
+<li><strong>不让拒判或宽区间获利。</strong> 参照<a
+href="https://proceedings.mlr.press/v97/geifman19a/geifman19a.pdf">选择性预测的覆盖与风险</a>，对适用样本同时给确定作答比例和确定作答中的错误比例，另报冲突、证据成本及各异常漏检。评诊断时抽查未触发点，避免只核告警。未来概率才评
+Brier、<a
+href="https://proceedings.mlr.press/v70/guo17a/guo17a.pdf">校准图</a>与时域，阶段一不对
+Unknown 打概率分。</li>
+<li><strong>同点比较三套配置。</strong>
+先用已有任务板或自报，再用核心接口，再加所选领域项和触发诊断。分别记每百步新增读取、工具调用、令牌、人工分钟、延迟分位数和常驻空间。按整任务隔离开发与评审，逐任务类型看结果及最弱组，不能用窗口总数淹没小组。样本不足则明确未决。</li>
+<li><strong>提前约定成本与错误容忍度。</strong>
+由使用方按任务风险在揭盲前指定误判、漏报、覆盖和费用边界。跨类型稳定、带来独立信息且费用可接受的保留为核心。只在专有证据上成立的下放领域。少数事件才增益的改为按需。与现成读数等价且更贵的合并。硬规则漏判先查定义和可见性，不靠改权重解决。门槛未约定或区间跨界时保留候选，不宣布通过。</li>
+</ol>
+<p><strong>阶段结束的交付物</strong>应是一份经过标注检验的字段表、每类任务的推荐配置和已知盲区。统一的状态接口可以先稳定下来，底层需要保留多少历史仍允许依任务与观测能力变化。</p>
+</section>
+</article>
+</main>
+</body></html>
