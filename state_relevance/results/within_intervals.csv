@@ -1,0 +1,17 @@
+subset,split,method,clusters,metric,value,lo,hi,replicates
+all,question,K,104,gate_minus_rank,0.090997,-0.012693,0.170386,1000
+all,question,full,104,gate_minus_rank,0.088093,-0.014906,0.166414,1000
+all,domain,K,104,gate_minus_rank,0.07938,-0.029766,0.161902,1000
+all,domain,full,104,gate_minus_rank,0.071636,-0.046175,0.158452,1000
+20+,question,K,39,gate_minus_rank,0.475336,0.109893,0.570093,1000
+20+,question,full,39,gate_minus_rank,0.443946,0.030223,0.560498,1000
+20+,domain,K,39,gate_minus_rank,0.479821,0.113449,0.572562,1000
+20+,domain,full,39,gate_minus_rank,0.452915,0.058113,0.554378,1000
+fresh,question,K,104,gate_minus_rank,0.00618,-0.014753,0.036102,1000
+fresh,question,full,104,gate_minus_rank,0.014833,-0.004131,0.041903,1000
+fresh,domain,K,104,gate_minus_rank,0.009889,-0.012429,0.042621,1000
+fresh,domain,full,104,gate_minus_rank,-0.004944,-0.020695,0.011862,1000
+other,question,K,76,gate_minus_rank,0.316964,-0.18437,0.486129,1000
+other,question,full,76,gate_minus_rank,0.348214,-0.107481,0.498817,1000
+other,domain,K,76,gate_minus_rank,0.330357,-0.182232,0.493396,1000
+other,domain,full,76,gate_minus_rank,0.379464,-0.035045,0.520457,1000

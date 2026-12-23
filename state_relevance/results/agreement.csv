@@ -1,0 +1,9 @@
+left,right,same,n,agreement,kappa,both,same_both
+qwen,smol,59,60,0.983333,0.791667,60,59
+qwen,blind,25,60,0.416667,0.071618,36,25
+smol,blind,24,60,0.4,0.039146,36,24
+blind,extra,50,60,0.833333,0.754702,36,36
+qwen,expert,37,60,0.616667,0.13371,60,37
+smol,expert,36,60,0.6,0.08976,60,36
+blind,expert,31,60,0.516667,0.330512,36,31
+extra,expert,39,60,0.65,0.457131,46,39

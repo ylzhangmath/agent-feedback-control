@@ -1,0 +1,6 @@
+group,rid,earlier,later,need_before,need_after,prior_before,prior_after,reply
+AndPlaceSimple,1039ca418bcb9677,42,75,1,1,0,1,d6a9467a382a63ae
+CleanThenPlaceInRecep,3759e9460047ae40,50,72,1,1,0,1,3b5910f3703de92d
+CoolThenPlaceInRecep,9a096f8dc757191b,31,32,1,1,0,1,b1820d8f75be0e43
+HeatThenPlaceInRecep,ddbefd6fe17e9404,43,56,1,1,0,1,d05ae9187a6a7b2a
+TwoObjAndPlace,008a510c1b765b6f,27,48,2,2,0,3,f5cfce2fce011da6
