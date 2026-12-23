@@ -1,0 +1,82 @@
+<style>
+article a{overflow-wrap:anywhere}article table{display:block;overflow-x:auto;line-height:1.6}
+article td:first-child{min-width:6em}td:not(:first-child),th{min-width:5em}
+.exp{background:var(--wash);border:1px solid var(--rule);padding:16px;border-radius:14px;margin:20px auto}
+.exp h3{margin:0 0 9px}.form{display:flex;gap:9px 16px;flex-wrap:wrap;align-items:center}
+.form label{display:flex;gap:8px;align-items:center;font-size:.88em;max-width:100%}
+.exp select{background:var(--surface);color:var(--head);min-width:0;max-width:100%;padding:6px;border:1px solid var(--rule);border-radius:5px;font:inherit}
+.est{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:1.1em 0}
+.est div{color:var(--dim);font-size:.83em;background:var(--surface);border-radius:10px;padding:10px 12px}
+.est b{display:block;font-weight:600;color:var(--head);font-size:1.65em}
+.exp p,.exp output{font-size:.9rem;line-height:1.55}
+.exp input{width:100%;accent-color:var(--accent)}
+#bars{font-size:13px;line-height:1.35;margin:.9em 0}
+.line{display:grid;grid-template-columns:minmax(85px,29%) 1fr 66px;gap:8px;align-items:center;padding:6px 0}
+.line span:last-child{text-align:right}
+.slot{position:relative;height:15px;background:var(--surface);border-radius:4px}
+.slot:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--dim)}
+.slot i{display:block;position:absolute;top:6px;height:3px;background:var(--accent)}
+.slot b{position:absolute;top:2px;height:11px;width:5px;background:var(--head);transform:translateX(-50%)}
+@media(max-width:640px){.est{grid-template-columns:1fr 1fr}.est div:first-child{grid-column:1/-1}.exp{padding:12px}}
+@media print{article table{display:table}article td:first-child,td:not(:first-child),th{min-width:0}.exp{display:none}}
+</style>
+<section class="exp" id="compare">
+<h3>同点比较 · 预测误差降低了多少</h3>
+<div class="form">
+<label>样本<select id="pop"><option value="A">A · 依赖工作区</option><option value="B">B · 随机变更</option><option value="C" selected>C · 多版本协作</option><option value="M">M · 同组混合缺失</option><option value="O">O · ALFWorld</option><option value="S">S · ScienceWorld</option><option value="X">X · TextWorldExpress</option></select></label>
+<label>终点<select id="goal"><option value="P10">十步末进展</option><option value="R10">十步末回退</option><option value="T">终局成功</option></select></label>
+</div>
+<div id="numbers" aria-live="polite"></div>
+<p>横线为任务簇重抽区间，深色点为配对差值。中线为零，向右为改善。组内统一比例，换组时自动缩放。第一至五行依次比较不同输入，删项行显示保留该项的独立增量。</p>
+<div id="bars"></div>
+<p id="limits"></p>
+</section>
+@@SPLIT@@
+<section class="exp" id="case">
+<h3>协作任务 · 同一条执行的两种可见性</h3>
+<div class="form"><label>输入<select id="model"><option value="simple">简单基线</option><option value="core">候选核心</option><option value="full" selected>扩展状态</option><option value="hist">再加十步摘要</option></select></label></div>
+<input aria-label="选择预测检查点" id="tick" type="range" min="0" max="34" value="19">
+<div id="values" aria-live="polite"></div>
+<p>通过 ID 只用于离线核对。回退无风险时显示不适用。三个模型分别给概率，不应相加。</p>
+</section>
+<script>
+'use strict';
+const data=@@DATA@@;
+const $=id=>document.getElementById(id);
+const f=x=>Number(x).toFixed(4);
+const change=x=>(x>0?'+':'')+f(x);
+const percent=x=>(100*x).toFixed(1)+'%';
+const pretty={identity:'M1 身份',E:'E 界和缺口',M2:'M2 变化',M3:'M3 准备等',M4:'M4 执行符合',M5:'M5 计划适用',M6:'M6 许可',D02:'D02 峰差',D03:'D03 旧写',D04:'D04 改案',D05:'D05 无增时钟',D06:'D06 短周期',D15:'D15 失配',movement:'历史增失',action:'历史操作',repeat:'历史重复与错误'};
+const txt={above:'区间整体超过参考线',below:'区间上界低于参考线',unclear:'幅度未决',sparse:'独立样本或事件稀少'};
+function update(){
+ const p=$('pop').value,g=$('goal').value;
+ const r=data.risk[p+g],e=data.effects[p+g];
+ const q=e['simple/full'];
+ $('numbers').innerHTML='<div class="est"><div>扩展相对简单基线<b>'+change(q[0])+'</b>'+txt[q[3]]+'</div><div>简单组 Brier<b>'+f(r.simple)+'</b></div><div>扩展组 Brier<b>'+f(r.full)+'</b></div></div><p>'+r.n+' 个检查点 · '+r.groups+' 个任务簇 · 加权事件率 '+percent(r.rate)+' · 95% 区间 ['+f(q[1])+', '+f(q[2])+']</p>';
+ const list=[['核心对简单','simple/core'],['扩展对简单','simple/full'],['增十步摘要','full/hist'],['十步对三步','short/hist'],['再增顺序','hist/ordered']];
+ for (const [k,v] of Object.entries(pretty)){
+   const pair='no_'+k+'/'+(['movement','action','repeat'].includes(k)?'hist':'full');
+   if(e[pair])list.push([v,pair]);
+ }
+ const scale=Math.max(.01,...list.flatMap(([s,a])=>e[a].slice(0,3).map(Math.abs)))*1.06;
+ const l=x=>50+x*50/scale;
+ $('bars').innerHTML=list.map(([label,key])=>{
+   const [x,lo,hi,verdict]=e[key];
+   const desc=label+' '+change(x)+' ['+f(lo)+', '+f(hi)+'] '+txt[verdict];
+   return '<div class="line" title="'+desc+'" aria-label="'+desc+'"><span>'+label+'</span><span class="slot"><i style="left:'+l(lo)+'%;width:'+(l(hi)-l(lo))+'%"></i><b style="left:'+l(x)+'%"></b></span><span>'+change(x)+'</span></div>';
+ }).join('');
+ $('limits').textContent='横轴范围 ±'+f(scale)+'。'+('SX'.includes(p)?'此组只测环境分数。':p==='O'?'进退取回执槽位，终局取环境结果。':'进退取逐项重验。')+' 条件删项只在有变化且可用时显示。';
+}
+function move(){
+ const v=data.trace[Number($('tick').value)],model=$('model').value;
+ const out=[['P10','保住并新增'],['R10','原成果回退'],['T','终局全过']].map(([k,label])=>{
+   const a=v.C[k],b=v.M[k];
+   return '<div>'+label+'<b>'+(a?percent(a[model]):'不适用')+'</b>混合 '+(b?percent(b[model]):'—')+'<br>实际 '+(a?(a.y?'发生':'未发生'):'—')+'</div>';
+ }).join('');
+ $('values').innerHTML='<p>第 '+v.k+' 步，剩余 '+(36-v.k)+' 步。当前通过 ['+v.now.join('、')+']，第 '+v.end+' 步通过 ['+v.then.join('、')+']。</p><div class="est">'+out+'</div>';
+}
+$('tick').max=data.trace.length-1;
+$('tick').value=data.trace.findIndex(v=>v.k===20);
+$('pop').onchange=update;$('goal').onchange=update;$('model').onchange=move;$('tick').oninput=move;
+update();move();
+</script>

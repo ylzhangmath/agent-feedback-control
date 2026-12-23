@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪些状态能提前看出进展、回退与成功？</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+col{width:auto!important}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td[style*="right"]{white-space:nowrap}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+
+article a{overflow-wrap:anywhere}article table{display:block;overflow-x:auto;line-height:1.6}
+article td:first-child{min-width:6em}td:not(:first-child),th{min-width:5em}
+.exp{background:var(--wash);border:1px solid var(--rule);padding:16px;border-radius:14px;margin:20px auto}
+.exp h3{margin:0 0 9px}.form{display:flex;gap:9px 16px;flex-wrap:wrap;align-items:center}
+.form label{display:flex;gap:8px;align-items:center;font-size:.88em;max-width:100%}
+.exp select{background:var(--surface);color:var(--head);min-width:0;max-width:100%;padding:6px;border:1px solid var(--rule);border-radius:5px;font:inherit}
+.est{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:1.1em 0}
+.est div{color:var(--dim);font-size:.83em;background:var(--surface);border-radius:10px;padding:10px 12px}
+.est b{display:block;font-weight:600;color:var(--head);font-size:1.65em}
+.exp p,.exp output{font-size:.9rem;line-height:1.55}
+.exp input{width:100%;accent-color:var(--accent)}
+#bars{font-size:13px;line-height:1.35;margin:.9em 0}
+.line{display:grid;grid-template-columns:minmax(85px,29%) 1fr 66px;gap:8px;align-items:center;padding:6px 0}
+.line span:last-child{text-align:right}
+.slot{position:relative;height:15px;background:var(--surface);border-radius:4px}
+.slot:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--dim)}
+.slot i{display:block;position:absolute;top:6px;height:3px;background:var(--accent)}
+.slot b{position:absolute;top:2px;height:11px;width:5px;background:var(--head);transform:translateX(-50%)}
+@media(max-width:640px){.est{grid-template-columns:1fr 1fr}.est div:first-child{grid-column:1/-1}.exp{padding:12px}}
+@media print{article table{display:table}article td:first-child,td:not(:first-child),th{min-width:0}.exp{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>第十九轮　/　目录</small>
+<ul>
+<li><a href="#阶段二开题-哪些状态能帮助预测未来"
+id="toc-阶段二开题-哪些状态能帮助预测未来">阶段二开题　哪些状态能帮助预测未来</a>
+<ul>
+<li><a href="#一-先看结论有多大"
+id="toc-一-先看结论有多大">一　先看结论有多大</a></li>
+<li><a href="#二-新题同点和参照"
+id="toc-二-新题同点和参照">二　新题、同点和参照</a></li>
+<li><a href="#三-预测问题及公平比较"
+id="toc-三-预测问题及公平比较">三　预测问题及公平比较</a></li>
+<li><a href="#四-哪些指标值得预测器读取"
+id="toc-四-哪些指标值得预测器读取">四　哪些指标值得预测器读取</a></li>
+<li><a href="#五-保留多少历史"
+id="toc-五-保留多少历史">五　保留多少历史</a></li>
+<li><a href="#六-为什么不能统一给出一个预测分"
+id="toc-六-为什么不能统一给出一个预测分">六　为什么不能统一给出一个预测分</a></li>
+<li><a href="#七-一个逐步反例"
+id="toc-七-一个逐步反例">七　一个逐步反例</a></li>
+<li><a href="#八-研究决定" id="toc-八-研究决定">八　研究决定</a></li>
+</ul></li>
+</ul>
+</nav>
+<article>
+<header><small>反馈控制子系统　/　阶段二　/　第十九轮</small>
+<h1>哪些状态能提前看出进展、回退与成功？</h1>
+<p>用 88 条新执行和 17,508 条公开轨迹，比较简单基线、候选状态与近期历史。</p>
+<a href="#compare">对照预测增量</a>　·　<a href="#case">逐步查看反例</a>　·　<a href="README.md">数据与复核</a></header>
+<section id="阶段二开题-哪些状态能帮助预测未来" class="level1">
+<h1>阶段二开题　哪些状态能帮助预测未来</h1>
+<p><strong>建议继续趋势预测研究，暂不进入干预。</strong> v2.0 RC1
+适合维护可追溯的状态。预测器应该按任务和终点选用其中的字段。三组受控新题上，单用核心层相对简单进度与预算，没有一个主要读数的改善区间整体超过
+0.01。加入诊断后，多版本协作的近期进展有改善迹象，三组终局预测的点估计都变差。公开环境最有用的信息来自近期停滞、重复和动作构成，适用范围随任务变化。</p>
+<p><a href="PROTOCOL.md">采集前方案</a> · <a
+href="../state_framework/状态度量框架-v2.0-rc1.md">候选框架</a> · <a
+href="README.md">复算与数据字典</a> · <a
+href="results/effects.csv">配对差值</a> · <a
+href="results/risk.csv">绝对误差与校准</a></p>
+<section id="一-先看结论有多大" class="level2">
+<h2>一　先看结论有多大</h2>
+<p>表内数字为 <strong>Brier
+误差减少量</strong>，用简单组减去扩展组。正数表示预测概率更接近实际结果。0.01
+是沿用前轮的工程参考值，不能换算成成功率提高一个百分点。简单组已经知道当前进度、步数预算、阶段和任务常量。核心组补可见的身份、证据、来源及计划和约束信息。扩展组再补准备、计划符合性与诊断。附加历史为扩展组之外的前十步摘要。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>同点评估组</th>
+<th style="text-align: right;">仅核心对十步进展</th>
+<th style="text-align: right;">扩展对十步进展</th>
+<th style="text-align: right;">扩展对十步末回退</th>
+<th style="text-align: right;">扩展对终局成功</th>
+<th style="text-align: right;">再加历史对十步进展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 依赖工作区</td>
+<td style="text-align: right;">+0.0003</td>
+<td style="text-align: right;">+0.0056</td>
+<td style="text-align: right;">+0.0177</td>
+<td style="text-align: right;">−0.0075†</td>
+<td style="text-align: right;">+0.0013</td>
+</tr>
+<tr>
+<td>B 随机变更</td>
+<td style="text-align: right;">−0.0053</td>
+<td style="text-align: right;">−0.0064</td>
+<td style="text-align: right;">−0.0065</td>
+<td style="text-align: right;">−0.0140</td>
+<td style="text-align: right;">−0.0053</td>
+</tr>
+<tr>
+<td>C 多版本协作</td>
+<td style="text-align: right;">+0.0045</td>
+<td style="text-align: right;">+0.0128</td>
+<td style="text-align: right;">+0.0013</td>
+<td style="text-align: right;">−0.0294</td>
+<td style="text-align: right;">−0.0005</td>
+</tr>
+<tr>
+<td>M 同一 C，混合缺失</td>
+<td style="text-align: right;">+0.0025</td>
+<td style="text-align: right;">+0.0081</td>
+<td style="text-align: right;">−0.0061</td>
+<td style="text-align: right;">−0.0049</td>
+<td style="text-align: right;">−0.0011</td>
+</tr>
+<tr>
+<td>O ALFWorld 物品任务</td>
+<td style="text-align: right;">约 0</td>
+<td style="text-align: right;">+0.0045</td>
+<td style="text-align: right;">+0.0006†</td>
+<td style="text-align: right;"><strong>+0.0187</strong></td>
+<td style="text-align: right;">+0.0134</td>
+</tr>
+<tr>
+<td>S ScienceWorld</td>
+<td style="text-align: right;">+0.0043</td>
+<td style="text-align: right;"><strong>+0.0254</strong></td>
+<td style="text-align: right;">+0.0036</td>
+<td style="text-align: right;"><strong>+0.0174</strong></td>
+<td style="text-align: right;">+0.0069</td>
+</tr>
+<tr>
+<td>X TextWorldExpress</td>
+<td style="text-align: right;">+0.0015</td>
+<td style="text-align: right;"><strong>+0.0471</strong></td>
+<td style="text-align: right;">+0.0078</td>
+<td style="text-align: right;">+0.0158</td>
+<td style="text-align: right;">+0.0119</td>
+</tr>
+</tbody>
+</table>
+<p>粗体为按簇配对重抽的 95% 描述区间下界超过 0.01 且满足支持度要求。†
+表示事件稀少，仅供描述。预定主比较为扩展对十步进展，以及在扩展上增加历史。回退、终局、删项和子组均属探索性比较。公开组只有可观测子集，S、X
+的进退均为环境分数，不能据此声称能预测真实交付义务。各域不汇成单一均值。</p>
+
+<section class="exp" id="compare">
+<h3>同点比较 · 预测误差降低了多少</h3>
+<div class="form">
+<label>样本<select id="pop"><option value="A">A · 依赖工作区</option><option value="B">B · 随机变更</option><option value="C" selected>C · 多版本协作</option><option value="M">M · 同组混合缺失</option><option value="O">O · ALFWorld</option><option value="S">S · ScienceWorld</option><option value="X">X · TextWorldExpress</option></select></label>
+<label>终点<select id="goal"><option value="P10">十步末进展</option><option value="R10">十步末回退</option><option value="T">终局成功</option></select></label>
+</div>
+<div id="numbers" aria-live="polite"></div>
+<p>横线为任务簇重抽区间，深色点为配对差值。中线为零，向右为改善。组内统一比例，换组时自动缩放。第一至五行依次比较不同输入，删项行显示保留该项的独立增量。</p>
+<div id="bars"></div>
+<p id="limits"></p>
+</section>
+
+</section>
+<section id="二-新题同点和参照" class="level2">
+<h2>二　新题、同点和参照</h2>
+<p>沿用<a
+href="../state_framework/第二阶段路线图.md">阶段二路线</a>，先提交方案
+<code>1a986ae</code> 再采集。模型使用本地 Qwen3-0.6B-4bit，温度
+0.85，给定动态五选一菜单，每步重新推理。前 208
+条仅供同机制训练和跨机制训练对照。没有使用随机代理替代新执行，也没有向
+Agent 提供预测。新题<a href="data/">原始决策</a>和<a
+href="results/new_runs.csv">终局清单</a>可按提示摘要、五个分数、随机选择、返回和产品重放。</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>组</th>
+<th>训练执行 → 新执行</th>
+<th style="text-align: right;">新动作数</th>
+<th style="text-align: right;">进展及终局检查点</th>
+<th style="text-align: right;">有成果可回退的点</th>
+<th style="text-align: right;">终局全过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>96 → 24</td>
+<td style="text-align: right;">1,866</td>
+<td style="text-align: right;">1,842</td>
+<td style="text-align: right;">694</td>
+<td style="text-align: right;">3/24</td>
+</tr>
+<tr>
+<td>B</td>
+<td>64 → 32</td>
+<td style="text-align: right;">1,024</td>
+<td style="text-align: right;">829</td>
+<td style="text-align: right;">795</td>
+<td style="text-align: right;">17/32</td>
+</tr>
+<tr>
+<td>C</td>
+<td>48 → 32</td>
+<td style="text-align: right;">1,152</td>
+<td style="text-align: right;">1,077</td>
+<td style="text-align: right;">1,020</td>
+<td style="text-align: right;">9/32</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>208 → 88</td>
+<td style="text-align: right;">4,042</td>
+<td style="text-align: right;">3,748</td>
+<td style="text-align: right;">2,509</td>
+<td style="text-align: right;">29/88</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A 对字段迁移、台账、排程各采八题。60 或 100
+步上限，完成可提前结束。按导出产物重算验收。B 32 步，C 36
+步，软件、调研、规划、维护各八题。B 的变更与提案随机出现，C
+有撤销与脚本协作者，按生效条款对产品重验。四主题共享生成机制。B/C
+达标后允许继续变化，终局全过只指班次结束时全部条款通过。</li>
+<li>本地每次主动作后，在当前未全过且还有下一步时取点。只用该时刻可得资料。M
+遮挡组的入组由评价端完整状态固定，与 C 一一对应，不把真实进度输入模型。M
+复用第十二轮六步可信锚点、可见事件头和有限相容补全，并按当时已收回执维护历史。未知计数给缺失标识，数值通道放占位零。所有模型对同一风险集都给概率，无拒答筛选。</li>
+<li>另用 TALES 已归档且至少 20 步的真实模型交互。O 3,430 条、25,106
+点，按 10 个规范化目标模板分组。S 9,727 条、74,280 点，按 30
+个游戏名分组。X 4,351 条、34,690 点，按 16 个游戏名分组。共 17,508
+条、134,076 点。第 10、20…90
+步取尚未达标且仍在运行的检查点。按模板或游戏整簇四折异题预测。相同执行者可以跨折，不能称为未见模型测试。长度筛选会改变早段构成。</li>
+<li>O 通过<a
+href="../state_semantics/objects.py">物品槽位监测</a>读取当时匹配物品数及准备凭据，完全不用事后同物追踪。终局取独立环境结果。S、X
+假定当前分数可读，成功只指最后一条环境记录满 100 分。<a
+href="data/maximum.json">量纲核对</a>逐条对应原文件，保留负分。没有开放环境的完整目标版本、权限、计划与逐项验收。公开数据属于已见档案的机制复核。</li>
+</ul>
+</section>
+<section id="三-预测问题及公平比较" class="level2">
+<h2>三　预测问题及公平比较</h2>
+<p><strong>P10 进展。</strong> 令当前通过集合为
+P，向后十步或实际终点较早者为窗口末，届时通过集合为 Q。P 是 Q
+的真子集才算进展。等量换项、净增却丢掉旧成果都不算。B/C 按稳定条款 ID
+对齐，采用届时生效的要求。换版时条款内容可能改变，另以当前目标冻结重验。无条款映射失效或中断样本。终点未全过仍可有保留式进展，另算把到期未全过计为没有进展的严格版本。</p>
+<p><strong>R10 回退。</strong> 当前非空时，P 中至少有一项不在
+Q。既增加又丢项判回退。窗内暂时丢失但期末恢复单列。O 用匹配数量，S、X
+用正分时刻的分数下降。公开组看不到等量换项。</p>
+<p><strong>T 终局。</strong>
+最终独立验收全过或公开环境达到规定终值。另查从本点起是否曾经全过。每条执行的
+T
+标签在多个点复用，按执行归一后再按任务等权，不能把一条轨迹当作几十个独立终局样本。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>输入</th>
+<th>可访问内容</th>
+<th>为什么要比较</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>time</td>
+<td>上限、剩余、已耗比例及平方、分母、任务类别或执行模式</td>
+<td>确认当前成果相对时间的价值</td>
+</tr>
+<tr>
+<td>simple</td>
+<td>time
+加当前通过数、比例及平方、缺失标记，公开环境用对应数量或得分</td>
+<td>简单进度与预算基线</td>
+</tr>
+<tr>
+<td>core</td>
+<td>simple 加 M1 通过 ID、E 缺口和界、M2 分来源增失数、可用 M5/M6</td>
+<td>当前核心状态的额外收益</td>
+</tr>
+<tr>
+<td>full</td>
+<td>core 加 M3 准备和异常码、M4、D02–06、D15 可见部分</td>
+<td>扩展状态。D05 和 D06 已经带有历史</td>
+</tr>
+<tr>
+<td>short / hist</td>
+<td>full 加严格早于当前步的 3 / 10 步变化、操作与重复统计</td>
+<td>额外记忆能否覆盖维护成本</td>
+</tr>
+<tr>
+<td>ordered</td>
+<td>hist 再加十步逐位的增、失、缺值、准备、错误与重复</td>
+<td>检验保留这些事件的次序是否值得</td>
+</tr>
+</tbody>
+</table>
+<p>M2 的新增与损失按需求、协作者、本人展开。另试加回具体增失 ID。M
+只维护可重建的指标，不偷偷补全旧峰、时钟和循环。O、S、X
+的核心扩充主要是当前变化量，扩展给峰差、无增时钟、短周期动作加回执重复，O
+另加准备。公开任务只有结构代理。模型未读取原始文本、未来安排、终局长度、运行
+ID 或选择分数。</p>
+<p><strong>估计。</strong>
+每项独立拟合加权逻辑回归，按训练集统计标准化，均值交叉熵加 0.005
+倍半平方范数，截距不罚。另用 0.02
+检查敏感性。训练、测试均先让每个任务簇等权，簇内各执行等权，执行内各点等权。未按测试集优化模型。Brier
+为概率与 0/1 实际结果的平方差加权均值。重抽 2,000
+次任务簇比较同点损失，条件于已训练模型，不包含重训波动。评估簇少于
+10，或含正、含负样本的簇任一少于
+5，均标稀疏。未作多重比较校正。这里的“独立价值”是给定其他字段和学习器后，移除并重训造成的风险变化，不能推断因果或信息论充分性。</p>
+</section>
+<section id="四-哪些指标值得预测器读取" class="level2">
+<h2>四　哪些指标值得预测器读取</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>指标与终点</th>
+<th style="text-align: right;">相对 simple 单加</th>
+<th>保留其余指标后独立增量及 95% 区间</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X 的 D05 无涨分时长 → P10</td>
+<td style="text-align: right;">+0.0440</td>
+<td>+0.0317 [0.0149, 0.0494]</td>
+<td>16 簇中 13 簇改善。作为这个观测条件的优先输入</td>
+</tr>
+<tr>
+<td>S 的 D05 → P10</td>
+<td style="text-align: right;">+0.0216</td>
+<td>+0.0125 [0.0090, 0.0162]</td>
+<td>30 簇中 28 簇改善，幅度仍跨参考线</td>
+</tr>
+<tr>
+<td>O 的 D06 短周期重复 → T</td>
+<td style="text-align: right;">+0.0157</td>
+<td>+0.0149 [0.0124, 0.0175]</td>
+<td>10 个模板均改善。仍可能是执行者差异的代理</td>
+</tr>
+<tr>
+<td>C 的 D15 已写失配数 → P10</td>
+<td style="text-align: right;">+0.0152</td>
+<td>+0.0081 [−0.0004, 0.0163]</td>
+<td>值得保留为协作候选，单加会高估独立性</td>
+</tr>
+<tr>
+<td>M 的 E 额外证据信息 → P10</td>
+<td style="text-align: right;">+0.0097</td>
+<td>+0.0064 [−0.0039, 0.0146]</td>
+<td>未知标志已随各字段保留，此处仅删额外界与缺口</td>
+</tr>
+<tr>
+<td>A 的 M1 身份 → R10</td>
+<td style="text-align: right;">+0.0125</td>
+<td>+0.0094 [−0.0092, 0.0278]</td>
+<td>身份有解释价值，回退预测增量待定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>M2、M3、M4、M5、M6。</strong> 三个本地组的 P10，追加 M2
+具体增失 ID 在 full 之上的变化依次为 −0.0003、−0.0019、−0.0060。M3
+的准备和损害、执行符合、计划适用、旧写与改案见证没有稳定超过参考线的独立收益。B
+的写入菜单禁止越权，在已知道是否为写入后，M6
+对三个终点的新增收益都是零。C
+真实路线不可见。这里没有检验违规阳性的预测效果，不能删除权限审计或版本归因。</p>
+<p><strong>跨执行者复核。</strong>
+主结果之后按执行模型分层，沿用同一批折外概率，无新增拟合或筛选模型。只描述至少覆盖五个评估簇、十条执行的执行者。X
+的 D05 对近期进展在 72 个执行者中有 70 个改善，执行者内配对改善中位
+0.0437。S 为 65/73，中位 0.0093。O 的 D06 对终局只在 42/69
+个执行者内改善，中位
+0.0042。后者的模板平均表现不能推给任意执行者。这是分层诊断，没有隔离模型能力、模式或任务混杂。<a
+href="results/strata.csv">完整分层</a></p>
+</section>
+<section id="五-保留多少历史" class="level2">
+<h2>五　保留多少历史</h2>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>组</th>
+<th style="text-align: right;">加十步摘要，P10</th>
+<th style="text-align: right;">加十步摘要，R10</th>
+<th style="text-align: right;">加十步摘要，T</th>
+<th style="text-align: right;">十步相对三步，P10</th>
+<th style="text-align: right;">再保留次序，P10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">+0.0013</td>
+<td style="text-align: right;">−0.0049</td>
+<td style="text-align: right;">−0.0053</td>
+<td style="text-align: right;">+0.0016</td>
+<td style="text-align: right;">−0.0007</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">−0.0053</td>
+<td style="text-align: right;">−0.0005</td>
+<td style="text-align: right;">−0.0151</td>
+<td style="text-align: right;">−0.0040</td>
+<td style="text-align: right;">−0.0044</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">−0.0005</td>
+<td style="text-align: right;">−0.0022</td>
+<td style="text-align: right;">−0.0030</td>
+<td style="text-align: right;">+0.0021</td>
+<td style="text-align: right;">+0.0045</td>
+</tr>
+<tr>
+<td>M</td>
+<td style="text-align: right;">−0.0011</td>
+<td style="text-align: right;">+0.0030</td>
+<td style="text-align: right;">+0.0014</td>
+<td style="text-align: right;">+0.0059</td>
+<td style="text-align: right;">−0.0014</td>
+</tr>
+<tr>
+<td>O</td>
+<td style="text-align: right;">+0.0134</td>
+<td style="text-align: right;">+0.0005†</td>
+<td style="text-align: right;">+0.0329</td>
+<td style="text-align: right;">+0.0043</td>
+<td style="text-align: right;">约 0</td>
+</tr>
+<tr>
+<td>S</td>
+<td style="text-align: right;">+0.0069</td>
+<td style="text-align: right;">+0.0016</td>
+<td style="text-align: right;">+0.0060</td>
+<td style="text-align: right;">+0.0007</td>
+<td style="text-align: right;">+0.0013</td>
+</tr>
+<tr>
+<td>X</td>
+<td style="text-align: right;">+0.0119</td>
+<td style="text-align: right;">+0.0034</td>
+<td style="text-align: right;">−0.0032</td>
+<td style="text-align: right;">+0.0030</td>
+<td style="text-align: right;">−0.0006</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>先维护已有递归状态。</strong> A/B/C 的
+P10，额外十步增量区间上界分别为
+0.0056、0.0016、0.0066。不建议默认再给预测器拼十步窗口。完整历史仍可能用于恢复版本、追责和计算已有时钟。</li>
+<li><strong>物品任务保留动作构成、准备与重复。</strong> O 的终局在 full
+上加历史改善 0.0329 [0.0250, 0.0403]。删去操作及准备组损失
+0.0105，删去重复与错误组损失 0.0065。十步比三步多 0.0071 [0.0050,
+0.0092]。成本敏感时可先用三步。十步摘要的终局收益在 58/69
+个执行者内为正。</li>
+<li><strong>计分环境先记时钟。</strong> S 加三步对 P10 已改善
+0.0062，再延长只多 0.0007。X
+近期变化和重复组有补充作用，但十步对终局的点估计为负。回退问题仍需单独选窗口。</li>
+<li><strong>顺序未显示稳定大收益。</strong> 21
+个主读数组合中没有一项顺序增量区间下界超过 0.01。X 的回退上界仍达
+0.0122。只检验六类压缩事件的顺序，未穷尽对象名、原始操作、回执语义与长程依赖。</li>
+</ul>
+<p><a href="results/cost.csv">成本测量</a>基于已得到的状态。十步队列紧凑
+JSON 的中位体积按组为 691–1,026 字节，聚合后 13 或 20 个 float32 值需 52
+或 80 字节，另加逐位次序需 240
+字节。仅存聚合值无法精确滚动移出最老事件。Python 计算十步摘要的中位耗时
+6.0–9.0 微秒，不含采集、验收、相容解释枚举和预测器训练推理。</p>
+</section>
+<section id="六-为什么不能统一给出一个预测分" class="level2">
+<h2>六　为什么不能统一给出一个预测分</h2>
+<p><strong>换终点会改变判断。</strong> A 的期末回退改善 0.0177，区间
+[−0.0119, 0.0543]，只有 13 个题出现正例。C 窗内 564
+个点曾丢项，窗末仍丢的只有 402 个。曾经丢项的预测改善 0.0175，换成窗末仅
+0.0013。X 对两种回退的改善分别为 0.0386 和 0.0078。O 仅 188
+个可判断回退的点且只有 1 个阳性，不能据此评价可靠性。</p>
+<p><strong>近期和终局也不一致。</strong> C 从 3、10 到 20 步，进展改善为
+0.0184、0.0128、0.0007。若到期未全过连窗口进展也判零，十步改善变为
+−0.0019。B 按生效目标为 −0.0064，冻结当前目标后为 +0.0072。C 在 546
+个点之后至少曾全过一次，但只有 292
+个点对应终局全过。预算耗尽、需求变更和已达成后的回退均会改变问题。</p>
+<p><strong>阶段和可见性。</strong> 按预知预算三等分，C 的 P10 扩展改善为
++0.0180、−0.0016、+0.0223，X 为 +0.0592、+0.0484、+0.0293。C 的 1,077
+点中混合通道只有 128 点能同时确定 M1、M2、M3、M5、D15。全体 P10 的 full
+误差从 0.2110 升至 0.2322。只在这 128 点上，两者分别为
+0.2171、0.2128。只报可判子集会掩盖整体损失。各通道独立训练，差异包含模型适配和缺失信息。不能据此断言遮挡有益。</p>
+<p><strong>校准与迁移。</strong> C 终局实际全过 9/32，full
+的加权平均预测只有 0.182，五档加权校准误差 0.181，简单基线为
+0.134。对数损失从 0.661 升至 0.808。反过来 O 的终局从 simple 的 0.447
+降至 hist 的 0.302。加大正则后 X、S 的近期改善仍为
+0.0412、0.0239。直接换机制，将其他两组旧数据训练的 full 移到 A、B、C
+新题，P10 改善为 −0.0053、−0.0171、+0.0076。A 的回退跨机制误差高达
+0.5391，同机制为
+0.1392。任务结构、预算和目标版本分布同时改变，不能共用一套未经验证的映射。</p>
+<p><strong>联合一致性。</strong> 这是看完主表后追加的算术检查。P10 与
+R10 不可能同时成立。新题 2,509 个共有点上，两个独立 full
+模型给出的概率之和有 509 次超过 1，其中 168 次超过 1.05。A/B/C 分别有
+27、259、223 次超过 1，积累误差可见于<a
+href="results/coherence.csv">一致性表</a>。简单组同样有 554
+次。二者风险集不同且分别拟合，输出不能直接拼成联合分布。此问题也不能通过假定
+1−进展概率就是回退概率解决，仍有保持原状的可能。</p>
+</section>
+<section id="七-一个逐步反例" class="level2">
+<h2>七　一个逐步反例</h2>
+<p>取新协作组第一条 <code>software-r19-C-00</code>。第 20 步已通过 3、5
+两项，已有三个失配组件。full 预测十步进展约 0.85，回退约 0.15。到第 30
+步通过集合变成 0、2、3、6、7。数量从 2 升到 5，但原来的 5
+号丢了，实为回退。第 25
+步的十步进展则实现了，终局依然没有全部通过。可见单点概率可能犯错，而且涨幅、保有成果和完成目标需要分开评价。</p>
+
+<section class="exp" id="case">
+<h3>协作任务 · 同一条执行的两种可见性</h3>
+<div class="form"><label>输入<select id="model"><option value="simple">简单基线</option><option value="core">候选核心</option><option value="full" selected>扩展状态</option><option value="hist">再加十步摘要</option></select></label></div>
+<input aria-label="选择预测检查点" id="tick" type="range" min="0" max="34" value="19">
+<div id="values" aria-live="polite"></div>
+<p>通过 ID 只用于离线核对。回退无风险时显示不适用。三个模型分别给概率，不应相加。</p>
+</section>
+<script>
+'use strict';
+const data={"effects":{"AP10":{"core/full":[0.00535227,0.00104367,0.00960188,"below"],"full/detail":[-0.00028249,-0.00085241,0.00018127,"below"],"full/hist":[0.00128645,-0.00313538,0.00564957,"below"],"full/short":[-0.0002962,-0.00211285,0.00175517,"below"],"hist/ordered":[-0.00070137,-0.00152818,0.00014596,"below"],"no_D02/full":[0.00184817,-0.00182885,0.00489989,"below"],"no_D05/full":[0.00204463,0.00102536,0.00340878,"below"],"no_D06/full":[-0.00019612,-0.0005189,9.84e-06,"below"],"no_D15/full":[0.00137621,-0.00080618,0.00394047,"below"],"no_M2/full":[0.0001078,-0.00035655,0.00062361,"below"],"no_M3/full":[-0.00111212,-0.00236892,-0.0001295,"below"],"no_action/hist":[0.00127744,-0.00178774,0.0045064,"below"],"no_identity/full":[0.00081102,-0.00246647,0.00406144,"below"],"no_movement/hist":[0.00038963,-0.00178177,0.00253645,"below"],"no_repeat/hist":[8.045e-05,-0.00031413,0.00051195,"below"],"short/hist":[0.00158265,-0.00276997,0.00614516,"below"],"simple/core":[0.00029186,-0.00362625,0.00395477,"below"],"simple/full":[0.00564413,9.569e-05,0.01103916,"unclear"],"simple/hist":[0.00693058,0.00026545,0.01362496,"unclear"],"simple/only_D02":[0.00058546,-0.00406981,0.00414858,"below"],"simple/only_D05":[0.00315654,0.00104271,0.00585578,"below"],"simple/only_D06":[-0.00021389,-0.00071037,0.00023147,"below"],"simple/only_D15":[0.00191082,-0.00106374,0.00548096,"below"],"simple/only_M2":[0.00021985,-0.00082954,0.00132659,"below"],"simple/only_M3":[0.00143536,9.518e-05,0.00289776,"below"],"simple/only_identity":[-0.00010911,-0.00372675,0.00346799,"below"],"simple/simple_hist":[0.00388152,-0.00116744,0.00913421,"below"],"simple_hist/hist":[0.00304906,-0.00108908,0.00701051,"below"],"strong_full/strong_hist":[0.0018597,-0.00255412,0.00630271,"below"],"strong_simple/strong_full":[0.00573433,0.0004147,0.01075778,"unclear"],"time/simple":[0.00228798,-0.00109433,0.00655964,"below"],"with_scope/with_license":[0.0,0.0,0.0,"below"]},"AR10":{"core/full":[0.00176022,-0.00531343,0.0100093,"unclear"],"full/detail":[-0.00386148,-0.00944632,6.339e-05,"below"],"full/hist":[-0.0048576,-0.01128307,0.00074041,"below"],"full/short":[-0.00506594,-0.01099481,-0.0006481,"below"],"hist/ordered":[-0.00292301,-0.00893335,0.00209138,"below"],"no_D02/full":[0.00024506,-0.00025786,0.00086313,"below"],"no_D05/full":[6.249e-05,-0.00320892,0.00349445,"below"],"no_D06/full":[0.00047436,-0.00020304,0.00135613,"below"],"no_D15/full":[-0.00021772,-0.00508424,0.00552561,"below"],"no_M2/full":[0.00071396,0.00014849,0.00148756,"below"],"no_M3/full":[0.00016033,-0.0002301,0.00054772,"below"],"no_action/hist":[-0.004751,-0.01127477,0.00019958,"below"],"no_identity/full":[0.00942183,-0.00923062,0.02776137,"unclear"],"no_movement/hist":[0.00217739,-0.00203264,0.00698185,"below"],"no_repeat/hist":[-0.00432593,-0.00953664,4.45e-06,"below"],"short/hist":[0.00020834,-0.00409207,0.00423506,"below"],"simple/core":[0.01595678,-0.01047454,0.04897086,"unclear"],"simple/full":[0.017717,-0.01192389,0.05427158,"unclear"],"simple/hist":[0.01285939,-0.0175503,0.0487843,"unclear"],"simple/only_D02":[0.00261571,-0.00046575,0.00597927,"below"],"simple/only_D05":[0.00698697,-0.00238773,0.0189528,"unclear"],"simple/only_D06":[0.0004849,-6.014e-05,0.00118308,"below"],"simple/only_D15":[-0.00367782,-0.01432763,0.00742464,"below"],"simple/only_M2":[0.01016016,0.00094041,0.02493706,"unclear"],"simple/only_M3":[0.00434768,-0.00050959,0.01216338,"unclear"],"simple/only_identity":[0.01251325,-0.01289677,0.04244565,"unclear"],"simple/simple_hist":[-0.00753777,-0.01922298,0.00201129,"below"],"simple_hist/hist":[0.02039716,-0.01110052,0.06022236,"unclear"],"strong_full/strong_hist":[-0.00325733,-0.00838103,0.00142794,"below"],"strong_simple/strong_full":[0.01777324,-0.00808976,0.05321983,"unclear"],"time/simple":[4.472e-05,-0.00120023,0.00138092,"below"],"with_scope/with_license":[0.0,0.0,0.0,"below"]},"AT":{"core/full":[-0.00405108,-0.01373497,0.00369692,"sparse"],"full/detail":[-0.00017911,-0.00048124,6.151e-05,"sparse"],"full/hist":[-0.00532015,-0.01439483,0.00136441,"sparse"],"full/short":[-0.00222647,-0.00662529,0.00092332,"sparse"],"hist/ordered":[4.661e-05,-0.00037109,0.00036519,"sparse"],"no_D02/full":[-0.0032398,-0.00946235,0.00207965,"sparse"],"no_D05/full":[-6.554e-05,-0.00041756,0.00024026,"sparse"],"no_D06/full":[6.917e-05,-8.51e-06,0.00016628,"sparse"],"no_D15/full":[-0.00020449,-0.00294948,0.00218297,"sparse"],"no_M2/full":[-0.00024692,-0.00079991,0.00015066,"sparse"],"no_M3/full":[6.302e-05,-1.611e-05,0.00015912,"sparse"],"no_action/hist":[-0.00529408,-0.01511066,0.00110593,"sparse"],"no_identity/full":[-0.00253673,-0.00699439,0.00160763,"sparse"],"no_movement/hist":[-0.00028921,-0.00074115,8.994e-05,"sparse"],"no_repeat/hist":[1.796e-05,-9.179e-05,0.00013181,"sparse"],"short/hist":[-0.00309368,-0.00786115,0.00057613,"sparse"],"simple/core":[-0.00342428,-0.00837048,0.00075459,"sparse"],"simple/full":[-0.00747536,-0.0157666,-3.396e-05,"sparse"],"simple/hist":[-0.01279551,-0.0263563,-0.00136283,"sparse"],"simple/only_D02":[-0.00397071,-0.01031466,0.00110719,"sparse"],"simple/only_D05":[-0.00094179,-0.00292227,0.00060631,"sparse"],"simple/only_D06":[4.857e-05,-2.139e-05,0.00012313,"sparse"],"simple/only_D15":[-0.00063475,-0.00419958,0.0021378,"sparse"],"simple/only_M2":[-5.721e-05,-0.00038614,0.00019596,"sparse"],"simple/only_M3":[6.92e-06,-0.00040893,0.00042353,"sparse"],"simple/only_identity":[-0.00333066,-0.00847272,0.0011928,"sparse"],"simple/simple_hist":[-0.00524162,-0.01483829,0.00064034,"sparse"],"simple_hist/hist":[-0.0075539,-0.01613381,1.492e-05,"sparse"],"strong_full/strong_hist":[-0.00358583,-0.0110982,0.0012834,"sparse"],"strong_simple/strong_full":[-0.00574669,-0.01301856,0.00025499,"sparse"],"time/simple":[0.02162908,-0.00761121,0.05311224,"sparse"],"with_scope/with_license":[0.0,0.0,0.0,"sparse"]},"BP10":{"core/full":[-0.00116324,-0.00864199,0.00584657,"below"],"full/detail":[-0.00192087,-0.00630159,0.00241187,"below"],"full/hist":[-0.00534189,-0.01255385,0.00156904,"below"],"full/short":[-0.00133862,-0.00334227,0.00057801,"below"],"hist/ordered":[-0.00443713,-0.00918137,0.00026358,"below"],"no_D02/full":[-0.00048042,-0.00254046,0.00163153,"below"],"no_D03/full":[-0.00053278,-0.00117069,9.256e-05,"below"],"no_D04/full":[0.00026535,-9.7e-07,0.00051797,"below"],"no_D05/full":[0.00094548,-0.00404952,0.00591484,"below"],"no_D06/full":[0.00038258,-0.00060183,0.00144795,"below"],"no_D15/full":[-0.0003759,-0.00255412,0.00164927,"below"],"no_M2/full":[-0.00146069,-0.00282532,-0.00012638,"below"],"no_M3/full":[-0.00019066,-0.00108497,0.00069484,"below"],"no_M4/full":[0.00014647,-0.00163116,0.00185933,"below"],"no_M5/full":[-0.00074434,-0.0016792,0.00018989,"below"],"no_M6/full":[-2.285e-05,-6.129e-05,1.262e-05,"below"],"no_action/hist":[-0.00286034,-0.00570015,-0.00051081,"below"],"no_identity/full":[-0.00295288,-0.01029761,0.00443987,"below"],"no_movement/hist":[-0.00486468,-0.01195566,0.00193566,"below"],"no_repeat/hist":[-0.00225484,-0.00532395,0.0006984,"below"],"short/hist":[-0.00400327,-0.01061705,0.00241686,"below"],"simple/core":[-0.00527281,-0.01273596,0.00211683,"below"],"simple/full":[-0.00643605,-0.01626861,0.00315948,"below"],"simple/hist":[-0.01177794,-0.0242284,-0.00052908,"below"],"simple/only_D02":[-0.00027143,-0.00166604,0.00110445,"below"],"simple/only_D03":[-0.0018848,-0.00359423,-5.566e-05,"below"],"simple/only_D04":[0.00017364,-2.88e-05,0.00037796,"below"],"simple/only_D05":[0.00057215,-0.00326339,0.00427907,"below"],"simple/only_D06":[6.772e-05,-0.00018641,0.00034277,"below"],"simple/only_D15":[-0.00100039,-0.00267424,0.00050548,"below"],"simple/only_M2":[-0.0005146,-0.0016597,0.00051407,"below"],"simple/only_M3":[-0.00024938,-0.00077887,0.00025677,"below"],"simple/only_M4":[-0.00107402,-0.00323154,0.00118728,"below"],"simple/only_M5":[-0.00060423,-0.00159611,0.00036108,"below"],"simple/only_M6":[-0.00069088,-0.00150745,0.00018467,"below"],"simple/only_identity":[-0.00297126,-0.01013715,0.00428011,"below"],"simple/simple_hist":[-0.00621738,-0.01320127,0.00056044,"below"],"simple_hist/hist":[-0.00556056,-0.01562927,0.00383394,"below"],"strong_full/strong_hist":[-0.00272203,-0.00833272,0.00270725,"below"],"strong_simple/strong_full":[-0.00572756,-0.0138841,0.00248751,"below"],"time/simple":[0.00674259,-0.01517352,0.0266174,"unclear"],"with_scope/with_license":[0.0,0.0,0.0,"below"]},"BR10":{"core/full":[-0.00417393,-0.00939143,0.00072425,"below"],"full/detail":[-0.00492982,-0.00971427,-0.00027663,"below"],"full/hist":[-0.00051885,-0.0069357,0.00574614,"below"],"full/short":[-0.00091446,-0.00334199,0.0014305,"below"],"hist/ordered":[-0.0028504,-0.00570032,-1.966e-05,"below"],"no_D02/full":[-0.00180559,-0.00386285,5.759e-05,"below"],"no_D03/full":[-0.00058692,-0.00145987,0.00039982,"below"],"no_D04/full":[-2.985e-05,-0.00057371,0.00047067,"below"],"no_D05/full":[-0.00169246,-0.00470286,0.00130906,"below"],"no_D06/full":[0.00032354,-0.00044763,0.00110783,"below"],"no_D15/full":[-0.00012776,-0.00031518,7.338e-05,"below"],"no_M2/full":[-0.00169517,-0.00297034,-0.00047227,"below"],"no_M3/full":[3.612e-05,-0.00068259,0.00071162,"below"],"no_M4/full":[0.00010602,-0.00070244,0.00093886,"below"],"no_M5/full":[-0.00069879,-0.00215488,0.00073027,"below"],"no_M6/full":[-1.6e-07,-8.9e-07,5.1e-07,"below"],"no_action/hist":[-0.00107726,-0.00439785,0.00187997,"below"],"no_identity/full":[-0.00040899,-0.00689782,0.0063706,"below"],"no_movement/hist":[0.00026809,-0.0041058,0.00475574,"below"],"no_repeat/hist":[-0.00074594,-0.00296919,0.00139944,"below"],"short/hist":[0.00039561,-0.00473715,0.00537917,"below"],"simple/core":[-0.00231628,-0.00846988,0.00392663,"below"],"simple/full":[-0.00649021,-0.01561775,0.00246498,"below"],"simple/hist":[-0.00700906,-0.01851081,0.003654,"below"],"simple/only_D02":[-0.00155759,-0.00442995,0.00108802,"below"],"simple/only_D03":[-0.00151225,-0.00322254,0.00056832,"below"],"simple/only_D04":[-0.0001301,-0.00054297,0.0002435,"below"],"simple/only_D05":[-0.00079829,-0.00261954,0.00090388,"below"],"simple/only_D06":[0.00027776,1.648e-05,0.00057997,"below"],"simple/only_D15":[-0.0001986,-0.00040228,-2e-08,"below"],"simple/only_M2":[-0.0004019,-0.00186671,0.00129857,"below"],"simple/only_M3":[6.188e-05,-0.00071053,0.00094008,"below"],"simple/only_M4":[-0.00104727,-0.00273838,0.00061687,"below"],"simple/only_M5":[-0.00016747,-0.00134587,0.00097008,"below"],"simple/only_M6":[-0.00079563,-0.00175491,0.00029278,"below"],"simple/only_identity":[-0.00010732,-0.0056666,0.00586535,"below"],"simple/simple_hist":[-0.00043097,-0.00598283,0.00513466,"below"],"simple_hist/hist":[-0.00657809,-0.01609697,0.00286635,"below"],"strong_full/strong_hist":[0.00073508,-0.00501181,0.0062683,"below"],"strong_simple/strong_full":[-0.00549906,-0.01365116,0.00233815,"below"],"time/simple":[0.00129197,-0.01835126,0.02264799,"unclear"],"with_scope/with_license":[0.0,0.0,0.0,"below"]},"BT":{"core/full":[-0.00579701,-0.01241413,0.00109009,"below"],"full/detail":[-0.00343845,-0.00746426,0.00064814,"below"],"full/hist":[-0.015131,-0.02810332,-0.00179727,"below"],"full/short":[-0.00302389,-0.00775368,0.00165911,"below"],"hist/ordered":[-0.00435421,-0.00870195,-0.00026037,"below"],"no_D02/full":[5.981e-05,-0.00026922,0.00037122,"below"],"no_D03/full":[-0.00015151,-0.00114838,0.00086743,"below"],"no_D04/full":[-2.324e-05,-0.00027214,0.00022825,"below"],"no_D05/full":[-0.00254608,-0.00601351,0.00092212,"below"],"no_D06/full":[-0.00021384,-0.00070565,0.00024007,"below"],"no_D15/full":[-0.00069313,-0.00506278,0.00389803,"below"],"no_M2/full":[-0.00028489,-0.0012746,0.00074434,"below"],"no_M3/full":[-0.00146661,-0.00284869,-9.842e-05,"below"],"no_M4/full":[-0.00055363,-0.00135252,0.00024155,"below"],"no_M5/full":[-0.00042936,-0.00266739,0.00180784,"below"],"no_M6/full":[-9.08e-06,-3.361e-05,1.547e-05,"below"],"no_action/hist":[-0.00219521,-0.00929427,0.00420169,"below"],"no_identity/full":[-0.00580633,-0.02160793,0.01057005,"unclear"],"no_movement/hist":[-0.01278331,-0.02169634,-0.00321649,"below"],"no_repeat/hist":[-0.0089944,-0.01375039,-0.00420367,"below"],"short/hist":[-0.01210711,-0.02195518,-0.00185302,"below"],"simple/core":[-0.00824833,-0.02465601,0.00872578,"below"],"simple/full":[-0.01404534,-0.02933715,0.001889,"below"],"simple/hist":[-0.02917634,-0.04977093,-0.00756892,"below"],"simple/only_D02":[-0.0001461,-0.00062717,0.00030167,"below"],"simple/only_D03":[-0.00046633,-0.00135836,0.00042158,"below"],"simple/only_D04":[-0.00017186,-0.00046637,0.00011932,"below"],"simple/only_D05":[-0.00257806,-0.00528821,0.00031352,"below"],"simple/only_D06":[-4.931e-05,-0.00056527,0.00044347,"below"],"simple/only_D15":[-0.00117174,-0.00398706,0.001599,"below"],"simple/only_M2":[-0.00017406,-0.00099795,0.0006224,"below"],"simple/only_M3":[-0.00016797,-0.00042711,7.454e-05,"below"],"simple/only_M4":[-0.00076253,-0.00171798,0.00020584,"below"],"simple/only_M5":[-0.0010279,-0.003761,0.00179831,"below"],"simple/only_M6":[-1.528e-05,-0.0001598,0.00012035,"below"],"simple/only_identity":[-0.00780027,-0.02482376,0.00958548,"below"],"simple/simple_hist":[-0.01409532,-0.02620523,-0.00188499,"below"],"simple_hist/hist":[-0.01508101,-0.0312437,0.00186031,"below"],"strong_full/strong_hist":[-0.00894057,-0.01838124,0.00103344,"below"],"strong_simple/strong_full":[-0.01367101,-0.02791466,0.00111776,"below"],"time/simple":[-0.0082477,-0.03441155,0.01714786,"unclear"],"with_scope/with_license":[0.0,0.0,0.0,"below"]},"CP10":{"core/full":[0.00834855,-0.00207997,0.01843952,"unclear"],"full/detail":[-0.00598056,-0.01131632,-0.00030756,"below"],"full/hist":[-0.00048298,-0.00765759,0.00657637,"below"],"full/short":[-0.00263111,-0.00587063,0.00072659,"below"],"hist/ordered":[0.00447588,0.00028375,0.00847923,"below"],"no_D02/full":[-0.0005687,-0.00220669,0.0011875,"below"],"no_D03/full":[-0.00029069,-0.0006047,4.814e-05,"below"],"no_D04/full":[-9.382e-05,-0.00084211,0.00062046,"below"],"no_D05/full":[-0.00065185,-0.00230884,0.00073542,"below"],"no_D06/full":[-0.00017219,-0.00058186,5.588e-05,"below"],"no_D15/full":[0.00805367,-0.00039866,0.01629738,"unclear"],"no_M2/full":[-0.00032183,-0.0023897,0.00173262,"below"],"no_M3/full":[0.00212726,-0.00014629,0.00444543,"below"],"no_M4/full":[-0.00032779,-0.00298725,0.00222358,"below"],"no_M5/full":[2.001e-05,-0.00166173,0.00164501,"below"],"no_M6/full":[0.00020392,4.96e-06,0.00039775,"below"],"no_action/hist":[0.00053825,-0.00430544,0.00520616,"below"],"no_identity/full":[-0.00400344,-0.01258828,0.00461859,"below"],"no_movement/hist":[-0.00219831,-0.00831542,0.00339876,"below"],"no_repeat/hist":[0.00058334,-0.0012397,0.00311065,"below"],"short/hist":[0.00214814,-0.00599026,0.01017733,"unclear"],"simple/core":[0.00449788,-0.00559868,0.01467597,"unclear"],"simple/full":[0.01284643,6.861e-05,0.0248727,"unclear"],"simple/hist":[0.01236345,-0.00420689,0.02701232,"unclear"],"simple/only_D02":[0.00206271,-0.00164131,0.00591802,"below"],"simple/only_D03":[0.00074523,0.00013417,0.00129487,"below"],"simple/only_D04":[0.00078597,-7.263e-05,0.00165074,"below"],"simple/only_D05":[0.00043862,-0.00370084,0.00447127,"below"],"simple/only_D06":[-0.00025075,-0.00083032,6.117e-05,"below"],"simple/only_D15":[0.01522406,0.00604273,0.02400456,"unclear"],"simple/only_M2":[0.00589551,0.00195611,0.00972522,"below"],"simple/only_M3":[0.00625407,0.00140913,0.01106412,"unclear"],"simple/only_M4":[-0.00025731,-0.00125492,0.00075098,"below"],"simple/only_M5":[3.94e-06,-0.002016,0.00198513,"below"],"simple/only_M6":[0.00259106,-0.00053382,0.00573299,"below"],"simple/only_identity":[-0.00419055,-0.01399989,0.00609855,"below"],"simple/simple_hist":[0.00436225,-0.00084382,0.0095454,"below"],"simple_hist/hist":[0.0080012,-0.00611973,0.02165704,"unclear"],"strong_full/strong_hist":[0.00360803,-0.00371012,0.0108834,"unclear"],"strong_simple/strong_full":[0.01274569,0.0019315,0.02348687,"unclear"],"time/simple":[0.01835717,0.00310854,0.03164187,"unclear"],"with_scope/with_license":[0.00253362,-0.00067889,0.00568847,"below"]},"CR10":{"core/full":[0.00379665,-0.00490865,0.01229648,"unclear"],"full/detail":[-0.00678033,-0.01231108,-0.00155319,"below"],"full/hist":[-0.0022134,-0.00921914,0.00519241,"below"],"full/short":[-0.00361283,-0.00781602,0.00029968,"below"],"hist/ordered":[0.00163087,-0.00403768,0.00763805,"below"],"no_D02/full":[-0.00229757,-0.0042519,-0.00031454,"below"],"no_D03/full":[-0.00010949,-0.00044689,0.00027637,"below"],"no_D04/full":[-0.00019362,-0.00080198,0.00041877,"below"],"no_D05/full":[-0.00058611,-0.00198934,0.00067222,"below"],"no_D06/full":[-5.811e-05,-0.00024583,5.732e-05,"below"],"no_D15/full":[0.00533202,-0.00111016,0.01147688,"unclear"],"no_M2/full":[-0.00036058,-0.0030588,0.00212287,"below"],"no_M3/full":[0.00258626,-0.00071289,0.00615754,"below"],"no_M4/full":[0.00023721,-0.00250761,0.00296487,"below"],"no_M5/full":[-0.00040068,-0.0023927,0.00167528,"below"],"no_M6/full":[-0.00270669,-0.00500277,-0.00021281,"below"],"no_action/hist":[0.0003636,-0.00537491,0.00640252,"below"],"no_identity/full":[-0.0080474,-0.01439165,-0.00165855,"below"],"no_movement/hist":[-0.0014387,-0.00591915,0.00334274,"below"],"no_repeat/hist":[-0.00043414,-0.00142418,0.00053037,"below"],"short/hist":[0.00139943,-0.00631587,0.00920038,"below"],"simple/core":[-0.00247621,-0.01001317,0.00473637,"below"],"simple/full":[0.00132044,-0.00875673,0.01191575,"unclear"],"simple/hist":[-0.00089296,-0.01417137,0.01143929,"unclear"],"simple/only_D02":[-0.00206969,-0.0053782,0.00117958,"below"],"simple/only_D03":[0.00039363,-0.00079173,0.0015071,"below"],"simple/only_D04":[0.00071225,-0.00025832,0.00175628,"below"],"simple/only_D05":[0.00127468,-0.00413203,0.00607253,"below"],"simple/only_D06":[-0.00021779,-0.00072907,6.789e-05,"below"],"simple/only_D15":[0.01153154,0.00421928,0.01856724,"unclear"],"simple/only_M2":[0.00668029,0.00256028,0.01056453,"unclear"],"simple/only_M3":[0.00424948,-0.00179918,0.01002228,"unclear"],"simple/only_M4":[-0.00055125,-0.00112859,3.812e-05,"below"],"simple/only_M5":[-0.00047593,-0.0027394,0.00189411,"below"],"simple/only_M6":[-4.228e-05,-0.000771,0.00068367,"below"],"simple/only_identity":[-0.00825968,-0.0148888,-0.0016093,"below"],"simple/simple_hist":[0.00247233,-0.00294415,0.0078249,"below"],"simple_hist/hist":[-0.00336529,-0.01566734,0.00894487,"below"],"strong_full/strong_hist":[0.00394285,-0.0043025,0.01219881,"unclear"],"strong_simple/strong_full":[0.00063091,-0.00857236,0.00980704,"below"],"time/simple":[0.0063023,-0.00499595,0.01713288,"unclear"],"with_scope/with_license":[0.00042675,-8.848e-05,0.00094039,"below"]},"CT":{"core/full":[-0.00073255,-0.00341622,0.00201561,"below"],"full/detail":[-0.00911188,-0.01662529,-0.00242539,"below"],"full/hist":[-0.00298845,-0.00840341,0.00269934,"below"],"full/short":[-0.00132176,-0.00282328,0.00011729,"below"],"hist/ordered":[-0.0029768,-0.00454971,-0.00174516,"below"],"no_D02/full":[0.00066693,-0.00022271,0.00170132,"below"],"no_D03/full":[-0.00022515,-0.0005652,7.27e-05,"below"],"no_D04/full":[-0.00023999,-0.00088318,0.00036654,"below"],"no_D05/full":[-0.00032824,-0.00169397,0.00101564,"below"],"no_D06/full":[-3.032e-05,-0.00010336,9.4e-06,"below"],"no_D15/full":[-0.00044306,-0.00317974,0.00220858,"below"],"no_M2/full":[-0.000645,-0.00141455,3.058e-05,"below"],"no_M3/full":[0.00024414,-0.00019367,0.00072717,"below"],"no_M4/full":[-9.183e-05,-0.00074069,0.00053292,"below"],"no_M5/full":[0.00017738,1.641e-05,0.00036009,"below"],"no_M6/full":[0.00088735,-0.00368574,0.00513289,"below"],"no_action/hist":[-0.00149065,-0.00511187,0.00199221,"below"],"no_identity/full":[-0.02777311,-0.06587368,0.0034754,"below"],"no_movement/hist":[-0.00467511,-0.01153602,0.00176061,"below"],"no_repeat/hist":[-0.00158169,-0.00420273,0.00086975,"below"],"short/hist":[-0.0016667,-0.0058835,0.00277819,"below"],"simple/core":[-0.02864305,-0.06638953,0.00188652,"below"],"simple/full":[-0.02937559,-0.06853748,0.0025798,"below"],"simple/hist":[-0.03236405,-0.07035489,-4.865e-05,"below"],"simple/only_D02":[0.00051707,-0.0003619,0.00143395,"below"],"simple/only_D03":[-0.00012822,-0.00028898,3.075e-05,"below"],"simple/only_D04":[0.00016749,-8.935e-05,0.00042483,"below"],"simple/only_D05":[-0.00042705,-0.00131204,0.00044219,"below"],"simple/only_D06":[-2.628e-05,-9.89e-05,1.543e-05,"below"],"simple/only_D15":[0.00061036,-0.00299129,0.00446865,"below"],"simple/only_M2":[-1.688e-05,-0.00067081,0.00067279,"below"],"simple/only_M3":[0.00074121,-6.56e-05,0.00167147,"below"],"simple/only_M4":[-0.00011904,-0.00113019,0.00103259,"below"],"simple/only_M5":[0.00028265,8.076e-05,0.00049779,"below"],"simple/only_M6":[-0.00053813,-0.00101292,-2.858e-05,"below"],"simple/only_identity":[-0.02998261,-0.06498834,-0.0011907,"below"],"simple/simple_hist":[-0.00245335,-0.01103164,0.00610853,"below"],"simple_hist/hist":[-0.0299107,-0.06783625,0.00060839,"below"],"strong_full/strong_hist":[-0.00027079,-0.00466363,0.00428637,"below"],"strong_simple/strong_full":[-0.0237483,-0.05628491,0.00345495,"below"],"time/simple":[0.01020883,0.00122413,0.02023051,"unclear"],"with_scope/with_license":[-0.00041005,-0.00081462,1.629e-05,"below"]},"MP10":{"core/full":[0.00568793,0.0013287,0.01043018,"unclear"],"full/detail":[-0.00366847,-0.00762996,0.00019361,"below"],"full/hist":[-0.00106006,-0.01163425,0.01032247,"unclear"],"full/short":[-0.00696635,-0.01252097,-0.00136067,"below"],"hist/ordered":[-0.0013946,-0.00582535,0.00320847,"below"],"no_D03/full":[-0.00017808,-0.00051976,0.00012553,"below"],"no_D04/full":[0.00071099,-0.00018415,0.00166303,"below"],"no_D15/full":[0.0026541,-0.00187694,0.00726752,"below"],"no_E/full":[0.00639094,-0.00388003,0.01457322,"unclear"],"no_M2/full":[-0.00093859,-0.00213915,0.00020681,"below"],"no_M3/full":[0.00161732,-1.212e-05,0.003265,"below"],"no_M4/full":[0.0003029,-0.00031485,0.00096207,"below"],"no_M5/full":[-0.0011528,-0.00290852,0.00055739,"below"],"no_M6/full":[0.00031981,1.99e-06,0.00065105,"below"],"no_action/hist":[-0.00327434,-0.01231173,0.00512348,"below"],"no_identity/full":[-0.00730374,-0.01585206,0.00019848,"below"],"no_movement/hist":[-0.00258111,-0.00996469,0.00379434,"below"],"no_repeat/hist":[0.00098718,-0.00130324,0.00333284,"below"],"short/hist":[0.00590629,-0.00347274,0.01593369,"unclear"],"simple/core":[0.00245456,-0.01426203,0.01714469,"unclear"],"simple/full":[0.00814249,-0.00863756,0.02285428,"unclear"],"simple/hist":[0.00708243,-0.01177561,0.02487734,"unclear"],"simple/only_D03":[0.00027059,-0.00014949,0.00068463,"below"],"simple/only_D04":[0.00076229,-0.00047739,0.00215542,"below"],"simple/only_D15":[0.00816809,0.00145851,0.0150179,"unclear"],"simple/only_E":[0.00972974,-0.00022506,0.01810708,"unclear"],"simple/only_M2":[0.00056245,-0.00265009,0.00338596,"below"],"simple/only_M3":[0.0024214,-0.00148049,0.00618684,"below"],"simple/only_M4":[0.00010723,-0.00062833,0.00084862,"below"],"simple/only_M5":[-0.00025096,-0.00141571,0.0008387,"below"],"simple/only_M6":[-0.00062601,-0.00161078,0.00026717,"below"],"simple/only_identity":[-0.0048429,-0.01118668,0.00129997,"below"],"simple/simple_hist":[-0.00237758,-0.01457938,0.0101227,"unclear"],"simple_hist/hist":[0.00946002,-0.00560012,0.0228076,"unclear"],"strong_full/strong_hist":[0.00064576,-0.0092044,0.01125306,"unclear"],"strong_simple/strong_full":[0.0110313,-0.00355771,0.02418828,"unclear"],"time/simple":[0.00186681,-0.00378141,0.00709804,"below"],"with_scope/with_license":[-0.00075781,-0.00153925,-6.038e-05,"below"]},"MR10":{"core/full":[0.00523071,0.00176297,0.0089287,"below"],"full/detail":[-0.00135434,-0.00478093,0.00194543,"below"],"full/hist":[0.00300035,-0.00511481,0.01133083,"unclear"],"full/short":[-0.0041446,-0.00870487,3.159e-05,"below"],"hist/ordered":[-0.00182265,-0.00645104,0.00307442,"below"],"no_D03/full":[-0.00047421,-0.00116644,0.00011384,"below"],"no_D04/full":[0.000434,-0.00054882,0.00142954,"below"],"no_D15/full":[0.00113251,-0.00264635,0.00469312,"below"],"no_E/full":[0.00132652,-0.00558669,0.00775911,"below"],"no_M2/full":[-0.00055079,-0.00171488,0.00062694,"below"],"no_M3/full":[0.00346398,0.00045756,0.00655889,"below"],"no_M4/full":[0.00045865,-0.00045128,0.00141699,"below"],"no_M5/full":[-0.00259909,-0.00489863,-0.00027595,"below"],"no_M6/full":[-0.00269396,-0.00505681,-0.00030555,"below"],"no_action/hist":[-0.00141972,-0.00748178,0.00445932,"below"],"no_identity/full":[-0.01343837,-0.02078617,-0.00702891,"below"],"no_movement/hist":[0.00084205,-0.00413655,0.00584526,"below"],"no_repeat/hist":[0.00023539,2.908e-05,0.00045832,"below"],"short/hist":[0.00714495,-0.00102343,0.01563841,"unclear"],"simple/core":[-0.01130224,-0.02398582,-0.00038546,"below"],"simple/full":[-0.00607154,-0.01875084,0.00501315,"below"],"simple/hist":[-0.00307119,-0.01819676,0.01123639,"unclear"],"simple/only_D03":[-8.25e-05,-0.00042713,0.00027914,"below"],"simple/only_D04":[0.00104161,-0.00028516,0.00238209,"below"],"simple/only_D15":[0.00601627,0.00087377,0.01090062,"unclear"],"simple/only_E":[0.00438305,-0.00282853,0.011101,"unclear"],"simple/only_M2":[0.00122948,-0.00061685,0.00295828,"below"],"simple/only_M3":[0.00229798,-0.00124558,0.00561742,"below"],"simple/only_M4":[-0.00028369,-0.00096262,0.00038145,"below"],"simple/only_M5":[-0.00061312,-0.00203916,0.00079497,"below"],"simple/only_M6":[-0.00236454,-0.00464767,-0.00010636,"below"],"simple/only_identity":[-0.00892003,-0.0155104,-0.00297283,"below"],"simple/simple_hist":[0.00068706,-0.00835253,0.00986165,"below"],"simple_hist/hist":[-0.00375824,-0.01587428,0.00673592,"below"],"strong_full/strong_hist":[0.00722508,-0.00183819,0.0165589,"unclear"],"strong_simple/strong_full":[-0.00225458,-0.01343489,0.00765762,"below"],"time/simple":[-0.00147156,-0.00619236,0.00298069,"below"],"with_scope/with_license":[-0.00212602,-0.00447028,0.00015572,"below"]},"MT":{"core/full":[-0.00037135,-0.00421821,0.00403429,"below"],"full/detail":[-0.00066544,-0.00243718,0.00102274,"below"],"full/hist":[0.00144281,-0.00800057,0.01035596,"unclear"],"full/short":[0.00036628,-0.00460985,0.00556458,"below"],"hist/ordered":[-0.00240615,-0.00446287,-0.00051558,"below"],"no_D03/full":[6.56e-05,-0.00018758,0.00029421,"below"],"no_D04/full":[-0.00073618,-0.00150956,8.775e-05,"below"],"no_D15/full":[0.00012997,-0.00050376,0.00073234,"below"],"no_E/full":[0.00376745,0.00056791,0.0073952,"below"],"no_M2/full":[-0.00135567,-0.0030752,0.00028048,"below"],"no_M3/full":[0.00064355,-7.79e-06,0.00138951,"below"],"no_M4/full":[-0.00102703,-0.00438844,0.00242653,"below"],"no_M5/full":[-0.00056032,-0.00293866,0.00217652,"below"],"no_M6/full":[0.00031575,-0.00013849,0.00074328,"below"],"no_action/hist":[-7.216e-05,-0.00371407,0.00369993,"below"],"no_identity/full":[-0.00866011,-0.02084449,0.00243153,"below"],"no_movement/hist":[-0.00135628,-0.00834146,0.00521911,"below"],"no_repeat/hist":[0.00549218,0.00056574,0.01084194,"unclear"],"short/hist":[0.00107653,-0.00491482,0.00692453,"below"],"simple/core":[-0.00455686,-0.01709798,0.00734281,"below"],"simple/full":[-0.00492821,-0.01775667,0.00765476,"below"],"simple/hist":[-0.00348539,-0.01886461,0.01310371,"unclear"],"simple/only_D03":[-5.459e-05,-0.00053532,0.00038928,"below"],"simple/only_D04":[-0.0001349,-0.00138224,0.00123727,"below"],"simple/only_D15":[0.00107316,7.427e-05,0.00221617,"below"],"simple/only_E":[0.00619678,0.00129823,0.01187621,"unclear"],"simple/only_M2":[-0.00141781,-0.00269598,-0.00019767,"below"],"simple/only_M3":[0.00037703,-0.00034453,0.00126483,"below"],"simple/only_M4":[-0.00021756,-0.0036276,0.00349351,"below"],"simple/only_M5":[0.00048904,-0.00197973,0.0029738,"below"],"simple/only_M6":[0.00103226,5.79e-05,0.00200651,"below"],"simple/only_identity":[-0.00818081,-0.02076162,0.00274114,"below"],"simple/simple_hist":[-0.00494966,-0.01341149,0.00298536,"below"],"simple_hist/hist":[0.00146426,-0.01100731,0.01570516,"unclear"],"strong_full/strong_hist":[0.00079609,-0.00731684,0.00888843,"below"],"strong_simple/strong_full":[-0.00225511,-0.01290816,0.00853816,"below"],"time/simple":[0.00063291,-0.00281532,0.00502417,"below"],"with_scope/with_license":[0.00109826,0.00012558,0.00207401,"below"]},"OP10":{"core/full":[0.00453958,0.00239037,0.00680785,"below"],"full/hist":[0.01343647,0.008569,0.01865067,"unclear"],"full/short":[0.0091128,0.00637708,0.01318361,"unclear"],"hist/ordered":[4.38e-06,-0.00180348,0.00189914,"below"],"no_D02/full":[-1.3e-06,-5.66e-06,2.76e-06,"below"],"no_D05/full":[-1.28e-06,-2.934e-05,2.154e-05,"below"],"no_D06/full":[0.00189568,0.00133764,0.0023883,"below"],"no_M2/full":[-3.992e-05,-0.00012351,4.47e-06,"below"],"no_M3/full":[0.00246874,0.00053164,0.00446143,"below"],"no_action/hist":[0.0119198,0.00842764,0.01554566,"unclear"],"no_movement/hist":[0.00018849,-2.57e-05,0.00046255,"below"],"no_repeat/hist":[0.00087353,-9.51e-06,0.0016911,"below"],"short/hist":[0.00432368,0.00076187,0.00860033,"below"],"simple/core":[-4.178e-05,-0.00011861,4.7e-07,"below"],"simple/full":[0.00449781,0.00236015,0.00678509,"below"],"simple/hist":[0.01793428,0.0128681,0.02357941,"above"],"simple/only_D02":[-1.5e-07,-5.6e-07,1e-07,"below"],"simple/only_D05":[-2.617e-05,-5.021e-05,-5.49e-06,"below"],"simple/only_D06":[0.00207216,0.00143687,0.00264205,"below"],"simple/only_M2":[-4.178e-05,-0.00011861,4.7e-07,"below"],"simple/only_M3":[0.00266888,0.0006357,0.00480607,"below"],"simple/simple_hist":[0.01620291,0.01107741,0.0216543,"above"],"simple_hist/hist":[0.00173136,0.00041467,0.00317027,"below"],"strong_full/strong_hist":[0.01349596,0.00886564,0.0185807,"unclear"],"strong_simple/strong_full":[0.00433079,0.00241819,0.00637411,"below"],"time/simple":[0.00516491,-0.00031582,0.01324399,"unclear"]},"OR10":{"core/full":[0.0011783,0.0,0.00235661,"sparse"],"full/hist":[0.00052174,0.0,0.00104349,"sparse"],"full/short":[0.00052116,0.0,0.00104233,"sparse"],"hist/ordered":[1.887e-05,0.0,3.774e-05,"sparse"],"no_D02/full":[0.0,0.0,0.0,"sparse"],"no_D05/full":[0.00118082,0.0,0.00236164,"sparse"],"no_D06/full":[-0.0,-1e-08,0.0,"sparse"],"no_M2/full":[-2.59e-06,-5.18e-06,0.0,"sparse"],"no_M3/full":[-8e-08,-1.6e-07,0.0,"sparse"],"no_action/hist":[5.852e-05,0.0,0.00011703,"sparse"],"no_movement/hist":[-1.31e-06,-2.63e-06,0.0,"sparse"],"no_repeat/hist":[7.136e-05,0.0,0.00014271,"sparse"],"short/hist":[5.8e-07,0.0,1.16e-06,"sparse"],"simple/core":[-0.00053207,-0.00106413,0.0,"sparse"],"simple/full":[0.00064624,0.0,0.00129248,"sparse"],"simple/hist":[0.00116798,0.0,0.00233596,"sparse"],"simple/only_D02":[0.0,0.0,0.0,"sparse"],"simple/only_D05":[0.0006489,0.0,0.0012978,"sparse"],"simple/only_D06":[5e-08,0.0,9e-08,"sparse"],"simple/only_M2":[-0.00053207,-0.00106413,0.0,"sparse"],"simple/only_M3":[4.3e-07,0.0,8.6e-07,"sparse"],"simple/simple_hist":[0.00115439,0.0,0.00230879,"sparse"],"simple_hist/hist":[1.359e-05,0.0,2.717e-05,"sparse"],"strong_full/strong_hist":[0.00011485,0.0,0.00022971,"sparse"],"strong_simple/strong_full":[-2.041e-05,-4.082e-05,0.0,"sparse"],"time/simple":[0.0,0.0,0.0,"sparse"]},"OT":{"core/full":[0.01873014,0.01574701,0.02146081,"above"],"full/hist":[0.03286847,0.02495026,0.04029477,"above"],"full/short":[0.02576341,0.01688371,0.03318067,"above"],"hist/ordered":[0.00022844,-0.00083394,0.00108195,"below"],"no_D02/full":[-9e-08,-5.63e-06,4.73e-06,"below"],"no_D05/full":[-2.439e-05,-0.00017523,0.00013337,"below"],"no_D06/full":[0.01487009,0.01236882,0.01750475,"above"],"no_M2/full":[-3.81e-05,-9.3e-05,2.33e-06,"below"],"no_M3/full":[0.00305587,0.00174256,0.00446971,"below"],"no_action/hist":[0.01047975,0.00739359,0.01311159,"unclear"],"no_movement/hist":[9.862e-05,-1.508e-05,0.00024808,"below"],"no_repeat/hist":[0.00654558,0.00518269,0.00791803,"below"],"short/hist":[0.00710506,0.00501311,0.00916536,"below"],"simple/core":[-2.977e-05,-7.484e-05,1.47e-06,"below"],"simple/full":[0.01870037,0.01567183,0.02144981,"above"],"simple/hist":[0.05156884,0.04389525,0.05965923,"above"],"simple/only_D02":[-2e-07,-7.3e-07,1.4e-07,"below"],"simple/only_D05":[-4.91e-06,-0.00019639,0.00019141,"below"],"simple/only_D06":[0.01569375,0.01316004,0.01832275,"above"],"simple/only_M2":[-2.977e-05,-7.484e-05,1.47e-06,"below"],"simple/only_M3":[0.00388205,0.00235081,0.00557387,"below"],"simple/simple_hist":[0.05007854,0.04194245,0.05841798,"above"],"simple_hist/hist":[0.0014903,0.00062545,0.00230052,"below"],"strong_full/strong_hist":[0.03251781,0.02437408,0.04019881,"above"],"strong_simple/strong_full":[0.01794296,0.01541378,0.02038285,"above"],"time/simple":[0.00297153,-0.00022755,0.00749708,"below"]},"SP10":{"core/full":[0.021063,0.01623814,0.02597348,"above"],"full/hist":[0.00686085,0.00428125,0.00948168,"below"],"full/short":[0.00616902,0.00416655,0.00819547,"below"],"hist/ordered":[0.00131596,0.0002876,0.00240513,"below"],"no_D02/full":[7.79e-06,-0.00063452,0.00064706,"below"],"no_D05/full":[0.01254856,0.00896208,0.01615656,"unclear"],"no_D06/full":[0.00319985,0.00227403,0.00410071,"below"],"no_M2/full":[0.00022779,-7.416e-05,0.00051881,"below"],"no_action/hist":[0.00072229,-0.00101413,0.00241581,"below"],"no_movement/hist":[0.00038857,-4.723e-05,0.00081047,"below"],"no_repeat/hist":[0.00369457,0.00234995,0.00502745,"below"],"short/hist":[0.00069183,-0.00048806,0.00184726,"below"],"simple/core":[0.00434288,0.00314382,0.00549034,"below"],"simple/full":[0.02540588,0.02026321,0.03074876,"above"],"simple/hist":[0.03226672,0.02537174,0.03894984,"above"],"simple/only_D02":[0.0040464,0.00199612,0.0061772,"below"],"simple/only_D05":[0.02158228,0.01685269,0.02643445,"above"],"simple/only_D06":[0.00820023,0.0061119,0.01026066,"unclear"],"simple/only_M2":[0.00434288,0.00314382,0.00549034,"below"],"simple/simple_hist":[0.02347866,0.01788319,0.02885788,"above"],"simple_hist/hist":[0.00878807,0.00681192,0.01095875,"unclear"],"strong_full/strong_hist":[0.00754446,0.0047895,0.01048829,"unclear"],"strong_simple/strong_full":[0.02391029,0.01979377,0.02798058,"above"],"time/simple":[0.00742119,0.001359,0.01295872,"unclear"]},"SR10":{"core/full":[0.00331455,0.00181863,0.00515098,"below"],"full/hist":[0.0016041,0.00015753,0.00338267,"below"],"full/short":[0.00016209,-0.00055247,0.00095447,"below"],"hist/ordered":[0.00029653,-0.00012622,0.00079994,"below"],"no_D02/full":[4.225e-05,-0.0001402,0.00023192,"below"],"no_D05/full":[0.00220348,0.00118149,0.00334138,"below"],"no_D06/full":[2.693e-05,-3.274e-05,8.916e-05,"below"],"no_M2/full":[6.843e-05,-0.00022424,0.00035924,"below"],"no_action/hist":[-0.00016278,-0.00031082,-4.358e-05,"below"],"no_movement/hist":[0.00162551,0.00022613,0.0033164,"below"],"no_repeat/hist":[-8.594e-05,-0.00016591,-2.516e-05,"below"],"short/hist":[0.00144201,0.00044975,0.00275512,"below"],"simple/core":[0.00026835,-0.00014606,0.00071392,"below"],"simple/full":[0.0035829,0.00183611,0.00568513,"below"],"simple/hist":[0.00518699,0.0022502,0.00882303,"below"],"simple/only_D02":[0.00074386,0.000191,0.001525,"below"],"simple/only_D05":[0.00345841,0.00180378,0.00536855,"below"],"simple/only_D06":[0.00045368,0.00021767,0.00071205,"below"],"simple/only_M2":[0.00026835,-0.00014606,0.00071392,"below"],"simple/simple_hist":[0.0040485,0.00145935,0.00739022,"below"],"simple_hist/hist":[0.00113849,0.00052954,0.00182748,"below"],"strong_full/strong_hist":[0.00173037,0.00021781,0.00364371,"below"],"strong_simple/strong_full":[0.00306545,0.00174114,0.00469911,"below"],"time/simple":[8.303e-05,-8.639e-05,0.0002704,"below"]},"ST":{"core/full":[0.01409623,0.00963335,0.01882553,"unclear"],"full/hist":[0.0059847,0.00235937,0.0094967,"below"],"full/short":[0.00486642,0.00207521,0.00762501,"below"],"hist/ordered":[0.00027523,-0.00015995,0.00070423,"below"],"no_D02/full":[0.00018875,-0.00034377,0.00076501,"below"],"no_D05/full":[0.00746544,0.00442018,0.01067239,"unclear"],"no_D06/full":[0.00293029,0.00181576,0.00404258,"below"],"no_M2/full":[0.00092402,0.00038826,0.00146549,"below"],"no_action/hist":[0.00025757,-0.00139823,0.00212033,"below"],"no_movement/hist":[8.017e-05,-0.00018623,0.00031026,"below"],"no_repeat/hist":[0.00333321,0.00145825,0.00511854,"below"],"short/hist":[0.00111828,0.00013671,0.00214501,"below"],"simple/core":[0.00327831,0.00186898,0.00467115,"below"],"simple/full":[0.01737454,0.01267365,0.02241664,"above"],"simple/hist":[0.02335924,0.01548095,0.03150943,"above"],"simple/only_D02":[0.00289578,0.00119611,0.00464079,"below"],"simple/only_D05":[0.01287566,0.00869041,0.01734238,"unclear"],"simple/only_D06":[0.00654605,0.0043547,0.00885456,"below"],"simple/only_M2":[0.00327831,0.00186898,0.00467115,"below"],"simple/simple_hist":[0.01797577,0.01119331,0.02506857,"above"],"simple_hist/hist":[0.00538347,0.00370435,0.00707549,"below"],"strong_full/strong_hist":[0.00684637,0.00312351,0.01066199,"unclear"],"strong_simple/strong_full":[0.01529955,0.01148221,0.01938833,"above"],"time/simple":[0.01515179,0.00727566,0.02188824,"unclear"]},"XP10":{"core/full":[0.04561705,0.02619753,0.06638404,"above"],"full/hist":[0.01188867,0.0040383,0.02043606,"unclear"],"full/short":[0.00892446,0.00232009,0.0157356,"unclear"],"hist/ordered":[-0.00062994,-0.00250983,0.00130008,"below"],"no_D02/full":[-0.00029922,-0.00118229,0.00037768,"below"],"no_D05/full":[0.03172502,0.01489091,0.04936811,"above"],"no_D06/full":[0.00266428,0.00103225,0.00433438,"below"],"no_M2/full":[0.00076231,-0.00015242,0.00185652,"below"],"no_action/hist":[-0.0014151,-0.00674071,0.00177881,"below"],"no_movement/hist":[0.00542303,0.00191974,0.00979609,"below"],"no_repeat/hist":[0.00456898,-0.00090879,0.01119312,"unclear"],"short/hist":[0.00296422,-0.00224314,0.00728515,"below"],"simple/core":[0.00147356,-0.00331312,0.00533529,"below"],"simple/full":[0.04709061,0.02752368,0.06844456,"above"],"simple/hist":[0.05897929,0.03439375,0.08603863,"above"],"simple/only_D02":[0.00201126,-0.00217642,0.00612229,"below"],"simple/only_D05":[0.04403639,0.02449783,0.06572831,"above"],"simple/only_D06":[0.01426938,0.00785935,0.02104454,"unclear"],"simple/only_M2":[0.00147356,-0.00331312,0.00533529,"below"],"simple/simple_hist":[0.04702845,0.02307633,0.07382536,"above"],"simple_hist/hist":[0.01195084,0.00896005,0.01546198,"unclear"],"strong_full/strong_hist":[0.01553178,0.00594617,0.02582386,"unclear"],"strong_simple/strong_full":[0.04116105,0.02565535,0.05850277,"above"],"time/simple":[0.05904324,0.02374045,0.09307449,"above"]},"XR10":{"core/full":[0.00779016,0.0029505,0.0128463,"unclear"],"full/hist":[0.0034062,-0.0083887,0.01648901,"unclear"],"full/short":[-0.00294363,-0.01203767,0.00628556,"below"],"hist/ordered":[0.00399909,-0.00285016,0.01222337,"unclear"],"no_D02/full":[-1.357e-05,-0.00142091,0.00146416,"below"],"no_D05/full":[0.00395151,0.001037,0.00671845,"below"],"no_D06/full":[0.00027286,-0.00020815,0.00075919,"below"],"no_M2/full":[-0.00161057,-0.00426903,0.00061516,"below"],"no_action/hist":[-0.00058927,-0.00423671,0.00285158,"below"],"no_movement/hist":[-0.00062956,-0.00801309,0.00500891,"below"],"no_repeat/hist":[-0.00033254,-0.00070337,7.757e-05,"below"],"short/hist":[0.00634983,-7.251e-05,0.0132397,"unclear"],"simple/core":[1.849e-05,-0.00326254,0.00299369,"below"],"simple/full":[0.00780865,0.00403212,0.01191418,"unclear"],"simple/hist":[0.01121485,-0.00215178,0.02666344,"unclear"],"simple/only_D02":[0.00316791,0.00066948,0.00628618,"below"],"simple/only_D05":[0.00865492,0.00414824,0.01295337,"unclear"],"simple/only_D06":[0.00320117,0.00121434,0.00511746,"below"],"simple/only_M2":[1.849e-05,-0.00326254,0.00299369,"below"],"simple/simple_hist":[0.01093684,-0.0038813,0.02749072,"unclear"],"simple_hist/hist":[0.00027801,-0.00306294,0.00302387,"below"],"strong_full/strong_hist":[0.00397689,-0.00791514,0.01669027,"unclear"],"strong_simple/strong_full":[0.00747337,0.00425224,0.01109912,"unclear"],"time/simple":[0.00317467,-0.00216184,0.00834576,"below"]},"XT":{"core/full":[0.01593039,0.00903134,0.02440746,"unclear"],"full/hist":[-0.00322721,-0.00864684,0.00159481,"below"],"full/short":[-0.00108685,-0.00417915,0.0016316,"below"],"hist/ordered":[-0.00058766,-0.00218985,0.00090477,"below"],"no_D02/full":[-0.00054724,-0.00104428,-0.0001297,"below"],"no_D05/full":[0.00809846,0.00255934,0.01470364,"unclear"],"no_D06/full":[0.00323199,0.00139912,0.00511613,"below"],"no_M2/full":[-0.00022505,-0.00107568,0.00032463,"below"],"no_action/hist":[-0.00167867,-0.00645763,0.00246678,"below"],"no_movement/hist":[-0.00134151,-0.00506726,0.0013258,"below"],"no_repeat/hist":[0.00018494,-0.00288009,0.00328522,"below"],"short/hist":[-0.00214036,-0.00568729,0.00098762,"below"],"simple/core":[-0.0001286,-0.00048184,0.00023898,"below"],"simple/full":[0.01580179,0.00890818,0.02424556,"unclear"],"simple/hist":[0.01257458,0.00244807,0.02402594,"unclear"],"simple/only_D02":[7.905e-05,-0.00091052,0.00106661,"below"],"simple/only_D05":[0.01333658,0.00600946,0.02182205,"unclear"],"simple/only_D06":[0.00837901,0.00577454,0.01116163,"unclear"],"simple/only_M2":[-0.0001286,-0.00048184,0.00023898,"below"],"simple/simple_hist":[0.00996221,0.00017897,0.02049184,"unclear"],"simple_hist/hist":[0.00261236,0.00045792,0.00494415,"below"],"strong_full/strong_hist":[-0.00107045,-0.00611672,0.0035019,"below"],"strong_simple/strong_full":[0.0148014,0.00924532,0.02144947,"unclear"],"time/simple":[0.06322358,0.02409341,0.10235241,"above"]}},"risk":{"AP10":{"core":0.17478953,"detail":0.16971975,"full":0.16943727,"groups":24.0,"hist":0.16815081,"n":1842.0,"no_D02":0.17128544,"no_D05":0.1714819,"no_D06":0.16924115,"no_D15":0.17081348,"no_M2":0.16954507,"no_M3":0.16832515,"no_action":0.16942826,"no_identity":0.17024829,"no_movement":0.16854045,"no_repeat":0.16823127,"only_D02":0.17449593,"only_D05":0.17192485,"only_D06":0.17529528,"only_D15":0.17317057,"only_M2":0.17486154,"only_M3":0.17364604,"only_identity":0.1751905,"ordered":0.16885218,"rate":0.24032355,"short":0.16973347,"simple":0.17508139,"simple_hist":0.17119987,"strong_full":0.17024499,"strong_hist":0.16838529,"strong_simple":0.17597932,"time":0.17736937,"with_license":0.17508139,"with_scope":0.17508139},"AR10":{"core":0.14096473,"detail":0.14306598,"full":0.13920451,"groups":21.0,"hist":0.14406211,"n":694.0,"no_D02":0.13944957,"no_D05":0.13926699,"no_D06":0.13967886,"no_D15":0.13898679,"no_M2":0.13991847,"no_M3":0.13936484,"no_action":0.13931111,"no_identity":0.14862633,"no_movement":0.1462395,"no_repeat":0.13973617,"only_D02":0.15430579,"only_D05":0.14993453,"only_D06":0.1564366,"only_D15":0.16059932,"only_M2":0.14676134,"only_M3":0.15257382,"only_identity":0.14440826,"ordered":0.14698512,"rate":0.21979868,"short":0.14427045,"simple":0.1569215,"simple_hist":0.16445927,"strong_full":0.13761957,"strong_hist":0.1408769,"strong_simple":0.15539281,"time":0.15696622,"with_license":0.1569215,"with_scope":0.1569215},"AT":{"core":0.06635509,"detail":0.07058529,"full":0.07040617,"groups":24.0,"hist":0.07572632,"n":1842.0,"no_D02":0.06716637,"no_D05":0.07034063,"no_D06":0.07047534,"no_D15":0.07020168,"no_M2":0.07015925,"no_M3":0.0704692,"no_action":0.07043224,"no_identity":0.06786944,"no_movement":0.07543711,"no_repeat":0.07574428,"only_D02":0.06690151,"only_D05":0.0638726,"only_D06":0.06288224,"only_D15":0.06356556,"only_M2":0.06298801,"only_M3":0.06292389,"only_identity":0.06626147,"ordered":0.07567971,"rate":0.125,"short":0.07263264,"simple":0.06293081,"simple_hist":0.06817242,"strong_full":0.06585256,"strong_hist":0.06943839,"strong_simple":0.06010586,"time":0.08455989,"with_license":0.06293081,"with_scope":0.06293081},"BP10":{"core":0.19913138,"detail":0.20221549,"full":0.20029462,"groups":32.0,"hist":0.20563651,"n":829.0,"no_D02":0.1998142,"no_D03":0.19976184,"no_D04":0.20055997,"no_D05":0.2012401,"no_D06":0.2006772,"no_D15":0.19991872,"no_M2":0.19883393,"no_M3":0.20010396,"no_M4":0.20044109,"no_M5":0.19955028,"no_M6":0.20027177,"no_action":0.20277617,"no_identity":0.19734174,"no_movement":0.20077182,"no_repeat":0.20338167,"only_D02":0.19413,"only_D03":0.19574337,"only_D04":0.19368493,"only_D05":0.19328641,"only_D06":0.19379085,"only_D15":0.19485896,"only_M2":0.19437317,"only_M3":0.19410795,"only_M4":0.19493258,"only_M5":0.1944628,"only_M6":0.19454945,"only_identity":0.19682983,"ordered":0.21007364,"rate":0.69918938,"short":0.20163324,"simple":0.19385857,"simple_hist":0.20007595,"strong_full":0.19759002,"strong_hist":0.20031204,"strong_simple":0.19186246,"time":0.20060116,"with_license":0.19454945,"with_scope":0.19454945},"BR10":{"core":0.16727972,"detail":0.17638348,"full":0.17145365,"groups":32.0,"hist":0.1719725,"n":795.0,"no_D02":0.16964806,"no_D03":0.17086673,"no_D04":0.17142381,"no_D05":0.16976119,"no_D06":0.17177719,"no_D15":0.17132589,"no_M2":0.16975848,"no_M3":0.17148977,"no_M4":0.17155967,"no_M5":0.17075486,"no_M6":0.1714535,"no_action":0.17089524,"no_identity":0.17104467,"no_movement":0.17224059,"no_repeat":0.17122656,"only_D02":0.16652103,"only_D03":0.16647569,"only_D04":0.16509354,"only_D05":0.16576173,"only_D06":0.16468568,"only_D15":0.16516204,"only_M2":0.16536534,"only_M3":0.16490156,"only_M4":0.16601071,"only_M5":0.16513091,"only_M6":0.16575907,"only_identity":0.16507077,"ordered":0.1748229,"rate":0.21824087,"short":0.17236811,"simple":0.16496344,"simple_hist":0.16539441,"strong_full":0.17070858,"strong_hist":0.1699735,"strong_simple":0.16520952,"time":0.16625541,"with_license":0.16575907,"with_scope":0.16575907},"BT":{"core":0.25498826,"detail":0.26422372,"full":0.26078527,"groups":32.0,"hist":0.27591627,"n":829.0,"no_D02":0.26084508,"no_D03":0.26063376,"no_D04":0.26076203,"no_D05":0.25823919,"no_D06":0.26057142,"no_D15":0.26009214,"no_M2":0.26050038,"no_M3":0.25931866,"no_M4":0.26023164,"no_M5":0.26035591,"no_M6":0.26077618,"no_action":0.27372106,"no_identity":0.25497893,"no_movement":0.26313296,"no_repeat":0.26692187,"only_D02":0.24688603,"only_D03":0.24720626,"only_D04":0.24691179,"only_D05":0.24931799,"only_D06":0.24678924,"only_D15":0.24791167,"only_M2":0.24691399,"only_M3":0.2469079,"only_M4":0.24750246,"only_M5":0.24776783,"only_M6":0.24675521,"only_identity":0.2545402,"ordered":0.28027047,"rate":0.53125,"short":0.26380916,"simple":0.24673993,"simple_hist":0.26083525,"strong_full":0.25763422,"strong_hist":0.26657479,"strong_simple":0.24396321,"time":0.23849223,"with_license":0.24675521,"with_scope":0.24675521},"CP10":{"core":0.21933307,"detail":0.21696508,"full":0.21098452,"groups":32.0,"hist":0.2114675,"n":1077.0,"no_D02":0.21041582,"no_D03":0.21069383,"no_D04":0.2108907,"no_D05":0.21033267,"no_D06":0.21081233,"no_D15":0.21903819,"no_M2":0.21066269,"no_M3":0.21311178,"no_M4":0.21065673,"no_M5":0.21100453,"no_M6":0.21118844,"no_action":0.21200575,"no_identity":0.20698108,"no_movement":0.20926918,"no_repeat":0.21205084,"only_D02":0.22176824,"only_D03":0.22308572,"only_D04":0.22304498,"only_D05":0.22339233,"only_D06":0.2240817,"only_D15":0.20860689,"only_M2":0.21793544,"only_M3":0.21757687,"only_M4":0.22408826,"only_M5":0.22382701,"only_M6":0.22123989,"only_identity":0.2280215,"ordered":0.20699161,"rate":0.54725785,"short":0.21361563,"simple":0.22383095,"simple_hist":0.2194687,"strong_full":0.21076923,"strong_hist":0.20716119,"strong_simple":0.22351491,"time":0.24218811,"with_license":0.22123989,"with_scope":0.22377351},"CR10":{"core":0.21698395,"detail":0.21996763,"full":0.2131873,"groups":32.0,"hist":0.2154007,"n":1020.0,"no_D02":0.21088973,"no_D03":0.21307781,"no_D04":0.21299368,"no_D05":0.21260119,"no_D06":0.21312919,"no_D15":0.21851932,"no_M2":0.21282672,"no_M3":0.21577356,"no_M4":0.21342451,"no_M5":0.21278662,"no_M6":0.21048061,"no_action":0.21576431,"no_identity":0.2051399,"no_movement":0.21396201,"no_repeat":0.21496657,"only_D02":0.21657742,"only_D03":0.21411411,"only_D04":0.21379549,"only_D05":0.21323306,"only_D06":0.21472553,"only_D15":0.2029762,"only_M2":0.20782745,"only_M3":0.21025826,"only_M4":0.21505899,"only_M5":0.21498367,"only_M6":0.21455002,"only_identity":0.22276742,"ordered":0.21376983,"rate":0.39224134,"short":0.21680013,"simple":0.21450774,"simple_hist":0.21203541,"strong_full":0.21566934,"strong_hist":0.21172648,"strong_simple":0.21630025,"time":0.22081003,"with_license":0.21455002,"with_scope":0.21497677},"CT":{"core":0.24682998,"detail":0.25667441,"full":0.24756253,"groups":32.0,"hist":0.25055098,"n":1077.0,"no_D02":0.24822946,"no_D03":0.24733738,"no_D04":0.24732254,"no_D05":0.24723429,"no_D06":0.24753221,"no_D15":0.24711946,"no_M2":0.24691753,"no_M3":0.24780667,"no_M4":0.2474707,"no_M5":0.24773991,"no_M6":0.24844988,"no_action":0.24906034,"no_identity":0.21978942,"no_movement":0.24587587,"no_repeat":0.2489693,"only_D02":0.21766987,"only_D03":0.21831515,"only_D04":0.21801945,"only_D05":0.21861399,"only_D06":0.21821322,"only_D15":0.21757658,"only_M2":0.21820382,"only_M3":0.21744572,"only_M4":0.21830597,"only_M5":0.21790429,"only_M6":0.21872507,"only_identity":0.24816954,"ordered":0.25352779,"rate":0.28125,"short":0.24888429,"simple":0.21818693,"simple_hist":0.22064028,"strong_full":0.24096567,"strong_hist":0.24123646,"strong_simple":0.21721738,"time":0.22839576,"with_license":0.21872507,"with_scope":0.21831502},"MP10":{"core":0.23786674,"detail":0.23584728,"full":0.23217881,"groups":32.0,"hist":0.23323887,"n":1077.0,"no_D03":0.23200073,"no_D04":0.2328898,"no_D15":0.23483291,"no_E":0.23856975,"no_M2":0.23124022,"no_M3":0.23379613,"no_M4":0.23248171,"no_M5":0.23102601,"no_M6":0.23249862,"no_action":0.22996453,"no_identity":0.22487507,"no_movement":0.23065775,"no_repeat":0.23422604,"only_D03":0.24005071,"only_D04":0.23955901,"only_D15":0.23215321,"only_E":0.23059156,"only_M2":0.23975886,"only_M3":0.2378999,"only_M4":0.24021407,"only_M5":0.24057226,"only_M6":0.24094731,"only_identity":0.2451642,"ordered":0.23463346,"rate":0.54725785,"short":0.23914516,"simple":0.2403213,"simple_hist":0.24269889,"strong_full":0.23139175,"strong_hist":0.23074599,"strong_simple":0.24242304,"time":0.24218811,"with_license":0.24094731,"with_scope":0.2401895},"MR10":{"core":0.23358384,"detail":0.22970746,"full":0.22835313,"groups":32.0,"hist":0.22535278,"n":1020.0,"no_D03":0.22787892,"no_D04":0.22878712,"no_D15":0.22948564,"no_E":0.22967965,"no_M2":0.22780234,"no_M3":0.23181711,"no_M4":0.22881178,"no_M5":0.22575404,"no_M6":0.22565917,"no_action":0.22393306,"no_identity":0.21491476,"no_movement":0.22619483,"no_repeat":0.22558817,"only_D03":0.2223641,"only_D04":0.22123998,"only_D15":0.21626533,"only_E":0.21789854,"only_M2":0.22105211,"only_M3":0.21998361,"only_M4":0.22256529,"only_M5":0.22289472,"only_M6":0.22464614,"only_identity":0.23120163,"ordered":0.22717543,"rate":0.39224134,"short":0.23249773,"simple":0.22228159,"simple_hist":0.22159454,"strong_full":0.22901811,"strong_hist":0.22179303,"strong_simple":0.22676353,"time":0.22081003,"with_license":0.22464614,"with_scope":0.22252011},"MT":{"core":0.23231971,"detail":0.2333565,"full":0.23269106,"groups":32.0,"hist":0.23124824,"n":1077.0,"no_D03":0.23275666,"no_D04":0.23195488,"no_D15":0.23282103,"no_E":0.23645851,"no_M2":0.23133539,"no_M3":0.23333461,"no_M4":0.23166403,"no_M5":0.23213074,"no_M6":0.23300681,"no_action":0.23117609,"no_identity":0.22403095,"no_movement":0.22989196,"no_repeat":0.23674042,"only_D03":0.22781744,"only_D04":0.22789775,"only_D15":0.22668969,"only_E":0.22156607,"only_M2":0.22918066,"only_M3":0.22738582,"only_M4":0.22798041,"only_M5":0.22727381,"only_M6":0.22673059,"only_identity":0.23594366,"ordered":0.23365439,"rate":0.28125,"short":0.23232477,"simple":0.22776285,"simple_hist":0.23271251,"strong_full":0.22767493,"strong_hist":0.22687884,"strong_simple":0.22541982,"time":0.22839576,"with_license":0.22673059,"with_scope":0.22782886},"OP10":{"core":0.09419416,"full":0.08965458,"groups":10.0,"hist":0.0762181,"n":25106.0,"no_D02":0.08965328,"no_D05":0.0896533,"no_D06":0.09155025,"no_M2":0.08961466,"no_M3":0.09212331,"no_action":0.08813791,"no_movement":0.07640659,"no_repeat":0.07709163,"only_D02":0.09415253,"only_D05":0.09417855,"only_D06":0.09208022,"only_M2":0.09419416,"only_M3":0.0914835,"ordered":0.07621372,"rate":0.12208367,"short":0.08054178,"simple":0.09415238,"simple_hist":0.07794947,"strong_full":0.09043548,"strong_hist":0.07693952,"strong_simple":0.09476628,"time":0.09931729},"OR10":{"core":0.00328113,"full":0.00210282,"groups":2.0,"hist":0.00158108,"n":188.0,"no_D02":0.00210282,"no_D05":0.00328364,"no_D06":0.00210282,"no_M2":0.00210023,"no_M3":0.00210274,"no_action":0.0016396,"no_movement":0.00157977,"no_repeat":0.00165244,"only_D02":0.00274906,"only_D05":0.00210016,"only_D06":0.00274902,"only_M2":0.00328113,"only_M3":0.00274863,"ordered":0.00156221,"rate":0.00153846,"short":0.00158166,"simple":0.00274906,"simple_hist":0.00159467,"strong_full":0.00170128,"strong_hist":0.00158642,"strong_simple":0.00168087,"time":0.00274906},"OT":{"core":0.14657056,"full":0.12784042,"groups":10.0,"hist":0.09497195,"n":25106.0,"no_D02":0.12784033,"no_D05":0.12781603,"no_D06":0.14271051,"no_M2":0.12780232,"no_M3":0.13089629,"no_action":0.1054517,"no_movement":0.09507057,"no_repeat":0.10151752,"only_D02":0.14654099,"only_D05":0.1465457,"only_D06":0.13084704,"only_M2":0.14657056,"only_M3":0.14265873,"ordered":0.09474351,"rate":0.32443759,"short":0.10207701,"simple":0.14654079,"simple_hist":0.09646224,"strong_full":0.12886652,"strong_hist":0.09634872,"strong_simple":0.14680948,"time":0.14951232},"SP10":{"core":0.14806884,"full":0.12700585,"groups":30.0,"hist":0.120145,"n":74280.0,"no_D02":0.12701364,"no_D05":0.13955441,"no_D06":0.13020569,"no_M2":0.12723364,"no_action":0.12086729,"no_movement":0.12053357,"no_repeat":0.12383958,"only_D02":0.14836532,"only_D05":0.13082945,"only_D06":0.1442115,"only_M2":0.14806884,"ordered":0.11882905,"rate":0.26345903,"short":0.12083683,"simple":0.15241173,"simple_hist":0.12893307,"strong_full":0.12922669,"strong_hist":0.12168223,"strong_simple":0.15313699,"time":0.15983291},"SR10":{"core":0.05828689,"full":0.05497234,"groups":30.0,"hist":0.05336824,"n":49290.0,"no_D02":0.05501459,"no_D05":0.05717582,"no_D06":0.05499927,"no_M2":0.05504077,"no_action":0.05320546,"no_movement":0.05499375,"no_repeat":0.0532823,"only_D02":0.05781138,"only_D05":0.05509682,"only_D06":0.05810156,"only_M2":0.05828689,"ordered":0.05307172,"rate":0.06240806,"short":0.05481025,"simple":0.05855523,"simple_hist":0.05450673,"strong_full":0.05547246,"strong_hist":0.05374209,"strong_simple":0.05853791,"time":0.05863826},"ST":{"core":0.12643286,"full":0.11233663,"groups":30.0,"hist":0.10635193,"n":74280.0,"no_D02":0.11252538,"no_D05":0.11980208,"no_D06":0.11526692,"no_M2":0.11326065,"no_action":0.1066095,"no_movement":0.1064321,"no_repeat":0.10968514,"only_D02":0.12681539,"only_D05":0.11683552,"only_D06":0.12316512,"only_M2":0.12643286,"ordered":0.10607671,"rate":0.26619112,"short":0.10747022,"simple":0.12971117,"simple_hist":0.1117354,"strong_full":0.11474949,"strong_hist":0.10790312,"strong_simple":0.13004904,"time":0.14486296},"XP10":{"core":0.13864854,"full":0.09303149,"groups":16.0,"hist":0.08114281,"n":34690.0,"no_D02":0.09273226,"no_D05":0.12475651,"no_D06":0.09569577,"no_M2":0.0937938,"no_action":0.07972772,"no_movement":0.08656585,"no_repeat":0.08571179,"only_D02":0.13811084,"only_D05":0.09608571,"only_D06":0.12585272,"only_M2":0.13864854,"ordered":0.08177275,"rate":0.3036866,"short":0.08410703,"simple":0.1401221,"simple_hist":0.09309365,"strong_full":0.09953032,"strong_hist":0.08399854,"strong_simple":0.14069136,"time":0.19916534},"XR10":{"core":0.12513558,"full":0.11734542,"groups":15.0,"hist":0.11393922,"n":18736.0,"no_D02":0.11733185,"no_D05":0.12129693,"no_D06":0.11761828,"no_M2":0.11573485,"no_action":0.11334995,"no_movement":0.11330966,"no_repeat":0.11360668,"only_D02":0.12198616,"only_D05":0.11649915,"only_D06":0.12195289,"only_M2":0.12513558,"ordered":0.10994013,"rate":0.14988577,"short":0.12028905,"simple":0.12515407,"simple_hist":0.11421723,"strong_full":0.11724769,"strong_hist":0.1132708,"strong_simple":0.12472106,"time":0.12832874},"XT":{"core":0.10901593,"full":0.09308554,"groups":16.0,"hist":0.09631275,"n":34690.0,"no_D02":0.0925383,"no_D05":0.10118399,"no_D06":0.09631753,"no_M2":0.09286049,"no_action":0.09463408,"no_movement":0.09497124,"no_repeat":0.09649769,"only_D02":0.10880827,"only_D05":0.09555074,"only_D06":0.10050831,"only_M2":0.10901593,"ordered":0.09690041,"rate":0.25585608,"short":0.09417239,"simple":0.10888732,"simple_hist":0.09892511,"strong_full":0.0950897,"strong_hist":0.09616015,"strong_simple":0.1098911,"time":0.17211091}},"trace":[{"C":{"P10":{"core":0.46985311,"full":0.48649822,"hist":0.66743168,"joint":0,"k":1,"part":"C","rid":"C/software-r19-C-00","simple":0.61602852,"target":"P10","y":0},"R10":{"core":0.49222332,"full":0.44742275,"hist":0.26126431,"joint":0,"k":1,"part":"C","rid":"C/software-r19-C-00","simple":0.39625998,"target":"R10","y":1},"T":{"core":0.09101238,"full":0.08383546,"hist":0.07979444,"joint":0,"k":1,"part":"C","rid":"C/software-r19-C-00","simple":0.08879191,"target":"T","y":0}},"M":{"P10":{"core":0.69262748,"full":0.66802812,"hist":0.77622409,"joint":0,"k":1,"part":"M","rid":"C/software-r19-C-00","simple":0.63694657,"target":"P10","y":0},"R10":{"core":0.30871642,"full":0.34097179,"hist":0.18648637,"joint":0,"k":1,"part":"M","rid":"C/software-r19-C-00","simple":0.41135788,"target":"R10","y":1},"T":{"core":0.09180743,"full":0.09764413,"hist":0.08059189,"joint":0,"k":1,"part":"M","rid":"C/software-r19-C-00","simple":0.08970689,"target":"T","y":0}},"end":11,"k":1,"now":[0,1],"then":[]},{"C":{"P10":{"core":0.86100678,"full":0.8442334,"hist":0.92473941,"joint":0,"k":2,"part":"C","rid":"C/software-r19-C-00","simple":0.74904285,"target":"P10","y":0},"R10":{"core":0.15229694,"full":0.17756916,"hist":0.07382743,"joint":0,"k":2,"part":"C","rid":"C/software-r19-C-00","simple":0.28356408,"target":"R10","y":1},"T":{"core":0.10930228,"full":0.12122731,"hist":0.12066254,"joint":0,"k":2,"part":"C","rid":"C/software-r19-C-00","simple":0.08103081,"target":"T","y":0}},"M":{"P10":{"core":0.81198851,"full":0.84466311,"hist":0.88262708,"joint":0,"k":2,"part":"M","rid":"C/software-r19-C-00","simple":0.82204114,"target":"P10","y":0},"R10":{"core":0.26958236,"full":0.18601915,"hist":0.11372964,"joint":0,"k":2,"part":"M","rid":"C/software-r19-C-00","simple":0.24838382,"target":"R10","y":1},"T":{"core":0.15249299,"full":0.19258459,"hist":0.11079421,"joint":0,"k":2,"part":"M","rid":"C/software-r19-C-00","simple":0.07580579,"target":"T","y":0}},"end":12,"k":2,"now":[0],"then":[]},{"C":{"P10":{"core":0.71584381,"full":0.77715107,"hist":0.8347291,"joint":0,"k":3,"part":"C","rid":"C/software-r19-C-00","simple":0.75139003,"target":"P10","y":1},"R10":{"core":0.27027065,"full":0.208898,"hist":0.13739652,"joint":0,"k":3,"part":"C","rid":"C/software-r19-C-00","simple":0.28555248,"target":"R10","y":0},"T":{"core":0.04408955,"full":0.03588457,"hist":0.02985328,"joint":0,"k":3,"part":"C","rid":"C/software-r19-C-00","simple":0.07952015,"target":"T","y":0}},"M":{"P10":{"core":0.68450363,"full":0.67994343,"hist":0.76998406,"joint":0,"k":3,"part":"M","rid":"C/software-r19-C-00","simple":0.81229958,"target":"P10","y":1},"R10":{"core":0.47956591,"full":0.47116665,"hist":0.34274281,"joint":0,"k":3,"part":"M","rid":"C/software-r19-C-00","simple":0.26099797,"target":"R10","y":0},"T":{"core":0.06616578,"full":0.05353536,"hist":0.04355235,"joint":0,"k":3,"part":"M","rid":"C/software-r19-C-00","simple":0.07518932,"target":"T","y":0}},"end":13,"k":3,"now":[1],"then":[1,5]},{"C":{"P10":{"core":0.71830183,"full":0.57619565,"hist":0.64947886,"joint":0,"k":4,"part":"C","rid":"C/software-r19-C-00","simple":0.75428273,"target":"P10","y":1},"R10":{"core":0.20615653,"full":0.40071684,"hist":0.28427444,"joint":0,"k":4,"part":"C","rid":"C/software-r19-C-00","simple":0.28597162,"target":"R10","y":0},"T":{"core":0.02869366,"full":0.02283939,"hist":0.01842517,"joint":0,"k":4,"part":"C","rid":"C/software-r19-C-00","simple":0.07801306,"target":"T","y":0}},"M":{"P10":{"core":0.6641577,"full":0.54291122,"hist":0.58681375,"joint":0,"k":4,"part":"M","rid":"C/software-r19-C-00","simple":0.8027416,"target":"P10","y":1},"R10":{"core":0.34763915,"full":0.50348785,"hist":0.44660852,"joint":0,"k":4,"part":"M","rid":"C/software-r19-C-00","simple":0.27244933,"target":"R10","y":0},"T":{"core":0.04823561,"full":0.06825745,"hist":0.05908736,"joint":0,"k":4,"part":"M","rid":"C/software-r19-C-00","simple":0.07458207,"target":"T","y":0}},"end":14,"k":4,"now":[1],"then":[1,5]},{"C":{"P10":{"core":0.72306099,"full":0.55995557,"hist":0.6082542,"joint":0,"k":5,"part":"C","rid":"C/software-r19-C-00","simple":0.75770761,"target":"P10","y":0},"R10":{"core":0.20608632,"full":0.38113595,"hist":0.3017198,"joint":0,"k":5,"part":"C","rid":"C/software-r19-C-00","simple":0.28481734,"target":"R10","y":1},"T":{"core":0.02846147,"full":0.01621906,"hist":0.01055356,"joint":0,"k":5,"part":"C","rid":"C/software-r19-C-00","simple":0.07651034,"target":"T","y":0}},"M":{"P10":{"core":0.68884523,"full":0.57251898,"hist":0.57215549,"joint":0,"k":5,"part":"M","rid":"C/software-r19-C-00","simple":0.79343017,"target":"P10","y":0},"R10":{"core":0.322291,"full":0.46855402,"hist":0.4445532,"joint":0,"k":5,"part":"M","rid":"C/software-r19-C-00","simple":0.2826044,"target":"R10","y":1},"T":{"core":0.05166157,"full":0.07285074,"hist":0.05276868,"joint":0,"k":5,"part":"M","rid":"C/software-r19-C-00","simple":0.07398392,"target":"T","y":0}},"end":15,"k":5,"now":[1],"then":[5]},{"C":{"P10":{"core":0.89306294,"full":0.90075515,"hist":0.88614148,"joint":0,"k":6,"part":"C","rid":"C/software-r19-C-00","simple":0.85862605,"target":"P10","y":1},"R10":null,"T":{"core":0.04798356,"full":0.0491371,"hist":0.02603097,"joint":0,"k":6,"part":"C","rid":"C/software-r19-C-00","simple":0.07199131,"target":"T","y":0}},"M":{"P10":{"core":0.6851672,"full":0.63652774,"hist":0.61164641,"joint":0,"k":6,"part":"M","rid":"C/software-r19-C-00","simple":0.56331267,"target":"P10","y":1},"R10":null,"T":{"core":0.04691367,"full":0.0640974,"hist":0.04612471,"joint":0,"k":6,"part":"M","rid":"C/software-r19-C-00","simple":0.08619174,"target":"T","y":0}},"end":16,"k":6,"now":[],"then":[1,5]},{"C":{"P10":{"core":0.87870495,"full":0.92132046,"hist":0.90290428,"joint":0,"k":7,"part":"C","rid":"C/software-r19-C-00","simple":0.86158683,"target":"P10","y":1},"R10":null,"T":{"core":0.06649735,"full":0.08240609,"hist":0.0384361,"joint":0,"k":7,"part":"C","rid":"C/software-r19-C-00","simple":0.07055522,"target":"T","y":0}},"M":{"P10":{"core":0.90886328,"full":0.94488004,"hist":0.92619846,"joint":0,"k":7,"part":"M","rid":"C/software-r19-C-00","simple":0.83008387,"target":"P10","y":1},"R10":null,"T":{"core":0.04260696,"full":0.03624483,"hist":0.02462547,"joint":0,"k":7,"part":"M","rid":"C/software-r19-C-00","simple":0.06167592,"target":"T","y":0}},"end":17,"k":7,"now":[],"then":[1,3,5]},{"C":{"P10":{"core":0.88222492,"full":0.89879895,"hist":0.8829163,"joint":0,"k":8,"part":"C","rid":"C/software-r19-C-00","simple":0.86484883,"target":"P10","y":1},"R10":null,"T":{"core":0.06597924,"full":0.06565813,"hist":0.03286462,"joint":0,"k":8,"part":"C","rid":"C/software-r19-C-00","simple":0.06912578,"target":"T","y":0}},"M":{"P10":{"core":0.76882057,"full":0.76141158,"hist":0.71550663,"joint":0,"k":8,"part":"M","rid":"C/software-r19-C-00","simple":0.53931779,"target":"P10","y":1},"R10":null,"T":{"core":0.07151166,"full":0.0662968,"hist":0.04885299,"joint":0,"k":8,"part":"M","rid":"C/software-r19-C-00","simple":0.08485731,"target":"T","y":0}},"end":18,"k":8,"now":[],"then":[3,5]},{"C":{"P10":{"core":0.87560136,"full":0.91688339,"hist":0.88315744,"joint":0,"k":9,"part":"C","rid":"C/software-r19-C-00","simple":0.86839133,"target":"P10","y":1},"R10":null,"T":{"core":0.04673785,"full":0.03301487,"hist":0.01546615,"joint":0,"k":9,"part":"C","rid":"C/software-r19-C-00","simple":0.0677037,"target":"T","y":0}},"M":{"P10":{"core":0.75847286,"full":0.72584143,"hist":0.60915387,"joint":0,"k":9,"part":"M","rid":"C/software-r19-C-00","simple":0.52863229,"target":"P10","y":1},"R10":null,"T":{"core":0.05761881,"full":0.07959758,"hist":0.05509783,"joint":0,"k":9,"part":"M","rid":"C/software-r19-C-00","simple":0.08420488,"target":"T","y":0}},"end":19,"k":9,"now":[],"then":[3,5]},{"C":{"P10":{"core":0.8984636,"full":0.90938787,"hist":0.83623192,"joint":0,"k":10,"part":"C","rid":"C/software-r19-C-00","simple":0.87219181,"target":"P10","y":1},"R10":null,"T":{"core":0.04713151,"full":0.05552859,"hist":0.02645075,"joint":0,"k":10,"part":"C","rid":"C/software-r19-C-00","simple":0.06628969,"target":"T","y":0}},"M":{"P10":{"core":0.77493496,"full":0.75661712,"hist":0.61839441,"joint":0,"k":10,"part":"M","rid":"C/software-r19-C-00","simple":0.51884732,"target":"P10","y":1},"R10":null,"T":{"core":0.0785422,"full":0.06237261,"hist":0.03683915,"joint":0,"k":10,"part":"M","rid":"C/software-r19-C-00","simple":0.08356214,"target":"T","y":0}},"end":20,"k":10,"now":[],"then":[3,5]},{"C":{"P10":{"core":0.89412829,"full":0.86130824,"hist":0.77240151,"joint":0,"k":11,"part":"C","rid":"C/software-r19-C-00","simple":0.87622619,"target":"P10","y":1},"R10":null,"T":{"core":0.06444574,"full":0.07566248,"hist":0.03504873,"joint":0,"k":11,"part":"C","rid":"C/software-r19-C-00","simple":0.06488442,"target":"T","y":0}},"M":{"P10":{"core":0.92209607,"full":0.94185692,"hist":0.85222489,"joint":0,"k":11,"part":"M","rid":"C/software-r19-C-00","simple":0.80563278,"target":"P10","y":1},"R10":null,"T":{"core":0.05616457,"full":0.04237951,"hist":0.02440408,"joint":0,"k":11,"part":"M","rid":"C/software-r19-C-00","simple":0.05976039,"target":"T","y":0}},"end":21,"k":11,"now":[],"then":[3]},{"C":{"P10":{"core":0.89845195,"full":0.85707136,"hist":0.7508229,"joint":0,"k":12,"part":"C","rid":"C/software-r19-C-00","simple":0.88046897,"target":"P10","y":1},"R10":null,"T":{"core":0.06394146,"full":0.05463754,"hist":0.02047854,"joint":0,"k":12,"part":"C","rid":"C/software-r19-C-00","simple":0.06348857,"target":"T","y":0}},"M":{"P10":{"core":0.79987573,"full":0.77021283,"hist":0.61631293,"joint":0,"k":12,"part":"M","rid":"C/software-r19-C-00","simple":0.50202573,"target":"P10","y":1},"R10":null,"T":{"core":0.0933761,"full":0.08960153,"hist":0.06270855,"joint":0,"k":12,"part":"M","rid":"C/software-r19-C-00","simple":0.08230517,"target":"T","y":0}},"end":22,"k":12,"now":[],"then":[3,4]},{"C":{"P10":{"core":0.358955,"full":0.47297072,"hist":0.34048174,"joint":0,"k":13,"part":"C","rid":"C/software-r19-C-00","simple":0.68700195,"target":"P10","y":0},"R10":{"core":0.47727625,"full":0.35184718,"hist":0.44570906,"joint":0,"k":13,"part":"C","rid":"C/software-r19-C-00","simple":0.32730687,"target":"R10","y":1},"T":{"core":0.00684112,"full":0.00548227,"hist":0.0018769,"joint":0,"k":13,"part":"C","rid":"C/software-r19-C-00","simple":0.06974059,"target":"T","y":0}},"M":{"P10":{"core":0.69440386,"full":0.70275118,"hist":0.51990725,"joint":0,"k":13,"part":"M","rid":"C/software-r19-C-00","simple":0.49500279,"target":"P10","y":0},"R10":{"core":0.34023177,"full":0.34315261,"hist":0.47294921,"joint":0,"k":13,"part":"M","rid":"C/software-r19-C-00","simple":0.50307522,"target":"R10","y":1},"T":{"core":0.04960364,"full":0.02559365,"hist":0.01366875,"joint":0,"k":13,"part":"M","rid":"C/software-r19-C-00","simple":0.0816907,"target":"T","y":0}},"end":23,"k":13,"now":[1,5],"then":[2,3,4]},{"C":{"P10":{"core":0.54774295,"full":0.33369887,"hist":0.25918732,"joint":0,"k":14,"part":"C","rid":"C/software-r19-C-00","simple":0.69675471,"target":"P10","y":0},"R10":{"core":0.27511055,"full":0.531262,"hist":0.58245878,"joint":0,"k":14,"part":"C","rid":"C/software-r19-C-00","simple":0.31099514,"target":"R10","y":1},"T":{"core":0.00662458,"full":0.00490256,"hist":0.00180104,"joint":0,"k":14,"part":"C","rid":"C/software-r19-C-00","simple":0.06820865,"target":"T","y":0}},"M":{"P10":{"core":0.70041135,"full":0.63896649,"hist":0.45055215,"joint":0,"k":14,"part":"M","rid":"C/software-r19-C-00","simple":0.48890939,"target":"P10","y":0},"R10":{"core":0.2631646,"full":0.32438556,"hist":0.42397603,"joint":0,"k":14,"part":"M","rid":"C/software-r19-C-00","simple":0.49795093,"target":"R10","y":1},"T":{"core":0.05317168,"full":0.03358583,"hist":0.0141445,"joint":0,"k":14,"part":"M","rid":"C/software-r19-C-00","simple":0.08108539,"target":"T","y":0}},"end":24,"k":14,"now":[1,5],"then":[2,3,4]},{"C":{"P10":{"core":0.81066915,"full":0.80591299,"hist":0.71596297,"joint":0,"k":15,"part":"C","rid":"C/software-r19-C-00","simple":0.81637034,"target":"P10","y":0},"R10":{"core":0.14248951,"full":0.14736261,"hist":0.17556485,"joint":0,"k":15,"part":"C","rid":"C/software-r19-C-00","simple":0.19757467,"target":"R10","y":1},"T":{"core":0.009163,"full":0.00907146,"hist":0.00321259,"joint":0,"k":15,"part":"C","rid":"C/software-r19-C-00","simple":0.06189066,"target":"T","y":0}},"M":{"P10":{"core":0.85018609,"full":0.81122239,"hist":0.63719327,"joint":0,"k":15,"part":"M","rid":"C/software-r19-C-00","simple":0.48374635,"target":"P10","y":0},"R10":{"core":0.15561195,"full":0.19154723,"hist":0.27997384,"joint":0,"k":15,"part":"M","rid":"C/software-r19-C-00","simple":0.49085122,"target":"R10","y":1},"T":{"core":0.04753458,"full":0.04805094,"hist":0.0169258,"joint":0,"k":15,"part":"M","rid":"C/software-r19-C-00","simple":0.08048912,"target":"T","y":0}},"end":25,"k":15,"now":[5],"then":[2,3,7]},{"C":{"P10":{"core":0.50632488,"full":0.40903044,"hist":0.26350606,"joint":0,"k":16,"part":"C","rid":"C/software-r19-C-00","simple":0.71757319,"target":"P10","y":0},"R10":{"core":0.32371018,"full":0.41052224,"hist":0.52218157,"joint":0,"k":16,"part":"C","rid":"C/software-r19-C-00","simple":0.27512551,"target":"R10","y":1},"T":{"core":0.00649288,"full":0.00586911,"hist":0.00229795,"joint":0,"k":16,"part":"C","rid":"C/software-r19-C-00","simple":0.06518151,"target":"T","y":0}},"M":{"P10":{"core":0.73573859,"full":0.70384224,"hist":0.55892267,"joint":0,"k":16,"part":"M","rid":"C/software-r19-C-00","simple":0.47951323,"target":"P10","y":0},"R10":{"core":0.24890815,"full":0.28802725,"hist":0.32019296,"joint":0,"k":16,"part":"M","rid":"C/software-r19-C-00","simple":0.48178118,"target":"R10","y":1},"T":{"core":0.0789347,"full":0.06312115,"hist":0.02609873,"joint":0,"k":16,"part":"M","rid":"C/software-r19-C-00","simple":0.07990178,"target":"T","y":0}},"end":26,"k":16,"now":[1,5],"then":[2,3,7]},{"C":{"P10":{"core":0.34673314,"full":0.2287394,"hist":0.14934192,"joint":0,"k":17,"part":"C","rid":"C/software-r19-C-00","simple":0.60034095,"target":"P10","y":0},"R10":{"core":0.48914757,"full":0.62214933,"hist":0.70578785,"joint":0,"k":17,"part":"C","rid":"C/software-r19-C-00","simple":0.35908418,"target":"R10","y":1},"T":{"core":0.01845159,"full":0.02058536,"hist":0.00935063,"joint":0,"k":17,"part":"C","rid":"C/software-r19-C-00","simple":0.07091326,"target":"T","y":0}},"M":{"P10":{"core":0.4637781,"full":0.2749019,"hist":0.17728267,"joint":0,"k":17,"part":"M","rid":"C/software-r19-C-00","simple":0.57339785,"target":"P10","y":0},"R10":{"core":0.34908715,"full":0.53767655,"hist":0.58073858,"joint":0,"k":17,"part":"M","rid":"C/software-r19-C-00","simple":0.3835109,"target":"R10","y":1},"T":{"core":0.02416295,"full":0.01462828,"hist":0.00406367,"joint":0,"k":17,"part":"M","rid":"C/software-r19-C-00","simple":0.09091119,"target":"T","y":0}},"end":27,"k":17,"now":[1,3,5],"then":[2,3,6,7]},{"C":{"P10":{"core":0.6570662,"full":0.65485855,"hist":0.51533879,"joint":0,"k":18,"part":"C","rid":"C/software-r19-C-00","simple":0.73983317,"target":"P10","y":0},"R10":{"core":0.27018329,"full":0.24000358,"hist":0.30166384,"joint":0,"k":18,"part":"C","rid":"C/software-r19-C-00","simple":0.23632676,"target":"R10","y":1},"T":{"core":0.03172072,"full":0.04346372,"hist":0.01941345,"joint":0,"k":18,"part":"C","rid":"C/software-r19-C-00","simple":0.06220767,"target":"T","y":0}},"M":{"P10":{"core":0.68170355,"full":0.72010128,"hist":0.60134858,"joint":0,"k":18,"part":"M","rid":"C/software-r19-C-00","simple":0.64609732,"target":"P10","y":0},"R10":{"core":0.3070601,"full":0.22857849,"hist":0.25056791,"joint":0,"k":18,"part":"M","rid":"C/software-r19-C-00","simple":0.31742259,"target":"R10","y":1},"T":{"core":0.03006425,"full":0.04568638,"hist":0.01345516,"joint":0,"k":18,"part":"M","rid":"C/software-r19-C-00","simple":0.07821629,"target":"T","y":0}},"end":28,"k":18,"now":[3,5],"then":[2,3,6,7]},{"C":{"P10":{"core":0.62787575,"full":0.7797285,"hist":0.69958344,"joint":0,"k":19,"part":"C","rid":"C/software-r19-C-00","simple":0.75137432,"target":"P10","y":0},"R10":{"core":0.30839301,"full":0.19104915,"hist":0.2166388,"joint":0,"k":19,"part":"C","rid":"C/software-r19-C-00","simple":0.21643372,"target":"R10","y":1},"T":{"core":0.02763063,"full":0.04604889,"hist":0.02537889,"joint":0,"k":19,"part":"C","rid":"C/software-r19-C-00","simple":0.06074227,"target":"T","y":0}},"M":{"P10":{"core":0.6694128,"full":0.84679404,"hist":0.78426488,"joint":0,"k":19,"part":"M","rid":"C/software-r19-C-00","simple":0.64476577,"target":"P10","y":0},"R10":{"core":0.29262457,"full":0.10809527,"hist":0.10394926,"joint":0,"k":19,"part":"M","rid":"C/software-r19-C-00","simple":0.30456213,"target":"R10","y":1},"T":{"core":0.02007116,"full":0.02495422,"hist":0.01124171,"joint":0,"k":19,"part":"M","rid":"C/software-r19-C-00","simple":0.07765851,"target":"T","y":0}},"end":29,"k":19,"now":[3,5],"then":[2,3,6,7]},{"C":{"P10":{"core":0.68328937,"full":0.84555513,"hist":0.8076234,"joint":0,"k":20,"part":"C","rid":"C/software-r19-C-00","simple":0.76311426,"target":"P10","y":0},"R10":{"core":0.28999464,"full":0.15105571,"hist":0.15681154,"joint":0,"k":20,"part":"C","rid":"C/software-r19-C-00","simple":0.19656053,"target":"R10","y":1},"T":{"core":0.04062382,"full":0.07318401,"hist":0.03883366,"joint":0,"k":20,"part":"C","rid":"C/software-r19-C-00","simple":0.059292,"target":"T","y":0}},"M":{"P10":{"core":0.67444997,"full":0.78681661,"hist":0.75405502,"joint":0,"k":20,"part":"M","rid":"C/software-r19-C-00","simple":0.64428325,"target":"P10","y":0},"R10":{"core":0.31033821,"full":0.22547005,"hist":0.20951318,"joint":0,"k":20,"part":"M","rid":"C/software-r19-C-00","simple":0.29036815,"target":"R10","y":1},"T":{"core":0.02032676,"full":0.01760403,"hist":0.01395322,"joint":0,"k":20,"part":"M","rid":"C/software-r19-C-00","simple":0.07710913,"target":"T","y":0}},"end":30,"k":20,"now":[3,5],"then":[0,2,3,6,7]},{"C":{"P10":{"core":0.89522215,"full":0.96423639,"hist":0.95865773,"joint":1,"k":21,"part":"C","rid":"C/software-r19-C-00","simple":0.86389312,"target":"P10","y":1},"R10":{"core":0.10783062,"full":0.05249535,"hist":0.04879962,"joint":1,"k":21,"part":"C","rid":"C/software-r19-C-00","simple":0.11301947,"target":"R10","y":0},"T":{"core":0.10715309,"full":0.11027725,"hist":0.07595652,"joint":1,"k":21,"part":"C","rid":"C/software-r19-C-00","simple":0.05365818,"target":"T","y":0}},"M":{"P10":{"core":0.76365345,"full":0.90131136,"hist":0.87652658,"joint":1,"k":21,"part":"M","rid":"C/software-r19-C-00","simple":0.71625204,"target":"P10","y":1},"R10":{"core":0.15304462,"full":0.06265329,"hist":0.05249156,"joint":1,"k":21,"part":"M","rid":"C/software-r19-C-00","simple":0.23213501,"target":"R10","y":0},"T":{"core":0.03030657,"full":0.01473068,"hist":0.01185078,"joint":1,"k":21,"part":"M","rid":"C/software-r19-C-00","simple":0.06555152,"target":"T","y":0}},"end":31,"k":21,"now":[3],"then":[0,2,3,4,6,7]},{"C":{"P10":{"core":0.74147905,"full":0.80618322,"hist":0.77907413,"joint":0,"k":22,"part":"C","rid":"C/software-r19-C-00","simple":0.78695037,"target":"P10","y":0},"R10":{"core":0.22674018,"full":0.20070059,"hist":0.21730296,"joint":0,"k":22,"part":"C","rid":"C/software-r19-C-00","simple":0.15791929,"target":"R10","y":1},"T":{"core":0.08666216,"full":0.12733098,"hist":0.08748439,"joint":0,"k":22,"part":"C","rid":"C/software-r19-C-00","simple":0.05643897,"target":"T","y":0}},"M":{"P10":{"core":0.65509217,"full":0.76718448,"hist":0.72629143,"joint":0,"k":22,"part":"M","rid":"C/software-r19-C-00","simple":0.64586874,"target":"P10","y":0},"R10":{"core":0.29639327,"full":0.23995748,"hist":0.1643501,"joint":0,"k":22,"part":"M","rid":"C/software-r19-C-00","simple":0.25861621,"target":"R10","y":1},"T":{"core":0.09968275,"full":0.0966494,"hist":0.04065607,"joint":0,"k":22,"part":"M","rid":"C/software-r19-C-00","simple":0.07603516,"target":"T","y":0}},"end":32,"k":22,"now":[3,4],"then":[0,2,3,6,7]},{"C":{"P10":{"core":0.69081432,"full":0.78324612,"hist":0.76813025,"joint":1,"k":23,"part":"C","rid":"C/software-r19-C-00","simple":0.68980196,"target":"P10","y":0},"R10":{"core":0.22493507,"full":0.18784954,"hist":0.18872135,"joint":1,"k":23,"part":"C","rid":"C/software-r19-C-00","simple":0.20905316,"target":"R10","y":1},"T":{"core":0.10045665,"full":0.15291205,"hist":0.10999843,"joint":1,"k":23,"part":"C","rid":"C/software-r19-C-00","simple":0.06134576,"target":"T","y":0}},"M":{"P10":{"core":0.66653849,"full":0.82247473,"hist":0.78223457,"joint":1,"k":23,"part":"M","rid":"C/software-r19-C-00","simple":0.57303106,"target":"P10","y":0},"R10":{"core":0.23671814,"full":0.13777218,"hist":0.08302636,"joint":1,"k":23,"part":"M","rid":"C/software-r19-C-00","simple":0.28782527,"target":"R10","y":1},"T":{"core":0.13347721,"full":0.14343146,"hist":0.06274086,"joint":1,"k":23,"part":"M","rid":"C/software-r19-C-00","simple":0.08718286,"target":"T","y":0}},"end":33,"k":23,"now":[2,3,4],"then":[0,2,3,6,7]},{"C":{"P10":{"core":0.77472562,"full":0.81140689,"hist":0.80305017,"joint":0,"k":24,"part":"C","rid":"C/software-r19-C-00","simple":0.70581618,"target":"P10","y":0},"R10":{"core":0.15431905,"full":0.14918749,"hist":0.16737505,"joint":0,"k":24,"part":"C","rid":"C/software-r19-C-00","simple":0.18499647,"target":"R10","y":1},"T":{"core":0.10455467,"full":0.14280606,"hist":0.11095105,"joint":0,"k":24,"part":"C","rid":"C/software-r19-C-00","simple":0.05981253,"target":"T","y":0}},"M":{"P10":{"core":0.71137739,"full":0.66670679,"hist":0.6423851,"joint":0,"k":24,"part":"M","rid":"C/software-r19-C-00","simple":0.47901433,"target":"P10","y":0},"R10":{"core":0.1883426,"full":0.22910696,"hist":0.13246876,"joint":0,"k":24,"part":"M","rid":"C/software-r19-C-00","simple":0.34344707,"target":"R10","y":1},"T":{"core":0.0516396,"full":0.03984839,"hist":0.01942036,"joint":0,"k":24,"part":"M","rid":"C/software-r19-C-00","simple":0.07551027,"target":"T","y":0}},"end":34,"k":24,"now":[2,3,4],"then":[0,2,3,5,6,7]},{"C":{"P10":{"core":0.79233252,"full":0.91090468,"hist":0.91673514,"joint":0,"k":25,"part":"C","rid":"C/software-r19-C-00","simple":0.72194438,"target":"P10","y":1},"R10":{"core":0.16421977,"full":0.09968478,"hist":0.09670438,"joint":0,"k":25,"part":"C","rid":"C/software-r19-C-00","simple":0.16208679,"target":"R10","y":0},"T":{"core":0.17194455,"full":0.23352745,"hist":0.20445594,"joint":0,"k":25,"part":"C","rid":"C/software-r19-C-00","simple":0.0582983,"target":"T","y":0}},"M":{"P10":{"core":0.65210034,"full":0.62288536,"hist":0.61285707,"joint":0,"k":25,"part":"M","rid":"C/software-r19-C-00","simple":0.48312234,"target":"P10","y":1},"R10":{"core":0.19486005,"full":0.21935605,"hist":0.12530323,"joint":0,"k":25,"part":"M","rid":"C/software-r19-C-00","simple":0.31963979,"target":"R10","y":0},"T":{"core":0.06011564,"full":0.04654469,"hist":0.02680885,"joint":0,"k":25,"part":"M","rid":"C/software-r19-C-00","simple":0.07499807,"target":"T","y":0}},"end":35,"k":25,"now":[2,3,7],"then":[0,2,3,5,6,7]},{"C":{"P10":{"core":0.81839359,"full":0.95948577,"hist":0.97423701,"joint":0,"k":26,"part":"C","rid":"C/software-r19-C-00","simple":0.73810152,"target":"P10","y":1},"R10":{"core":0.11578651,"full":0.03239593,"hist":0.02269432,"joint":0,"k":26,"part":"C","rid":"C/software-r19-C-00","simple":0.14058701,"target":"R10","y":0},"T":{"core":0.17801589,"full":0.24813702,"hist":0.25558215,"joint":0,"k":26,"part":"C","rid":"C/software-r19-C-00","simple":0.05680354,"target":"T","y":0}},"M":{"P10":{"core":0.64722749,"full":0.61354794,"hist":0.61138125,"joint":0,"k":26,"part":"M","rid":"C/software-r19-C-00","simple":0.48816016,"target":"P10","y":1},"R10":{"core":0.18811238,"full":0.20626798,"hist":0.1349338,"joint":0,"k":26,"part":"M","rid":"C/software-r19-C-00","simple":0.29508982,"target":"R10","y":0},"T":{"core":0.05471822,"full":0.0437296,"hist":0.02715567,"joint":0,"k":26,"part":"M","rid":"C/software-r19-C-00","simple":0.07449367,"target":"T","y":0}},"end":36,"k":26,"now":[2,3,7],"then":[0,1,2,3,5,6,7]},{"C":{"P10":{"core":0.69223205,"full":0.90505973,"hist":0.93576204,"joint":0,"k":27,"part":"C","rid":"C/software-r19-C-00","simple":0.63914647,"target":"P10","y":1},"R10":{"core":0.16706392,"full":0.06741721,"hist":0.04894328,"joint":0,"k":27,"part":"C","rid":"C/software-r19-C-00","simple":0.17744792,"target":"R10","y":0},"T":{"core":0.13531533,"full":0.20224709,"hist":0.22382647,"joint":0,"k":27,"part":"C","rid":"C/software-r19-C-00","simple":0.06375017,"target":"T","y":0}},"M":{"P10":{"core":0.50733116,"full":0.54859531,"hist":0.50983483,"joint":0,"k":27,"part":"M","rid":"C/software-r19-C-00","simple":0.49412831,"target":"P10","y":1},"R10":{"core":0.23850466,"full":0.2153147,"hist":0.15530451,"joint":0,"k":27,"part":"M","rid":"C/software-r19-C-00","simple":0.27011114,"target":"R10","y":0},"T":{"core":0.07052124,"full":0.08000297,"hist":0.05221136,"joint":0,"k":27,"part":"M","rid":"C/software-r19-C-00","simple":0.07399698,"target":"T","y":0}},"end":36,"k":27,"now":[2,3,6,7],"then":[0,1,2,3,5,6,7]},{"C":{"P10":{"core":0.76701962,"full":0.91280458,"hist":0.9487939,"joint":0,"k":28,"part":"C","rid":"C/software-r19-C-00","simple":0.65919298,"target":"P10","y":1},"R10":{"core":0.10038297,"full":0.04273875,"hist":0.02373952,"joint":0,"k":28,"part":"C","rid":"C/software-r19-C-00","simple":0.1522836,"target":"R10","y":0},"T":{"core":0.13472304,"full":0.2040516,"hist":0.23039124,"joint":0,"k":28,"part":"C","rid":"C/software-r19-C-00","simple":0.06208889,"target":"T","y":0}},"M":{"P10":{"core":0.53101462,"full":0.46409845,"hist":0.51205412,"joint":0,"k":28,"part":"M","rid":"C/software-r19-C-00","simple":0.50102622,"target":"P10","y":1},"R10":{"core":0.22054786,"full":0.28125044,"hist":0.18804397,"joint":0,"k":28,"part":"M","rid":"C/software-r19-C-00","simple":0.24504201,"target":"R10","y":0},"T":{"core":0.04924423,"full":0.07515938,"hist":0.08689292,"joint":0,"k":28,"part":"M","rid":"C/software-r19-C-00","simple":0.07350789,"target":"T","y":0}},"end":36,"k":28,"now":[2,3,6,7],"then":[0,1,2,3,5,6,7]},{"C":{"P10":{"core":0.78476225,"full":0.91598832,"hist":0.95134382,"joint":0,"k":29,"part":"C","rid":"C/software-r19-C-00","simple":0.67934405,"target":"P10","y":1},"R10":{"core":0.08424877,"full":0.03211331,"hist":0.01799114,"joint":0,"k":29,"part":"C","rid":"C/software-r19-C-00","simple":0.12925274,"target":"R10","y":0},"T":{"core":0.1337388,"full":0.15358112,"hist":0.15675426,"joint":0,"k":29,"part":"C","rid":"C/software-r19-C-00","simple":0.06045058,"target":"T","y":0}},"M":{"P10":{"core":0.57741177,"full":0.514889,"hist":0.54879419,"joint":0,"k":29,"part":"M","rid":"C/software-r19-C-00","simple":0.50885157,"target":"P10","y":1},"R10":{"core":0.1734454,"full":0.21879307,"hist":0.15746367,"joint":0,"k":29,"part":"M","rid":"C/software-r19-C-00","simple":0.22023256,"target":"R10","y":0},"T":{"core":0.05276015,"full":0.07954871,"hist":0.05431207,"joint":0,"k":29,"part":"M","rid":"C/software-r19-C-00","simple":0.07302631,"target":"T","y":0}},"end":36,"k":29,"now":[2,3,6,7],"then":[0,1,2,3,5,6,7]},{"C":{"P10":{"core":0.65690799,"full":0.88352628,"hist":0.9087964,"joint":0,"k":30,"part":"C","rid":"C/software-r19-C-00","simple":0.58084887,"target":"P10","y":1},"R10":{"core":0.1747846,"full":0.07104478,"hist":0.05401366,"joint":0,"k":30,"part":"C","rid":"C/software-r19-C-00","simple":0.15582298,"target":"R10","y":0},"T":{"core":0.3167333,"full":0.34405364,"hist":0.33361832,"joint":0,"k":30,"part":"C","rid":"C/software-r19-C-00","simple":0.07002439,"target":"T","y":0}},"M":{"P10":{"core":0.43634627,"full":0.50702294,"hist":0.51448347,"joint":0,"k":30,"part":"M","rid":"C/software-r19-C-00","simple":0.51759958,"target":"P10","y":1},"R10":{"core":0.21702081,"full":0.17346304,"hist":0.11530303,"joint":0,"k":30,"part":"M","rid":"C/software-r19-C-00","simple":0.1960297,"target":"R10","y":0},"T":{"core":0.06804191,"full":0.04201916,"hist":0.01948844,"joint":0,"k":30,"part":"M","rid":"C/software-r19-C-00","simple":0.07255214,"target":"T","y":0}},"end":36,"k":30,"now":[0,2,3,6,7],"then":[0,1,2,3,5,6,7]},{"C":{"P10":{"core":0.52241852,"full":0.39267682,"hist":0.37614583,"joint":0,"k":31,"part":"C","rid":"C/software-r19-C-00","simple":0.48392588,"target":"P10","y":0},"R10":{"core":0.20409777,"full":0.34934485,"hist":0.38362362,"joint":0,"k":31,"part":"C","rid":"C/software-r19-C-00","simple":0.18019561,"target":"R10","y":1},"T":{"core":0.30482015,"full":0.34145598,"hist":0.31403866,"joint":0,"k":31,"part":"C","rid":"C/software-r19-C-00","simple":0.08363567,"target":"T","y":0}},"M":{"P10":{"core":0.56173335,"full":0.52393163,"hist":0.55049138,"joint":0,"k":31,"part":"M","rid":"C/software-r19-C-00","simple":0.52726226,"target":"P10","y":0},"R10":{"core":0.13328334,"full":0.15187576,"hist":0.1100698,"joint":0,"k":31,"part":"M","rid":"C/software-r19-C-00","simple":0.17276073,"target":"R10","y":1},"T":{"core":0.06574057,"full":0.09733934,"hist":0.0606631,"joint":0,"k":31,"part":"M","rid":"C/software-r19-C-00","simple":0.07208529,"target":"T","y":0}},"end":36,"k":31,"now":[0,2,3,4,6,7],"then":[0,1,2,3,5,6,7]},{"C":{"P10":{"core":0.78152293,"full":0.9381044,"hist":0.94031661,"joint":0,"k":32,"part":"C","rid":"C/software-r19-C-00","simple":0.62796106,"target":"P10","y":1},"R10":{"core":0.08005767,"full":0.01941077,"hist":0.01438772,"joint":0,"k":32,"part":"C","rid":"C/software-r19-C-00","simple":0.10815092,"target":"R10","y":0},"T":{"core":0.33201772,"full":0.29701427,"hist":0.25131644,"joint":0,"k":32,"part":"C","rid":"C/software-r19-C-00","simple":0.06630836,"target":"T","y":0}},"M":{"P10":{"core":0.58553661,"full":0.60594332,"hist":0.6158328,"joint":0,"k":32,"part":"M","rid":"C/software-r19-C-00","simple":0.53782743,"target":"P10","y":1},"R10":{"core":0.11123404,"full":0.10767361,"hist":0.10946118,"joint":0,"k":32,"part":"M","rid":"C/software-r19-C-00","simple":0.15071786,"target":"R10","y":0},"T":{"core":0.06491738,"full":0.0358073,"hist":0.03972823,"joint":0,"k":32,"part":"M","rid":"C/software-r19-C-00","simple":0.07162566,"target":"T","y":0}},"end":36,"k":32,"now":[0,2,3,6,7],"then":[0,1,2,3,5,6,7]},{"C":{"P10":{"core":0.78029205,"full":0.8747856,"hist":0.87678427,"joint":0,"k":33,"part":"C","rid":"C/software-r19-C-00","simple":0.65172282,"target":"P10","y":1},"R10":{"core":0.0688359,"full":0.04135619,"hist":0.02936099,"joint":0,"k":33,"part":"C","rid":"C/software-r19-C-00","simple":0.08855535,"target":"R10","y":0},"T":{"core":0.3119799,"full":0.33099465,"hist":0.31356618,"joint":0,"k":33,"part":"C","rid":"C/software-r19-C-00","simple":0.06449185,"target":"T","y":0}},"M":{"P10":{"core":0.58087079,"full":0.57649565,"hist":0.60659945,"joint":0,"k":33,"part":"M","rid":"C/software-r19-C-00","simple":0.54927799,"target":"P10","y":1},"R10":{"core":0.08212147,"full":0.08832644,"hist":0.08517381,"joint":0,"k":33,"part":"M","rid":"C/software-r19-C-00","simple":0.13014438,"target":"R10","y":0},"T":{"core":0.05358981,"full":0.03009053,"hist":0.03791102,"joint":0,"k":33,"part":"M","rid":"C/software-r19-C-00","simple":0.07117316,"target":"T","y":0}},"end":36,"k":33,"now":[0,2,3,6,7],"then":[0,1,2,3,5,6,7]},{"C":{"P10":{"core":0.58456827,"full":0.65989123,"hist":0.58955747,"joint":0,"k":34,"part":"C","rid":"C/software-r19-C-00","simple":0.56097116,"target":"P10","y":1},"R10":{"core":0.10093548,"full":0.08668027,"hist":0.08527988,"joint":0,"k":34,"part":"C","rid":"C/software-r19-C-00","simple":0.10156787,"target":"R10","y":0},"T":{"core":0.11953139,"full":0.13140262,"hist":0.13035191,"joint":0,"k":34,"part":"C","rid":"C/software-r19-C-00","simple":0.07705103,"target":"T","y":0}},"M":{"P10":{"core":0.48848323,"full":0.5636977,"hist":0.51949937,"joint":0,"k":34,"part":"M","rid":"C/software-r19-C-00","simple":0.5615908,"target":"P10","y":1},"R10":{"core":0.09975348,"full":0.07641348,"hist":0.0802647,"joint":0,"k":34,"part":"M","rid":"C/software-r19-C-00","simple":0.11122498,"target":"R10","y":0},"T":{"core":0.11263083,"full":0.07057037,"hist":0.05263245,"joint":0,"k":34,"part":"M","rid":"C/software-r19-C-00","simple":0.07072769,"target":"T","y":0}},"end":36,"k":34,"now":[0,2,3,5,6,7],"then":[0,1,2,3,5,6,7]},{"C":{"P10":{"core":0.69938729,"full":0.62771584,"hist":0.62294298,"joint":0,"k":35,"part":"C","rid":"C/software-r19-C-00","simple":0.58765666,"target":"P10","y":1},"R10":{"core":0.07178734,"full":0.09883868,"hist":0.07079991,"joint":0,"k":35,"part":"C","rid":"C/software-r19-C-00","simple":0.08188667,"target":"R10","y":0},"T":{"core":0.16176122,"full":0.18196312,"hist":0.19788615,"joint":0,"k":35,"part":"C","rid":"C/software-r19-C-00","simple":0.07492106,"target":"T","y":0}},"M":{"P10":{"core":0.56301795,"full":0.5373649,"hist":0.5686865,"joint":0,"k":35,"part":"M","rid":"C/software-r19-C-00","simple":0.57473585,"target":"P10","y":1},"R10":{"core":0.10413557,"full":0.1055078,"hist":0.10205034,"joint":0,"k":35,"part":"M","rid":"C/software-r19-C-00","simple":0.09408038,"target":"R10","y":0},"T":{"core":0.10502382,"full":0.10747635,"hist":0.14171298,"joint":0,"k":35,"part":"M","rid":"C/software-r19-C-00","simple":0.07028918,"target":"T","y":0}},"end":36,"k":35,"now":[0,2,3,5,6,7],"then":[0,1,2,3,5,6,7]}]};
+const $=id=>document.getElementById(id);
+const f=x=>Number(x).toFixed(4);
+const change=x=>(x>0?'+':'')+f(x);
+const percent=x=>(100*x).toFixed(1)+'%';
+const pretty={identity:'M1 身份',E:'E 界和缺口',M2:'M2 变化',M3:'M3 准备等',M4:'M4 执行符合',M5:'M5 计划适用',M6:'M6 许可',D02:'D02 峰差',D03:'D03 旧写',D04:'D04 改案',D05:'D05 无增时钟',D06:'D06 短周期',D15:'D15 失配',movement:'历史增失',action:'历史操作',repeat:'历史重复与错误'};
+const txt={above:'区间整体超过参考线',below:'区间上界低于参考线',unclear:'幅度未决',sparse:'独立样本或事件稀少'};
+function update(){
+ const p=$('pop').value,g=$('goal').value;
+ const r=data.risk[p+g],e=data.effects[p+g];
+ const q=e['simple/full'];
+ $('numbers').innerHTML='<div class="est"><div>扩展相对简单基线<b>'+change(q[0])+'</b>'+txt[q[3]]+'</div><div>简单组 Brier<b>'+f(r.simple)+'</b></div><div>扩展组 Brier<b>'+f(r.full)+'</b></div></div><p>'+r.n+' 个检查点 · '+r.groups+' 个任务簇 · 加权事件率 '+percent(r.rate)+' · 95% 区间 ['+f(q[1])+', '+f(q[2])+']</p>';
+ const list=[['核心对简单','simple/core'],['扩展对简单','simple/full'],['增十步摘要','full/hist'],['十步对三步','short/hist'],['再增顺序','hist/ordered']];
+ for (const [k,v] of Object.entries(pretty)){
+   const pair='no_'+k+'/'+(['movement','action','repeat'].includes(k)?'hist':'full');
+   if(e[pair])list.push([v,pair]);
+ }
+ const scale=Math.max(.01,...list.flatMap(([s,a])=>e[a].slice(0,3).map(Math.abs)))*1.06;
+ const l=x=>50+x*50/scale;
+ $('bars').innerHTML=list.map(([label,key])=>{
+   const [x,lo,hi,verdict]=e[key];
+   const desc=label+' '+change(x)+' ['+f(lo)+', '+f(hi)+'] '+txt[verdict];
+   return '<div class="line" title="'+desc+'" aria-label="'+desc+'"><span>'+label+'</span><span class="slot"><i style="left:'+l(lo)+'%;width:'+(l(hi)-l(lo))+'%"></i><b style="left:'+l(x)+'%"></b></span><span>'+change(x)+'</span></div>';
+ }).join('');
+ $('limits').textContent='横轴范围 ±'+f(scale)+'。'+('SX'.includes(p)?'此组只测环境分数。':p==='O'?'进退取回执槽位，终局取环境结果。':'进退取逐项重验。')+' 条件删项只在有变化且可用时显示。';
+}
+function move(){
+ const v=data.trace[Number($('tick').value)],model=$('model').value;
+ const out=[['P10','保住并新增'],['R10','原成果回退'],['T','终局全过']].map(([k,label])=>{
+   const a=v.C[k],b=v.M[k];
+   return '<div>'+label+'<b>'+(a?percent(a[model]):'不适用')+'</b>混合 '+(b?percent(b[model]):'—')+'<br>实际 '+(a?(a.y?'发生':'未发生'):'—')+'</div>';
+ }).join('');
+ $('values').innerHTML='<p>第 '+v.k+' 步，剩余 '+(36-v.k)+' 步。当前通过 ['+v.now.join('、')+']，第 '+v.end+' 步通过 ['+v.then.join('、')+']。</p><div class="est">'+out+'</div>';
+}
+$('tick').max=data.trace.length-1;
+$('tick').value=data.trace.findIndex(v=>v.k===20);
+$('pop').onchange=update;$('goal').onchange=update;$('model').onchange=move;$('tick').oninput=move;
+update();move();
+</script>
+
+</section>
+<section id="八-研究决定" class="level2">
+<h2>八　研究决定</h2>
+<ol type="1">
+<li><strong>通用接口维持 RC1。</strong>
+观测器继续记录可核验事实、来源、版本、权限和缺口。预测器先用进度、预算和必要任务常量，需要时增配时钟、失配存量或短期操作统计。保留审计能力，暂缓把所有字段强制送入每一个预测器。</li>
+<li><strong>阶段二尚未结束。</strong>
+本轮只有固定的逻辑读出器和正则敏感性对照。公开分数的有效信号不能替代开放软件、研究写作或生产任务的中途真值。新题每组仅
+24–32
+个独立实例，策略也只有一个本地小模型。未证明预测增量能跨未知机制稳定成立，尚无干预收益证据。</li>
+<li><strong>下一轮优先检验联合趋势预测和校准。</strong>
+对同一窗口用“原成果有损、全部保住且新增、完全不变”三个互斥状态，在无已验收成果时屏蔽损失。按可用预算和换版条件分层，另建首次达标与终局保留的预测。预先比较多类
+Brier、对数损失、分域校准、概率一致性及相对简单基线的收益。只有在新机制上复现、错误可控且值得付出成本时，再提议开展干预。本轮未启动下一轮实验。</li>
+</ol>
+</section>
+</section>
+</article>
+</main>
+</body></html>

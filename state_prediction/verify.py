@@ -74,8 +74,8 @@ if __name__=='__main__':
                 assert f.read_bytes()==(OUT/f.name).read_bytes(),f.name
         print('Exact replay')
     if '--full' in sys.argv:
-        import publish
-        publish.build(check=True)
+        import runpy
+        runpy.run_path(str(ROOT/'publish.py'))['build'](check=True)
         files=(ROOT/'SHA256SUMS').read_text().splitlines()
         for row in files:
             h,name=row.split('  ',1)
