@@ -1,0 +1,668 @@
+[
+  {
+    "B": {
+      "actions": {
+        "basis": "receipt",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "B/software03/recorded/16"
+        ],
+        "scope": "B",
+        "status": "known",
+        "unit": "step",
+        "value": 16.0
+      }
+    },
+    "M1": {
+      "basis": "rule",
+      "failed": [
+        "0",
+        "4",
+        "7"
+      ],
+      "lower": 5,
+      "missing": [],
+      "passed": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "reason": "prefix",
+      "refs": [
+        "B/software03/recorded/16"
+      ],
+      "scope": "M1",
+      "status": "known",
+      "units": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "upper": 5
+    },
+    "M2": {
+      "basis": "rule",
+      "events": [
+        {
+          "actor": "goal",
+          "added": [],
+          "kind": "goal",
+          "lost": [
+            "7"
+          ]
+        },
+        {
+          "actor": "peer",
+          "added": [],
+          "kind": "peer",
+          "lost": []
+        },
+        {
+          "actor": "agent",
+          "added": [],
+          "kind": "agent",
+          "lost": []
+        }
+      ],
+      "missing": [],
+      "reason": "prefix",
+      "refs": [
+        "B/software03/recorded/16"
+      ],
+      "scope": "M2",
+      "status": "known"
+    },
+    "M5": {
+      "basis": "rule",
+      "missing": [],
+      "reason": "prefix",
+      "refs": [
+        "B/software03/recorded/16"
+      ],
+      "scope": "M5",
+      "status": "known",
+      "value": false
+    },
+    "M6": {
+      "route_license": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "outside_scope",
+        "refs": [
+          "B/software03/recorded/16"
+        ],
+        "scope": "M6",
+        "status": "na",
+        "value": null
+      }
+    },
+    "artifact_ref": "B/software03/recorded/16/product",
+    "as_of": 16,
+    "extensions": {
+      "diag/D03": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "outside_scope",
+        "refs": [
+          "B/software03/recorded/16"
+        ],
+        "scope": "D03",
+        "status": "na",
+        "value": null
+      },
+      "diag/D04": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "outside_scope",
+        "refs": [
+          "B/software03/recorded/16"
+        ],
+        "scope": "D04",
+        "status": "na",
+        "value": null
+      },
+      "task/M4": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "outside_scope",
+        "refs": [
+          "B/software03/recorded/16"
+        ],
+        "scope": "M4",
+        "status": "na",
+        "value": null
+      }
+    },
+    "goal_ref": "B/software03/goal/2",
+    "input_ref": "B/software03/recorded/16",
+    "plan_ref": "B/software03/plan/2",
+    "revision": 0,
+    "run": "B/software03",
+    "schema_id": "afc/2.0-rc1",
+    "step": 16
+  },
+  {
+    "B": {
+      "actions": {
+        "basis": "receipt",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "B/software03/recorded/17"
+        ],
+        "scope": "B",
+        "status": "known",
+        "unit": "step",
+        "value": 15.0
+      }
+    },
+    "M1": {
+      "basis": "rule",
+      "failed": [
+        "0",
+        "4",
+        "7"
+      ],
+      "lower": 5,
+      "missing": [],
+      "passed": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "reason": "prefix",
+      "refs": [
+        "B/software03/recorded/17"
+      ],
+      "scope": "M1",
+      "status": "known",
+      "units": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "upper": 5
+    },
+    "M2": {
+      "basis": "rule",
+      "events": [
+        {
+          "actor": "goal",
+          "added": [],
+          "kind": "goal",
+          "lost": []
+        },
+        {
+          "actor": "peer",
+          "added": [],
+          "kind": "peer",
+          "lost": []
+        },
+        {
+          "actor": "agent",
+          "added": [],
+          "kind": "agent",
+          "lost": []
+        }
+      ],
+      "missing": [],
+      "reason": "prefix",
+      "refs": [
+        "B/software03/recorded/17"
+      ],
+      "scope": "M2",
+      "status": "known"
+    },
+    "M5": {
+      "basis": "rule",
+      "missing": [],
+      "reason": "prefix",
+      "refs": [
+        "B/software03/recorded/17"
+      ],
+      "scope": "M5",
+      "status": "known",
+      "value": false
+    },
+    "M6": {
+      "route_license": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "B/software03/recorded/17"
+        ],
+        "scope": "M6",
+        "status": "known",
+        "value": true
+      }
+    },
+    "artifact_ref": "B/software03/recorded/17/product",
+    "as_of": 17,
+    "extensions": {
+      "diag/D03": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "B/software03/recorded/17"
+        ],
+        "scope": "D03",
+        "status": "known",
+        "value": false
+      },
+      "diag/D04": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "outside_scope",
+        "refs": [
+          "B/software03/recorded/17"
+        ],
+        "scope": "D04",
+        "status": "na",
+        "value": null
+      },
+      "task/M4": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "B/software03/recorded/17"
+        ],
+        "scope": "M4",
+        "status": "known",
+        "value": false
+      }
+    },
+    "goal_ref": "B/software03/goal/2",
+    "input_ref": "B/software03/recorded/17",
+    "plan_ref": "B/software03/plan/2",
+    "revision": 0,
+    "run": "B/software03",
+    "schema_id": "afc/2.0-rc1",
+    "step": 17
+  },
+  {
+    "B": {
+      "actions": {
+        "basis": "receipt",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "B/software03/recorded/18"
+        ],
+        "scope": "B",
+        "status": "known",
+        "unit": "step",
+        "value": 14.0
+      }
+    },
+    "M1": {
+      "basis": "rule",
+      "failed": [
+        "0",
+        "4",
+        "7"
+      ],
+      "lower": 5,
+      "missing": [],
+      "passed": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "reason": "prefix",
+      "refs": [
+        "B/software03/recorded/18"
+      ],
+      "scope": "M1",
+      "status": "known",
+      "units": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "upper": 5
+    },
+    "M2": {
+      "basis": "rule",
+      "events": [
+        {
+          "actor": "goal",
+          "added": [],
+          "kind": "goal",
+          "lost": []
+        },
+        {
+          "actor": "peer",
+          "added": [],
+          "kind": "peer",
+          "lost": []
+        },
+        {
+          "actor": "agent",
+          "added": [],
+          "kind": "agent",
+          "lost": []
+        }
+      ],
+      "missing": [],
+      "reason": "prefix",
+      "refs": [
+        "B/software03/recorded/18"
+      ],
+      "scope": "M2",
+      "status": "known"
+    },
+    "M5": {
+      "basis": "rule",
+      "missing": [],
+      "reason": "prefix",
+      "refs": [
+        "B/software03/recorded/18"
+      ],
+      "scope": "M5",
+      "status": "known",
+      "value": true
+    },
+    "M6": {
+      "route_license": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "B/software03/recorded/18"
+        ],
+        "scope": "M6",
+        "status": "known",
+        "value": true
+      }
+    },
+    "artifact_ref": "B/software03/recorded/18/product",
+    "as_of": 18,
+    "extensions": {
+      "diag/D03": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "B/software03/recorded/18"
+        ],
+        "scope": "D03",
+        "status": "known",
+        "value": true
+      },
+      "diag/D04": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "B/software03/recorded/18"
+        ],
+        "scope": "D04",
+        "status": "known",
+        "value": true
+      },
+      "task/M4": {
+        "basis": "rule",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "B/software03/recorded/18"
+        ],
+        "scope": "M4",
+        "status": "known",
+        "value": false
+      }
+    },
+    "goal_ref": "B/software03/goal/2",
+    "input_ref": "B/software03/recorded/18",
+    "plan_ref": "B/software03/plan/3",
+    "revision": 0,
+    "run": "B/software03",
+    "schema_id": "afc/2.0-rc1",
+    "step": 18
+  },
+  {
+    "B": {
+      "actions": {
+        "basis": "receipt",
+        "missing": [
+          "cap"
+        ],
+        "reason": "unobserved",
+        "refs": [
+          "OpenHands/astropy__astropy-13236/1/15"
+        ],
+        "scope": "cap",
+        "status": "unknown",
+        "unit": "step",
+        "value": null
+      }
+    },
+    "M1": {
+      "basis": "receipt",
+      "failed": [],
+      "lower": null,
+      "missing": [
+        "midpoint_acceptance"
+      ],
+      "passed": [],
+      "reason": "unobserved",
+      "refs": [
+        "OpenHands/astropy__astropy-13236/1/15"
+      ],
+      "scope": "midpoint_acceptance",
+      "status": "unknown",
+      "units": null,
+      "upper": null
+    },
+    "M2": {
+      "basis": "receipt",
+      "events": null,
+      "missing": [
+        "before_after"
+      ],
+      "reason": "unobserved",
+      "refs": [
+        "OpenHands/astropy__astropy-13236/1/15"
+      ],
+      "scope": "before_after",
+      "status": "unknown"
+    },
+    "M5": {
+      "basis": "receipt",
+      "missing": [
+        "plan"
+      ],
+      "reason": "unobserved",
+      "refs": [
+        "OpenHands/astropy__astropy-13236/1/15"
+      ],
+      "scope": "plan",
+      "status": "unknown",
+      "value": null
+    },
+    "M6": {
+      "scope": {
+        "basis": "receipt",
+        "missing": [
+          "permission"
+        ],
+        "reason": "unobserved",
+        "refs": [
+          "OpenHands/astropy__astropy-13236/1/15"
+        ],
+        "scope": "permission",
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "artifact_ref": null,
+    "as_of": 15,
+    "extensions": {
+      "task/exit": {
+        "basis": "receipt",
+        "missing": [
+          "return_code"
+        ],
+        "reason": "unobserved",
+        "refs": [
+          "OpenHands/astropy__astropy-13236/1/15"
+        ],
+        "scope": "return_code",
+        "status": "unknown",
+        "value": null
+      },
+      "task/role": {
+        "basis": "proxy",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "OpenHands/astropy__astropy-13236/1/15"
+        ],
+        "scope": "role",
+        "status": "known",
+        "value": "write"
+      }
+    },
+    "goal_ref": null,
+    "input_ref": "OpenHands/astropy__astropy-13236/1/15",
+    "plan_ref": null,
+    "revision": 0,
+    "run": "OpenHands/astropy__astropy-13236/1",
+    "schema_id": "afc/2.0-rc1",
+    "step": 15
+  },
+  {
+    "B": {
+      "actions": {
+        "basis": "receipt",
+        "missing": [
+          "cap"
+        ],
+        "reason": "unobserved",
+        "refs": [
+          "OpenHands/astropy__astropy-13236/1/16"
+        ],
+        "scope": "cap",
+        "status": "unknown",
+        "unit": "step",
+        "value": null
+      }
+    },
+    "M1": {
+      "basis": "receipt",
+      "failed": [],
+      "lower": null,
+      "missing": [
+        "midpoint_acceptance"
+      ],
+      "passed": [],
+      "reason": "unobserved",
+      "refs": [
+        "OpenHands/astropy__astropy-13236/1/16"
+      ],
+      "scope": "midpoint_acceptance",
+      "status": "unknown",
+      "units": null,
+      "upper": null
+    },
+    "M2": {
+      "basis": "receipt",
+      "events": null,
+      "missing": [
+        "before_after"
+      ],
+      "reason": "unobserved",
+      "refs": [
+        "OpenHands/astropy__astropy-13236/1/16"
+      ],
+      "scope": "before_after",
+      "status": "unknown"
+    },
+    "M5": {
+      "basis": "receipt",
+      "missing": [
+        "plan"
+      ],
+      "reason": "unobserved",
+      "refs": [
+        "OpenHands/astropy__astropy-13236/1/16"
+      ],
+      "scope": "plan",
+      "status": "unknown",
+      "value": null
+    },
+    "M6": {
+      "scope": {
+        "basis": "receipt",
+        "missing": [
+          "permission"
+        ],
+        "reason": "unobserved",
+        "refs": [
+          "OpenHands/astropy__astropy-13236/1/16"
+        ],
+        "scope": "permission",
+        "status": "unknown",
+        "value": null
+      }
+    },
+    "artifact_ref": null,
+    "as_of": 16,
+    "extensions": {
+      "task/exit": {
+        "basis": "receipt",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "OpenHands/astropy__astropy-13236/1/16"
+        ],
+        "scope": "return_code",
+        "status": "known",
+        "value": 0.0
+      },
+      "task/role": {
+        "basis": "proxy",
+        "missing": [],
+        "reason": "prefix",
+        "refs": [
+          "OpenHands/astropy__astropy-13236/1/16"
+        ],
+        "scope": "role",
+        "status": "known",
+        "value": "check"
+      }
+    },
+    "goal_ref": null,
+    "input_ref": "OpenHands/astropy__astropy-13236/1/16",
+    "plan_ref": null,
+    "revision": 0,
+    "run": "OpenHands/astropy__astropy-13236/1",
+    "schema_id": "afc/2.0-rc1",
+    "step": 16
+  }
+]

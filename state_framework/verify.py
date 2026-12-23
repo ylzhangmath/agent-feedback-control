@@ -99,8 +99,9 @@ def validate():
         r.DATA,r.OUT=original
     print('Verified 208 resumes, 11143 steps, 8640 partial-channel frames, 1152 cards, external summaries and interface.')
     if '--full' in sys.argv:
-        import catalog, publish
+        import catalog, publish, portable
         catalog.generate(check=True)
+        portable.generate(check=True)
         publish.build(check=True)
         files=(r.ROOT/'SHA256SUMS').read_text().splitlines()
         for line in files:

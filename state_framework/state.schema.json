@@ -1,0 +1,628 @@
+{
+  "$defs": {
+    "Acceptance": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "receipt",
+            "rule",
+            "proxy",
+            "human",
+            "acceptance",
+            "bound"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "failed": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Failed",
+          "type": "array"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lower"
+        },
+        "missing": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "passed": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Passed",
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Refs",
+          "type": "array"
+        },
+        "scope": {
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "known",
+            "unknown",
+            "partial",
+            "conflict",
+            "na"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Units"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Upper"
+        }
+      },
+      "required": [
+        "status",
+        "basis",
+        "reason",
+        "refs",
+        "missing",
+        "scope",
+        "units",
+        "passed",
+        "failed",
+        "lower",
+        "upper"
+      ],
+      "title": "Acceptance",
+      "type": "object"
+    },
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "receipt",
+            "rule",
+            "proxy",
+            "human",
+            "acceptance",
+            "bound"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "missing": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Refs",
+          "type": "array"
+        },
+        "scope": {
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "known",
+            "unknown",
+            "partial",
+            "conflict",
+            "na"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status",
+        "basis",
+        "reason",
+        "refs",
+        "missing",
+        "scope",
+        "value",
+        "unit"
+      ],
+      "title": "Budget",
+      "type": "object"
+    },
+    "Change": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "minLength": 1,
+          "title": "Actor",
+          "type": "string"
+        },
+        "added": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Added",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "goal",
+            "peer",
+            "agent",
+            "evidence"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "lost": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Lost",
+          "type": "array"
+        }
+      },
+      "required": [
+        "actor",
+        "kind",
+        "added",
+        "lost"
+      ],
+      "title": "Change",
+      "type": "object"
+    },
+    "Changes": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "receipt",
+            "rule",
+            "proxy",
+            "human",
+            "acceptance",
+            "bound"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "events": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Change"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Events"
+        },
+        "missing": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Refs",
+          "type": "array"
+        },
+        "scope": {
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "known",
+            "unknown",
+            "partial",
+            "conflict",
+            "na"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "basis",
+        "reason",
+        "refs",
+        "missing",
+        "scope",
+        "events"
+      ],
+      "title": "Changes",
+      "type": "object"
+    },
+    "Predicate": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "receipt",
+            "rule",
+            "proxy",
+            "human",
+            "acceptance",
+            "bound"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "missing": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Refs",
+          "type": "array"
+        },
+        "scope": {
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "known",
+            "unknown",
+            "partial",
+            "conflict",
+            "na"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status",
+        "basis",
+        "reason",
+        "refs",
+        "missing",
+        "scope",
+        "value"
+      ],
+      "title": "Predicate",
+      "type": "object"
+    },
+    "Reading": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "receipt",
+            "rule",
+            "proxy",
+            "human",
+            "acceptance",
+            "bound"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "missing": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Refs",
+          "type": "array"
+        },
+        "scope": {
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "known",
+            "unknown",
+            "partial",
+            "conflict",
+            "na"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status",
+        "basis",
+        "reason",
+        "refs",
+        "missing",
+        "scope",
+        "value"
+      ],
+      "title": "Reading",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "B": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Budget"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "B",
+      "type": "object"
+    },
+    "M1": {
+      "$ref": "#/$defs/Acceptance"
+    },
+    "M2": {
+      "$ref": "#/$defs/Changes"
+    },
+    "M5": {
+      "$ref": "#/$defs/Predicate"
+    },
+    "M6": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Predicate"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "M6",
+      "type": "object"
+    },
+    "artifact_ref": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Artifact Ref"
+    },
+    "as_of": {
+      "minimum": 0,
+      "title": "As Of",
+      "type": "integer"
+    },
+    "extensions": {
+      "patternProperties": {
+        "^(task|diag)/.+$": {
+          "$ref": "#/$defs/Reading"
+        }
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "goal_ref": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Goal Ref"
+    },
+    "input_ref": {
+      "minLength": 1,
+      "title": "Input Ref",
+      "type": "string"
+    },
+    "plan_ref": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Plan Ref"
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "run": {
+      "minLength": 1,
+      "title": "Run",
+      "type": "string"
+    },
+    "schema_id": {
+      "const": "afc/2.0-rc1",
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "step": {
+      "minimum": 0,
+      "title": "Step",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_id",
+    "run",
+    "step",
+    "as_of",
+    "revision",
+    "goal_ref",
+    "plan_ref",
+    "artifact_ref",
+    "input_ref",
+    "M1",
+    "M2",
+    "M5",
+    "M6",
+    "B",
+    "extensions"
+  ],
+  "title": "Snapshot",
+  "type": "object"
+}

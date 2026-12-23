@@ -1,0 +1,78 @@
+<style>
+article a{overflow-wrap:anywhere}article table{display:block;overflow-x:auto;line-height:1.6}
+article td:first-child{min-width:6em}td:not(:first-child),th{min-width:5em}
+.study{padding:18px;border:1px solid var(--rule);border-radius:13px;margin:22px 0;background:var(--wash)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:12px}
+.controls label{display:flex;align-items:center;gap:8px;max-width:100%;font-size:.92rem}
+.controls select{padding:7px 10px;font:inherit;color:var(--head);background:var(--surface);border:1px solid var(--rule);border-radius:6px;max-width:100%;min-width:0}
+.study dl{display:grid;grid-template-columns:minmax(6em,22%) 1fr;margin-bottom:0;line-height:1.6;font-size:.94em}
+.study dt,.study dd{padding:9px 0;margin:0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.study dt{color:var(--accent);font-weight:650;padding-right:8px}
+#step{accent-color:var(--accent);width:100%}
+.study h3{margin:0 0 12px}.study p{margin:6px 0;font-size:.92rem}
+@media print{article table{display:table}article td:first-child,td:not(:first-child),th{min-width:0}.study{display:none}}
+</style>
+<section class="study" id="directory">
+<h3>按需查阅 46 项指标</h3>
+<div class="controls"><label>分层<select id="group"><option value="全部">全部</option><option>通用核心</option><option>任务特定</option><option>按需诊断</option><option>研究暂缓</option></select></label>
+<label>编号<select id="metric"></select></label></div>
+<dl id="definition" aria-live="polite"></dl>
+<p>值字节按 A / B / C 组给出，含占位符。原方法索引可在 v1.0 候选池回查。</p>
+</section>
+@@SPLIT@@
+<section class="study" id="traces">
+<h3>逐步核对三条轨迹</h3>
+<div class="controls">
+<label>执行<select id="which"><option value="C">C · software00</option><option value="B">B · software03</option><option value="A">A · schema-008.0</option></select></label>
+<label>观测<select id="channel"><option value="mixed">混合缺失</option><option value="delay">延迟</option><option value="loss">丢失</option><option value="shuffled">乱序归并</option><option value="ordered">完整有序</option></select></label>
+</div>
+<label for="step" id="position"></label><input type="range" min="1" max="36" value="4" id="step">
+<dl id="snapshot" aria-live="polite"></dl>
+<p>切换通道只改变可观测范围。A、B 展示原记录。点击滑条后可用方向键逐步查看，ID 从 0 开始。</p>
+</section>
+<script>
+'use strict';
+const records=@@DATA@@;
+const el=id=>document.getElementById(id);
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const details=items=>items.map(([k,v])=>'<dt>'+safe(k)+'</dt><dd>'+safe(v)+'</dd>').join('');
+function selectGroup(){
+  const opts=records.items.filter(x=>el('group').value==='全部'||x['分层']===el('group').value);
+  el('metric').innerHTML=opts.map(x=>'<option value="'+safe(x['编号'])+'">'+safe(x['编号']+'　'+x['名称'])+'</option>').join('');
+  el('metric').value=opts[0]['编号'];
+  selectMetric();
+}
+function selectMetric(){
+  const entry=records.items.find(x=>x['编号']===el('metric').value);
+  el('definition').innerHTML=details(Object.entries(entry));
+}
+function pick(){
+  const key=el('which').value;
+  el('step').max=records.runs[key].length;
+  el('step').value={A:5,B:18,C:4}[key];
+  el('channel').disabled=key!=='C';
+  el('channel').value=key==='C'?'mixed':'ordered';
+  draw();
+}
+function draw(){
+  const p=el('which').value, i=Number(el('step').value)-1;
+  const full=records.runs[p][i], v=p==='C'?records.profiles[el('channel').value][i]:null;
+  const z=v?v.answer:full;
+  const set=a=>a.length?'['+a.join('、')+']':'∅';
+  const show=a=>a==='?'?'未知':a==='-'?'不适用':Array.isArray(a)?set(a):a===1?'是':'否';
+  const score=a=>a.length+'/'+full.n+'　'+set(a);
+  const move=a=>a==='?'?'来源未定':a.map((pair,i)=>['重估','协作者','本人'][i]+' +'+set(pair[0])+' −'+set(pair[1])).join('　');
+  const ch=v&&z.M2!=='?'? [0,2,4].map(k=>z.M2.slice(k,k+2)):z.M2;
+  const obs=z.M1==='?'?'可过 '+v.lo+'–'+v.hi+' 项，必过 '+set(v.yes)+'，可能 '+set(v.maybe):score(z.M1);
+  el('position').textContent='第 '+full.k+' / '+records.runs[p].length+' 步　·　剩余 '+full.B+' 步额度';
+  const xs=[['M1 当时可判',obs],['M2 来源增失',move(ch)],['M3 主动作',{gain:'新增验收',prep:'前提或组件',none:'无可见新增',harm:'损失或错误写入','?':'未知'}[z.M3]],
+    ['M4 执行符合',show(z.M4)],['M5 计划适用',show(z.M5)],['M6 路线许可',show(z.M6)],
+    ['D03 重复旧写',show(z.D03)],['D04 改案成立',show(z.D04)],['D15 失配组件',show(z.D15)]];
+  if(v) xs.push(['可见条件',v.gaps+' 个正文缺口，'+v.worlds+' 种枚举解释'],['离线全量核对',score(full.M1)+'　'+move(full.M2)]);
+  else xs.push(['D05 两个时钟',full.D05.map(x=>x==='?'?'未知':x+' 步').join(' / ')],['D06 重复周期',full.D06||'无见证']);
+  el('snapshot').innerHTML=details(xs);
+}
+el('group').onchange=selectGroup;el('metric').onchange=selectMetric;el('which').onchange=pick;
+el('channel').onchange=draw;el('step').oninput=draw;
+selectGroup();pick();
+</script>
