@@ -1,0 +1,65 @@
+<style>
+.lab{background:var(--bg);border:1px solid var(--rule);padding:1.1em 1.3em;border-radius:12px;margin:1.6em 0}
+.lab h3{margin:.2em 0 .8em}
+.lab select,.lab button{font:inherit;color:var(--strong);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.35em .65em;cursor:pointer;max-width:100%}
+.lab .line{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.lab button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.lab button:disabled{opacity:.5;cursor:default}
+.lab p{font-size:.94em}
+.lab output{display:block;white-space:pre-line;margin-top:.8em;color:var(--head)}
+.lab output:empty{display:none}
+#reason{border-left:4px solid var(--accent);padding:.5em .85em;background:var(--surface)}
+#bars div{display:grid;grid-template-columns:minmax(5em,7em) 1fr 5em;align-items:center;gap:.7em}
+#bars i{background:var(--rule);height:10px;border-radius:4px;overflow:hidden}
+#bars b{display:block;height:100%;background:var(--accent)}
+#bars span:last-child{text-align:right}
+@media print{.lab{display:none}}
+</style>
+<div class="lab" id="cases">
+<h3>逐例查看补充证据能否改变判断</h3>
+<div class="line"><label>盲读案例 <select id="case">@@IDS@@</select></label>
+<button type="button" id="extra">补看证据</button><button type="button" id="truth">揭示专家粗类</button></div>
+<output id="reason" aria-live="polite"></output><output id="probe" aria-live="polite"></output>
+<output id="answer" aria-live="polite"></output>
+<p>显示去标识的判定摘要。补充信息仅限原先待定的 24 例。专家粗类用于交叉核对，无法单独裁定准备价值。</p>
+</div>
+@@SPLIT@@
+<div class="lab" id="risk">
+<h3>保留多少判断，漏掉多少贡献</h3>
+<div class="line"><label>样本 <select id="domain">@@DOMAINS@@</select></label>
+<label>划分 <select id="split"><option value="domain">整类留出</option><option value="question">按题组</option></select></label>
+<label>保留 <select id="rate"><option>25%</option><option>50%</option><option>75%</option><option>100%</option></select></label></div>
+<output id="bars" aria-live="polite"></output><output id="memo" aria-live="polite"></output>
+<p>两种分类器都在当前选择的样本内按分数排序。固定关联规则自动决定覆盖，不受保留比例影响。横条表示已判步骤中的分歧比例，越短越好。</p>
+</div>
+<script>
+(function(){
+const data=@@DATA@@;
+const $=id=>document.getElementById(id);
+const names={P:"有贡献候选",N:"无效候选",U:"待定",X:"错误"};
+const expert={P:"有贡献",N:"中性",X:"错误"};
+let more=false,open=false;
+function card(){
+ const r=data.cases[$("case").value];
+ $("reason").textContent="首次判读 · "+names[r.blind]+"\n"+r.basis;
+ $("extra").disabled=!r.detail;
+ $("extra").setAttribute("aria-pressed",String(more));
+ $("truth").setAttribute("aria-pressed",String(open));
+ $("probe").textContent=more&&r.detail?"补证后 · "+names[r.extra]+"\n"+r.detail:"";
+ $("answer").textContent=open?"专家原始意见 · "+expert[r.expert]+"\n模型按四种顺序平均后的判定为 Qwen3 "+names[r.qwen]+"，SmolLM2 "+names[r.smol]+"。":"";
+}
+$("case").onchange=()=>{more=false;open=false;card()};
+$("extra").onclick=()=>{more=!more;card()};
+$("truth").onclick=()=>{open=!open;card()};
+const pct=v=>(100*v).toFixed(1)+"%";
+function risk(){
+ const domain=$("domain").value,split=$("split").value,rate=$("rate").value.slice(0,-1);
+ const stats=data.risk[domain];
+ const lines=[["知识",stats[split+"/K/"+rate]],["完整",stats[split+"/full/"+rate]],["固定规则",stats.gate]];
+ $("bars").innerHTML=lines.map(([name,s])=>'<div><span>'+name+'</span><i><b style="width:'+pct(s.risk)+'"></b></i><span>'+pct(s.risk)+'</span></div>').join("");
+ $("memo").textContent=lines.map(([name,s])=>name+"　已判 "+s.decided+" / "+s.n+"，分歧 "+s.errors+"，待定中有 "+s.U_P+" 步获专家正面评价，报无效候选 "+s.N_n+" 步。").join("\n");
+}
+["domain","split","rate"].forEach(k=>$(k).onchange=risk);
+card();risk();
+})();
+</script>

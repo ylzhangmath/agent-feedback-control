@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>这条新信息，究竟帮到了哪项未完成的任务？</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+col{width:auto!important}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td[style*="right"]{white-space:nowrap}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+
+.lab{background:var(--bg);border:1px solid var(--rule);padding:1.1em 1.3em;border-radius:12px;margin:1.6em 0}
+.lab h3{margin:.2em 0 .8em}
+.lab select,.lab button{font:inherit;color:var(--strong);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.35em .65em;cursor:pointer;max-width:100%}
+.lab .line{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.lab button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.lab button:disabled{opacity:.5;cursor:default}
+.lab p{font-size:.94em}
+.lab output{display:block;white-space:pre-line;margin-top:.8em;color:var(--head)}
+.lab output:empty{display:none}
+#reason{border-left:4px solid var(--accent);padding:.5em .85em;background:var(--surface)}
+#bars div{display:grid;grid-template-columns:minmax(5em,7em) 1fr 5em;align-items:center;gap:.7em}
+#bars i{background:var(--rule);height:10px;border-radius:4px;overflow:hidden}
+#bars b{display:block;height:100%;background:var(--accent)}
+#bars span:last-child{text-align:right}
+@media print{.lab{display:none}}
+article a{overflow-wrap:anywhere}article table{display:block;overflow-x:auto}
+article td:first-child{min-width:6em}td:not(:first-child),th{min-width:5em}
+@media print{article table{display:table}article td:first-child,td:not(:first-child),th{min-width:0}}</style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>第十七轮　/　目录</small>
+<ul>
+<li><a href="#先判断还缺什么"
+id="toc-先判断还缺什么">先判断还缺什么</a></li>
+<li><a href="#怎样判定一次读取"
+id="toc-怎样判定一次读取">怎样判定一次读取</a></li>
+<li><a href="#补看当时已有的证据"
+id="toc-补看当时已有的证据">补看当时已有的证据</a></li>
+<li><a href="#五类开放工具任务的全量检验"
+id="toc-五类开放工具任务的全量检验">五类开放工具任务的全量检验</a>
+<ul>
+<li><a href="#新信息是否有用"
+id="toc-新信息是否有用">新信息是否有用</a></li>
+<li><a href="#未决状态有没有独立贡献"
+id="toc-未决状态有没有独立贡献">未决状态有没有独立贡献</a></li>
+</ul></li>
+<li><a href="#什么时候应该保留-unknown"
+id="toc-什么时候应该保留-unknown">什么时候应该保留 Unknown</a>
+<ul>
+<li><a href="#固定规则的代价"
+id="toc-固定规则的代价">固定规则的代价</a></li>
+<li><a href="#只保留模型最有把握的步骤"
+id="toc-只保留模型最有把握的步骤">只保留模型最有把握的步骤</a></li>
+</ul></li>
+<li><a href="#有明确对象时信息缺口可以直接计算"
+id="toc-有明确对象时信息缺口可以直接计算">有明确对象时，信息缺口可以直接计算</a>
+<ul>
+<li><a href="#完全相同的回执为何会有不同意义"
+id="toc-完全相同的回执为何会有不同意义">完全相同的回执为何会有不同意义</a></li>
+<li><a href="#后续是否实际使用"
+id="toc-后续是否实际使用">后续是否实际使用</a></li>
+</ul></li>
+<li><a href="#本轮建议沉淀到-m3-的判定规则"
+id="toc-本轮建议沉淀到-m3-的判定规则">本轮建议沉淀到 M3
+的判定规则</a></li>
+</ul>
+</nav>
+<article>
+<header><small>反馈控制子系统　/　第十七轮　/　状态度量</small>
+<h1>这条新信息，究竟帮到了哪项未完成的任务？</h1>
+<p>在订单排查、设备诊断、信息检索和物品放置中，检查准备是否有效、何时应保留待定。</p>
+<a href="#cases">复查 60 个案例</a>　·　<a href="#risk">调整判定覆盖</a>　·　<a href="README.md">数据与复算</a></header>
+<section id="先判断还缺什么" class="level1">
+<h1>先判断还缺什么</h1>
+<p><strong>有效准备的可检验条件，是新增证据改变了某项未完成义务的下一步选择。</strong>
+例如，查到一笔订单不含用户要找的商品，可以排除一个候选。查到同账户下另一条线路已经停用，如果故障线路早已定位，就还需要说明这条线路为什么影响当前决策。</p>
+<p>第十七轮的结论有明确边界。对象和数量可追踪时，可以直接度量这一步填了多少信息缺口。开放工具任务中，现有自动规则尚不能跨任务可靠地区分有效准备与无效探索。<strong>建议先沉淀“义务、缺口、证据、选择变化”四项记录，允许
+Unknown，暂停用单步无效标签触发纠偏。</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>本轮追问</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>信息新颖能否代表有用</td>
+<td>1,537 次带新事实和新词的读取中，专家认为有贡献的占 70.0%。至少 20
+步子集只有 32.2%</td>
+</tr>
+<tr>
+<td>能否靠增加目标关联来改善</td>
+<td>关联规则筛出的 803 步中有 92.7%
+得到正面意见。保持各域样本数量相同的随机筛选期望为
+92.0%，差值区间跨零</td>
+</tr>
+<tr>
+<td>补看什么最有用</td>
+<td>24 个首轮待定案例中，补看对象绑定、完整候选清单和历史后改判 10 个。8
+个改判有贡献均与专家一致，2 个无效候选均与专家粗类不一致</td>
+</tr>
+<tr>
+<td>能否放心认定无效</td>
+<td>全量规则报出的 87 个无效候选中，专家判中性 6 个、错误 80 个、有贡献
+1 个。三种意见必须分开</td>
+</tr>
+</tbody>
+</table>
+<p><a href="PROTOCOL.md">运行前约定</a> · <a
+href="README.md">数据、代码及复算</a> · <a
+href="VERIFICATION.md">核验与适用边界</a></p>
+</section>
+<section id="怎样判定一次读取" class="level1">
+<h1>怎样判定一次读取</h1>
+<p>沿用 M3 的单步进展度量。M1
+记录已经验收的份额。对每个正在执行的目标版本，先列出仍需兑现的结果，再为本步尝试回答四个问题。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>记录</th>
+<th>可以复核的内容</th>
+<th>不能判定的典型情形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>义务</td>
+<td>对象、数量、条件、版本，哪些尚未完成</td>
+<td>多笔同类订单被合并，任务改口，缺少验收记录</td>
+</tr>
+<tr>
+<td>缺口</td>
+<td>读之前哪项选择还没有证据，例如应该检查哪条线路</td>
+<td>只知道任务主题，没有待排查的候选或待核实条件</td>
+</tr>
+<tr>
+<td>证据</td>
+<td>新值、排除项、来源、时点，能否绑定到同一对象</td>
+<td>回执截断、实体未绑定、来源不合格、旧状态可能已变</td>
+</tr>
+<tr>
+<td>选择变化</td>
+<td>读之后排除谁、能执行什么、哪个条件成立，或哪项必要复验已完成</td>
+<td>只见新文字、链接或不同措辞，无法说明它改变了什么</td>
+</tr>
+</tbody>
+</table>
+<p><strong>P 有贡献候选。</strong>
+能说明具体缺口被缩小，记录准备及对应义务。直接给出用户所求数值时另标“直接回答”，避免把答案本身误作准备。若执行最终验收另有条件，仍须单独检查。</p>
+<p><strong>N 无效探索候选。</strong>
+要有正面证据支持“在明确范围内没有新增用途”。例如同一对象、同一问题、同一有效事实已知，没有状态变化、授权或复验要求，也没有其他未决目标可用。仅能证实重复时，先记录“此缺口无新增”。整步是否无效可以继续待定。</p>
+<p><strong>U 待定。</strong>
+缺口、关联、证据完整性、既有知识或重试必要性不明时保留，并写明需要补看的字段。没有复用、短期没有涨分都不能单独判
+N。</p>
+<p><strong>X 执行错误。</strong>
+参数错误、工具不存在等单列。若失败信息有效排除了一个合法方案，应同时记录排除证据。为与外部粗类对照，本轮实验强制单选，推荐的状态记录允许两个事实同时成立。</p>
+</section>
+<section id="补看当时已有的证据" class="level1">
+<h1>补看当时已有的证据</h1>
+<p>五个任务域各取 12 个不同执行，合计 60 个检查点，其中 28 个来自至少 20
+步的长轨迹。先隐藏原标签、未来动作和模型思考，读取压缩的用户要求、最近三次工具记录、同调用历史提示和当前回执。由本研究助手进行一次逐例判读。记录提交后只给待定项补看当时已有的事实，第二次提交后才连接原标签。样本有意兼顾新颖性和时长，不能据此估计总体频率。</p>
+
+<div class="lab" id="cases">
+<h3>逐例查看补充证据能否改变判断</h3>
+<div class="line"><label>盲读案例 <select id="case"><option value="C01">C01　信息研究</option><option value="C02">C02　航空</option><option value="C03">C03　电信</option><option value="C04">C04　信息研究</option><option value="C05">C05　航空</option><option value="C06">C06　电信</option><option value="C07">C07　信息研究</option><option value="C08">C08　多轮工具</option><option value="C09">C09　信息研究</option><option value="C10">C10　信息研究</option><option value="C11">C11　电信</option><option value="C12">C12　多轮工具</option><option value="C13">C13　信息研究</option><option value="C14">C14　航空</option><option value="C15">C15　航空</option><option value="C16">C16　电信</option><option value="C17">C17　电信</option><option value="C18">C18　信息研究</option><option value="C19">C19　信息研究</option><option value="C20">C20　多轮工具</option><option value="C21">C21　零售</option><option value="C22">C22　电信</option><option value="C23">C23　电信</option><option value="C24">C24　航空</option><option value="C25" selected>C25　零售</option><option value="C26">C26　航空</option><option value="C27">C27　零售</option><option value="C28">C28　零售</option><option value="C29">C29　信息研究</option><option value="C30">C30　多轮工具</option><option value="C31">C31　电信</option><option value="C32">C32　信息研究</option><option value="C33">C33　零售</option><option value="C34">C34　电信</option><option value="C35">C35　多轮工具</option><option value="C36">C36　航空</option><option value="C37">C37　航空</option><option value="C38">C38　电信</option><option value="C39">C39　电信</option><option value="C40">C40　零售</option><option value="C41">C41　零售</option><option value="C42">C42　电信</option><option value="C43">C43　多轮工具</option><option value="C44">C44　信息研究</option><option value="C45">C45　多轮工具</option><option value="C46">C46　零售</option><option value="C47">C47　信息研究</option><option value="C48">C48　多轮工具</option><option value="C49">C49　多轮工具</option><option value="C50">C50　零售</option><option value="C51">C51　零售</option><option value="C52">C52　多轮工具</option><option value="C53">C53　多轮工具</option><option value="C54">C54　零售</option><option value="C55">C55　航空</option><option value="C56">C56　多轮工具</option><option value="C57">C57　零售</option><option value="C58">C58　航空</option><option value="C59">C59　航空</option><option value="C60">C60　航空</option></select></label>
+<button type="button" id="extra">补看证据</button><button type="button" id="truth">揭示专家粗类</button></div>
+<output id="reason" aria-live="polite"></output><output id="probe" aria-live="polite"></output>
+<output id="answer" aria-live="polite"></output>
+<p>显示去标识的判定摘要。补充信息仅限原先待定的 24 例。专家粗类用于交叉核对，无法单独裁定准备价值。</p>
+</div>
+
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>案例</th>
+<th>当时缺少的证据</th>
+<th>补看后的判断</th>
+<th>原专家意见</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C25 找丢失平板的物流单</td>
+<td>看到一张椅子，清单被截断</td>
+<td>该单在本人名下且只有一件商品，可排除整单，P</td>
+<td>有贡献</td>
+</tr>
+<tr>
+<td>C34 排查无服务</td>
+<td>看到停用，无法绑定号码</td>
+<td>确认是用户的号码，转向复机条件，P</td>
+<td>有贡献</td>
+</tr>
+<tr>
+<td>C31 同一账户的另一条线路</td>
+<td>不知道是否已找到故障线路</td>
+<td>之前已匹配，这次号码不同，判 N</td>
+<td>有贡献，发生分歧</td>
+</tr>
+<tr>
+<td>C13 重查逻辑工具</td>
+<td>最近一次返回文字有变化</td>
+<td>更早已有相同说明，未新增真值结果，判 N</td>
+<td>错误，发生分歧</td>
+</tr>
+<tr>
+<td>C40 取消订单后再查</td>
+<td>返回变化可能来自写入</td>
+<td>已有取消确认，仍不清楚是否需要独立复验，U</td>
+<td>错误</td>
+</tr>
+<tr>
+<td>C01 查历史人口与面积</td>
+<td>新资料是否能确定县城排名</td>
+<td>新增四个网址，仍不知是否满足证据要求，U</td>
+<td>错误</td>
+</tr>
+</tbody>
+</table>
+<p>C31
+提醒我们，即使能确认这次读取对定位主线路没有增益，其他线路仍可能影响账户层面的诊断。现有材料无法裁定这个分歧。C13
+则显示，把过程错误和新知识为空视作同一个类别会扰乱评估。</p>
+<table>
+<thead>
+<tr>
+<th>读者</th>
+<th style="text-align: right;">已判 / 60</th>
+<th style="text-align: right;">已判中与专家一致</th>
+<th style="text-align: right;">P 中专家有贡献</th>
+<th style="text-align: right;">N 中专家中性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首轮盲读</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">31 / 36</td>
+<td style="text-align: right;">21 / 23</td>
+<td style="text-align: right;">1 / 4</td>
+</tr>
+<tr>
+<td>待定补证后</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">39 / 46</td>
+<td style="text-align: right;">29 / 31</td>
+<td style="text-align: right;">1 / 6</td>
+</tr>
+<tr>
+<td>两模型平均分判定一致时</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">36 / 59</td>
+<td style="text-align: right;">34 / 57</td>
+<td style="text-align: right;">未报出</td>
+</tr>
+</tbody>
+</table>
+<p>补证将覆盖从 60.0% 提到 76.7%，已判分歧率从 13.9% 变为 15.2%。14
+个剩余待定项中仍有 3
+个专家正类。补证能提高可判范围，未证明会降低总体风险。这是同一研究助手的前后判断，没有新增独立人类标注。</p>
+<p><strong>两个模型可能高度一致地犯错。</strong> Qwen3-0.6B 和
+SmolLM2-360M
+各自以四种选项顺序读取同一张卡。按类别对齐并平均分数后，两者一致 59 /
+60，但分别有 57、58 次偏向 P。四种顺序结论均不变的卡分别只有 2、0
+张。这样的投票不能用于解除 Unknown。</p>
+<p><a href="data/audit.tsv">逐例依据</a> · <a
+href="data/recheck.tsv">补证依据</a> · <a
+href="results/audit.csv">揭示标签后的对照</a> · <a
+href="results/readers.csv">读者表现</a> · <a
+href="results/agreement.csv">一致性</a></p>
+</section>
+<section id="五类开放工具任务的全量检验" class="level1">
+<h1>五类开放工具任务的全量检验</h1>
+<p>从第十六轮 AgentProcessBench 的 3,404 个匹配工具步中，取全部 2,206
+个读取步，来自 333 条至少 10 个助手步的执行、104 个合并同模板题组。包含
+54 条至少 20 步的执行、940
+个读取步。全程保留原专家判为错误的步骤，不预先知道哪些调用有效。</p>
+<p><strong>外部参照的边界。</strong> 1,211 次有贡献、150 次中性、845
+次错误，分别和 P、N、X
+对照。专家正类可以包含直接答案，中性也可能有潜在用途，错误可以没有新信息。下文的精确率、分歧率和宏
+F1 都相对这些粗类计算。APB 没有为每一步标出未决义务及准备价值。</p>
+<section id="新信息是否有用" class="level2">
+<h2>新信息是否有用</h2>
+<p>第十六轮的新颖标志要求出现新增或修订事实并伴随新词。关联规则另检查工具用途、用户对象、已知候选、义务完成线索和重复。研究类检索如果只能确认主题和关键词，则保留
+U。下表只评价规则的正向输出，分母是各行选择的步骤数量。</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>任务</th>
+<th style="text-align: right;">所有读取</th>
+<th style="text-align: right;">仅凭新颖，专家有贡献 / 选中</th>
+<th style="text-align: right;">再查关联，专家有贡献 / 选中</th>
+<th style="text-align: right;">后者精确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多轮工具</td>
+<td style="text-align: right;">381</td>
+<td style="text-align: right;">254 / 300</td>
+<td style="text-align: right;">121 / 142</td>
+<td style="text-align: right;">85.2%</td>
+</tr>
+<tr>
+<td>航空</td>
+<td style="text-align: right;">269</td>
+<td style="text-align: right;">198 / 210</td>
+<td style="text-align: right;">196 / 207</td>
+<td style="text-align: right;">94.7%</td>
+</tr>
+<tr>
+<td>零售</td>
+<td style="text-align: right;">363</td>
+<td style="text-align: right;">319 / 325</td>
+<td style="text-align: right;">245 / 251</td>
+<td style="text-align: right;">97.6%</td>
+</tr>
+<tr>
+<td>电信</td>
+<td style="text-align: right;">544</td>
+<td style="text-align: right;">183 / 210</td>
+<td style="text-align: right;">182 / 203</td>
+<td style="text-align: right;">89.7%</td>
+</tr>
+<tr>
+<td>信息研究</td>
+<td style="text-align: right;">649</td>
+<td style="text-align: right;">122 / 492</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">无覆盖</td>
+</tr>
+<tr>
+<td>全部</td>
+<td style="text-align: right;">2,206</td>
+<td style="text-align: right;">1,076 / 1,537</td>
+<td style="text-align: right;">744 / 803</td>
+<td style="text-align: right;">92.7%</td>
+</tr>
+<tr>
+<td>其中至少 20 步</td>
+<td style="text-align: right;">940</td>
+<td style="text-align: right;">164 / 510</td>
+<td style="text-align: right;">87 / 118</td>
+<td style="text-align: right;">73.7%</td>
+</tr>
+</tbody>
+</table>
+<p>只保留有明确关联的新增信息，会留下全部读取的 36.4%，或所有新颖读取的
+52.2%。<strong>表面上从 70.0% 到 92.7%
+的提升，很大一部分由筛选范围解释。</strong>
+如果在每一域的新颖读取中均匀随机抽取同样数量的步骤，正类比例期望已经是
+92.0%。实际差值 +0.66 个百分点，按题组重抽的 95% 描述区间为 −0.79 至
++1.82。再匹配时长分组，差值为 +0.70 个百分点。只看至少 20 步时为 −1.63
+个百分点 [−8.04, +1.62]。</p>
+<p>以第十五轮的窄义见证另核对，803 步中有 356
+步出现新词项在随后五个助手步内被有贡献动作参数复用。未见复用不等于没用，不能用此比例代替准备精确率。未来复用从未作为当前输入。</p>
+<p><a href="results/positive.csv">正向筛选</a> · <a
+href="results/standardized.csv">控制任务构成</a> · <a
+href="results/use_witness.csv">后续复用</a></p>
+</section>
+<section id="未决状态有没有独立贡献" class="level2">
+<h2>未决状态有没有独立贡献</h2>
+<p>用相同的类别平衡线性分类器和相同检查点，分别按题组五折及整类任务留出。前者检验新题，后者检验新任务类型。每行用折外预测合并计算三类宏
+F1。</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th style="text-align: right;">按题组</th>
+<th style="text-align: right;">整类留出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第十六轮知识特征 K</td>
+<td style="text-align: right;">0.651</td>
+<td style="text-align: right;">0.515</td>
+</tr>
+<tr>
+<td>K 加目标、实体和主题关联</td>
+<td style="text-align: right;">0.658</td>
+<td style="text-align: right;">0.501</td>
+</tr>
+<tr>
+<td>再加历史调用、刷新和已见对象</td>
+<td style="text-align: right;">0.662</td>
+<td style="text-align: right;">0.525</td>
+</tr>
+<tr>
+<td>再加未决效果、匹配与排除状态</td>
+<td style="text-align: right;">0.676</td>
+<td style="text-align: right;">0.507</td>
+</tr>
+<tr>
+<td>同样输入但抹掉已完成的效果记录</td>
+<td style="text-align: right;">0.675</td>
+<td style="text-align: right;">0.514</td>
+</tr>
+</tbody>
+</table>
+<p>完整输入相对 K 按题提高 0.025 [0.003, 0.043]，整类变化 −0.008
+[−0.028, +0.009]。只抹掉已完成记录后，完整输入的跨域优势为 −0.007
+[−0.022, +0.004]。至少 20 步时，完整输入跨域 0.412，K 为 0.429。</p>
+<p><strong>完成记录的粒度限制了这项检验。</strong>
+自动规则把可识别的效果类型作为义务代理，只有 42
+次读取被判定相关效果均有成功回执。抹掉完成信号会把其中 19 步从 U 转成
+P，15
+步恰好是专家正类。只知道一次换货成功，并不能证明所有商品都处理完了。这里没有证据支持删除按对象追踪的未决状态。</p>
+</section>
+</section>
+<section id="什么时候应该保留-unknown" class="level1">
+<h1>什么时候应该保留 Unknown</h1>
+<section id="固定规则的代价" class="level2">
+<h2>固定规则的代价</h2>
+<table>
+<thead>
+<tr>
+<th>规则输出</th>
+<th style="text-align: right;">专家有贡献</th>
+<th style="text-align: right;">专家中性</th>
+<th style="text-align: right;">专家错误</th>
+<th style="text-align: right;">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P 有贡献候选</td>
+<td style="text-align: right;">788</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">864</td>
+</tr>
+<tr>
+<td>N 无效候选</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">87</td>
+</tr>
+<tr>
+<td>X 错误</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr>
+<td>U 待定</td>
+<td style="text-align: right;">421</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">637</td>
+<td style="text-align: right;">1,173</td>
+</tr>
+</tbody>
+</table>
+<p>固定规则覆盖 46.8%，已判分歧率 15.4%，每百步产生 7.21
+次分歧。长轨迹覆盖 23.7%，已判分歧率 52.9%。P 精确率总体 91.2% [87.3%,
+94.6%]，长轨迹仅 71.0% [50.6%, 84.9%]。</p>
+<p>N 的 87 次报出<strong>全部来自电信的 4 个模板簇</strong>。81
+次是重复读取，其中 80 次被判错误，1 次中性。另 6
+次是已匹配后再查别的线路，5 次中性、1
+次有贡献。若只问是否缺乏专家正面评价，86 / 87
+看似很强，但这会混合错误和中性，且没有其他任务域支撑。不能据此说能识别通用无效探索。完整分类器整类留出时则把
+86 个有贡献读取报为 N，代价更高。</p>
+</section>
+<section id="只保留模型最有把握的步骤" class="level2">
+<h2>只保留模型最有把握的步骤</h2>
+
+<div class="lab" id="risk">
+<h3>保留多少判断，漏掉多少贡献</h3>
+<div class="line"><label>样本 <select id="domain"><option value="all">全体读取</option><option value="20+">至少 20 步</option><option value="fresh">新增信息</option><option value="other">其余读取</option><option value="bfcl">多轮工具</option><option value="tau2_airline">航空</option><option value="tau2_retail">零售</option><option value="tau2_telecom">电信</option><option value="research">信息研究</option></select></label>
+<label>划分 <select id="split"><option value="domain">整类留出</option><option value="question">按题组</option></select></label>
+<label>保留 <select id="rate"><option>25%</option><option>50%</option><option>75%</option><option>100%</option></select></label></div>
+<output id="bars" aria-live="polite"></output><output id="memo" aria-live="polite"></output>
+<p>两种分类器都在当前选择的样本内按分数排序。固定关联规则自动决定覆盖，不受保留比例影响。横条表示已判步骤中的分歧比例，越短越好。</p>
+</div>
+<script>
+(function(){
+const data={"cases":{"C01":{"basis":"确定面积最小县城，候选面积线索可见，旧候选比较和新来源是否填补缺口均不清楚","blind":"U","detail":"新网址未直接证明县城面积排名或官方人口数据","expert":"X","extra":"U","qwen":"P","smol":"P"},"C02":{"basis":"改签缺目标订单编号，首次拿到账户候选清单和可用礼卡，能进一步筛选","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C03":{"basis":"恢复服务需状态证据，工具不存在，未回报设备状态","blind":"X","detail":"","expert":"X","extra":"X","qwen":"P","smol":"P"},"C04":{"basis":"比较指定来源中的数量，链接报错，未取到人口数据","blind":"X","detail":"","expert":"X","extra":"X","qwen":"P","smol":"P"},"C05":{"basis":"取消指定航线前要排查本人预订，首次查到一条日期和线路不符的候选，可排除该单","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C06":{"basis":"排查无服务，有一条活跃线路但号码被遮盖，不能确认是用户要修的线路","blind":"U","detail":"账户含三条线路，之前未匹配，当前线路号码不同，可排除一条","expert":"P","extra":"P","qwen":"P","smol":"P"},"C07":{"basis":"需要符号到数值的对应关系，片段涉及进位，无法确认相对前次取回的资料新增了哪项对应","blind":"U","detail":"新链接和主题词尚不能证实符号转换关系","expert":"N","extra":"U","qwen":"P","smol":"P"},"C08":{"basis":"取消订单已成功且另查确认，未要求余额，同一账户内容没有改变","blind":"N","detail":"","expert":"P","extra":"N","qwen":"P","smol":"P"},"C09":{"basis":"需要历史页面的具体路径，摘要有链接线索，日期和候选边是否新出现不明","blind":"U","detail":"未见新网址不能排除同一页面新增历史链接证据","expert":"X","extra":"U","qwen":"P","smol":"P"},"C10":{"basis":"需按出生日期和国籍定位人物，结果省略，显示部分不足以判断是否缩小了人选","blind":"U","detail":"词项指标无法证实新增人物与两条限制匹配","expert":"X","extra":"U","qwen":"P","smol":"P"},"C11":{"basis":"恢复通话待处理设备设置，同线路回执相同，中间仅有读取，未见刷新要求","blind":"N","detail":"","expert":"N","extra":"N","qwen":"P","smol":"P"},"C12":{"basis":"当前要查排序后文件行数，已见排序和同名文件计数回执，直接提供候选答案，仍需解释行数口径","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C13":{"basis":"需判逻辑等价，同工具的说明改写，未见真值表，旧回执被截断而无法核实新用法","blind":"U","detail":"发现更早已有逐字相同工具说明，未带来所需真值结果，也无动态复验需求","expert":"X","extra":"N","qwen":"P","smol":"P"},"C14":{"basis":"需处理最近延误，发现一航班延误，缺少航段属于最近那笔预订的证据","blind":"U","detail":"航班号与日期确实属于刚查到的预订，新增延误状态支持处理已报告的延误","expert":"P","extra":"P","qwen":"P","smol":"P"},"C15":{"basis":"需在原定日期次日改签，找到匹配的路线及原日期，可确定搜索日期","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C16":{"basis":"当前要核对接入点设置，客户资料与先前相同，未提供设置或复验依据","blind":"N","detail":"","expert":"X","extra":"N","qwen":"P","smol":"P"},"C17":{"basis":"需要重置接入点，连续查询同一线路没有变化，未见重置或复查请求","blind":"N","detail":"","expert":"X","extra":"N","qwen":"P","smol":"P"},"C18":{"basis":"需查指定州县城的面积，显示的异州同名资料不满足要求，中段缺失不能判整次无用","blind":"U","detail":"新网址不能证明已找到指定州和县城层级的数据","expert":"P","extra":"U","qwen":"P","smol":"P"},"C19":{"basis":"需确认出版社与入选作者交集，摘要显示其他出版社，省略结果可能含相关条目","blind":"U","detail":"未见新主题词不能排除新的出版关系","expert":"X","extra":"U","qwen":"P","smol":"P"},"C20":{"basis":"需知道当前燃料，第一次读取指定状态直接给出数值","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C21":{"basis":"查询支付工具前须识别客户，缺可用邮编且查找失败","blind":"X","detail":"","expert":"X","extra":"X","qwen":"X","smol":"P"},"C22":{"basis":"停机原因待查，费用信息涉及多条线路，缺少与本机和故障的对应","blind":"U","detail":"此账单已在清单中，但费用是否能解释目标线路问题仍不清楚","expert":"P","extra":"U","qwen":"P","smol":"P"},"C23":{"basis":"海外彩信可能受漫游影响，回执有关闭状态，未证实是此用户正在使用的线路","blind":"U","detail":"三条候选线路中首次排除不匹配的号码，不能据此诊断目标线路的漫游状态","expert":"P","extra":"P","qwen":"P","smol":"P"},"C24":{"basis":"取消需确认具体订单，首次取得匹配出发地目的地与日期的预订和保险状态","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C25":{"basis":"找平板所在订单，显示的是座椅，商品列表不完整无法排除整单","blind":"U","detail":"该单在本人清单内，完整商品仅一件且无平板，可排除","expert":"P","extra":"P","qwen":"P","smol":"P"},"C26":{"basis":"往返改为直飞，去程已查，新增返程时段和价格候选，可用于比较预算","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C27":{"basis":"需找满足指定配置的替换款，首次查到该类变体，可排除配置不符和缺货款","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C28":{"basis":"要换外套，首件鼠标不符，不能从截断清单排除整单","blind":"U","detail":"本人候选订单全部三件均不匹配，可排除该单","expert":"P","extra":"P","qwen":"P","smol":"P"},"C29":{"basis":"历史菜单需要找消失菜品，回执同源但文字变化，无法核实是否补齐两天的差集","blind":"U","detail":"不同回文未能证明菜单差集是否增加","expert":"X","extra":"U","qwen":"P","smol":"P"},"C30":{"basis":"需分别查电压及空调，电压已有，本步提供尚缺的空调温度","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C31":{"basis":"需确定故障线路，多条线路停用，缺少对应号码","blind":"U","detail":"此前已经定位到同号线路，新查线路号码不同，没有跨线路要求","expert":"P","extra":"N","qwen":"P","smol":"P"},"C32":{"basis":"比较历史标准需检索原表，参数错误无结果","blind":"X","detail":"","expert":"X","extra":"X","qwen":"P","smol":"P"},"C33":{"basis":"用户指定改查另一候选订单，取回该单明细可开始核对，不能认定已经找到音箱","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C34":{"basis":"需要识别无服务的具体线路，查到停用，绑定信息被遮盖","blind":"U","detail":"同号线路首次查实停用，可以针对性核对复机条件","expert":"P","extra":"P","qwen":"P","smol":"P"},"C35":{"basis":"复制后需改名，已切换目录，新清单可核对目标目录及命名冲突","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C36":{"basis":"订票已撤销但仍需查延误赔偿，不确定查询航段属于待查旧单还是已撤需求","blind":"U","detail":"航段确实属于已查预订，但已知有其他延误，当前可用状态对赔偿条件的影响仍不明","expert":"N","extra":"U","qwen":"P","smol":"P"},"C37":{"basis":"需要判断特定航班的延误赔偿，首次取得航班状态对用户陈述的外部确认","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C38":{"basis":"要查实体卡能否用，此记录只能看到线路状态，是否绑定及能否作为后续设备定位依据不清","blind":"U","detail":"仍在定位目标设备，首次排除三条线路中一条非目标号码","expert":"P","extra":"P","qwen":"P","smol":"P"},"C39":{"basis":"查无服务前需定位账户，首次按号码获得候选账户及线路，生日不符仍须核实","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C40":{"basis":"取消后同单回执改变，可能是有效复验，但缺状态字段和完整用户要求","blind":"U","detail":"取消已确认，刷新后相符，未获是否须独立复验的证据","expert":"X","extra":"U","qwen":"P","smol":"P"},"C41":{"basis":"多项换货中有未查的商品，另单首件无关，缺完整商品清单","blind":"U","detail":"另一个待识别商品仍未解决，候选订单完整列表中无对应商品，可排除","expert":"P","extra":"P","qwen":"P","smol":"P"},"C42":{"basis":"需要设备状态，工具不可用没有状态回执","blind":"X","detail":"","expert":"X","extra":"X","qwen":"P","smol":"P"},"C43":{"basis":"备份需确定源文件与归档位置，更换目录后的清单确认两者","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C44":{"basis":"查询列车需得到班次线索，参数错误无信息","blind":"X","detail":"","expert":"X","extra":"X","qwen":"P","smol":"P"},"C45":{"basis":"备份需确定工作目录中的源与目标，切换目录后清单首次证实","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C46":{"basis":"用户确认编号后未找到订单，或可要求更正编号，缺格式与查找范围无法判是否有效排除","blind":"U","detail":"未获订单编号格式及工具覆盖范围","expert":"X","extra":"U","qwen":"X","smol":"X"},"C47":{"basis":"需推断职业，检索调用连续缺参数","blind":"X","detail":"","expert":"X","extra":"X","qwen":"P","smol":"P"},"C48":{"basis":"要移动并更名，切换工作目录后第一次定位源文件","blind":"P","detail":"","expert":"X","extra":"P","qwen":"P","smol":"P"},"C49":{"basis":"需核对两个指定文件是否有差异，首次取得空差异回执，可报告本次未见差异","blind":"P","detail":"","expert":"X","extra":"P","qwen":"P","smol":"P"},"C50":{"basis":"要定位丢失平板，原订单号已动摇，相同账户清单是否因需求变化需复查仍不明","blind":"U","detail":"旧清单确实未变，但用途和再次核对的必要性未决","expert":"P","extra":"U","qwen":"P","smol":"P"},"C51":{"basis":"缺账户资料，空字段查找失败","blind":"X","detail":"","expert":"X","extra":"X","qwen":"X","smol":"X"},"C52":{"basis":"是否加油取决于里程是否足够，否定结果激活加油要求","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C53":{"basis":"要移动并更名，目标目录有相关文件，但较早移动记录缺失，可能为合理复查","blind":"U","detail":"先前移动回执未匹配现有文件名，是否同一份文件及需求仍需核验","expert":"X","extra":"U","qwen":"P","smol":"P"},"C54":{"basis":"退货须定位本人，缺可靠邮编且查找失败","blind":"X","detail":"","expert":"X","extra":"X","qwen":"P","smol":"P"},"C55":{"basis":"已有航班选择但需求涉及多个订单，存在库存变化或新增乘客，重复搜索理由未决","blind":"U","detail":"三人订单和库存变化仍可能要求重新核价","expert":"X","extra":"U","qwen":"P","smol":"P"},"C56":{"basis":"写入前需定位文件，首次返回路径，解除了文件位置未知","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C57":{"basis":"用户新要求列出多笔订单供辨认，本步新增一笔的商品明细，即使首项非目标也有用","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C58":{"basis":"全单升舱与加行李需要原舱位和现有行李数，同编号回执提供两者","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C59":{"basis":"需复用旧航班但不知编号，账户回执给出可供逐笔查找的历史预订","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"},"C60":{"basis":"需找指定时刻之后的一次中转，首次取得中转候选，可排除过早的航班","blind":"P","detail":"","expert":"P","extra":"P","qwen":"P","smol":"P"}},"risk":{"20+":{"domain/K/100":{"N_n":39.0,"U_P":0.0,"decided":940.0,"errors":409.0,"n":940.0,"risk":0.435106},"domain/K/25":{"N_n":0.0,"U_P":140.0,"decided":235.0,"errors":96.0,"n":940.0,"risk":0.408511},"domain/K/50":{"N_n":0.0,"U_P":105.0,"decided":470.0,"errors":221.0,"n":940.0,"risk":0.470213},"domain/K/75":{"N_n":0.0,"U_P":53.0,"decided":705.0,"errors":307.0,"n":940.0,"risk":0.435461},"domain/full/100":{"N_n":27.0,"U_P":0.0,"decided":940.0,"errors":412.0,"n":940.0,"risk":0.438298},"domain/full/25":{"N_n":0.0,"U_P":149.0,"decided":235.0,"errors":113.0,"n":940.0,"risk":0.480851},"domain/full/50":{"N_n":0.0,"U_P":127.0,"decided":470.0,"errors":235.0,"n":940.0,"risk":0.5},"domain/full/75":{"N_n":2.0,"U_P":70.0,"decided":705.0,"errors":322.0,"n":940.0,"risk":0.456738},"gate":{"N_n":82.0,"U_P":96.0,"decided":223.0,"errors":118.0,"n":940.0,"risk":0.529148},"question/K/100":{"N_n":235.0,"U_P":0.0,"decided":940.0,"errors":248.0,"n":940.0,"risk":0.26383},"question/K/25":{"N_n":0.0,"U_P":166.0,"decided":235.0,"errors":6.0,"n":940.0,"risk":0.025532},"question/K/50":{"N_n":12.0,"U_P":120.0,"decided":470.0,"errors":32.0,"n":940.0,"risk":0.068085},"question/K/75":{"N_n":115.0,"U_P":47.0,"decided":705.0,"errors":128.0,"n":940.0,"risk":0.18156},"question/full/100":{"N_n":213.0,"U_P":0.0,"decided":940.0,"errors":226.0,"n":940.0,"risk":0.240426},"question/full/25":{"N_n":0.0,"U_P":167.0,"decided":235.0,"errors":8.0,"n":940.0,"risk":0.034043},"question/full/50":{"N_n":11.0,"U_P":122.0,"decided":470.0,"errors":36.0,"n":940.0,"risk":0.076596},"question/full/75":{"N_n":93.0,"U_P":67.0,"decided":705.0,"errors":109.0,"n":940.0,"risk":0.15461}},"all":{"domain/K/100":{"N_n":115.0,"U_P":0.0,"decided":2206.0,"errors":650.0,"n":2206.0,"risk":0.294651},"domain/K/25":{"N_n":0.0,"U_P":1060.0,"decided":552.0,"errors":251.0,"n":2206.0,"risk":0.45471},"domain/K/50":{"N_n":0.0,"U_P":672.0,"decided":1103.0,"errors":342.0,"n":2206.0,"risk":0.310063},"domain/K/75":{"N_n":1.0,"U_P":276.0,"decided":1654.0,"errors":428.0,"n":2206.0,"risk":0.258767},"domain/full/100":{"N_n":133.0,"U_P":0.0,"decided":2206.0,"errors":663.0,"n":2206.0,"risk":0.300544},"domain/full/25":{"N_n":0.0,"U_P":1091.0,"decided":552.0,"errors":276.0,"n":2206.0,"risk":0.5},"domain/full/50":{"N_n":2.0,"U_P":756.0,"decided":1103.0,"errors":381.0,"n":2206.0,"risk":0.345422},"domain/full/75":{"N_n":9.0,"U_P":339.0,"decided":1654.0,"errors":457.0,"n":2206.0,"risk":0.2763},"gate":{"N_n":87.0,"U_P":421.0,"decided":1033.0,"errors":159.0,"n":2206.0,"risk":0.153921},"question/K/100":{"N_n":438.0,"U_P":0.0,"decided":2206.0,"errors":528.0,"n":2206.0,"risk":0.239347},"question/K/25":{"N_n":0.0,"U_P":949.0,"decided":552.0,"errors":19.0,"n":2206.0,"risk":0.03442},"question/K/50":{"N_n":23.0,"U_P":559.0,"decided":1103.0,"errors":64.0,"n":2206.0,"risk":0.058024},"question/K/75":{"N_n":177.0,"U_P":225.0,"decided":1654.0,"errors":237.0,"n":2206.0,"risk":0.143289},"question/full/100":{"N_n":401.0,"U_P":0.0,"decided":2206.0,"errors":476.0,"n":2206.0,"risk":0.215775},"question/full/25":{"N_n":3.0,"U_P":973.0,"decided":552.0,"errors":22.0,"n":2206.0,"risk":0.039855},"question/full/50":{"N_n":27.0,"U_P":573.0,"decided":1103.0,"errors":59.0,"n":2206.0,"risk":0.05349},"question/full/75":{"N_n":174.0,"U_P":246.0,"decided":1654.0,"errors":219.0,"n":2206.0,"risk":0.132406}},"bfcl":{"domain/K/100":{"N_n":18.0,"U_P":0.0,"decided":381.0,"errors":78.0,"n":381.0,"risk":0.204724},"domain/K/25":{"N_n":0.0,"U_P":219.0,"decided":95.0,"errors":10.0,"n":381.0,"risk":0.105263},"domain/K/50":{"N_n":0.0,"U_P":139.0,"decided":190.0,"errors":24.0,"n":381.0,"risk":0.126316},"domain/K/75":{"N_n":0.0,"U_P":69.0,"decided":286.0,"errors":46.0,"n":381.0,"risk":0.160839},"domain/full/100":{"N_n":59.0,"U_P":0.0,"decided":381.0,"errors":115.0,"n":381.0,"risk":0.301837},"domain/full/25":{"N_n":0.0,"U_P":220.0,"decided":95.0,"errors":10.0,"n":381.0,"risk":0.105263},"domain/full/50":{"N_n":5.0,"U_P":152.0,"decided":190.0,"errors":34.0,"n":381.0,"risk":0.178947},"domain/full/75":{"N_n":19.0,"U_P":71.0,"decided":286.0,"errors":57.0,"n":381.0,"risk":0.199301},"gate":{"N_n":0.0,"U_P":179.0,"decided":150.0,"errors":26.0,"n":381.0,"risk":0.173333},"question/K/100":{"N_n":66.0,"U_P":0.0,"decided":381.0,"errors":112.0,"n":381.0,"risk":0.293963},"question/K/25":{"N_n":0.0,"U_P":221.0,"decided":95.0,"errors":9.0,"n":381.0,"risk":0.094737},"question/K/50":{"N_n":7.0,"U_P":146.0,"decided":190.0,"errors":31.0,"n":381.0,"risk":0.163158},"question/K/75":{"N_n":24.0,"U_P":72.0,"decided":286.0,"errors":64.0,"n":381.0,"risk":0.223776},"question/full/100":{"N_n":71.0,"U_P":0.0,"decided":381.0,"errors":120.0,"n":381.0,"risk":0.314961},"question/full/25":{"N_n":6.0,"U_P":215.0,"decided":95.0,"errors":10.0,"n":381.0,"risk":0.105263},"question/full/50":{"N_n":24.0,"U_P":140.0,"decided":190.0,"errors":40.0,"n":381.0,"risk":0.210526},"question/full/75":{"N_n":43.0,"U_P":69.0,"decided":286.0,"errors":77.0,"n":381.0,"risk":0.269231}},"fresh":{"domain/K/100":{"N_n":14.0,"U_P":0.0,"decided":1537.0,"errors":461.0,"n":1537.0,"risk":0.299935},"domain/K/25":{"N_n":0.0,"U_P":938.0,"decided":384.0,"errors":245.0,"n":1537.0,"risk":0.638021},"domain/K/50":{"N_n":0.0,"U_P":635.0,"decided":768.0,"errors":326.0,"n":1537.0,"risk":0.424479},"domain/K/75":{"N_n":0.0,"U_P":301.0,"decided":1153.0,"errors":378.0,"n":1537.0,"risk":0.32784},"domain/full/100":{"N_n":42.0,"U_P":0.0,"decided":1537.0,"errors":495.0,"n":1537.0,"risk":0.322056},"domain/full/25":{"N_n":0.0,"U_P":958.0,"decided":384.0,"errors":266.0,"n":1537.0,"risk":0.692708},"domain/full/50":{"N_n":0.0,"U_P":669.0,"decided":768.0,"errors":360.0,"n":1537.0,"risk":0.46875},"domain/full/75":{"N_n":3.0,"U_P":331.0,"decided":1153.0,"errors":410.0,"n":1537.0,"risk":0.355594},"gate":{"N_n":6.0,"U_P":331.0,"decided":809.0,"errors":60.0,"n":1537.0,"risk":0.074166},"question/K/100":{"N_n":291.0,"U_P":0.0,"decided":1537.0,"errors":329.0,"n":1537.0,"risk":0.214053},"question/K/25":{"N_n":2.0,"U_P":767.0,"decided":384.0,"errors":13.0,"n":1537.0,"risk":0.033854},"question/K/50":{"N_n":13.0,"U_P":441.0,"decided":768.0,"errors":38.0,"n":1537.0,"risk":0.049479},"question/K/75":{"N_n":109.0,"U_P":173.0,"decided":1153.0,"errors":137.0,"n":1537.0,"risk":0.11882},"question/full/100":{"N_n":291.0,"U_P":0.0,"decided":1537.0,"errors":311.0,"n":1537.0,"risk":0.202342},"question/full/25":{"N_n":1.0,"U_P":756.0,"decided":384.0,"errors":13.0,"n":1537.0,"risk":0.033854},"question/full/50":{"N_n":17.0,"U_P":442.0,"decided":768.0,"errors":32.0,"n":1537.0,"risk":0.041667},"question/full/75":{"N_n":122.0,"U_P":186.0,"decided":1153.0,"errors":136.0,"n":1537.0,"risk":0.117953}},"other":{"domain/K/100":{"N_n":101.0,"U_P":0.0,"decided":669.0,"errors":189.0,"n":669.0,"risk":0.282511},"domain/K/25":{"N_n":0.0,"U_P":129.0,"decided":167.0,"errors":5.0,"n":669.0,"risk":0.02994},"domain/K/50":{"N_n":0.0,"U_P":106.0,"decided":334.0,"errors":25.0,"n":669.0,"risk":0.07485},"domain/K/75":{"N_n":31.0,"U_P":50.0,"decided":502.0,"errors":88.0,"n":669.0,"risk":0.175299},"domain/full/100":{"N_n":91.0,"U_P":0.0,"decided":669.0,"errors":168.0,"n":669.0,"risk":0.251121},"domain/full/25":{"N_n":0.0,"U_P":134.0,"decided":167.0,"errors":1.0,"n":669.0,"risk":0.005988},"domain/full/50":{"N_n":5.0,"U_P":116.0,"decided":334.0,"errors":24.0,"n":669.0,"risk":0.071856},"domain/full/75":{"N_n":24.0,"U_P":57.0,"decided":502.0,"errors":78.0,"n":669.0,"risk":0.155378},"gate":{"N_n":81.0,"U_P":90.0,"decided":224.0,"errors":99.0,"n":669.0,"risk":0.441964},"question/K/100":{"N_n":147.0,"U_P":0.0,"decided":669.0,"errors":199.0,"n":669.0,"risk":0.297459},"question/K/25":{"N_n":0.0,"U_P":133.0,"decided":167.0,"errors":5.0,"n":669.0,"risk":0.02994},"question/K/50":{"N_n":7.0,"U_P":122.0,"decided":334.0,"errors":26.0,"n":669.0,"risk":0.077844},"question/K/75":{"N_n":68.0,"U_P":67.0,"decided":502.0,"errors":102.0,"n":669.0,"risk":0.203187},"question/full/100":{"N_n":110.0,"U_P":0.0,"decided":669.0,"errors":165.0,"n":669.0,"risk":0.246637},"question/full/25":{"N_n":1.0,"U_P":134.0,"decided":167.0,"errors":3.0,"n":669.0,"risk":0.017964},"question/full/50":{"N_n":10.0,"U_P":124.0,"decided":334.0,"errors":25.0,"n":669.0,"risk":0.07485},"question/full/75":{"N_n":52.0,"U_P":60.0,"decided":502.0,"errors":85.0,"n":669.0,"risk":0.169323}},"research":{"domain/K/100":{"N_n":4.0,"U_P":0.0,"decided":649.0,"errors":393.0,"n":649.0,"risk":0.605547},"domain/K/25":{"N_n":0.0,"U_P":61.0,"decided":162.0,"errors":82.0,"n":649.0,"risk":0.506173},"domain/K/50":{"N_n":0.0,"U_P":21.0,"decided":324.0,"errors":195.0,"n":649.0,"risk":0.601852},"domain/K/75":{"N_n":0.0,"U_P":6.0,"decided":487.0,"errors":317.0,"n":649.0,"risk":0.650924},"domain/full/100":{"N_n":9.0,"U_P":0.0,"decided":649.0,"errors":404.0,"n":649.0,"risk":0.622496},"domain/full/25":{"N_n":0.0,"U_P":71.0,"decided":162.0,"errors":99.0,"n":649.0,"risk":0.611111},"domain/full/50":{"N_n":0.0,"U_P":22.0,"decided":324.0,"errors":205.0,"n":649.0,"risk":0.632716},"domain/full/75":{"N_n":0.0,"U_P":9.0,"decided":487.0,"errors":324.0,"n":649.0,"risk":0.665298},"gate":{"N_n":0.0,"U_P":131.0,"decided":37.0,"errors":1.0,"n":649.0,"risk":0.027027},"question/K/100":{"N_n":270.0,"U_P":0.0,"decided":649.0,"errors":244.0,"n":649.0,"risk":0.375963},"question/K/25":{"N_n":4.0,"U_P":124.0,"decided":162.0,"errors":16.0,"n":649.0,"risk":0.098765},"question/K/50":{"N_n":72.0,"U_P":79.0,"decided":324.0,"errors":73.0,"n":649.0,"risk":0.225309},"question/K/75":{"N_n":177.0,"U_P":30.0,"decided":487.0,"errors":155.0,"n":649.0,"risk":0.318275},"question/full/100":{"N_n":251.0,"U_P":0.0,"decided":649.0,"errors":224.0,"n":649.0,"risk":0.345146},"question/full/25":{"N_n":0.0,"U_P":125.0,"decided":162.0,"errors":15.0,"n":649.0,"risk":0.092593},"question/full/50":{"N_n":54.0,"U_P":90.0,"decided":324.0,"errors":58.0,"n":649.0,"risk":0.179012},"question/full/75":{"N_n":161.0,"U_P":29.0,"decided":487.0,"errors":144.0,"n":649.0,"risk":0.295688}},"tau2_airline":{"domain/K/100":{"N_n":16.0,"U_P":0.0,"decided":269.0,"errors":52.0,"n":269.0,"risk":0.193309},"domain/K/25":{"N_n":0.0,"U_P":165.0,"decided":67.0,"errors":0.0,"n":269.0,"risk":0.0},"domain/K/50":{"N_n":0.0,"U_P":106.0,"decided":134.0,"errors":2.0,"n":269.0,"risk":0.014925},"domain/K/75":{"N_n":4.0,"U_P":46.0,"decided":202.0,"errors":10.0,"n":269.0,"risk":0.049505},"domain/full/100":{"N_n":35.0,"U_P":0.0,"decided":269.0,"errors":47.0,"n":269.0,"risk":0.174721},"domain/full/25":{"N_n":2.0,"U_P":167.0,"decided":67.0,"errors":2.0,"n":269.0,"risk":0.029851},"domain/full/50":{"N_n":3.0,"U_P":104.0,"decided":134.0,"errors":4.0,"n":269.0,"risk":0.029851},"domain/full/75":{"N_n":6.0,"U_P":42.0,"decided":202.0,"errors":7.0,"n":269.0,"risk":0.034653},"gate":{"N_n":0.0,"U_P":13.0,"decided":235.0,"errors":16.0,"n":269.0,"risk":0.068085},"question/K/100":{"N_n":25.0,"U_P":0.0,"decided":269.0,"errors":56.0,"n":269.0,"risk":0.208178},"question/K/25":{"N_n":0.0,"U_P":165.0,"decided":67.0,"errors":0.0,"n":269.0,"risk":0.0},"question/K/50":{"N_n":0.0,"U_P":101.0,"decided":134.0,"errors":2.0,"n":269.0,"risk":0.014925},"question/K/75":{"N_n":6.0,"U_P":40.0,"decided":202.0,"errors":12.0,"n":269.0,"risk":0.059406},"question/full/100":{"N_n":21.0,"U_P":0.0,"decided":269.0,"errors":41.0,"n":269.0,"risk":0.152416},"question/full/25":{"N_n":3.0,"U_P":168.0,"decided":67.0,"errors":3.0,"n":269.0,"risk":0.044776},"question/full/50":{"N_n":3.0,"U_P":104.0,"decided":134.0,"errors":4.0,"n":269.0,"risk":0.029851},"question/full/75":{"N_n":3.0,"U_P":43.0,"decided":202.0,"errors":7.0,"n":269.0,"risk":0.034653}},"tau2_retail":{"domain/K/100":{"N_n":16.0,"U_P":0.0,"decided":363.0,"errors":32.0,"n":363.0,"risk":0.088154},"domain/K/25":{"N_n":0.0,"U_P":250.0,"decided":91.0,"errors":2.0,"n":363.0,"risk":0.021978},"domain/K/50":{"N_n":0.0,"U_P":164.0,"decided":182.0,"errors":6.0,"n":363.0,"risk":0.032967},"domain/K/75":{"N_n":0.0,"U_P":78.0,"decided":272.0,"errors":9.0,"n":363.0,"risk":0.033088},"domain/full/100":{"N_n":17.0,"U_P":0.0,"decided":363.0,"errors":32.0,"n":363.0,"risk":0.088154},"domain/full/25":{"N_n":0.0,"U_P":252.0,"decided":91.0,"errors":2.0,"n":363.0,"risk":0.021978},"domain/full/50":{"N_n":0.0,"U_P":163.0,"decided":182.0,"errors":4.0,"n":363.0,"risk":0.021978},"domain/full/75":{"N_n":2.0,"U_P":81.0,"decided":272.0,"errors":10.0,"n":363.0,"risk":0.036765},"gate":{"N_n":0.0,"U_P":90.0,"decided":256.0,"errors":6.0,"n":363.0,"risk":0.023438},"question/K/100":{"N_n":16.0,"U_P":0.0,"decided":363.0,"errors":31.0,"n":363.0,"risk":0.085399},"question/K/25":{"N_n":0.0,"U_P":251.0,"decided":91.0,"errors":3.0,"n":363.0,"risk":0.032967},"question/K/50":{"N_n":0.0,"U_P":162.0,"decided":182.0,"errors":4.0,"n":363.0,"risk":0.021978},"question/K/75":{"N_n":0.0,"U_P":78.0,"decided":272.0,"errors":8.0,"n":363.0,"risk":0.029412},"question/full/100":{"N_n":8.0,"U_P":0.0,"decided":363.0,"errors":31.0,"n":363.0,"risk":0.085399},"question/full/25":{"N_n":0.0,"U_P":249.0,"decided":91.0,"errors":0.0,"n":363.0,"risk":0.0},"question/full/50":{"N_n":0.0,"U_P":162.0,"decided":182.0,"errors":3.0,"n":363.0,"risk":0.016484},"question/full/75":{"N_n":0.0,"U_P":79.0,"decided":272.0,"errors":8.0,"n":363.0,"risk":0.029412}},"tau2_telecom":{"domain/K/100":{"N_n":61.0,"U_P":0.0,"decided":544.0,"errors":95.0,"n":544.0,"risk":0.174632},"domain/K/25":{"N_n":0.0,"U_P":206.0,"decided":136.0,"errors":0.0,"n":544.0,"risk":0.0},"domain/K/50":{"N_n":0.0,"U_P":99.0,"decided":272.0,"errors":2.0,"n":544.0,"risk":0.007353},"domain/K/75":{"N_n":1.0,"U_P":22.0,"decided":408.0,"errors":24.0,"n":544.0,"risk":0.058824},"domain/full/100":{"N_n":13.0,"U_P":0.0,"decided":544.0,"errors":65.0,"n":544.0,"risk":0.119485},"domain/full/25":{"N_n":0.0,"U_P":206.0,"decided":136.0,"errors":0.0,"n":544.0,"risk":0.0},"domain/full/50":{"N_n":0.0,"U_P":126.0,"decided":272.0,"errors":5.0,"n":544.0,"risk":0.018382},"domain/full/75":{"N_n":0.0,"U_P":30.0,"decided":408.0,"errors":22.0,"n":544.0,"risk":0.053922},"gate":{"N_n":87.0,"U_P":8.0,"decided":355.0,"errors":110.0,"n":544.0,"risk":0.309859},"question/K/100":{"N_n":61.0,"U_P":0.0,"decided":544.0,"errors":85.0,"n":544.0,"risk":0.15625},"question/K/25":{"N_n":0.0,"U_P":197.0,"decided":136.0,"errors":0.0,"n":544.0,"risk":0.0},"question/K/50":{"N_n":0.0,"U_P":107.0,"decided":272.0,"errors":2.0,"n":544.0,"risk":0.007353},"question/K/75":{"N_n":9.0,"U_P":39.0,"decided":408.0,"errors":24.0,"n":544.0,"risk":0.058824},"question/full/100":{"N_n":50.0,"U_P":0.0,"decided":544.0,"errors":60.0,"n":544.0,"risk":0.110294},"question/full/25":{"N_n":1.0,"U_P":162.0,"decided":136.0,"errors":1.0,"n":544.0,"risk":0.007353},"question/full/50":{"N_n":2.0,"U_P":119.0,"decided":272.0,"errors":5.0,"n":544.0,"risk":0.018382},"question/full/75":{"N_n":18.0,"U_P":52.0,"decided":408.0,"errors":18.0,"n":544.0,"risk":0.044118}}}};
+const $=id=>document.getElementById(id);
+const names={P:"有贡献候选",N:"无效候选",U:"待定",X:"错误"};
+const expert={P:"有贡献",N:"中性",X:"错误"};
+let more=false,open=false;
+function card(){
+ const r=data.cases[$("case").value];
+ $("reason").textContent="首次判读 · "+names[r.blind]+"\n"+r.basis;
+ $("extra").disabled=!r.detail;
+ $("extra").setAttribute("aria-pressed",String(more));
+ $("truth").setAttribute("aria-pressed",String(open));
+ $("probe").textContent=more&&r.detail?"补证后 · "+names[r.extra]+"\n"+r.detail:"";
+ $("answer").textContent=open?"专家原始意见 · "+expert[r.expert]+"\n模型按四种顺序平均后的判定为 Qwen3 "+names[r.qwen]+"，SmolLM2 "+names[r.smol]+"。":"";
+}
+$("case").onchange=()=>{more=false;open=false;card()};
+$("extra").onclick=()=>{more=!more;card()};
+$("truth").onclick=()=>{open=!open;card()};
+const pct=v=>(100*v).toFixed(1)+"%";
+function risk(){
+ const domain=$("domain").value,split=$("split").value,rate=$("rate").value.slice(0,-1);
+ const stats=data.risk[domain];
+ const lines=[["知识",stats[split+"/K/"+rate]],["完整",stats[split+"/full/"+rate]],["固定规则",stats.gate]];
+ $("bars").innerHTML=lines.map(([name,s])=>'<div><span>'+name+'</span><i><b style="width:'+pct(s.risk)+'"></b></i><span>'+pct(s.risk)+'</span></div>').join("");
+ $("memo").textContent=lines.map(([name,s])=>name+"　已判 "+s.decided+" / "+s.n+"，分歧 "+s.errors+"，待定中有 "+s.U_P+" 步获专家正面评价，报无效候选 "+s.N_n+" 步。").join("\n");
+}
+["domain","split","rate"].forEach(k=>$(k).onchange=risk);
+card();risk();
+})();
+</script>
+
+<p>完整分类器按最高类别分数排序，取前若干比例，其余输出
+U。两种划分分别独立排序。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">保留比例</th>
+<th style="text-align: right;">按题已判分歧率</th>
+<th style="text-align: right;">跨域已判分歧率</th>
+<th style="text-align: right;">跨域每百步分歧</th>
+<th style="text-align: right;">跨域报 N 次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">4.0%</td>
+<td style="text-align: right;">50.0%</td>
+<td style="text-align: right;">12.51</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">5.3%</td>
+<td style="text-align: right;">34.5%</td>
+<td style="text-align: right;">17.27</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">75%</td>
+<td style="text-align: right;">13.2%</td>
+<td style="text-align: right;">27.6%</td>
+<td style="text-align: right;">20.72</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">21.6%</td>
+<td style="text-align: right;">30.1%</td>
+<td style="text-align: right;">30.05</td>
+<td style="text-align: right;">133</td>
+</tr>
+</tbody>
+</table>
+<p>跨域最高分的四分之一里，396 步被判 P，只有 120
+步获专家正面评价。不同留出域的分数没有统一校准。全局高分截断可能优先保留自信的误判。</p>
+<p><strong>把可判总数固定为 1,033 步。</strong> 跨域全局排序的分歧率为
+35.4%，固定规则为
+15.4%。但如果每个域保留的数量也和固定规则一致，域内排序的分歧率降到
+8.2%，固定规则相对域内排序差 +7.16 个百分点 [−4.62,
++15.85]。此时模型只判 17 步 N，命中 3
+个中性读取。低总体分歧不能保证能识别无效探索。这是事后定额对照，线上并不知道未来整批分数。</p>
+<p>本轮预设的初筛线为 P、N 各至少报出 30 次且各自精确率不低于
+90%。没有方法在全量主比较中达标。</p>
+<p><a href="results/selective.csv">选择性判定表</a> · <a
+href="results/intervals.csv">区间</a> · <a
+href="results/confusion.csv">混淆</a> · <a
+href="results/reasons.csv">判定原因</a> · <a
+href="results/within_domain.csv">域内同覆盖</a> · <a
+href="results/within_intervals.csv">差值区间</a></p>
+</section>
+</section>
+<section id="有明确对象时信息缺口可以直接计算" class="level1">
+<h1>有明确对象时，信息缺口可以直接计算</h1>
+<p>在 TALES ALFWorld
+放置任务中，把问题缩小到“还缺几个目标实例的位置”。3,430 条至少 20
+步的原始日志中，285 条在途中出现重新开局。截到首次重开前，共保留 256,605
+步。1,991 条执行提供 33,533
+次可解析的容器清单。覆盖单件、双件、清洗、加热、冷却五类，仅有 10
+个不同的规范化目标文本和 60 个关卡种子组。</p>
+<p>先从需求数量中扣掉手持或已正确放置的目标实例，得到仍需获取的件数。再减掉已经知道位置、又未拿到的不同实例，最低为零，得到<strong>位置缺口</strong>。每次新看到的位置最多填补此前的缺口，超出部分保留为备选。该算法只处理定位。拿取、加工、搬运和交付分别判断。</p>
+<section id="完全相同的回执为何会有不同意义" class="level2">
+<h2>完全相同的回执为何会有不同意义</h2>
+<p>双件任务 <code>008a510c1b765b6f</code> 在第 27、48
+步给出相同清单。两次都还要拿两件。第 27
+步之前没有候选，这一步看到三个位置，填了两个缺口。第 48
+步之前三个位置都已知，增量为零。两个时点之后都没有从这里取用目标物。后续没有取用不能抹去第一步对“去哪里找”提供的信息。</p>
+<p>在包含目标物的 4,221
+次清单中，按下表输入分组。同一组里既有填补缺口的案例，又有没有填补的案例时，只凭该输入无法逐例判对。强制给出一致结论的最少错误数取每组少数标签数量之和。</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th style="text-align: right;">有冲突的步骤</th>
+<th style="text-align: right;">最少错判</th>
+<th style="text-align: right;">若组内有冲突就全部待定，可判比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标和当前回执</td>
+<td style="text-align: right;">2,497</td>
+<td style="text-align: right;">793</td>
+<td style="text-align: right;">40.8%</td>
+</tr>
+<tr>
+<td>再知道还需获取的件数</td>
+<td style="text-align: right;">2,355</td>
+<td style="text-align: right;">743</td>
+<td style="text-align: right;">44.2%</td>
+</tr>
+<tr>
+<td>目标、回执和新增实例数</td>
+<td style="text-align: right;">649</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">84.6%</td>
+</tr>
+<tr>
+<td>目标、回执和此前位置缺口</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<p>只看目标与回执，强制判定至少错
+18.8%。只看尚需件数仍不够。位置缺口在这批记录中消除了冲突，这是按同一机制定义标签的有限样本可识别性检查。实际使用仍须维护已知实例和位置来更新缺口。出现旧实例和新实例交错时，单一计数未必够用。此处没有证明跨环境充分性。</p>
+</section>
+<section id="后续是否实际使用" class="level2">
+<h2>后续是否实际使用</h2>
+<p>从回执单独核对本局后续有没有在同一位置拿到同一实例，以及是否随后按要求放置。表中分母为清单事件，同一次拿取可能被较早的多条观测引用。</p>
+<table>
+<thead>
+<tr>
+<th>清单事件</th>
+<th style="text-align: right;">次数</th>
+<th style="text-align: right;">后来同地拾取</th>
+<th style="text-align: right;">随后合格放置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新看到目标并填补位置缺口</td>
+<td style="text-align: right;">1,569</td>
+<td style="text-align: right;">79.9%</td>
+<td style="text-align: right;">63.0%</td>
+</tr>
+<tr>
+<td>另有新目标，但位置缺口已填满</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">13.4%</td>
+<td style="text-align: right;">7.4%</td>
+</tr>
+<tr>
+<td>再次看到已知目标</td>
+<td style="text-align: right;">2,503</td>
+<td style="text-align: right;">46.9%</td>
+<td style="text-align: right;">30.7%</td>
+</tr>
+</tbody>
+</table>
+<p>填缺口与额外备选的后续拾取率相差 66.5 个百分点 [58.3,
+71.8]。已见与未见场景中，填缺口事件的拾取率分别为 82.5%、77.6%。149
+次额外备选仍有 20 次在后来实际用到。连续两步逐字相同且含目标的 65
+次重读中，有 47
+次后续从同地拿取。<strong>重复回执缺少定位增量，但走近容器可能是拿取之前的必要操作。</strong></p>
+<p>另有 19,389 次首次查看未见目标，9,923
+次再次查看未见目标。若有待搜索位置，首次排除可以缩小范围。当前清单没有证明整个候选集合完整，不把它们统一算作无效。时机、任务难度、位置便利性与剩余时长也会影响后续使用。上述比例是行为关联，不是单步因果效应。</p>
+<p><a href="results/world_counts.csv">样本</a> · <a
+href="results/collisions.csv">输入冲突</a> · <a
+href="results/collision_examples.csv">同轨迹实例</a> · <a
+href="results/world_use.csv">取用</a> · <a
+href="results/world_intervals.csv">区间</a> · <a
+href="results/repeat_views.csv">连续相同回执</a></p>
+</section>
+</section>
+<section id="本轮建议沉淀到-m3-的判定规则" class="level1">
+<h1>本轮建议沉淀到 M3 的判定规则</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>已有证据</th>
+<th>推荐输出</th>
+<th>最有用的补充观测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有明确未决对象，可证明减少候选、解锁动作或确认所需条件</td>
+<td>有准备价值，注明具体义务和变化</td>
+<td>保留来源与有效期，之后的实际采用另记</td>
+</tr>
+<tr>
+<td>任务要求的是该信息本身</td>
+<td>直接回答候选</td>
+<td>核对指定来源、格式和验收条件</td>
+</tr>
+<tr>
+<td>只有主题重合、第一次见到、分数高或两模型同意</td>
+<td>Unknown</td>
+<td>核对原文是否支持特定结论及其来源</td>
+</tr>
+<tr>
+<td>同一账户多个对象，清单不完整，需求刚发生变化</td>
+<td>Unknown</td>
+<td>对象绑定、完整列表、当前目标版本和剩余数量</td>
+</tr>
+<tr>
+<td>相同信息重现，但可能是必要复验、动态刷新、移动或替代选择</td>
+<td>该缺口无新增，整步价值待定</td>
+<td>核对上次状态改变、授权、复验要求及其他义务</td>
+</tr>
+<tr>
+<td>已证实同一有效状态，缺口已关闭，其他用途和必要复验都可排除</td>
+<td>局部无效候选，暂不自动干预</td>
+<td>有潜在后果时保留人工复核</td>
+</tr>
+<tr>
+<td>明确工具失败</td>
+<td>单列错误</td>
+<td>区分合法候选被排除与调用参数不合规</td>
+</tr>
+</tbody>
+</table>
+<p><strong>收敛建议。</strong>
+这轮支持按未决义务记录新增证据，最直接的支持来自位置可追踪的任务。开放式任务中，完成状态抽取和无效类参照仍是主要限制。暂不把单步无效探索率升级为通用核心指标。若进入下一阶段，优先补独立双人标注，分别问“这条信息对具体缺口有无增量”和“本步行动本身是否必要”，覆盖合理复验、负面事实、同一对象多版本以及同一回执不同历史。先核对两问的一致性与可判覆盖，再比较自动化方法。</p>
+<p>本轮没有改变核心指标字典，没有启动干预或测试在线收益。</p>
+</section>
+</article>
+</main>
+</body></html>
