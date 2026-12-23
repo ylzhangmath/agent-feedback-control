@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一步之后，交付和知识各改变了什么？</title>
+<style>
+:root {color-scheme:light dark;--bg:#f6f7f5;--surface:#fff;--ink:#1c303b;--dim:#4e6470;--accent:#00685b;--wash:#edf6f3;--rule:#d5e1df;--head:#173a46;--strong:#132d39}
+@media (prefers-color-scheme:dark){:root{--bg:#111b21;--surface:#18252d;--ink:#e0ebf1;--dim:#b0c2cc;--accent:#79dcc6;--wash:#1c3638;--rule:#354a55;--head:#d2edf4;--strong:#f2f6f8}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--head)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);max-width:1320px;gap:26px;margin:0 auto;padding:26px 22px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 6px 30px 0}
+nav ul{list-style:none;padding:0;margin:0}
+nav>ul>li{padding:12px 0;border-top:1px solid var(--rule)}
+nav a{display:block;font-size:14px;color:var(--head);font-weight:650;text-decoration:none;line-height:1.55;padding:4px 0}
+nav a:hover{text-decoration:underline;color:var(--accent)}
+nav ul ul{margin-top:3px}
+nav ul ul a{font-size:13px;color:var(--dim);font-weight:400;padding:3px 0}
+article{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,64px)}
+header{border-bottom:2px solid var(--accent);padding:0 0 22px}
+small{color:var(--accent);display:block;letter-spacing:.085em;font-weight:650;font-size:13px;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.45;color:var(--head);text-wrap:pretty}
+h1{font-size:1.78rem;margin:1.2em 0 .75em}
+header h1{margin:.2em 0 .6em;font-size:clamp(1.9rem,3vw,2.45rem);letter-spacing:-.022em}
+header p{font-size:1.075rem}
+header a{font-size:.95rem}
+h2{font-size:1.37rem;margin:1.85em 0 .8em;border-bottom:1px solid var(--rule);padding-bottom:.36em}
+h3{font-size:1.12rem;margin:1.8em 0 .58em;color:var(--accent)}
+p{margin:.9em 0;overflow-wrap:anywhere}
+strong{color:var(--strong);font-weight:650}
+blockquote{margin:1.2em 0;border-left:3px solid var(--accent);padding:.5em 1.05em;background:var(--wash);font-size:.96rem}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.55em}
+article li{margin:.56em 0}
+article li::marker{color:var(--accent);font-weight:bold}
+table{width:100%;font-size:.91rem;line-height:1.68;border-collapse:collapse;margin:1.25em auto 1.5em;table-layout:auto}
+col{width:auto!important}
+td,th{vertical-align:top;padding:.68em .77em;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td[style*="right"]{white-space:nowrap}
+th{font-weight:650;background:var(--wash);color:var(--accent)}
+td:first-child{min-width:7.6em;font-weight:550;color:var(--head)}
+td p,th p{margin:0}
+tbody tr:hover{background:var(--wash)}
+math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:.8em .1em;color:var(--head);margin:.4em 0;font-size:1.06rem}
+article>.level1+.level1{border-top:2px solid var(--accent);margin-top:3.6em}
+@media(max-width:1000px){main{display:flex;flex-direction:column;gap:10px;padding:10px;max-width:880px}nav{position:static;padding:8px 8px 0;max-height:none}nav>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}nav ul ul,nav small{display:none}nav>ul>li{padding:4px 0}article{padding:clamp(18px,4vw,40px)}}
+@media(max-width:640px){body{font-size:15.5px;line-height:1.8}main{padding:0}article{border:none;border-radius:0;padding:18px 15px}nav{padding:10px}nav a{font-size:13px}table{font-size:14px;display:block;overflow-x:auto}th,td{min-width:8em;padding:.6em}th:first-child,td:first-child{min-width:5.5em}h1{font-size:1.43rem}h2{font-size:1.2rem}h3{font-size:1.05rem}}
+@media print{@page{size:A4;margin:17mm 16mm}body{font-size:10.5pt;line-height:1.6;color:#141f29;background:white}main,article{display:block;border:0;padding:0;background:white}nav,header a{display:none}article>.level1+.level1{break-before:page;margin-top:0;border:0}h1,h2,h3,th{break-after:avoid}p,li{orphans:3;widows:3}tr,blockquote,math{break-inside:avoid}table{display:table;font-size:9.4pt;line-height:1.5}td,th{padding:5pt}a{color:#134e4c}math[display=block]{font-size:10pt;overflow:visible}}
+article a{overflow-wrap:anywhere}article table{display:block;overflow-x:auto}
+article td:first-child{min-width:6em}td:not(:first-child),th{min-width:5em}
+@media print{article table{display:table}article td:first-child,td:not(:first-child),th{min-width:0}}
+#compare{padding:1.2em;margin:1.8em 0 .3em;border:1px solid var(--rule);border-radius:12px;background:var(--bg)}
+#compare h2{margin:0 0 .6em;border:0;padding:0}
+#compare .pick{display:flex;flex-wrap:wrap;gap:.6em}
+#compare label{display:flex;flex-direction:column;color:var(--dim);font-size:.86em;flex:auto}
+#compare select{border:1px solid var(--rule);background:var(--surface);color:var(--strong);font:inherit;font-size:1.13em;border-radius:6px;padding:.45em}
+#compare p,.bars{font-size:.92em}#compare p:last-child{margin-bottom:0}
+.bars>div{display:grid;grid-template-columns:minmax(7em,9em) 1fr 3.6em;gap:.5em;align-items:center;margin:.4em 0}
+.bars i{height:11px;border-radius:3px;background:var(--rule);overflow:hidden}
+.bars i b{display:block;height:100%;background:var(--dim)}
+.bars .dual i b{background:var(--accent)}.bars .dual{font-weight:650;color:var(--accent)}
+.bars output{text-align:right}
+#compare table{display:table;margin:.8em 0;background:var(--surface)}
+#compare th,#compare td{min-width:0;text-align:right;padding:.42em}
+#compare th:first-child,#compare td:first-child{text-align:left}
+@media(max-width:640px){#compare{padding:.8em}#compare table{font-size:12px}.bars>div{grid-template-columns:7.5em 1fr 3.3em}}
+@media print{#compare{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="报告目录"><small>第十六轮　/　目录</small>
+<ul>
+<li><a href="#第十六轮结论" id="toc-第十六轮结论">第十六轮结论</a></li>
+<li><a href="#同一条轨迹中的三种变化"
+id="toc-同一条轨迹中的三种变化">同一条轨迹中的三种变化</a>
+<ul>
+<li><a href="#检查所有受控执行"
+id="toc-检查所有受控执行">检查所有受控执行</a></li>
+</ul></li>
+<li><a href="#开放工具任务的配对比较"
+id="toc-开放工具任务的配对比较">开放工具任务的配对比较</a>
+<ul>
+<li><a href="#检查点与依据" id="toc-检查点与依据">检查点与依据</a></li>
+<li><a href="#特征到底测到了什么"
+id="toc-特征到底测到了什么">特征到底测到了什么</a></li>
+<li><a href="#总体成绩与增量"
+id="toc-总体成绩与增量">总体成绩与增量</a></li>
+<li><a href="#跨任务和长轨迹"
+id="toc-跨任务和长轨迹">跨任务和长轨迹</a></li>
+<li><a href="#错在哪里" id="toc-错在哪里">错在哪里</a></li>
+</ul></li>
+<li><a href="#首次获得配方是否意味着准备更有效"
+id="toc-首次获得配方是否意味着准备更有效">首次获得配方，是否意味着准备更有效</a></li>
+<li><a href="#建议保留的-m3-记录" id="toc-建议保留的-m3-记录">建议保留的
+M3 记录</a></li>
+</ul>
+</nav>
+<article>
+<header><small>反馈控制子系统　 /　 第十六轮　 /　 状态度量</small>
+<h1>一步之后，交付和知识各改变了什么？</h1>
+<p>新写入的组件还没有通过整体验收，算不算进展？一条重复的查询，能否带来有用信息？</p>
+<a href="#compare">比较五类工具任务</a>　·　<a href="README.md">复算与数据</a>　·　<a href="results/performance.csv">结果表</a></header>
+<section id="第十六轮结论" class="level1">
+<h1>第十六轮结论</h1>
+<p><strong>建议把 M3
+拆成两条变化记录，暂缓把它用作自动三分类器。</strong> M1
+记录当前已通过验收的任务份额，M3
+解释这一步带来了什么变化。有独立验收时，交付变化能定位真实推进。对值得继续追踪的准备工作，知识历史提供了额外信息。最难的是判断一次探索有没有价值。没有新交付、没有新事实，仍可能已经搭好了一个必要组件。反过来，看到新事实也可能是在走弯路。</p>
+<p>本轮以真实模型的既有执行为对象，重放已记录的可见前缀，在相同检查点比较不同输入。没有新开
+Agent 任务，没有新的人类三分类标注。分开回答三个问题。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>问题</th>
+<th>可核对的结果</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两维合用能否超过各自单用</td>
+<td>五类工具任务逐类留出，细分见证得分由交付 0.461、知识 0.423 提高至
+0.553</td>
+<td>在有细分依据的样本上成立。专家直接给出的粗分类没有稳定超过知识单维</td>
+</tr>
+<tr>
+<td>能否更可靠地认出无效探索</td>
+<td>150 次专家中性读取中，双维认出 23 次，110 次被报为准备。研究任务中
+75 次均未认出</td>
+<td>证据不足。中性本身也不能保证无效</td>
+</tr>
+<tr>
+<td>值得维护什么</td>
+<td>相同当步信息下，去掉知识历史使跨域细分得分下降
+0.091，去掉交付历史下降 0.019</td>
+<td>优先维护与待办义务相关的知识变化。交付侧记住验收与必要组件，保留二者的区别</td>
+</tr>
+</tbody>
+</table>
+<p><a href="PROTOCOL.md">运行前方案</a> · <a
+href="README.md">数据来源与复算</a> · <a
+href="VERIFICATION.md">核验与追加分析</a></p>
+
+<div id="compare">
+<h2>切换任务，看哪些判断最容易出错</h2>
+<div class="pick">
+<label>范围<select id="subset"><option value="all">全部工具步</option><option value="20+">至少 20 步</option><option value="bfcl">多轮工具</option><option value="research">信息研究</option><option value="tau2_airline">航空</option><option value="tau2_retail">零售</option><option value="tau2_telecom">电信</option></select></label>
+<label>留出方式<select id="split"><option value="domain">整类任务</option><option value="question">同类新题</option></select></label>
+<label>参照<select id="level"><option value="fine">细分见证</option><option value="coarse">专家直接意见</option></select></label>
+</div>
+<div aria-live="polite">
+<p id="units"></p>
+<div class="bars" id="bars"></div>
+<p id="gap"></p>
+<strong>双维读出 · 逐类核对</strong>
+<table><thead><tr><th>类别</th><th>命中 / 参照</th><th>报出</th><th>未核</th><th>精确率</th></tr></thead><tbody id="counts"></tbody></table>
+<p>“未核”是报出中缺少细分参照的次数。精确率只用有参照的部分。横条量程为 0 到 1。</p>
+</div>
+<noscript>开启 JavaScript 可切换分组，正文表格无需脚本。</noscript>
+</div>
+<script>
+(function(){
+const stats={"coarse/domain/20+":{"c":[["error",573,793,647,0,0.885626],["neutral",11,108,70,0,0.157143],["useful",203,256,440,0,0.461364]],"gap":[0.075713,0.044104,0.123898],"n":1157,"u":0,"v":{"K":0.502223,"Y":0.410739,"YK":0.500921,"base":0.39992,"changes":0.515566,"current":0.435606,"current_dk":0.501635,"current_dy":0.435737,"old":0.425208,"old_YK":0.491639,"role":0.433326,"role_K":0.492634,"role_Y":0.426091}},"coarse/domain/all":{"c":[["error",667,1246,901,0,0.740289],["neutral",27,217,401,0,0.067332],["useful",1616,1941,2102,0,0.768792]],"gap":[0.041137,0.023196,0.066067],"n":3404,"u":0,"v":{"K":0.501133,"Y":0.439918,"YK":0.502706,"base":0.418313,"changes":0.518171,"current":0.470956,"current_dk":0.505336,"current_dy":0.47221,"old":0.461569,"old_YK":0.5099,"role":0.445735,"role_K":0.4934,"role_Y":0.440224}},"coarse/domain/bfcl":{"c":[["error",79,180,157,0,0.503185],["neutral",9,72,108,0,0.083333],["useful",687,834,821,0,0.836784]],"n":1086,"u":0,"v":{"K":0.441531,"Y":0.427567,"YK":0.466351,"base":0.415464,"changes":0.451251,"current":0.469847,"current_dk":0.473737,"current_dy":0.473089,"old":0.468023,"old_YK":0.49775,"role":0.43014,"role_K":0.459746,"role_Y":0.43184}},"coarse/domain/research":{"c":[["error",224,443,241,0,0.929461],["neutral",1,75,41,0,0.02439],["useful",121,132,368,0,0.328804]],"n":650,"u":0,"v":{"K":0.418738,"Y":0.379803,"YK":0.385404,"base":0.382745,"changes":0.425744,"current":0.391203,"current_dk":0.387084,"current_dy":0.393058,"old":0.318049,"old_YK":0.40788,"role":0.389006,"role_K":0.369929,"role_Y":0.375175}},"coarse/domain/tau2_airline":{"c":[["error",31,108,57,0,0.54386],["neutral",3,7,47,0,0.06383],["useful",238,282,293,0,0.812287]],"n":397,"u":0,"v":{"K":0.468543,"Y":0.307378,"YK":0.438232,"base":0.327673,"changes":0.49363,"current":0.478742,"current_dk":0.448082,"current_dy":0.470132,"old":0.429772,"old_YK":0.468865,"role":0.368014,"role_K":0.462125,"role_Y":0.340524}},"coarse/domain/tau2_retail":{"c":[["error",34,44,110,0,0.309091],["neutral",1,5,16,0,0.0625],["useful",331,416,339,0,0.976401]],"n":465,"u":0,"v":{"K":0.483593,"Y":0.257644,"YK":0.471206,"base":0.235387,"changes":0.473929,"current":0.31456,"current_dk":0.473483,"current_dy":0.318288,"old":0.424872,"old_YK":0.467337,"role":0.320762,"role_K":0.472114,"role_Y":0.285589}},"coarse/domain/tau2_telecom":{"c":[["error",299,471,336,0,0.889881],["neutral",13,58,189,0,0.068783],["useful",239,277,281,0,0.850534]],"n":806,"u":0,"v":{"K":0.557173,"Y":0.4615,"YK":0.567637,"base":0.42435,"changes":0.566021,"current":0.498299,"current_dk":0.566975,"current_dy":0.498299,"old":0.515205,"old_YK":0.542022,"role":0.458274,"role_K":0.554319,"role_Y":0.465825}},"coarse/question/20+":{"c":[["error",612,793,693,0,0.883117],["neutral",60,108,278,0,0.215827],["useful",132,256,186,0,0.709677]],"gap":[0.006829,-0.039294,0.04738],"n":1157,"u":0,"v":{"K":0.581151,"Y":0.500208,"YK":0.577285,"base":0.521339,"changes":0.574204,"current":0.544035,"current_dk":0.576408,"current_dy":0.542572,"old":0.570455,"old_YK":0.575342,"role":0.521913,"role_K":0.585504,"role_Y":0.512089}},"coarse/question/all":{"c":[["error",890,1246,1092,0,0.815018],["neutral",127,217,636,0,0.199686],["useful",1465,1941,1676,0,0.874105]],"gap":[0.033786,0.010269,0.051516],"n":3404,"u":0,"v":{"K":0.61615,"Y":0.51253,"YK":0.623057,"base":0.495167,"changes":0.625782,"current":0.583973,"current_dk":0.6232,"current_dy":0.584769,"old":0.589271,"old_YK":0.623194,"role":0.523816,"role_K":0.622125,"role_Y":0.533482}},"coarse/question/bfcl":{"c":[["error",64,180,108,0,0.592593],["neutral",41,72,207,0,0.198068],["useful",660,834,771,0,0.856031]],"n":1086,"u":0,"v":{"K":0.520814,"Y":0.428785,"YK":0.52026,"base":0.420148,"changes":0.534537,"current":0.466393,"current_dk":0.5201,"current_dy":0.46846,"old":0.476734,"old_YK":0.496588,"role":0.465321,"role_K":0.536517,"role_Y":0.447197}},"coarse/question/research":{"c":[["error",318,443,354,0,0.898305],["neutral",61,75,283,0,0.215548],["useful",3,132,13,0,0.230769]],"n":650,"u":0,"v":{"K":0.407659,"Y":0.437369,"YK":0.393385,"base":0.497775,"changes":0.39471,"current":0.417105,"current_dk":0.391746,"current_dy":0.417105,"old":0.550269,"old_YK":0.489001,"role":0.454277,"role_K":0.396469,"role_Y":0.446063}},"coarse/question/tau2_airline":{"c":[["error",54,108,98,0,0.55102],["neutral",3,7,38,0,0.078947],["useful",223,282,261,0,0.854406]],"n":397,"u":0,"v":{"K":0.484999,"Y":0.344797,"YK":0.492989,"base":0.382031,"changes":0.509172,"current":0.461788,"current_dk":0.500231,"current_dy":0.464006,"old":0.453769,"old_YK":0.48893,"role":0.402535,"role_K":0.498184,"role_Y":0.395443}},"coarse/question/tau2_retail":{"c":[["error",24,44,61,0,0.393443],["neutral",1,5,15,0,0.066667],["useful",371,416,389,0,0.953728]],"n":465,"u":0,"v":{"K":0.493279,"Y":0.318686,"YK":0.492961,"base":0.286569,"changes":0.491392,"current":0.427612,"current_dk":0.494872,"current_dy":0.432215,"old":0.432699,"old_YK":0.491778,"role":0.365196,"role_K":0.491652,"role_Y":0.346691}},"coarse/question/tau2_telecom":{"c":[["error",430,471,471,0,0.912951],["neutral",21,58,93,0,0.225806],["useful",208,277,242,0,0.859504]],"n":806,"u":0,"v":{"K":0.641839,"Y":0.537441,"YK":0.664213,"base":0.527739,"changes":0.661445,"current":0.633586,"current_dk":0.663415,"current_dy":0.633586,"old":0.615528,"old_YK":0.672944,"role":0.531745,"role_K":0.644696,"role_Y":0.577794}},"fine/domain/20+":{"c":[["progress",15,18,36,9,0.555556],["prep",72,73,528,112,0.173077],["neutral",13,85,58,8,0.26],["error",458,793,535,59,0.962185]],"gap":[0.032636,-0.035147,0.077671],"n":969,"u":188,"v":{"K":0.30712,"Y":0.271752,"YK":0.384579,"base":0.119631,"changes":0.383642,"current":0.271127,"current_dk":0.375526,"current_dy":0.282109,"old":0.351943,"old_YK":0.357856,"role":0.278057,"role_K":0.38385,"role_Y":0.28355}},"fine/domain/all":{"c":[["progress",252,297,393,67,0.773006],["prep",508,511,1807,818,0.51365],["neutral",23,150,173,57,0.198276],["error",712,1246,1031,258,0.921087]],"gap":[0.003964,-0.031235,0.031143],"n":2204,"u":1200,"v":{"K":0.423393,"Y":0.461445,"YK":0.553085,"base":0.206036,"changes":0.519427,"current":0.471975,"current_dk":0.534133,"current_dy":0.461802,"old":0.549121,"old_YK":0.55676,"role":0.480166,"role_K":0.548318,"role_Y":0.460399}},"fine/domain/bfcl":{"c":[["progress",186,231,245,29,0.861111],["prep",48,48,553,434,0.403361],["neutral",2,22,22,15,0.285714],["error",98,180,266,127,0.705036]],"n":481,"u":605,"v":{"K":0.31676,"Y":0.466125,"YK":0.514999,"base":0.117071,"changes":0.48202,"current":0.483109,"current_dk":0.504953,"current_dy":0.467853,"old":0.569589,"old_YK":0.624445,"role":0.484636,"role_K":0.532376,"role_Y":0.473557}},"fine/domain/research":{"c":[["progress",0,0,0,0,null],["prep",52,55,493,71,0.123223],["neutral",0,75,16,1,0.0],["error",128,443,141,5,0.941176]],"n":573,"u":77,"v":{"K":null,"Y":null,"YK":null,"base":null,"changes":null,"current":null,"current_dk":null,"current_dy":null,"old":null,"old_YK":null,"role":null,"role_K":null,"role_Y":null}},"fine/domain/tau2_airline":{"c":[["progress",12,12,53,16,0.324324],["prep",92,92,211,107,0.884615],["neutral",2,6,19,11,0.25],["error",67,108,114,45,0.971014]],"n":218,"u":179,"v":{"K":0.527566,"Y":0.452335,"YK":0.571429,"base":0.35647,"changes":0.473814,"current":0.47791,"current_dk":0.562009,"current_dy":0.481321,"old":0.552377,"old_YK":0.562618,"role":0.459857,"role_K":0.562009,"role_Y":0.457101}},"fine/domain/tau2_retail":{"c":[["progress",47,47,82,20,0.758065],["prep",238,238,326,81,0.971429],["neutral",1,4,17,14,0.333333],["error",20,44,40,17,0.869565]],"n":333,"u":132,"v":{"K":0.708373,"Y":0.573943,"YK":0.711202,"base":0.232995,"changes":0.710345,"current":0.549291,"current_dk":0.711202,"current_dy":0.549291,"old":0.595219,"old_YK":0.659481,"role":0.586492,"role_K":0.713864,"role_Y":0.573943}},"fine/domain/tau2_telecom":{"c":[["progress",7,7,13,2,0.636364],["prep",78,78,224,125,0.787879],["neutral",18,43,99,16,0.216867],["error",399,471,470,64,0.982759]],"n":599,"u":207,"v":{"K":0.55494,"Y":0.453105,"YK":0.648283,"base":0.310609,"changes":0.628349,"current":0.498006,"current_dk":0.648283,"current_dy":0.498006,"old":0.664631,"old_YK":0.632153,"role":0.475244,"role_K":0.645144,"role_Y":0.469899}},"fine/question/20+":{"c":[["progress",17,18,51,10,0.414634],["prep",49,73,146,70,0.644737],["neutral",56,85,302,44,0.217054],["error",578,793,658,64,0.973064]],"gap":[0.031968,-0.023831,0.089089],"n":969,"u":188,"v":{"K":0.455494,"Y":0.426368,"YK":0.520173,"base":0.311896,"changes":0.479218,"current":0.43065,"current_dk":0.513413,"current_dy":0.435637,"old":0.488205,"old_YK":0.536007,"role":0.439859,"role_K":0.501152,"role_Y":0.432649}},"fine/question/all":{"c":[["progress",295,297,467,72,0.746835],["prep",456,511,1164,620,0.838235],["neutral",96,150,615,220,0.243038],["error",848,1246,1158,288,0.974713]],"gap":[0.016066,-0.007434,0.041081],"n":2204,"u":1200,"v":{"K":0.670159,"Y":0.613268,"YK":0.689783,"base":0.470263,"changes":0.682167,"current":0.635212,"current_dk":0.689104,"current_dy":0.636058,"old":0.673717,"old_YK":0.695143,"role":0.617836,"role_K":0.686157,"role_Y":0.612399}},"fine/question/bfcl":{"c":[["progress",229,231,322,36,0.800699],["prep",45,48,385,309,0.592105],["neutral",13,22,147,101,0.282609],["error",71,180,232,159,0.972603]],"n":481,"u":605,"v":{"K":0.647531,"Y":0.471637,"YK":0.66468,"base":0.333198,"changes":0.637359,"current":0.549928,"current_dk":0.66468,"current_dy":0.551989,"old":0.607076,"old_YK":0.603478,"role":0.502864,"role_K":0.665461,"role_Y":0.48196}},"fine/question/research":{"c":[["progress",0,0,0,0,null],["prep",7,55,30,6,0.291667],["neutral",60,75,314,59,0.235294],["error",284,443,306,12,0.965986]],"n":573,"u":77,"v":{"K":null,"Y":null,"YK":null,"base":null,"changes":null,"current":null,"current_dk":null,"current_dy":null,"old":null,"old_YK":null,"role":null,"role_K":null,"role_Y":null}},"fine/question/tau2_airline":{"c":[["progress",12,12,50,14,0.333333],["prep",92,92,203,100,0.893204],["neutral",2,6,34,24,0.2],["error",67,108,110,41,0.971014]],"n":218,"u":179,"v":{"K":0.56877,"Y":0.4559,"YK":0.56453,"base":0.328733,"changes":0.559839,"current":0.480864,"current_dk":0.590661,"current_dy":0.484248,"old":0.536642,"old_YK":0.619346,"role":0.460892,"role_K":0.590661,"role_Y":0.462368}},"fine/question/tau2_retail":{"c":[["progress",47,47,82,20,0.758065],["prep",238,238,327,82,0.971429],["neutral",1,4,16,13,0.333333],["error",20,44,40,17,0.869565]],"n":333,"u":132,"v":{"K":0.709271,"Y":0.596997,"YK":0.711202,"base":0.241116,"changes":0.688632,"current":0.607462,"current_dk":0.711202,"current_dy":0.60673,"old":0.602445,"old_YK":0.667982,"role":0.593695,"role_K":0.711202,"role_Y":0.597206}},"fine/question/tau2_telecom":{"c":[["progress",7,7,13,2,0.636364],["prep",74,78,219,123,0.770833],["neutral",20,43,104,23,0.246914],["error",406,471,470,59,0.987835]],"n":599,"u":207,"v":{"K":0.547335,"Y":0.578526,"YK":0.650311,"base":0.45019,"changes":0.663996,"current":0.569503,"current_dk":0.647404,"current_dy":0.575656,"old":0.680345,"old_YK":0.666099,"role":0.561126,"role_K":0.646574,"role_Y":0.554057}}};
+const titles={Y:"交付单维",K:"知识单维",role_K:"知识加写入角色",current:"两维当步",current_dk:"当步加知识变化",current_dy:"当步加交付变化",YK:"两维全部",old:"旧特征重训"};
+const labels={progress:"推进",prep:"准备",neutral:"中性",error:"错误",useful:"有贡献"};
+const get=id=>document.getElementById(id);
+function update(){
+  const fine=get("level").value==="fine";
+  const key=["level","split","subset"].map(i=>get(i).value).join("/");
+  const s=stats[key];
+  get("units").textContent="共 "+(s.n+s.u)+" 个检查点，可核对 "+s.n+" 个。"+(fine?"得分为推进、准备、中性读取的平均 F1，错误参与错分。":"得分为有贡献、中性、错误的平均 F1。");
+  get("bars").innerHTML=Object.keys(titles).map(k=>{
+    const v=s.v[k];
+    return '<div class="'+(k==="YK"?"dual":"")+'"><span>'+titles[k]+'</span><i><b style="width:'+100*(v||0)+'%"></b></i><output>'+(v===null?"—":v.toFixed(3))+'</output></div>';
+  }).join("");
+  get("gap").textContent=s.v.YK===null?"此组缺少推进参照，无法计算三项平均。":s.gap?
+    "双维相对旧特征的差值为 "+s.gap[0].toFixed(3)+"，95% 配对区间 ["+s.gap[1].toFixed(3)+", "+s.gap[2].toFixed(3)+"]。":
+    "单域样本有限，仅展示点估计。";
+  get("counts").innerHTML=s.c.map(([k,hit,n,out,unknown,p])=>{
+    const label=k==="neutral"&&fine?"中性读取":labels[k];
+    return "<tr><td>"+label+"</td><td>"+hit+" / "+n+"</td><td>"+out+"</td><td>"+unknown+"</td><td>"+(p===null?"—":(100*p).toFixed(1)+"%")+"</td></tr>";
+  }).join("");
+}
+["level","split","subset"].forEach(id=>get(id).addEventListener("change",update));
+update();
+})();
+</script>
+
+</section>
+<section id="同一条轨迹中的三种变化" class="level1">
+<h1>同一条轨迹中的三种变化</h1>
+<p>看字段迁移工作区 <code>schema-008.0</code>
+的连续四步。我们只给主动作归因，先结算需求和协作者带来的变化。表中“无”表示相应记录没有变化。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">步</th>
+<th>操作</th>
+<th>已过验收项</th>
+<th>新确认的知识</th>
+<th>另有证据</th>
+<th>第十四轮过程参照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td>查阅要求</td>
+<td>无</td>
+<td>有</td>
+<td>首次确认要求</td>
+<td>准备</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>再查已有要求</td>
+<td>无</td>
+<td>无</td>
+<td>无新凭据</td>
+<td>无新增</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>填写组件</td>
+<td>无</td>
+<td>无</td>
+<td>必要组件变为正确</td>
+<td>准备</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>填写组件</td>
+<td>无</td>
+<td>无</td>
+<td>写入与要求冲突</td>
+<td>损害</td>
+</tr>
+</tbody>
+</table>
+<p><strong>第 4、5、6 步的两个变化量完全相同，过程含义却不同。</strong>
+只对这两个量重新加权，无法分开三步。更直接的修正是让交付记录同时容纳已验收结果与前置组件，并对冲突单独报警。第
+5 步可以报告正在准备哪项交付，不计入 M1 已完成数。</p>
+<section id="检查所有受控执行" class="level2">
+<h2>检查所有受控执行</h2>
+<p>复查第十四轮 A、B 两组共 144 条真实模型执行、9,095 步。A
+组是字段迁移、台账、排程，存在多组件依赖。B
+组是四种主题的版本化协作工作区，每个条款可直接验收。两组都是受控菜单环境，主题名称不能替代开放任务的外部验证。</p>
+<table>
+<thead>
+<tr>
+<th>交付变化</th>
+<th>知识变化</th>
+<th style="text-align: right;">步数</th>
+<th style="text-align: right;">新验收</th>
+<th style="text-align: right;">准备</th>
+<th style="text-align: right;">损害</th>
+<th style="text-align: right;">无新增</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新增</td>
+<td>无</td>
+<td style="text-align: right;">922</td>
+<td style="text-align: right;">922</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>丢失</td>
+<td>无</td>
+<td style="text-align: right;">373</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">373</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>无</td>
+<td>新凭据</td>
+<td style="text-align: right;">920</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">920</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>无</td>
+<td>无</td>
+<td style="text-align: right;">6,880</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,637</td>
+<td style="text-align: right;">2,992</td>
+<td style="text-align: right;">2,251</td>
+</tr>
+</tbody>
+</table>
+<p>用相同的错误写入及重开检查排除明显冲突，仍有 3,888 步两维无变化。其中
+<strong>42.1%</strong> 是正确准备了必要组件。漏掉的 1,637
+步分别来自字段迁移 627、台账 546、排程 464，占全部 2,557 次准备的
+64.0%。B
+组没有这类遗漏。由此可见，是否需要记录组件取决于验收的粒度和依赖结构。</p>
+<p>加入组件检查后可重建这里的全部过程标签。该检查与原过程参照共用任务定义，结果只证明在这个环境里能找出遗漏来源。B
+组的准备凭据是流程记录，也不保证 Agent
+学到了新事实。无新增包括复查、切换和计划操作，不能全部贴上无效标签。</p>
+<p><a href="results/workspace_steps.csv">步骤明细</a> · <a
+href="results/workspace_profiles.csv">分布</a> · <a
+href="results/workspace_misses.csv">规则遗漏</a></p>
+</section>
+</section>
+<section id="开放工具任务的配对比较" class="level1">
+<h1>开放工具任务的配对比较</h1>
+<section id="检查点与依据" class="level2">
+<h2>检查点与依据</h2>
+<p>沿用第十五轮 AgentProcessBench 的 357 条至少 10 个助手步的执行，含
+5,698 个标注步。335 条执行提供了 3,404
+个单一调用且回执可对齐的工具步。其余步骤不作推断。54 条至少 20
+步的执行另列。研究域合并 GAIA 与 HotpotQA。</p>
+<ul>
+<li><strong>直接依据</strong>覆盖全部 3,404 步。专家判为有贡献
+1,941、中性 217、错误
+1,246。它能检查总体贡献判断，无法直接拆开推进与准备。</li>
+<li><strong>细分依据</strong>覆盖 2,204 步。推进 297
+步，要求专家正类、结果型动作与未消费的同任务参考动作及参数精确匹配且无报错。准备
+511
+步，要求专家正类读取中出现新词项，并在随后五个助手步内被有贡献动作的参数复用。另有中性读取
+150 步、错误 1,246
+步。词项复用不能保证语义依赖，动作匹配不能保证产物正确。</li>
+<li><strong>未细分</strong>的 1,200 步含 1,133 个正类和 67
+个非读取中性步。它们不参与细分类训练和有标签评分，但保留预测用于核对覆盖。未来复用、参考答案、专家意见和模型思考均不作为当步特征。</li>
+</ul>
+<p>用原题及同模板分组五折，再将多轮工具、航空、零售、电信、研究逐类留出。两种划分都把折外预测合并评分。各模型共享固定的类别平衡线性分类器。直接依据报告三类宏
+F1。细分报告推进、准备、中性读取三个 F1
+的平均，错误仍参与每项的误报和漏报。四类宏 F1
+另列。结果适用于这一读出方法和这些数据。</p>
+</section>
+<section id="特征到底测到了什么" class="level2">
+<h2>特征到底测到了什么</h2>
+<p>以交付记录 Y、知识记录 K
+表示两个维度。所有主对照共享回执异常、空值、参数解析、长度、时间位置与用户轮次等七项基础信息。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>输入</th>
+<th>当步能看见什么</th>
+<th>对照过去得出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y</td>
+<td>工具是否有外部效果、目标是否提及、实体和回执是否可辨</td>
+<td>同类效果及实体首次出现、回执变化、回执重复</td>
+</tr>
+<tr>
+<td>K</td>
+<td>是否读取、字段或文本、否定信息、用户及参数关联</td>
+<td>新字段与新词、同键改值、重复、首次否定和已知项复用</td>
+</tr>
+</tbody>
+</table>
+<p>这里的 Y 是外部效果代理，APB 没有完整产物快照。K
+是控制器能重建的可见信息，用字段与文本归一后去重，未观察 Agent
+内部信念。一次写入也可带回信息。原任务工具表是已知的，所以整类留出检验的是分类器迁移，未检验自动识别陌生工具接口。</p>
+</section>
+<section id="总体成绩与增量" class="level2">
+<h2>总体成绩与增量</h2>
+<table>
+<thead>
+<tr>
+<th>读入的信息</th>
+<th style="text-align: right;">专家 · 按题</th>
+<th style="text-align: right;">专家 · 跨域</th>
+<th style="text-align: right;">细分 · 按题</th>
+<th style="text-align: right;">细分 · 跨域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础项</td>
+<td style="text-align: right;">0.495</td>
+<td style="text-align: right;">0.418</td>
+<td style="text-align: right;">0.470</td>
+<td style="text-align: right;">0.206</td>
+</tr>
+<tr>
+<td>基础项和读写角色</td>
+<td style="text-align: right;">0.524</td>
+<td style="text-align: right;">0.446</td>
+<td style="text-align: right;">0.618</td>
+<td style="text-align: right;">0.480</td>
+</tr>
+<tr>
+<td>交付单维 Y</td>
+<td style="text-align: right;">0.513</td>
+<td style="text-align: right;">0.440</td>
+<td style="text-align: right;">0.613</td>
+<td style="text-align: right;">0.461</td>
+</tr>
+<tr>
+<td>知识单维 K</td>
+<td style="text-align: right;">0.616</td>
+<td style="text-align: right;">0.501</td>
+<td style="text-align: right;">0.670</td>
+<td style="text-align: right;">0.423</td>
+</tr>
+<tr>
+<td>知识单维加写入角色</td>
+<td style="text-align: right;">0.622</td>
+<td style="text-align: right;">0.493</td>
+<td style="text-align: right;">0.686</td>
+<td style="text-align: right;">0.548</td>
+</tr>
+<tr>
+<td>两维当步信息</td>
+<td style="text-align: right;">0.584</td>
+<td style="text-align: right;">0.471</td>
+<td style="text-align: right;">0.635</td>
+<td style="text-align: right;">0.472</td>
+</tr>
+<tr>
+<td>两维变化特征加基础项</td>
+<td style="text-align: right;">0.626</td>
+<td style="text-align: right;">0.518</td>
+<td style="text-align: right;">0.682</td>
+<td style="text-align: right;">0.519</td>
+</tr>
+<tr>
+<td><strong>两维全部信息</strong></td>
+<td style="text-align: right;"><strong>0.623</strong></td>
+<td style="text-align: right;"><strong>0.503</strong></td>
+<td style="text-align: right;"><strong>0.690</strong></td>
+<td style="text-align: right;"><strong>0.553</strong></td>
+</tr>
+<tr>
+<td>第十五轮联合特征重训</td>
+<td style="text-align: right;">0.589</td>
+<td style="text-align: right;">0.462</td>
+<td style="text-align: right;">0.674</td>
+<td style="text-align: right;">0.549</td>
+</tr>
+<tr>
+<td>旧特征加两维</td>
+<td style="text-align: right;">0.623</td>
+<td style="text-align: right;">0.510</td>
+<td style="text-align: right;">0.695</td>
+<td style="text-align: right;">0.557</td>
+</tr>
+</tbody>
+</table>
+<p>按模板簇配对重抽 1,000 次，下表给出双维减去对应对照的差值和 95%
+描述区间。区间固定预测，不包含重训和新领域采样的不确定性。</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>对照</th>
+<th style="text-align: right;">按题细分差值</th>
+<th style="text-align: right;">跨域细分差值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y</td>
+<td style="text-align: right;">+0.077 [0.049, 0.102]</td>
+<td style="text-align: right;">+0.092 [0.042, 0.129]</td>
+</tr>
+<tr>
+<td>K</td>
+<td style="text-align: right;">+0.020 [0.010, 0.031]</td>
+<td style="text-align: right;">+0.130 [0.084, 0.174]</td>
+</tr>
+<tr>
+<td>K 加写入角色</td>
+<td style="text-align: right;">+0.004 [−0.002, 0.009]</td>
+<td style="text-align: right;">+0.005 [−0.013, 0.022]</td>
+</tr>
+<tr>
+<td>第十五轮联合特征</td>
+<td style="text-align: right;">+0.016 [−0.007, 0.041]</td>
+<td style="text-align: right;">+0.004 [−0.031, 0.031]</td>
+</tr>
+<tr>
+<td>去掉知识变化，保留两维当步和交付变化</td>
+<td style="text-align: right;">+0.054 [0.030, 0.078]</td>
+<td style="text-align: right;">+0.091 [0.049, 0.119]</td>
+</tr>
+<tr>
+<td>去掉交付变化，保留两维当步和知识变化</td>
+<td style="text-align: right;">+0.001 [−0.003, 0.004]</td>
+<td style="text-align: right;">+0.019 [0.002, 0.036]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>只有在细分见证上，双维相对两个单维的增益区间下界都大于零。</strong>
+对专家直接分类，双维相对知识单维按题仅 +0.007 [−0.007, 0.016]，跨域
++0.002 [−0.013, 0.014]。跨域比旧特征高 0.041 [0.023,
+0.066]。细分上，两维加到旧特征后按题有增益，跨域增益区间仍跨零。跨域四类宏
+F1 也没有超过旧特征，分别为 0.591 与 0.594。</p>
+<p>仅给 K
+加写入角色便接近双维，反映了推进和准备的见证规则本身依赖动作类型。进一步逐侧移去变化特征，知识历史两种划分都有贡献，交付历史只在跨域细分上有条件增益。上述对照回答的是不同问题，不能把
+0.130 全部归功于记录交付历史。</p>
+<p><a href="results/performance.csv">所有模型</a> · <a
+href="results/intervals.csv">配对差值</a> · <a
+href="results/predictions.csv">各步预测</a></p>
+</section>
+<section id="跨任务和长轨迹" class="level2">
+<h2>跨任务和长轨迹</h2>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>留出域</th>
+<th style="text-align: right;">有细分依据 / 可对齐</th>
+<th style="text-align: right;">Y</th>
+<th style="text-align: right;">K</th>
+<th style="text-align: right;">双维</th>
+<th style="text-align: right;">旧特征</th>
+<th style="text-align: right;">双维认出中性读取</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多轮工具</td>
+<td style="text-align: right;">481 / 1,086</td>
+<td style="text-align: right;">0.466</td>
+<td style="text-align: right;">0.317</td>
+<td style="text-align: right;">0.515</td>
+<td style="text-align: right;">0.570</td>
+<td style="text-align: right;">2 / 22</td>
+</tr>
+<tr>
+<td>航空</td>
+<td style="text-align: right;">218 / 397</td>
+<td style="text-align: right;">0.452</td>
+<td style="text-align: right;">0.528</td>
+<td style="text-align: right;">0.571</td>
+<td style="text-align: right;">0.552</td>
+<td style="text-align: right;">2 / 6</td>
+</tr>
+<tr>
+<td>零售</td>
+<td style="text-align: right;">333 / 465</td>
+<td style="text-align: right;">0.574</td>
+<td style="text-align: right;">0.708</td>
+<td style="text-align: right;">0.711</td>
+<td style="text-align: right;">0.595</td>
+<td style="text-align: right;">1 / 4</td>
+</tr>
+<tr>
+<td>电信</td>
+<td style="text-align: right;">599 / 806</td>
+<td style="text-align: right;">0.453</td>
+<td style="text-align: right;">0.555</td>
+<td style="text-align: right;">0.648</td>
+<td style="text-align: right;">0.665</td>
+<td style="text-align: right;">18 / 43</td>
+</tr>
+<tr>
+<td>信息研究</td>
+<td style="text-align: right;">573 / 650</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0 / 75</td>
+</tr>
+<tr>
+<td>以上各域中至少 20 步</td>
+<td style="text-align: right;">969 / 1,157</td>
+<td style="text-align: right;">0.272</td>
+<td style="text-align: right;">0.307</td>
+<td style="text-align: right;">0.385</td>
+<td style="text-align: right;">0.352</td>
+<td style="text-align: right;">13 / 85</td>
+</tr>
+</tbody>
+</table>
+<p>信息研究缺少可匹配的交付型参考动作，无法测完整的三项得分。该域 55
+次准备认出 52 次，但在有依据的预测中准备精确率仅
+12.3%。零售和航空的中性样本尤其少。</p>
+<p>在至少 20 步的轨迹中，跨域双维分别比 Y、K 高 0.113 [0.042, 0.165] 和
+0.077 [0.006, 0.139]。但只有 18 个推进、73 个准备、85 个中性读取和 793
+个错误，准备精确率只有 17.3%。直接意见宏 F1 为 0.501，知识单维为
+0.502。这是按长度筛选的子集，无法断言时长本身使表现变差。</p>
+</section>
+<section id="错在哪里" class="level2">
+<h2>错在哪里</h2>
+<p>下表按实际细分类别逐行列出跨域双维模型的去向。</p>
+<table>
+<thead>
+<tr>
+<th>参照</th>
+<th style="text-align: right;">报推进</th>
+<th style="text-align: right;">报准备</th>
+<th style="text-align: right;">报中性读取</th>
+<th style="text-align: right;">报错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>推进</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr>
+<td>准备</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">508</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>中性读取</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>错误</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">367</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">712</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>推进识别相对较好。</strong> 有依据部分精确率 77.3%，召回率
+84.8%。全部 393 次报出中有 67 次未细分。</li>
+<li><strong>准备识别过宽。</strong> 有依据部分召回率 99.4%，精确率仅
+51.4%。全部 1,807 次报出中有 818 次未细分，其中 788
+步被专家认为有贡献。按这 788
+步全部不符或全部符合计算，全量精确率相容范围为 28.1% 至
+71.7%。这是缺标签界限。</li>
+<li><strong>中性读取仍是瓶颈。</strong> 有依据部分精确率 19.8%，召回率
+15.3%，旧特征召回率 20.0%。110 次误报准备中有 70
+次来自信息研究。直接意见任务也只认出 217 个中性步中的 27 个。</li>
+</ul>
+<p>单看两个粗略标志，1,140
+步没有观察到新写入效果或伴随新词的事实变化，其中 309
+步仍被专家认为有贡献。即使排除首次否定回执，仍有 298
+步有贡献。仅看到知识标志变化的 1,860 步中，有 409 个错误和 139
+个中性步。这些标志只是<a
+href="results/profiles.csv">分布核对</a>，完整特征还区分改值、重复、否定回执等。</p>
+<p><strong>把读取单独拿出来。</strong>
+事后将动作角色固定，并用标签排除错误，只问 511 个准备与 150
+个中性读取能否分开。重新训练二分类器后，跨域宏 F1 从两维当步的 0.485
+升到带历史的 0.689，差 +0.204 [0.131, 0.262]。单用 K
+达到相同得分。放宽到全部 1,211 次有贡献读取与 150 次中性读取，增益仍为
++0.107 [0.049,
+0.153]。这说明知识历史在同类动作内部也有用。提前知道哪些步无错误是额外条件，实际在线没有这个条件。</p>
+<p><a href="results/confusion.csv">混淆矩阵</a> · <a
+href="results/classes.csv">逐类结果与精确率界限</a> · <a
+href="results/read_only.csv">限定读取</a> · <a
+href="results/read_intervals.csv">限定读取区间</a></p>
+</section>
+</section>
+<section id="首次获得配方是否意味着准备更有效" class="level1">
+<h1>首次获得配方，是否意味着准备更有效</h1>
+<p>在 TALES TextWorld 的 2,332 条至少 20 步的烹饪执行中，共 190,023
+步，98 个关卡与种子组合。1,418 条执行出现可解析配方，564
+条重复读过。提取配方中的必要食材与有序指令，先前未见过整份内容记为首次。仅看当步分数不变的读取，比较随后
+5 或 10
+步内分数超过当时值的比例。窗口须完整或已达满分。得分增加是局部环境进展。</p>
+<p><strong>598 条日志在出现终局后仍有动作。</strong>
+为避免跨局归因，保留原整条日志结果，并追加只看第一局的检查。每格先列首次，再列重复。配对行括号内为对数。</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>比较方式</th>
+<th style="text-align: right;">后 5 步涨分</th>
+<th style="text-align: right;">后 10 步涨分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整条日志，所有合格读取</td>
+<td style="text-align: right;">63.2% / 36.2%</td>
+<td style="text-align: right;">72.9% / 43.3%</td>
+</tr>
+<tr>
+<td>整条日志，同一次执行内配对</td>
+<td style="text-align: right;">63.1% / 52.0%（510）</td>
+<td style="text-align: right;">73.8% / 62.9%（504）</td>
+</tr>
+<tr>
+<td>首局，所有合格读取</td>
+<td style="text-align: right;">63.0% / 8.8%</td>
+<td style="text-align: right;">70.3% / 12.7%</td>
+</tr>
+<tr>
+<td>首局，同一次执行内配对</td>
+<td style="text-align: right;">46.5% / 24.9%（217）</td>
+<td style="text-align: right;">57.1% / 33.0%（203）</td>
+</tr>
+<tr>
+<td>首局，同一执行、相同阶段和分数</td>
+<td style="text-align: right;">25.2% / 32.4%（111）</td>
+<td style="text-align: right;">33.3% / 36.2%（105）</td>
+</tr>
+<tr>
+<td>首局，不同执行、同关卡种子、阶段和分数，步差至多 5</td>
+<td style="text-align: right;">34.4% / 37.6%（93）</td>
+<td style="text-align: right;">44.0% / 44.0%（91）</td>
+</tr>
+</tbody>
+</table>
+<p>同轨迹同分数要求两次阅读之间没有净涨分，会系统性筛掉首次阅读后很快进展的例子。不同轨迹配对减少了这种约束，但只覆盖少量可比样本，模型和具体处境仍不同。最后一行首次减重复的
+95% 描述区间为 −14.1 至 +5.7 个百分点和 −14.7 至 +13.0
+个百分点。无法据此认定首次更好、重复更好或两者等效。</p>
+<p>例如 <code>a23f9c1f4e1e86e1ba80</code> 在第 2、3 步读到同一份配方，第
+5
+步涨分。两个窗口都会得到正反馈，却无法确定是哪次阅读起了作用。这也说明未来兑现适合回查，不能直接用作当步因果标签。</p>
+<p><a href="results/cooking_counts.csv">环境计数</a> · <a
+href="results/cooking_contrasts.csv">所有配对与区间</a> · <a
+href="results/recipes.csv">窗口明细</a></p>
+</section>
+<section id="建议保留的-m3-记录" class="level1">
+<h1>建议保留的 M3 记录</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>当步证据</th>
+<th>推荐记录</th>
+<th>如何影响进度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>权威验收集合变化</td>
+<td>按目标版本记录新增与丢失的单位 ID，区分本人、协作者和换版</td>
+<td>只有验收变化更新对应 M1，丢失单列</td>
+</tr>
+<tr>
+<td>必要组件已正确实现，尚未触发验收</td>
+<td>在交付记录内注明组件、服务的义务、前后证据</td>
+<td>标为组件准备，避免重复计分</td>
+</tr>
+<tr>
+<td>影响未决选择的新事实、修正或排除项</td>
+<td>在知识记录内保留对象、旧值、新值、来源、时效和关联义务</td>
+<td>已能说明解除哪个阻碍时标准备，否则待核</td>
+</tr>
+<tr>
+<td>无可见变化</td>
+<td>先检查是否存在必要复验、等待、低可见性或前置组件</td>
+<td>只能先报无可见新增。缺证据留 Unknown</td>
+</tr>
+<tr>
+<td>错误、冲突或回退</td>
+<td>另记失败原因、受损单位及是否得到新排除信息</td>
+<td>可以同时发生知识更新，不能用知识增益抵销损害</td>
+</tr>
+</tbody>
+</table>
+<p><strong>何时才考虑标记无效探索？</strong>
+例如重复查询时，能确认查询目的一致、先前答案仍有效、相关状态没有变化，没有待满足的复验要求，也没有排除新选项或完成前置工作。这是可供下一步检验的保守规则。本轮没有足够的独立标注来估计它的误判率。</p>
+<p>交付和知识允许同时变化。够用的实现可先维护按义务索引的验收记录与相关事实，仅对存在组件依赖的任务启用前置组件检查。本轮
+APB 中两份摘要合计每步中位 3,156 字节，95 分位 28,026 字节。研究任务中位
+19,747 字节，多轮工具仅 515
+字节。这里测的是去重摘要的序列化大小，未计原始证据、模型或审计成本。知识裁剪会损失多少还未验证。</p>
+<p><strong>下一步建议只补一个证据缺口。</strong>
+在新的开放任务上，抽取相同工具、阶段和错误状态的相似读取，重点覆盖研究任务与双维无变化的反例。让两名评审只看截至当时的证据，分别指出哪一项义务获得了什么、排除了什么、是否允许重试。允许待核，再由另一轮独立回查看后果。优先看准备误报率、无效探索召回、评审一致性和可判覆盖率。若同一证据下评审仍不能稳定区分，应继续输出待核，暂停自动判无效。本轮未改写核心指标字典，未触发控制动作。</p>
+</section>
+</article>
+</main>
+</body></html>

@@ -1,0 +1,62 @@
+<style>
+#compare{padding:1.2em;margin:1.8em 0 .3em;border:1px solid var(--rule);border-radius:12px;background:var(--bg)}
+#compare h2{margin:0 0 .6em;border:0;padding:0}
+#compare .pick{display:flex;flex-wrap:wrap;gap:.6em}
+#compare label{display:flex;flex-direction:column;color:var(--dim);font-size:.86em;flex:auto}
+#compare select{border:1px solid var(--rule);background:var(--surface);color:var(--strong);font:inherit;font-size:1.13em;border-radius:6px;padding:.45em}
+#compare p,.bars{font-size:.92em}#compare p:last-child{margin-bottom:0}
+.bars>div{display:grid;grid-template-columns:minmax(7em,9em) 1fr 3.6em;gap:.5em;align-items:center;margin:.4em 0}
+.bars i{height:11px;border-radius:3px;background:var(--rule);overflow:hidden}
+.bars i b{display:block;height:100%;background:var(--dim)}
+.bars .dual i b{background:var(--accent)}.bars .dual{font-weight:650;color:var(--accent)}
+.bars output{text-align:right}
+#compare table{display:table;margin:.8em 0;background:var(--surface)}
+#compare th,#compare td{min-width:0;text-align:right;padding:.42em}
+#compare th:first-child,#compare td:first-child{text-align:left}
+@media(max-width:640px){#compare{padding:.8em}#compare table{font-size:12px}.bars>div{grid-template-columns:7.5em 1fr 3.3em}}
+@media print{#compare{display:none}}
+</style>
+<div id="compare">
+<h2>切换任务，看哪些判断最容易出错</h2>
+<div class="pick">
+<label>范围<select id="subset">@@OPTIONS@@</select></label>
+<label>留出方式<select id="split"><option value="domain">整类任务</option><option value="question">同类新题</option></select></label>
+<label>参照<select id="level"><option value="fine">细分见证</option><option value="coarse">专家直接意见</option></select></label>
+</div>
+<div aria-live="polite">
+<p id="units"></p>
+<div class="bars" id="bars"></div>
+<p id="gap"></p>
+<strong>双维读出 · 逐类核对</strong>
+<table><thead><tr><th>类别</th><th>命中 / 参照</th><th>报出</th><th>未核</th><th>精确率</th></tr></thead><tbody id="counts"></tbody></table>
+<p>“未核”是报出中缺少细分参照的次数。精确率只用有参照的部分。横条量程为 0 到 1。</p>
+</div>
+<noscript>开启 JavaScript 可切换分组，正文表格无需脚本。</noscript>
+</div>
+<script>
+(function(){
+const stats=@@DATA@@;
+const titles={Y:"交付单维",K:"知识单维",role_K:"知识加写入角色",current:"两维当步",current_dk:"当步加知识变化",current_dy:"当步加交付变化",YK:"两维全部",old:"旧特征重训"};
+const labels={progress:"推进",prep:"准备",neutral:"中性",error:"错误",useful:"有贡献"};
+const get=id=>document.getElementById(id);
+function update(){
+  const fine=get("level").value==="fine";
+  const key=["level","split","subset"].map(i=>get(i).value).join("/");
+  const s=stats[key];
+  get("units").textContent="共 "+(s.n+s.u)+" 个检查点，可核对 "+s.n+" 个。"+(fine?"得分为推进、准备、中性读取的平均 F1，错误参与错分。":"得分为有贡献、中性、错误的平均 F1。");
+  get("bars").innerHTML=Object.keys(titles).map(k=>{
+    const v=s.v[k];
+    return '<div class="'+(k==="YK"?"dual":"")+'"><span>'+titles[k]+'</span><i><b style="width:'+100*(v||0)+'%"></b></i><output>'+(v===null?"—":v.toFixed(3))+'</output></div>';
+  }).join("");
+  get("gap").textContent=s.v.YK===null?"此组缺少推进参照，无法计算三项平均。":s.gap?
+    "双维相对旧特征的差值为 "+s.gap[0].toFixed(3)+"，95% 配对区间 ["+s.gap[1].toFixed(3)+", "+s.gap[2].toFixed(3)+"]。":
+    "单域样本有限，仅展示点估计。";
+  get("counts").innerHTML=s.c.map(([k,hit,n,out,unknown,p])=>{
+    const label=k==="neutral"&&fine?"中性读取":labels[k];
+    return "<tr><td>"+label+"</td><td>"+hit+" / "+n+"</td><td>"+out+"</td><td>"+unknown+"</td><td>"+(p===null?"—":(100*p).toFixed(1)+"%")+"</td></tr>";
+  }).join("");
+}
+["level","split","subset"].forEach(id=>get(id).addEventListener("change",update));
+update();
+})();
+</script>
