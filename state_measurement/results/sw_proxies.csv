@@ -1,0 +1,4 @@
+readout,n,yes,no,unknown,yes_success,yes_fail,no_success,no_fail
+plan,296,40,10,246,27,13,7,3
+last_check,296,261,35,0,182,79,16,19
+post_write,296,228,20,48,160,68,13,7

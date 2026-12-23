@@ -1,0 +1,4 @@
+group,runs,tasks,models,n,known,wrong,positive_steps,positive_known,positive_hits,bad_positive,gain,witness,score_adv,partial_gain,achieved,seen,exact_first,missed_at_end,overcall,text_bytes,initial_bytes,coverage,accuracy,recall,precision
+alfworld,556,12,64,44731,44731,0,169,169,169,0,169,169,169,0,169,169,169,0,0,3245747,175194,1.0,1.0,1.0,1.0
+textworld,2332,98,73,190023,190023,0,731,731,731,0,731,731,8852,8121,731,731,731,0,0,21897667,2639611,1.0,1.0,1.0,1.0
+textworldexpress,348,5,70,30695,29827,10,75,75,68,3,75,68,1028,953,75,69,68,6,0,3312790,314244,0.971722,0.999665,0.906667,0.985507
