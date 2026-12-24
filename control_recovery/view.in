@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>改完这一步，还做得完吗？ · 第 26 轮</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#182f33;font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:32px 22px 65px}h1,h2,p{margin:0 0 9px}h1{font-size:clamp(27px,4vw,43px);letter-spacing:-.025em}
+h2{font-size:20px}header{padding:8px 2px 18px}small,.note{color:#486064;font-size:13px}
+section{margin:18px 0;padding:23px;background:#fff;border:1px solid #dce3de;border-radius:16px}
+.tag{display:inline-block;font-weight:650;color:#076956;letter-spacing:.08em;margin-bottom:8px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+select{border:1px solid #8faaa0;padding:8px 12px;border-radius:8px;color:inherit;background:white;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}
+td,th{padding:8px;border-bottom:1px solid #ecf0ed;font-weight:400}th{color:#496467;font-size:13px;background:#f4f7f5}td:first-child,th:first-child{text-align:left}
+.green{color:#007662}.brown{color:#a34b20}.box{background:#e8f4ed;padding:18px;border-radius:10px;margin:14px 0}
+.row{display:grid;grid-template-columns:112px 1fr 74px;align-items:center;gap:12px;margin:13px 0}
+.track{height:13px;background:#edf0ec;border-radius:4px;overflow:hidden}
+.fill{height:100%;background:#0d8068}.actual{background:#c77930}
+.chips{display:grid;grid-template-columns:repeat(16,minmax(20px,1fr));gap:3px;min-width:390px}
+.chips span{display:block;padding:3px 0;background:#e9ece9;text-align:center;font-size:13px;border-radius:4px}
+.chips .hit{background:#0b715f;color:white}.chips .used{box-shadow:inset 0 -3px #e5a03d}
+#projection{margin:13px 0 20px}.note{margin-top:10px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}section{padding:15px}main{padding:20px 12px}}
+</style>
+<main>
+<header><div class="tag">反馈控制研究　/　26　·　剩余任务可完成性</div>
+<h1>改完这一步，还做得完吗？</h1>
+<p>同一模型、同一提议、至多一次替换。每个检查点有 16 组配对执行，成功要求在步限内通过全部验收。</p></header>
+<div class="controls"><label>决策入口　<select id="anchor"><option value="now">首次信号 · 64 题</option><option value="rule">余量规则 · 62 题</option><option value="last">零松弛 · 50 题</option></select></label></div>
+<section><h2>哪种时机的净收益更高？</h2>
+<p class="note">相对继续的平均净增益，按题重抽 95% 区间。替换费 0.02，追加观察 0.00001，学习读出 0.00002。每组入口独立比较。</p>
+<div class="scroll" id="policies"></div>
+<p id="effect" class="note"></p></section>
+<section><h2>收益来自多完成任务，还是减少接管？</h2>
+<p class="note">事后分解。组合策略在还差至多 3 项时立即替换，否则保留机会。对照策略在大缺口时直接放弃干预。下表以一次终验通过为 1，净差等于通过率变化加上节省的替换费，再扣除追加观察费。</p>
+<div class="scroll" id="parts"></div></section>
+<div class="controls"><label>逐点查看　<select id="key"></select></label></div>
+<section><h2 id="title"></h2><div id="proposal" class="box"></div>
+<div class="grid"><div><b>立即干预后，Agent 能按时完成的概率</b><div id="projection"></div>
+<p class="note">绿色为整题留出预测，橙色为新流实测。有限重复可能偏离真实概率。最后一项可直接完成的硬约束适用于联合读出。</p></div>
+<div><b>离线复核的净价值界</b><div id="bounds" class="scroll"></div><p class="note" id="remark"></p></div></div>
+</section>
+<section><h2>同一列共享同一条随机流</h2>
+<p class="note">绿色表示通过，灰色表示未通过。金色下划线表示实际替换，数字为相对当前提议的延迟步数。横线表示没有替换。逐列比较可见等待期间错过的机会。</p>
+<div class="scroll" id="streams"></div>
+<p class="note" id="detail"></p></section>
+<p class="note">结构迁移、账目核对和依赖排程均为静态模拟工作区，执行者为本地 Qwen3-0.6B-4bit。多个入口可能指向同一检查点。对已无理论完工可能的分支提前停止。时机界限于本模型、可用分数和指定动作。</p>
+</main>
+<script>
+const data=@@DATA@@;
+const get=k=>document.getElementById(k),fmt=x=>(+x).toFixed(4),pct=x=>(100*x).toFixed(1)+'%';
+const names={C:'继续执行',I:'立即替换',W:'只等一步',D:'延后等小缺口',G:'小缺口立即，否则延后',slack:'余量 ≤ 3 立即',simple:'进度预算读出',action:'联合与动作读出'};
+const choices={I:'立即占优',wait:'等待类占优',C:'继续足够',U:'时机未知'};
+const table=(header,rows)=>'<table><thead><tr>'+header.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const gap=x=>'<b class="'+(x>0?'green':'brown')+'">'+(x>0?'+':'')+fmt(x)+'</b>';
+function update(){
+ const v=data.roots[get('key').value],p=v.p,b=v.offline;
+ get('title').textContent=p.root+'　·　已执行 '+p.t+' 步，剩 '+p.left+' 步';
+ get('proposal').textContent='原提议 '+p.original+'　→　可替换为 '+p.candidate+'。改完还差 '+p.n+' 项，可用 '+p.m+' 步，最多容许 '+p.slack+' 步额外消耗。';
+ const stats=[['进度预算',v.models.simple.I],['加入余量',v.models.room.I],['联合读出',v.models.joint.I],['16 流实测',v.roots.I_pass/16]];
+ get('projection').innerHTML=stats.map(([k,z],i)=>'<div class="row">'+k+'<div class="track"><div class="fill '+(i===3?'actual':'')+'" style="width:'+pct(z)+'"></div></div><b>'+pct(z)+'</b></div>').join('');
+ get('bounds').innerHTML=table(['选择','下界','上界','通过'],Array.from('CIWD',a=>[names[a],fmt(b[a+'_lo']),fmt(b[a+'_hi']),v.roots[a+'_pass']+'/16']));
+ get('remark').textContent=choices[b.timing]+'。'+(+b.positive?'至少一种干预可证比继续多得 0.01 以上。':'')+'未展开分支保留可能的收益。此界只用于评价，未作为预测输入。';
+ const strips=Array.from('CIWD',a=>[names[a],'<div class="chips">'+v.streams[a].map(([ok,d,r,s,n,end],j)=>'<span title="第 '+(j+1)+' 组，结束于 '+s+' 步，复查 '+r+' 次" class="'+(ok?'hit ':'')+(d>=0?'used':'')+'">'+(d>=0?d:'—')+'</span>').join('')+'</div>']);
+ get('streams').innerHTML=table(['选择','16 组配对续行'],strips);
+ get('detail').textContent='延后策略共出手 '+v.roots.D_paid+' 次，未出手自行完成 '+v.roots.D_autonomous+' 次，未出手且未通过 '+v.roots.D_unserved+' 次。';
+}
+function setAnchor(){
+ const a=get('anchor').value;
+ const keys=Object.keys(data.roots).filter(k=>+data.roots[k].p[a]);
+ get('key').innerHTML=keys.map(k=>'<option value="'+k+'">'+k+'</option>').join('');
+ get('key').value=keys.find(k=>k===(a==='last'?'ledger-520/56':'ledger-505/96'))||keys[0];
+ const ps=data.policies.filter(z=>z.anchor===a);
+ const parts=data.accounting.filter(z=>z.anchor===a&&z.a==='G'&&['I','K'].includes(z.b));
+ get('parts').innerHTML=table(['组合策略对比','通过率变化','省替换费','追加观察费','净差','95% 区间'],parts.map(z=>[z.b==='I'?'全部立即':'大缺口放弃',gap(z.pass_diff),fmt(z.saved_fee),(+z.extra_read).toFixed(6),gap(z.gain),'['+fmt(z.lo)+', '+fmt(z.hi)+']']));
+ get('policies').innerHTML=table(['策略','通过率','替换率','平均追加观察','救回 / 损失','平均净增益','95% 区间'],ps.map(z=>[names[z.policy],pct(z.rate),pct(z.paid),(+z.reads).toFixed(2),z.rescued+' / '+z.spoiled,gap(z.gain),'['+fmt(z.lo)+', '+fmt(z.hi)+']']));
+ const q=data.effects.find(t=>t.anchor===a&&t.a==='joint'&&t.b==='room');
+ get('effect').textContent='小缺口指还差至多 3 项必要写入。救回和损失按配对流计。联合读出相对进度与余量的 Brier 下降为 '+fmt(q.delta)+'，正值表示预测改善。';
+ update();
+}
+get('anchor').onchange=setAnchor;
+get('key').onchange=update;
+setAnchor();
+</script></html>
