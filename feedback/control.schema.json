@@ -1,0 +1,420 @@
+{
+  "$defs": {
+    "Decision": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "C",
+            "O",
+            "F",
+            "G",
+            "T",
+            "L",
+            "D",
+            "P",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "estimated_net": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "C",
+              "O",
+              "F",
+              "G",
+              "T",
+              "L",
+              "D",
+              "P",
+              "B"
+            ]
+          },
+          "title": "Estimated Net",
+          "type": "object"
+        },
+        "fee": {
+          "minimum": 0,
+          "title": "Fee",
+          "type": "number"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "left": {
+          "minimum": 0,
+          "title": "Left",
+          "type": "integer"
+        },
+        "observation_id": {
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "probability": {
+          "title": "Probability",
+          "type": "null"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "reassess": {
+          "minimum": 0,
+          "title": "Reassess",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "reserve",
+            "closed",
+            "skip",
+            "act",
+            "release",
+            "unknown",
+            "wait"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "step": {
+          "exclusiveMinimum": 0,
+          "title": "Step",
+          "type": "integer"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target"
+        }
+      },
+      "required": [
+        "key",
+        "step",
+        "observation_id",
+        "action",
+        "target",
+        "status",
+        "reason",
+        "fee",
+        "left",
+        "estimated_net",
+        "probability",
+        "reassess"
+      ],
+      "title": "Decision",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "approved_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Approved Ref"
+        },
+        "contract": {
+          "const": "fc/1-rc1",
+          "title": "Contract",
+          "type": "string"
+        },
+        "credits": {
+          "minimum": 0,
+          "title": "Credits",
+          "type": "number"
+        },
+        "forecast_asof": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Forecast Asof"
+        },
+        "forecast_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Forecast Ref"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "legal": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "propertyNames": {
+            "enum": [
+              "C",
+              "O",
+              "F",
+              "G",
+              "T",
+              "L",
+              "D",
+              "P",
+              "B"
+            ]
+          },
+          "title": "Legal",
+          "type": "object"
+        },
+        "next_eligible": {
+          "minimum": 0,
+          "title": "Next Eligible",
+          "type": "integer"
+        },
+        "passed": {
+          "anyOf": [
+            {
+              "items": {
+                "maximum": 7,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Passed"
+        },
+        "plan_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Plan Ref"
+        },
+        "policy": {
+          "title": "Policy",
+          "type": "string"
+        },
+        "positions": {
+          "minimum": 0,
+          "title": "Positions",
+          "type": "integer"
+        },
+        "proposed": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proposed"
+        },
+        "scope": {
+          "enum": [
+            "fresh",
+            "missing",
+            "conflicting"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "state_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "State Ref"
+        },
+        "step": {
+          "exclusiveMinimum": 0,
+          "title": "Step",
+          "type": "integer"
+        },
+        "tickets": {
+          "minimum": 0,
+          "title": "Tickets",
+          "type": "integer"
+        },
+        "worker": {
+          "title": "Worker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "step",
+        "contract",
+        "worker",
+        "policy",
+        "scope",
+        "state_ref",
+        "forecast_ref",
+        "forecast_asof",
+        "approved_ref",
+        "plan_ref",
+        "passed",
+        "proposed",
+        "legal",
+        "positions",
+        "tickets",
+        "next_eligible",
+        "credits"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Actual",
+          "type": "array"
+        },
+        "approved_ref": {
+          "title": "Approved Ref",
+          "type": "string"
+        },
+        "charged": {
+          "minimum": 0,
+          "title": "Charged",
+          "type": "number"
+        },
+        "decision_id": {
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "passed_after": {
+          "items": {
+            "maximum": 7,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Passed After",
+          "type": "array"
+        },
+        "state_after": {
+          "title": "State After",
+          "type": "string"
+        },
+        "step": {
+          "exclusiveMinimum": 0,
+          "title": "Step",
+          "type": "integer"
+        },
+        "write_authority": {
+          "enum": [
+            "pass",
+            "na",
+            "fail",
+            "unknown"
+          ],
+          "title": "Write Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "step",
+        "decision_id",
+        "actual",
+        "state_after",
+        "approved_ref",
+        "passed_after",
+        "charged",
+        "write_authority"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "$ref": "#/$defs/Decision"
+    },
+    "observation": {
+      "$ref": "#/$defs/Observation"
+    },
+    "receipt": {
+      "$ref": "#/$defs/Receipt"
+    }
+  },
+  "required": [
+    "observation",
+    "decision",
+    "receipt"
+  ],
+  "title": "Exchange",
+  "type": "object"
+}

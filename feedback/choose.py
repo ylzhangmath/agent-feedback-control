@@ -35,9 +35,9 @@ class Reader:
         self.trend=[0.]*9
         self.alert=[0.,0.,0.]
 
-    def receive(self,w):
-        f=update(w.s,self.cache,w.events[-1]['ev'],8,w.cap,w.z)[0]
-        f['trend']=self.trend=list(map(float,joint(self.par,'C',w.z,len(w.events),w.cap,c.DOM[w.d],8)))
+    def receive(self,d,k,cap,goal,ev,z):
+        f=update({'g':goal},self.cache,ev,8,cap,z)[0]
+        f['trend']=self.trend=list(map(float,joint(self.par,'C',z,k,cap,c.DOM[d],8)))
         risk=float(score(self.warning,np.array([v for key in FULL for v in f[key]])))
         self.alert=[1.,risk,int(risk>=self.cut)]
 
@@ -110,7 +110,7 @@ def anchors(pre):
                 rows.append(dict(task=w.key,d=w.d,fold=int(w.key[-3:])%8,k=k,menu=list(x['menu']),
                                f=public(x,w.z,reader),y=y))
             w.commit('C')
-            reader.receive(w)
+            reader.receive(w.d,k,w.cap,w.s['g'],w.events[-1]['ev'],w.z)
     assert not labels
     return rows
 

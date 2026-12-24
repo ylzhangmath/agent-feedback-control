@@ -61,11 +61,9 @@ class Control:
     def active(self):
         return self.arm.cap>self.used
 
-    def receive(self,w):
-        # Read only the current estimator and last receipt. The tape stays in World.
-        if self.active() and self.state:
-            self.z=w.z
-            if self.pred:self.reader.receive(w)
+    def receive(self,d,k,cap,goal,ev,z):
+        self.z=z
+        if self.pred:self.reader.receive(d,k,cap,goal,ev,z)
 
     def decide(self,k,x,permit):
         arm=self.arm
@@ -127,11 +125,7 @@ def run(job,arm,alias='qwen',permission=ACTIONS,missing=(),controller_type=Contr
         e=w.commit(rec['action'])
         e['control']=rec
         if rec['estimate']:
-            if controller.active():
-                controller.receive(w)
-            else:
-                controller.z=w.z
-                if rec['forecast']:controller.reader.receive(w)
+            controller.receive(w.d,k,w.cap,w.s['g'],e['ev'],w.z)
     return w.events
 
 

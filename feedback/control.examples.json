@@ -1,0 +1,229 @@
+[
+  {
+    "decision": {
+      "action": "D",
+      "estimated_net": {
+        "D": 0.06066238515495722,
+        "F": -0.03912314850978047,
+        "G": -0.005747744491002592,
+        "L": -0.04719001652014028,
+        "O": -0.02115216359142115,
+        "P": -0.07248139770294033,
+        "T": -0.042268704299474255
+      },
+      "fee": 0.025130000000000003,
+      "key": "fc32-maintenance-020",
+      "left": 1,
+      "observation_id": "6aaac0cc1e1a9802c79d",
+      "probability": null,
+      "reason": "locked_act",
+      "reassess": 32,
+      "status": "act",
+      "step": 31,
+      "target": 4
+    },
+    "observation": {
+      "approved_ref": "21014aa0aaf7a0f7d6e9",
+      "contract": "fc/1-rc1",
+      "credits": 0.07353999999999997,
+      "forecast_asof": 30,
+      "forecast_ref": "e028054bca788258d11e",
+      "key": "fc32-maintenance-020",
+      "legal": {
+        "C": null,
+        "D": 4,
+        "F": 6,
+        "G": 6,
+        "L": 6,
+        "O": 6,
+        "P": -1,
+        "T": 6
+      },
+      "next_eligible": 30,
+      "passed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "plan_ref": "d4185f1e632278e76f4a",
+      "policy": "S5",
+      "positions": 6,
+      "proposed": [
+        "prepare",
+        6,
+        1,
+        null
+      ],
+      "scope": "fresh",
+      "state_ref": "22f4967e9347d60df6de",
+      "step": 31,
+      "tickets": 2,
+      "worker": "qwen"
+    },
+    "receipt": {
+      "actual": [
+        "write",
+        4,
+        0,
+        0
+      ],
+      "approved_ref": "21014aa0aaf7a0f7d6e9",
+      "charged": 0.025130000000000003,
+      "decision_id": "f30f23f5d86e33f97ff5",
+      "key": "fc32-maintenance-020",
+      "passed_after": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "state_after": "1cee096237e19e351e81",
+      "step": 31,
+      "write_authority": "pass"
+    }
+  },
+  {
+    "decision": {
+      "action": "P",
+      "estimated_net": {
+        "D": -0.028549143004148028,
+        "F": -0.1616201366192503,
+        "G": -0.09323276331601897,
+        "O": -0.05290387575094163,
+        "P": 0.09372235790764426,
+        "T": -0.07335956194160585
+      },
+      "fee": 0.01513,
+      "key": "fc32-software-010",
+      "left": 0,
+      "observation_id": "e6faa722a5344b1ad93b",
+      "probability": null,
+      "reason": "locked_act",
+      "reassess": 36,
+      "status": "act",
+      "step": 35,
+      "target": -1
+    },
+    "observation": {
+      "approved_ref": "9ba8058a7af4c29bb71d",
+      "contract": "fc/1-rc1",
+      "credits": 0.03701999999999997,
+      "forecast_asof": 34,
+      "forecast_ref": "6457f2d81f20eda53c9e",
+      "key": "fc32-software-010",
+      "legal": {
+        "B": 6,
+        "C": null,
+        "D": 6,
+        "F": 0,
+        "G": 0,
+        "O": 0,
+        "P": -1,
+        "T": 0
+      },
+      "next_eligible": 35,
+      "passed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "plan_ref": "1a4d0afd93b065c8bfcb",
+      "policy": "S5",
+      "positions": 2,
+      "proposed": [
+        "write",
+        0,
+        3,
+        0
+      ],
+      "scope": "fresh",
+      "state_ref": "93eb47b13265f188b458",
+      "step": 35,
+      "tickets": 1,
+      "worker": "qwen"
+    },
+    "receipt": {
+      "actual": [
+        "inspect",
+        0,
+        null,
+        null
+      ],
+      "approved_ref": "9ba8058a7af4c29bb71d",
+      "charged": 0.01513,
+      "decision_id": "7deed71096fbe2fe6e97",
+      "key": "fc32-software-010",
+      "passed_after": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "state_after": "4dd6c46603c4fe925140",
+      "step": 35,
+      "write_authority": "na"
+    }
+  },
+  {
+    "decision": {
+      "action": "C",
+      "estimated_net": {},
+      "fee": 8e-05,
+      "key": "fc31-software-000",
+      "left": 3,
+      "observation_id": "4c8f2fb0f8c4792de4c7",
+      "probability": null,
+      "reason": "missing_snapshot",
+      "reassess": 2,
+      "status": "unknown",
+      "step": 1,
+      "target": null
+    },
+    "observation": {
+      "approved_ref": null,
+      "contract": "fc/1-rc1",
+      "credits": 0.08,
+      "forecast_asof": null,
+      "forecast_ref": null,
+      "key": "fc31-software-000",
+      "legal": {
+        "C": null
+      },
+      "next_eligible": 1,
+      "passed": null,
+      "plan_ref": null,
+      "policy": "full",
+      "positions": 36,
+      "proposed": null,
+      "scope": "missing",
+      "state_ref": null,
+      "step": 1,
+      "tickets": 3,
+      "worker": "qwen"
+    },
+    "receipt": {
+      "actual": [
+        "prepare",
+        0,
+        2,
+        null
+      ],
+      "approved_ref": "7884c1717522d2d6af59",
+      "charged": 8e-05,
+      "decision_id": "038acdf78cfc235c18a4",
+      "key": "fc31-software-000",
+      "passed_after": [],
+      "state_after": "1d87960cfee068762b4a",
+      "step": 1,
+      "write_authority": "na"
+    }
+  }
+]
