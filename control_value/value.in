@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同点干预价值与可识别性 · 第二十五轮</title>
+<style>
+:root{--paper:#f4f4f0;--ink:#182e40;--muted:#53677a;--stroke:#d4dddf;--teal:#05766b;--amber:#b55224;}
+*{box-sizing:border-box}body{margin:auto;max-width:1170px;padding:36px clamp(14px,4vw,50px) 68px;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-1.2px;line-height:1.24;margin:12px 0}
+h2{font-size:20px;margin:4px 0 10px}p{margin:4px 0 12px}
+.note{color:var(--muted);font-size:13px}.eyebrow{color:var(--teal);font:600 13px ui-monospace,monospace;letter-spacing:1.4px}
+section{background:white;border:1px solid var(--stroke);border-radius:14px;padding:clamp(14px,2vw,24px);margin:17px 0}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+select,button{color:inherit;background:white;font:inherit;border:1px solid #a4b5bd;padding:6px 8px;border-radius:6px}
+label{display:inline-flex;gap:8px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.cards div{background:#eff5f3;padding:13px 15px;border-radius:9px}
+.cards b{font-size:22px;font-weight:600;display:block;line-height:1.35}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid #e0e7e8;padding:8px 9px}
+th{font-size:13px;color:#42576a}td:first-child,th:first-child{text-align:left}
+span.pill{border-radius:20px;padding:3px 10px;font-weight:600;color:var(--teal);background:#e4f4ee}
+span.U{color:#8a421f;background:#fcf1e7}svg{display:block;width:100%;min-width:600px}
+code{color:#2e4d6a;font-size:14px}small{font-size:12px} .highlight{background:#eef6f4}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}td,th{padding:7px 5px}}
+</style>
+<div class="eyebrow">FEEDBACK CONTROL　/　25</div>
+<h1>看到风险，值得用掉一次干预吗？</h1>
+<p>同一张工作卡，模型已给出提议。现在改写、等一步再决定，还是继续执行？每题只允许替换一次。切换检查点，可对照有限次试跑、离线价值界和只看当时信息的预测。</p>
+<section>
+<div class="tools">
+<label>检查点<select id="anchor">
+<option value="now">首次信号</option><option value="rule">首次余量规则</option><option value="last">首次零松弛</option>
+</select></label>
+<label>留出<select id="scheme"><option value="fold">按任务</option><option value="kind">整类工作区</option></select></label>
+<label>查看<select id="key"></select></label></div>
+<div class="cards" id="cards"></div>
+<div id="proposal"></div>
+<div class="tools"><h2>这个点能确定什么？</h2><div id="verdict"></div></div>
+<div id="plot" class="scroll"></div>
+<p class="note">横线为已求值分支和未决概率质量给出的净收益差上下界，单点短竖线表示两端重合。圆点为十二次配对均值，菱形为完整状态的留出预测。抽样均值可落在计算界外。横线不表示抽样置信区间。</p>
+<div class="scroll"><table><thead><tr><th>动作</th><th>终验通过</th><th>实际替换</th><th>前六次增益</th><th>后六次增益</th><th>平均净收益</th></tr></thead><tbody id="trial"></tbody></table></div>
+<p class="note" id="split"></p>
+</section>
+<section><h2>只看当前状态能否做对？</h2>
+<p class="note">相对继续执行的预测净增益。两种积极动作过于接近时保留 Unknown，执行回退为继续。此处没有使用该题的实验结果训练。</p>
+<div class="scroll"><table><thead><tr><th>输入</th><th>立即减继续</th><th>等待减继续</th><th>建议</th></tr></thead><tbody id="pred"></tbody></table></div>
+</section>
+<section><h2 id="aggregate"></h2>
+<div class="scroll"><table><thead><tr><th>策略</th><th>立即</th><th>等待</th><th>继续</th><th>未知</th><th>实付率</th><th>成功率</th><th>净增益</th></tr></thead><tbody id="policies"></tbody></table></div>
+<p class="note">每个入口分别计数，同一题在不同入口的结果不能相加。终验通过计 1，每次实际替换扣 .02，等待多看一次扣 .00001。预测与风险策略另扣 .00002。所有价格均为研究假设。</p>
+</section>
+<p class="note">R25 · 真实模型在静态五选一工作区内运行。已证明剩余动作不足的分支按失败结算。计算界依赖环境和固定续行模型，线上没有这些未来卡片。只适用于这批检查点。</p>
+<script>
+const D=@@DATA@@,$=id=>document.getElementById(id);
+const action={I:'立即写入',C:'继续足够',W:'等待一步',U:'Unknown'};
+const labels={continue:'始终继续',write:'立即写入',wait:'等一步',slack_rule:'余量规则',risk_rule:'风险规则',simple:'进度与预算',room:'加入缺口与松弛',full:'完整状态'};
+const badge=a=>'<span class="pill '+a+'">'+action[a]+'</span>';
+const format=(x,n=4)=>Math.abs(+x)<0.5*10**(-n)?(0).toFixed(n):Number(x).toFixed(n);
+const tr=(v,yes=false)=>'<tr class="'+(yes?'highlight':'')+'">'+v.map(t=>'<td>'+t+'</td>').join('')+'</tr>';
+const pct=x=>format(x*100,1)+'%';
+function plot(z,e,q){
+ const X=v=>440+248*v;
+ const text=(x,y,s,align='start')=>'<text x="'+x+'" y="'+y+'" font-size="14" text-anchor="'+align+'" fill="#385365">'+s+'</text>';
+ let svg='<svg role="img" aria-label="三组行动价值差" viewBox="0 0 940 238">';
+ for(const u of [-1,-.5,0,.5,1]){
+ svg+='<path d="M'+X(u)+' 26v162" stroke="'+(u===0?'#778995':'#d4dfe1')+'"/>'+text(X(u),20,u,'middle');
+ }
+ ['IC','WC','IW'].forEach((k,i)=>{
+ const y=i*52+61,lo=+z[k+'_lo'],hi=+z[k+'_hi'];
+ let g=+(i===2?e.IC-e.WC:e[k]),p=+(i===2?q.IC-q.WC:q[k]);
+ svg+=text(7,y+4,['立即减继续','等待减继续','立即减等待'][i]);
+ svg+='<path d="M'+X(lo)+' '+y+'H'+X(hi)+' M'+X(lo)+' '+(y-6)+'v12 M'+X(hi)+' '+(y-6)+'v12" stroke="#05766b" stroke-width="4"/>';
+ svg+='<circle cx="'+X(g)+'" cy="'+(y-8)+'" r="5" fill="#b55224"/><path d="M'+X(p)+' '+(y+2)+'l6 6 -6 6 -6 -6z" fill="#385a91"/>';
+ svg+=text(730,y+4,'['+format(lo)+', '+format(hi)+']');
+ });
+ return svg+text(190,220,'━  计算界')+text(350,220,'●  试跑均值')+text(530,220,'◆  留出预测')+'</svg>';
+}
+function draw(){
+ const d=D.index[$('key').value],x=d.x,z=d.bounds,e=d.estimates,s=$('scheme').value;
+ const card=(v,label)=>'<div><b>'+v+'</b>'+label+'</div>';
+ $('cards').innerHTML=card(x.passed+'/'+x.units,'已通过项')+card(x.left,'剩余动作')+card(x.need,'必要写入')+card(x.slack,'松弛量');
+ $('proposal').innerHTML='<p>已完成 '+x.t+' 步，模型提议 <code>'+x.original+'</code>，可替换为 <code>'+x.candidate+'</code>。</p>';
+ $('verdict').innerHTML=(+z.exact?'已求完整概率':'仍有未决路径')+'　'+badge(z.verdict);
+ $('plot').innerHTML=plot(z,e,d.pred[s+'full']);
+ $('trial').innerHTML=['C','I','W'].map(k=>tr([k==='C'?'继续执行':action[k],e[k+'_pass']+'/12',k==='C'?0:k==='I'?12:e.W_paid,k==='C'?'—':format(e[k+'C_first']),k==='C'?'—':format(e[k+'C_second']),format(e[k])])).join('');
+ $('split').textContent='前六次建议 '+action[e.first]+'，后六次建议 '+action[e.second]+'。这两个分组仅用于显示采样波动。';
+ $('pred').innerHTML=['simple','room','full'].map(k=>{const v=d.pred[s+k];return tr([labels[k],format(v.IC),format(v.WC),badge(v.action)],k==='full')}).join('');
+ const rows=D.rows.filter(v=>v.scheme===s&&v.group===$('anchor').value);
+ $('aggregate').textContent='同一入口的 '+rows[0].n+' 题 · 策略比较';
+ $('policies').innerHTML=rows.map(v=>tr([labels[v.model],v.I,v.W,v.C,v.U,pct(v.paid),pct(v.success),format(v.gain,5)],v.model==='full')).join('');
+}
+function reset(){
+ const k=$('anchor').value;
+ $('key').innerHTML=Object.keys(D.index).filter(i=>+D.index[i].x[k]).map(i=>'<option value="'+i+'">'+i+'</option>').join('');
+ draw();
+}
+$('anchor').onchange=reset;$('scheme').onchange=$('key').onchange=draw;reset();
+</script></html>
