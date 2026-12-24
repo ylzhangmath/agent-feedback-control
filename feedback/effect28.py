@@ -1,5 +1,5 @@
 """All legal single actions and their fallback on matched prefixes."""
-from arena import *
+from arena_fc import *
 
 CUTS=(12,24,33)
 

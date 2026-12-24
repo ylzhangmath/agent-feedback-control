@@ -1,5 +1,5 @@
 """Verify goal history, event isolation, model proposals and exported products."""
-from arena import *
+from arena_fc import *
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
