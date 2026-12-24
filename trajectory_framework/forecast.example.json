@@ -1,0 +1,83 @@
+{
+  "version": "1.0-rc1",
+  "run": "schema-400",
+  "step": 36,
+  "as_of": "after-action:36",
+  "state_ref": "R22/A/schema-400/36",
+  "goal_version": "static/schema-400",
+  "plan_version": null,
+  "policy": "Qwen3-0.6B-4bit/menu-0.85",
+  "model": "R22/joint/p90",
+  "domain": "A",
+  "channel": "full",
+  "scope": "static_dependencies/menu/active",
+  "basis": "acceptance",
+  "remaining": 24,
+  "budget_kind": "actions",
+  "trend_horizon": 10,
+  "in_scope": true,
+  "probabilities": {
+    "gain": {
+      "status": "unknown",
+      "p": null,
+      "reason": "no_matching_probability_audit",
+      "evidence": "R21/first_and_all_do_not_certify_R22"
+    },
+    "hold": {
+      "status": "unknown",
+      "p": null,
+      "reason": "no_matching_probability_audit",
+      "evidence": "R21/first_and_all_do_not_certify_R22"
+    },
+    "loss": {
+      "status": "unknown",
+      "p": null,
+      "reason": "no_matching_probability_audit",
+      "evidence": "R21/first_and_all_do_not_certify_R22"
+    },
+    "by3": {
+      "status": "unknown",
+      "p": null,
+      "reason": "no_matching_probability_audit",
+      "evidence": "R21/first_and_all_do_not_certify_R22"
+    },
+    "by10": {
+      "status": "unknown",
+      "p": null,
+      "reason": "no_matching_probability_audit",
+      "evidence": "R21/first_and_all_do_not_certify_R22"
+    },
+    "by20": {
+      "status": "unknown",
+      "p": null,
+      "reason": "no_matching_probability_audit",
+      "evidence": "R21/first_and_all_do_not_certify_R22"
+    },
+    "ever": {
+      "status": "unknown",
+      "p": null,
+      "reason": "no_matching_probability_audit",
+      "evidence": "R21/first_and_all_do_not_certify_R22"
+    },
+    "terminal": {
+      "status": "unknown",
+      "p": null,
+      "reason": "no_matching_probability_audit",
+      "evidence": "R21/first_and_all_do_not_certify_R22"
+    }
+  },
+  "risks": [
+    {
+      "event": "budget",
+      "endpoint": "transition",
+      "horizon": 6,
+      "status": "alert",
+      "score": 0.43025073,
+      "cut": 0.33812877,
+      "reason": "predicted_minimum_writes_exceed_balance"
+    }
+  ],
+  "window": "time_only",
+  "cost_ref": "state_warning/timing.csv#A",
+  "expires": "next_event_or_revision"
+}

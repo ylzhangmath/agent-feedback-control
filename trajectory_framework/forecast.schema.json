@@ -1,0 +1,290 @@
+{
+  "$defs": {
+    "Probability": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "reference",
+            "unknown",
+            "na"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "p": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "p",
+        "reason",
+        "evidence"
+      ],
+      "title": "Probability",
+      "type": "object"
+    },
+    "Risk": {
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "minLength": 1,
+          "title": "Event",
+          "type": "string"
+        },
+        "endpoint": {
+          "enum": [
+            "onset",
+            "confirmation",
+            "transition",
+            "deadline"
+          ],
+          "title": "Endpoint",
+          "type": "string"
+        },
+        "horizon": {
+          "const": 6,
+          "title": "Horizon",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "alert",
+            "quiet",
+            "cooldown",
+            "detected",
+            "unknown",
+            "na"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "cut": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cut"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event",
+        "endpoint",
+        "horizon",
+        "status",
+        "score",
+        "cut",
+        "reason"
+      ],
+      "title": "Risk",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1.0-rc1",
+      "title": "Version",
+      "type": "string"
+    },
+    "run": {
+      "minLength": 1,
+      "title": "Run",
+      "type": "string"
+    },
+    "step": {
+      "minimum": 1,
+      "title": "Step",
+      "type": "integer"
+    },
+    "as_of": {
+      "minLength": 1,
+      "title": "As Of",
+      "type": "string"
+    },
+    "state_ref": {
+      "minLength": 1,
+      "title": "State Ref",
+      "type": "string"
+    },
+    "goal_version": {
+      "minLength": 1,
+      "title": "Goal Version",
+      "type": "string"
+    },
+    "plan_version": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Plan Version"
+    },
+    "policy": {
+      "minLength": 1,
+      "title": "Policy",
+      "type": "string"
+    },
+    "model": {
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "domain": {
+      "minLength": 1,
+      "title": "Domain",
+      "type": "string"
+    },
+    "channel": {
+      "minLength": 1,
+      "title": "Channel",
+      "type": "string"
+    },
+    "scope": {
+      "minLength": 1,
+      "title": "Scope",
+      "type": "string"
+    },
+    "basis": {
+      "enum": [
+        "acceptance",
+        "score_proxy",
+        "slot_proxy",
+        "unknown"
+      ],
+      "title": "Basis",
+      "type": "string"
+    },
+    "remaining": {
+      "minimum": 1,
+      "title": "Remaining",
+      "type": "integer"
+    },
+    "budget_kind": {
+      "enum": [
+        "actions",
+        "logged_cap"
+      ],
+      "title": "Budget Kind",
+      "type": "string"
+    },
+    "trend_horizon": {
+      "const": 10,
+      "title": "Trend Horizon",
+      "type": "integer"
+    },
+    "in_scope": {
+      "title": "In Scope",
+      "type": "boolean"
+    },
+    "probabilities": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Probability"
+      },
+      "title": "Probabilities",
+      "type": "object"
+    },
+    "risks": {
+      "items": {
+        "$ref": "#/$defs/Risk"
+      },
+      "title": "Risks",
+      "type": "array"
+    },
+    "window": {
+      "enum": [
+        "unknown",
+        "time_only",
+        "visible_option",
+        "insufficient_time"
+      ],
+      "title": "Window",
+      "type": "string"
+    },
+    "cost_ref": {
+      "minLength": 1,
+      "title": "Cost Ref",
+      "type": "string"
+    },
+    "expires": {
+      "const": "next_event_or_revision",
+      "title": "Expires",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "run",
+    "step",
+    "as_of",
+    "state_ref",
+    "goal_version",
+    "plan_version",
+    "policy",
+    "model",
+    "domain",
+    "channel",
+    "scope",
+    "basis",
+    "remaining",
+    "budget_kind",
+    "trend_horizon",
+    "in_scope",
+    "probabilities",
+    "risks",
+    "window",
+    "cost_ref",
+    "expires"
+  ],
+  "title": "Forecast",
+  "type": "object"
+}

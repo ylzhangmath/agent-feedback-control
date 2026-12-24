@@ -6,9 +6,11 @@
 
 [联合验证报告](state_framework/第十八轮实验报告.md) · [46 项指标字典](state_framework/指标字典-v2.0-rc1.csv) · [状态样例](state_framework/state.examples.json) · [复核指南](state_framework/README.md) · [预测研究路线](state_framework/第二阶段路线图.md)
 
-第二阶段开始检验趋势预测。[第十九轮](state_prediction/第十九轮实验报告.md)比较状态和历史的增量价值。[第二十轮](state_calibration/第二十轮实验报告.md)将进展、保持、回退、预算内达标和终局成功放进同一份概率分布。联合预测通过了预设的一致性检查，但在部分任务的首个检查点仍明显高估成功率。[交互报告](state_calibration/第二十轮实验报告.html) · [数据与复算](state_calibration/README.md)
+第二阶段成果为 **[趋势预测与提前预警框架 v1.0 RC1](trajectory_framework/README.md)**。[第十九轮](state_prediction/第十九轮实验报告.md)比较状态和历史的增量价值。[第二十轮](state_calibration/第二十轮实验报告.md)将进展、保持、回退、预算内达标和终局成功放进同一份概率分布。联合预测通过了预设的一致性检查，但在部分任务的首个检查点仍明显高估成功率。[交互报告](state_calibration/第二十轮实验报告.html) · [数据与复算](state_calibration/README.md)
 
 [第二十一轮](state_decision/第二十一轮实验报告.md)把概率放回实际决策时刻检验。改变检查点权重改善了两类公开环境的早期预测，但相同概率档内的具体任务仍可能出现方向相反的偏差。[对照校准误差与 Unknown 覆盖](state_decision/第二十一轮实验报告.html) · [数据与复算](state_decision/README.md)
+
+[第二十二轮](state_warning/第二十二轮实验报告.md)新增 104 条受控执行。协作任务的 98 次回退报警中有 97 次命中，但 333 个回退事件中只有 4 个在首次命中时同时具备时间和直接补缺选项。[回放预警与纠偏窗口](state_warning/预警与纠偏窗口.html) · [第二十三轮迁移审计](state_transfer/第二十三轮实验报告.md) · [第二阶段收尾](trajectory_framework/阶段审计.md) · [第三阶段提案，尚未启动](trajectory_framework/第三阶段路线图.md)
 
 ## 两次都是 8/8，中间发生了什么？
 
@@ -53,6 +55,7 @@
 | 哪些信息必须保留，删掉后会漏掉什么？ | [18 联合验证与删项实验](state_framework/第十八轮实验报告.md) · [前十七轮证据索引](state_framework/前十七轮证据索引.csv) |
 | 状态能增加多少预测信息，概率能否用于具体决策时刻？ | [19 状态与历史的预测价值](state_prediction/第十九轮实验报告.md) · [20 联合趋势预测与概率校准](state_calibration/第二十轮实验报告.md) |
 | 在固定步号、固定余额和变化触发时，哪些概率值得参考？ | [21 条件校准与 Unknown](state_decision/第二十一轮实验报告.md) |
+| 风险能否提前识别，换环境后还能用吗？ | [22 提前预警与纠偏窗口](state_warning/第二十二轮实验报告.md) · [23 跨任务泛化与失效边界](state_transfer/第二十三轮实验报告.md) |
 
 **结果的适用范围**　上述 198 步来自验收规则明确、可以回放的受控任务。开放软件日志往往只有工具返回码和最终结果，无法据此确定每一步代码是否正确。[第十三轮的干预实验](state_control/第十三轮实验报告.md)也显示，即时修复带来的优势在六步后缩小，终局样本尚不足以确认成功率提高。
 
