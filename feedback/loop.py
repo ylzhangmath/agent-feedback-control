@@ -90,6 +90,11 @@ class Control:
                         valuation=1
                         row=dict(f=public(x,self.z,self.reader),menu=[a for a in x['menu'] if a in permit])
                         action,status,risk,scores=choose(row,arm.method,LOCK['models'],arm.price)
+                    elif arm.method=='adapter':
+                        action='C'
+                        if x['b']<=12 and x['danger']:
+                            action='L' if 'L' in permit else 'F'
+                        status='act' if action!='C' else 'release'
                     else:
                         action=heuristic(arm.method,x,self.reader)
                         status='act' if action!='C' else 'release'
