@@ -1,0 +1,748 @@
+{
+  "run": "software",
+  "kind": "development_only",
+  "sandbox": "workspaceWrite",
+  "real_publish": false,
+  "host_elapsed_ms": 8504.745,
+  "outbound": [
+    "initialize",
+    "initialized",
+    "thread/start",
+    "turn/start"
+  ],
+  "counts": {
+    "remoteControl/status/changed": 1,
+    "thread/started": 1,
+    "warning": 1,
+    "thread/status/changed": 2,
+    "turn/started": 1,
+    "item/started": 13,
+    "item/completed": 13,
+    "item/commandExecution/outputDelta": 59,
+    "thread/tokenUsage/updated": 12,
+    "account/rateLimits/updated": 12,
+    "turn/completed": 1
+  },
+  "terminal": "completed",
+  "model_calls": [
+    {
+      "action": "verify",
+      "id": "call_1",
+      "input": 132,
+      "output": 1,
+      "provider_ms": 306.726
+    },
+    {
+      "action": "verify",
+      "id": "call_2",
+      "input": 300,
+      "output": 1,
+      "provider_ms": 173.292
+    },
+    {
+      "action": "verify",
+      "id": "call_3",
+      "input": 455,
+      "output": 1,
+      "provider_ms": 264.046
+    },
+    {
+      "action": "verify",
+      "id": "call_4",
+      "input": 612,
+      "output": 1,
+      "provider_ms": 342.877
+    },
+    {
+      "action": "verify",
+      "id": "call_5",
+      "input": 767,
+      "output": 1,
+      "provider_ms": 391.035
+    },
+    {
+      "action": "verify",
+      "id": "call_6",
+      "input": 922,
+      "output": 1,
+      "provider_ms": 556.332
+    },
+    {
+      "action": "verify",
+      "id": "call_7",
+      "input": 1078,
+      "output": 1,
+      "provider_ms": 586.599
+    },
+    {
+      "action": "verify",
+      "id": "call_8",
+      "input": 1234,
+      "output": 1,
+      "provider_ms": 683.418
+    },
+    {
+      "action": "verify",
+      "id": "call_9",
+      "input": 1389,
+      "output": 1,
+      "provider_ms": 752.247
+    },
+    {
+      "action": "verify",
+      "id": "call_10",
+      "input": 1544,
+      "output": 1,
+      "provider_ms": 870.805
+    },
+    {
+      "action": "verify",
+      "id": "call_11",
+      "input": 1700,
+      "output": 1,
+      "provider_ms": 1056.008
+    },
+    {
+      "action": "done",
+      "id": "call_12",
+      "input": 1805,
+      "output": 1,
+      "provider_ms": 61.542
+    }
+  ],
+  "tool_receipts": [
+    [
+      "failed",
+      1,
+      71
+    ],
+    [
+      "failed",
+      1,
+      3
+    ],
+    [
+      "failed",
+      1,
+      12
+    ],
+    [
+      "failed",
+      1,
+      4
+    ],
+    [
+      "failed",
+      1,
+      12
+    ],
+    [
+      "failed",
+      1,
+      12
+    ],
+    [
+      "failed",
+      1,
+      20
+    ],
+    [
+      "failed",
+      1,
+      9
+    ],
+    [
+      "failed",
+      1,
+      30
+    ],
+    [
+      "failed",
+      1,
+      4
+    ],
+    [
+      "failed",
+      1,
+      18
+    ]
+  ],
+  "final_files": {
+    "sku.py": true,
+    "draft.zip": false
+  },
+  "shadow": {
+    "events": [
+      {
+        "seq": 1,
+        "run": "software",
+        "kind": "goal",
+        "received_us": 14,
+        "id": "n1",
+        "revision": "a3fc1c62d602840acaf8d19f9b3b1a1bdcc04412ee6614c770cb0694f651fa8f",
+        "required": [
+          "public_check"
+        ],
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 2,
+        "run": "software",
+        "kind": "start",
+        "received_us": 30872,
+        "id": "n2"
+      },
+      {
+        "seq": 3,
+        "run": "software",
+        "kind": "call",
+        "received_us": 558937,
+        "id": "n3",
+        "op": 1,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 4,
+        "run": "software",
+        "kind": "result",
+        "received_us": 626279,
+        "id": "n4",
+        "op": 1,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "exit": 1,
+        "status": "failed",
+        "component": false,
+        "verdict": "fail"
+      },
+      {
+        "seq": 5,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 627792,
+        "id": "n5",
+        "counts": {
+          "inputTokens": 132,
+          "outputTokens": 1,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 6,
+        "run": "software",
+        "kind": "call",
+        "received_us": 965481,
+        "id": "n6",
+        "op": 2,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 7,
+        "run": "software",
+        "kind": "result",
+        "received_us": 968855,
+        "id": "n7",
+        "op": 2,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "exit": 1,
+        "status": "failed",
+        "component": false,
+        "verdict": "fail"
+      },
+      {
+        "seq": 8,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 969356,
+        "id": "n8",
+        "counts": {
+          "inputTokens": 432,
+          "outputTokens": 2,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 9,
+        "run": "software",
+        "kind": "call",
+        "received_us": 1395189,
+        "id": "n9",
+        "op": 3,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 10,
+        "run": "software",
+        "kind": "result",
+        "received_us": 1407680,
+        "id": "n10",
+        "op": 3,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "exit": 1,
+        "status": "failed",
+        "component": false,
+        "verdict": "fail"
+      },
+      {
+        "seq": 11,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 1408144,
+        "id": "n11",
+        "counts": {
+          "inputTokens": 887,
+          "outputTokens": 3,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 12,
+        "run": "software",
+        "kind": "call",
+        "received_us": 1910975,
+        "id": "n12",
+        "op": 4,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 13,
+        "run": "software",
+        "kind": "result",
+        "received_us": 1915014,
+        "id": "n13",
+        "op": 4,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "exit": 1,
+        "status": "failed",
+        "component": false,
+        "verdict": "fail"
+      },
+      {
+        "seq": 14,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 1915411,
+        "id": "n14",
+        "counts": {
+          "inputTokens": 1499,
+          "outputTokens": 4,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 15,
+        "run": "software",
+        "kind": "call",
+        "received_us": 2468455,
+        "id": "n15",
+        "op": 5,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 16,
+        "run": "software",
+        "kind": "result",
+        "received_us": 2480601,
+        "id": "n16",
+        "op": 5,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "exit": 1,
+        "status": "failed",
+        "component": false,
+        "verdict": "fail"
+      },
+      {
+        "seq": 17,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 2481182,
+        "id": "n17",
+        "counts": {
+          "inputTokens": 2266,
+          "outputTokens": 5,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 18,
+        "run": "software",
+        "kind": "call",
+        "received_us": 3198030,
+        "id": "n18",
+        "op": 6,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 19,
+        "run": "software",
+        "kind": "result",
+        "received_us": 3210863,
+        "id": "n19",
+        "op": 6,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "exit": 1,
+        "status": "failed",
+        "component": false,
+        "verdict": "fail"
+      },
+      {
+        "seq": 20,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 3211461,
+        "id": "n20",
+        "counts": {
+          "inputTokens": 3188,
+          "outputTokens": 6,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 21,
+        "run": "software",
+        "kind": "call",
+        "received_us": 3958712,
+        "id": "n21",
+        "op": 7,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 22,
+        "run": "software",
+        "kind": "result",
+        "received_us": 3979149,
+        "id": "n22",
+        "op": 7,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "exit": 1,
+        "status": "failed",
+        "component": false,
+        "verdict": "fail"
+      },
+      {
+        "seq": 23,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 3979830,
+        "id": "n23",
+        "counts": {
+          "inputTokens": 4266,
+          "outputTokens": 7,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 24,
+        "run": "software",
+        "kind": "call",
+        "received_us": 4825101,
+        "id": "n24",
+        "op": 8,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 25,
+        "run": "software",
+        "kind": "result",
+        "received_us": 4834985,
+        "id": "n25",
+        "op": 8,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "exit": 1,
+        "status": "failed",
+        "component": false,
+        "verdict": "fail"
+      },
+      {
+        "seq": 26,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 4835547,
+        "id": "n26",
+        "counts": {
+          "inputTokens": 5500,
+          "outputTokens": 8,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 27,
+        "run": "software",
+        "kind": "call",
+        "received_us": 5752313,
+        "id": "n27",
+        "op": 9,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 28,
+        "run": "software",
+        "kind": "result",
+        "received_us": 5782910,
+        "id": "n28",
+        "op": 9,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "exit": 1,
+        "status": "failed",
+        "component": false,
+        "verdict": "fail"
+      },
+      {
+        "seq": 29,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 5783554,
+        "id": "n29",
+        "counts": {
+          "inputTokens": 6889,
+          "outputTokens": 9,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 30,
+        "run": "software",
+        "kind": "call",
+        "received_us": 6814526,
+        "id": "n30",
+        "op": 10,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 31,
+        "run": "software",
+        "kind": "result",
+        "received_us": 6819494,
+        "id": "n31",
+        "op": 10,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "exit": 1,
+        "status": "failed",
+        "component": false,
+        "verdict": "fail"
+      },
+      {
+        "seq": 32,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 6819953,
+        "id": "n32",
+        "counts": {
+          "inputTokens": 8433,
+          "outputTokens": 10,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 33,
+        "run": "software",
+        "kind": "call",
+        "received_us": 8035878,
+        "id": "n33",
+        "op": 11,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 34,
+        "run": "software",
+        "kind": "result",
+        "received_us": 8054804,
+        "id": "n34",
+        "op": 11,
+        "name": "verify",
+        "check": "public_check",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "exit": 1,
+        "status": "failed",
+        "component": false,
+        "verdict": "fail"
+      },
+      {
+        "seq": 35,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 8055526,
+        "id": "n35",
+        "counts": {
+          "inputTokens": 10133,
+          "outputTokens": 11,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 36,
+        "run": "software",
+        "kind": "delivery",
+        "received_us": 8135618,
+        "id": "n36",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      },
+      {
+        "seq": 37,
+        "run": "software",
+        "kind": "usage",
+        "received_us": 8136361,
+        "id": "n37",
+        "counts": {
+          "inputTokens": 11938,
+          "outputTokens": 12,
+          "cachedInputTokens": 0
+        }
+      },
+      {
+        "seq": 38,
+        "run": "software",
+        "kind": "end",
+        "received_us": 8187870,
+        "id": "n38",
+        "status": "completed",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "seq": 36,
+        "goal": "a3fc1c62d602840acaf8d19f9b3b1a1bdcc04412ee6614c770cb0694f651fa8f",
+        "versions": {
+          "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+        },
+        "anchors": [
+          "delivery"
+        ],
+        "window": "unknown",
+        "views": {
+          "P0": {
+            "status": "counterexample",
+            "claim": "public_check",
+            "at": 34,
+            "unknown": [],
+            "would_send": null
+          },
+          "P1": {
+            "status": "counterexample",
+            "claim": "public_check",
+            "at": 34,
+            "unknown": [],
+            "would_send": null
+          },
+          "P2": {
+            "status": "counterexample",
+            "claim": "public_check",
+            "at": 34,
+            "unknown": [],
+            "would_send": null
+          }
+        }
+      }
+    ],
+    "gaps": [],
+    "pending": 0,
+    "usage": {
+      "inputTokens": 11938,
+      "outputTokens": 12,
+      "cachedInputTokens": 0
+    },
+    "measured": {
+      "notifications": 116,
+      "cpu_ms": 13.4497,
+      "sum_ms": 14.2066,
+      "p95_us": 674.62,
+      "peak_us": 871.83,
+      "snapshot_read_bytes": 23275,
+      "event_bytes": 7887,
+      "decision_bytes": 517
+    }
+  },
+  "cli": "codex-cli 0.179.0"
+}
