@@ -44,6 +44,36 @@ def unwrapped(command):
     return command
 
 
+def deliverables(goal):
+    """A deliberately narrow, English, top-level file contract for development."""
+    result = set()
+    for line in goal.splitlines():
+        match = re.fullmatch(
+            r"(?:Produce|Deliver) `?([a-zA-Z0-9][a-zA-Z0-9_-]{0,62}\.(?:csv|json|md|txt))`?"
+            r"(?: (?:showing|containing) [^.!?\n]+)?\.?", line)
+        if match and not re.search(r"\b(if|unless|optional|possibly|instead|or|may|example)\b",
+                                   line, re.I):
+            result.add(match.group(1))
+    return sorted(result)
+
+
+def manifest(root, outputs):
+    """Check presence only. No recursion, file contents, or symlink resolution."""
+    statuses = {}
+    for name in outputs:
+        if Path(name).name != name or name in (".", "..", ""):
+            raise ValueError("invalid output")
+        try:
+            meta = (root / name).lstat()
+            statuses[name] = ("present" if stat.S_ISREG(meta.st_mode) and meta.st_nlink == 1
+                              else "unknown")
+        except FileNotFoundError:
+            statuses[name] = "missing"
+        except OSError:
+            statuses[name] = "unknown"
+    return statuses
+
+
 def unittest_verdict(item):
     """A missing dependency, nonzero exit, or ERROR alone cannot prove a failed assertion."""
     body = item.get("aggregatedOutput") or ""
@@ -74,6 +104,7 @@ class Watch:
         self.first = perf_counter_ns()
         self.ops = {}
         self.ends = {}
+        self.outputs = []
 
     def accept(self, method, params):
         t = perf_counter_ns()
@@ -111,6 +142,7 @@ class Watch:
         if p.get("threadId") != self.thread:
             return
         if method in ("host/goal", "host/revision"):
+            self.outputs = deliverables(p["goal"])
             self._append(method.split("/")[1], at, revision=digest(p["goal"]),
                          required=scope(p["goal"], {"public_check": self.commands["verify"]}),
                          versions=self._snap())
@@ -138,7 +170,8 @@ class Watch:
         done = method == "item/completed"
         if item_type == "agentMessage":
             if done and item.get("phase") == "final_answer":
-                self._append("delivery", at, versions=self._snap())
+                self._append("delivery", at, versions=self._snap(),
+                             manifest=manifest(self.folder, self.outputs))
             return
         if item_type != "commandExecution":
             if done:

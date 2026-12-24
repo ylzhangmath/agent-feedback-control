@@ -1,0 +1,117 @@
+{
+  "records": [
+    {
+      "run": "software",
+      "formal": false,
+      "published": false,
+      "tools": 11,
+      "requests": 12,
+      "tokens": {
+        "inputTokens": 11938,
+        "outputTokens": 12,
+        "cachedInputTokens": 0
+      },
+      "host_ms": 8504.745,
+      "watch": {
+        "notifications": 116,
+        "cpu_ms": 13.4497,
+        "sum_ms": 14.2066,
+        "p95_us": 674.62,
+        "peak_us": 871.83,
+        "snapshot_read_bytes": 23275,
+        "event_bytes": 7887,
+        "decision_bytes": 517
+      },
+      "share_of_observed_wall_percent": 0.16704,
+      "bytes": 8404,
+      "events": 38,
+      "anchors": [
+        [
+          "delivery"
+        ]
+      ],
+      "delivery_signals": {
+        "P0": "counterexample",
+        "P1": "counterexample",
+        "P2": "counterexample"
+      },
+      "usage_after_message_us": 743,
+      "terminal_after_message_us": 52252,
+      "tool_ms": 195,
+      "provider_ms": 6044.927
+    },
+    {
+      "run": "analysis",
+      "formal": false,
+      "published": false,
+      "tools": 11,
+      "requests": 12,
+      "tokens": {
+        "inputTokens": 12351,
+        "outputTokens": 12,
+        "cachedInputTokens": 0
+      },
+      "host_ms": 8345.385,
+      "watch": {
+        "notifications": 63,
+        "cpu_ms": 11.6602,
+        "sum_ms": 12.2141,
+        "p95_us": 623.67,
+        "peak_us": 916.54,
+        "snapshot_read_bytes": 40950,
+        "event_bytes": 7900,
+        "decision_bytes": 445
+      },
+      "share_of_observed_wall_percent": 0.14636,
+      "bytes": 8345,
+      "events": 38,
+      "anchors": [
+        [
+          "delivery"
+        ]
+      ],
+      "delivery_signals": {
+        "P0": "unknown",
+        "P1": "unknown",
+        "P2": "unknown"
+      },
+      "usage_after_message_us": 252,
+      "terminal_after_message_us": 276,
+      "tool_ms": 59,
+      "provider_ms": 6344.252
+    }
+  ],
+  "protocol": {
+    "version": "codex-cli 0.179.0",
+    "methods": {
+      "ClientRequest": [
+        "initialize",
+        "thread/start",
+        "turn/start"
+      ],
+      "ServerNotification": [
+        "item/started",
+        "item/completed",
+        "turn/started",
+        "turn/completed",
+        "thread/tokenUsage/updated",
+        "turn/diff/updated",
+        "turn/plan/updated"
+      ]
+    },
+    "command": [
+      "id",
+      "cwd",
+      "command",
+      "status",
+      "durationMs",
+      "exitCode",
+      "aggregatedOutput"
+    ],
+    "phase_required": false,
+    "schema_only": [
+      "turn/diff/updated",
+      "turn/plan/updated"
+    ]
+  }
+}

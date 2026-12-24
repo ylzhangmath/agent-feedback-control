@@ -72,13 +72,21 @@ class Ledger:
                 del self.valid[key]
         self.versions = versions.copy()
 
-    def _view(self, memory, opportunity):
-        facts = self.valid if memory else (
-            {self.current: self.valid[self.current]} if self.current in self.valid else {})
+    def _view(self, memory, opportunity, files):
+        # The current-only arms cannot infer conflicts from earlier results.
+        facts = self.valid if memory else (self.current or {})
         unknown = [key for key in self.required if key not in facts or
                    facts[key]["verdict"] not in ("pass", "fail")]
-        if self.gaps or self.pending or not self.required or self.finished:
+        if self.gaps or self.pending or not (self.required or files) or self.finished:
             return {"status": "unknown", "reason": "incomplete", "would_send": None}
+        # A manifest is common current information. Presence alone proves no quality predicate.
+        for name, status in sorted(files.items()):
+            if status == "missing":
+                claim = "missing:" + name
+                return {"status": "counterexample", "claim": claim, "at": self.seq,
+                        "unknown": unknown, "would_send": claim if opportunity == "feasible" else None}
+            if status != "present":
+                unknown.append("presence:" + name)
         for key in self.required:
             if key in facts and facts[key]["verdict"] == "fail":
                 return {"status": "counterexample", "claim": key, "at": facts[key]["seq"],
@@ -135,8 +143,8 @@ class Ledger:
             if key in self.required:
                 before = self.versions.get(key)
                 if start and before and start[0] == self.goal and start[1].get(key) == before and start[2] == key:
-                    self.current = key
                     verdict = event.get("verdict", "unknown")
+                    self.current = {key: {"seq": self.seq, "verdict": verdict}}
                     old = self.valid.get(key, {}).get("verdict")
                     if old == "conflict" or {old, verdict} == {"pass", "fail"}:
                         verdict = "conflict"
@@ -162,13 +170,16 @@ class Ledger:
             return None
         self.anchors.update(fresh)
         opportunity = window(event.get("budget"))
-        views = {arm: self._view(arm == "P2", opportunity)
+        files = event.get("manifest", {}) if "delivery" in fresh else {}
+        views = {arm: self._view(arm == "P2", opportunity, files)
                  for arm in PROJECTIONS if arm != "P0" or "delivery" in fresh}
         return {"seq": self.seq, "goal": self.goal, "versions": self.versions.copy(),
                 "anchors": sorted(fresh), "window": opportunity, "views": views}
 
 
 def replay(events):
+    if not events:
+        raise ValueError("empty journal")
     state = Ledger(events[0]["run"])
     decisions = [v for e in events if (v := state.apply(e)) is not None]
     return state, decisions
