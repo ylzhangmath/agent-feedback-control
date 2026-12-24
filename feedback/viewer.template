@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 32 轮 · 同题终局与执行变化</title>
+<style>
+:root{color-scheme:light dark;--green:light-dark(#096451,#74dfbc);--red:light-dark(#a53e21,#ffb69c);--muted:color-mix(in srgb,CanvasText 72%,Canvas);--line:color-mix(in srgb,CanvasText 15%,Canvas)}
+body{max-width:880px;padding:clamp(14px,4vw,44px);margin:auto;font:16px/1.65 system-ui;font-variant-numeric:tabular-nums;color:CanvasText;background:Canvas}
+h1{font-size:clamp(23px,4vw,34px);line-height:1.35;margin:10px 0}h2{margin:28px 0 12px;font-size:20px}
+p{color:var(--muted);margin:6px 0 18px}small{letter-spacing:.07em;font-weight:600;color:var(--green)}
+select,input,button{font:inherit;max-width:100%;box-sizing:border-box;accent-color:var(--green)}
+select,button{background:Canvas;color:CanvasText;border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:44px}
+button{cursor:pointer}label{display:block;margin:8px 0}input{display:block;width:100%}
+table{width:100%;border-collapse:collapse}td,th{text-align:right;border-bottom:1px solid var(--line);padding:7px 3px}td:first-child,th:first-child{text-align:left}
+strong{color:var(--green)}.summary{padding:14px 0;border-block:1px solid var(--line);font-size:18px}
+.rows{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.band{display:grid;grid-template-columns:66px 1fr 48px;gap:9px;align-items:center;margin-top:14px}
+.bar{display:flex;align-items:end;height:54px;gap:2px;background:linear-gradient(to right,transparent 66.66%,color-mix(in srgb,var(--green) 8%,Canvas) 66.66%)}
+i{display:block;flex:1;min-height:2px;background:var(--muted)}i.act{background:var(--green)}i.now{background:var(--red)}
+.note{font-size:14px;color:var(--muted)}#snapshot{overflow-wrap:anywhere}
+@media(max-width:520px){table{font-size:14px}select{width:100%}.bar{gap:1px}.band{gap:3px;grid-template-columns:55px 1fr 40px}}
+</style>
+<main><small>AGENT FEEDBACK CONTROL　/　32</small>
+<h1>同一笔预算，控制能多救回多少任务？</h1>
+<p>96 道独立任务 × 两个本地模型。验收结果按 192 次执行统计，区间按任务配对重抽。</p>
+<label>比较 <select id="contrast" aria-label="系统对照"></select></label>
+<div class="summary" id="effect" aria-live="polite"></div>
+<p class="note">全过记 1。净差已扣实际费用。若统一预付 0.116 且余额不退，净差等于全过率差。区间跨零时方向未定。</p>
+<table><thead><tr><th>架构</th><th>全过</th><th>均费</th><th>净值</th></tr></thead><tbody id="scores"></tbody></table>
+<h2>同题执行回放</h2>
+<div class="rows"><button id="harm">查看误伤</button><button id="win">查看救回</button></div>
+<label>题目与模型 <select id="item" aria-label="题目与模型"></select></label>
+<label>第三条轨迹 <select id="policy"></select></label>
+<div id="tracks"></div>
+<p class="note">每列为当步结束时通过的项目数，最大 8。绿色标记干预，橙色标记选中步，底色标记末 12 步。右端为终验。</p>
+<label>第 <b id="tick"></b> 步<input id="k" type="range" min="1" max="36" value="31"></label>
+<div id="snapshot" aria-live="polite"></div>
+<p class="note">条款从 0 编号。模型只读局部工单，真实权重分数按相同提示复用。软件、报告、排程、维护共用受控工具协议。回放用于核对整条策略，无法单独归因于某一步。</p>
+</main>
+<script>
+const [tests,means,traces]=@DATA@;
+const el=id=>document.getElementById(id)
+const names={S0:'无控制',S1:'末段修复',S2:'状态规则',S3:'趋势规则',S4:'状态估值',S5:'完整系统',tools:'加自主步',redo:'重试',vote:'三票多数',S5hot:'去冷却',always:'不限时段',S5once:'只许一次',immediate:'即时修复','S5-r':'去报警','S5-t':'去趋势'}
+const ops={L:'局部修复',D:'上游修复',B:'回滚',O:'核查',G:'提醒',F:'建议',P:'重规划',T:'重试',C:'放行'}
+const name=a=>a+' '+names[a]
+function options(id,rows){el(id).innerHTML=rows.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')}
+options('contrast',tests.map((v,i)=>[i,name(v.a)+' − '+name(v.b)]))
+options('item',Object.keys(traces).map(x=>[x,x]))
+options('policy',['S5','S4','S3','S2','S5once','always'].map(a=>[a,name(a)]))
+const fmt=x=>(+x).toFixed(4), signed=x=>(+x>0?'+':'')+fmt(x)
+function compare(){
+ const r=tests[Number(el('contrast').value)]
+ el('effect').innerHTML='<strong>实付净差 '+signed(r.net_delta)+'</strong>　95% 区间 ['+fmt(r.net_lo)+', '+fmt(r.net_hi)+']<br>救回 '+r.wins+' 次　损失 '+r.hurt+' 次　包价净差 '+signed(r.y_delta)
+ el('scores').innerHTML=means.filter(v=>['S0','S1','S2','S3','S4','S5','tools',r.a,r.b].includes(v.name)).map(v=>'<tr><td>'+name(v.name)+'</td><td>'+Math.round(v.y*192)+'</td><td>'+fmt(v.expense)+'</td><td>'+fmt(v.net)+'</td></tr>').join('')
+}
+function draw(){
+ const t=+el('k').value-1, z=traces[el('item').value], details=[]
+ el('tick').textContent=t+1
+ el('tracks').innerHTML=['S0','S1',el('policy').value].map(a=>{
+  const s=z[a], f=s.slice(6*t,6*t+6)
+  const act=f[5]=='U'?'拒答放行':ops[f[1]]
+  const tool={W:'写入值 '+f[4],V:'核实要求',I:'巡检'}[f[2]]
+  details.push('<b>'+a+'</b>　'+act+' · 项 '+f[3]+' '+tool+' · 通过 '+f[0]+'/8')
+  const bars=Array.from({length:36},(_,i)=>'<i class="'+(t===i?'now':s[i*6+1]=='C'?'':'act')+'" style="height:'+s[i*6]*12.5+'%"></i>').join('')
+  return '<div class="band"><b>'+a+'</b><div class="bar" aria-hidden="true">'+bars+'</div><b>'+s.at(-6)+'/8</b></div>'
+ }).join('')
+ el('snapshot').innerHTML=details.join('<br>')
+}
+function go(task,k){el('item').value='fc32-'+task+' · qwen';el('k').value=k;el('policy').value='S5';draw()}
+el('harm').onclick=()=>go('maintenance-020',31)
+el('win').onclick=()=>go('software-010',35)
+el('contrast').onchange=compare
+el('item').onchange=el('policy').onchange=el('k').oninput=draw
+el('contrast').value=1;compare();go('maintenance-020',31)
+</script></html>
