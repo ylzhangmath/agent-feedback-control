@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>等待成本与最后纠偏窗口 · 第 27 轮</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f3ef;color:#1b3335;font:15px/1.64 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1140px;padding:40px 22px 70px}
+header{padding:0 2px 12px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(27px,4vw,43px);line-height:1.25}
+h2{font-size:21px}h3{font-size:16px;margin:12px 0 5px}
+section{background:white;border:1px solid #d7ded8;border-radius:14px;margin:16px 0;padding:22px}
+.note,small{font-size:13px;color:#506065}small{display:block}
+.label{display:inline-block;font-weight:650;letter-spacing:.09em;color:#18594d;margin-bottom:11px}
+.controls{display:flex;gap:13px;flex-wrap:wrap;margin:12px 0}
+select{background:white;border:1px solid #98ada9;border-radius:6px;padding:7px;color:inherit;font:inherit;max-width:100%}
+.scroll{overflow-x:auto}table{min-width:100%;white-space:nowrap;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #e4eae7;padding:8px;text-align:right}th{font-size:13px;background:#f3f6f5;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+.callout{padding:15px 18px;margin:12px 0;background:#eff5ee;border-radius:9px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
+.card{padding:16px;background:#f4f6f3;border-radius:10px}.card b{display:block;font-size:26px}
+.positive{color:#006955}.negative{color:#ad451d}
+.track{display:flex;background:#f6f7f5;height:26px;border-radius:6px;overflow:hidden;margin:14px 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.swatch{display:inline-block;border-radius:2px;width:11px;height:11px;margin-right:5px}
+.window{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.scale{height:9px;background:#e1e9e6;border-radius:10px;position:relative;margin:15px 0 5px}
+.mark{position:absolute;top:-4px;width:2px;height:17px;background:#a2481b}
+.range{height:9px;background:#097469;border-radius:9px;position:absolute;min-width:2px}
+@media(max-width:750px){main{padding:20px 12px}section{padding:15px}.kpi,.window{grid-template-columns:1fr}.card{padding:11px 14px}.card b{font-size:22px}}
+</style>
+<main>
+<header><div class="label">反馈控制　·　第 27 轮　/　独立任务复验</div>
+<h1>把替换权留到以后，值多少钱？</h1>
+<p>同一个提议，可以立即纠正、始终放行，或等待更好的时机。每题最多替换一次。成功要求在原步限内通过全部验收。</p></header>
+<section><h2>01　把终验收益和监控开销分开</h2>
+<div class="controls">
+<label>样本　<select id="group"><option value="large">主检验 · 首信号尚差 4 项以上</option><option value="now">全部首信号</option><option value="middle">首次尚差 4–6 项的可改点</option><option value="all72">从开局算 · 全 72 题</option></select></label>
+<label>替换费　<select id="fee"><option>0</option><option selected>0.02</option><option>0.05</option><option>0.10</option></select></label>
+<label>每次复查费　<select id="read"><option>0</option><option selected>0.00001</option><option>0.0001</option><option>0.001</option><option>0.005</option></select></label>
+</div>
+<p id="population" class="note"></p><div class="kpi" id="delta"></div>
+<div class="scroll" id="policy"></div>
+<p class="note">1 为一次全部通过的价值。费用切换只重算固定动作轨迹，区间仅在原始价格下显示。全 72 题包含固定的入口定位费，始终放行不收此费。组合策略与小缺口限定策略在尚差至多 3 项时都立即纠正，在更大缺口时分别等待和放弃。</p>
+<h3>选择持续等待后发生了什么？</h3>
+<div id="track"></div></section>
+<section><h2>02　同点比较四种结局</h2>
+<label>检查点　<select id="pick"></select></label>
+<div id="point" class="callout"></div>
+<div class="scroll" id="trials"></div>
+<p class="note">每行共享一套随机分位。流 0 沿用自然主干，流 1–3 重新采样。持续等待先放行本步，随后在剩余必要项不超过 3 且需要纠正时替换。末窗保护会在放行将导致永久越界时提前接管。步号指执行该动作时的序号。</p>
+</section>
+<section><h2>03　某一步不能再等，值得救吗？</h2>
+<p class="note">单独复核全部自然主干的越界点。概率界仅限给定的模型和模拟器，不能作为在线输入。此处按冻结的 0.02 替换费和 0.01 收益门槛评价。</p>
+<label>最后可行提议　<select id="last"></select></label>
+<div class="window"><div class="callout" id="end"></div><div id="value"></div></div>
+<div class="scroll" id="summary"></div>
+</section>
+<p class="note">72 个新任务均在静态模拟工作区由 Qwen3-0.6B-4bit 逐步执行。达到验收、耗尽预算或出现全过不可能的证明时停止。各组有重叠，请勿累加。所有计算在本地完成。</p>
+</main>
+<script>
+const data=@@DATA@@;
+const el=k=>document.getElementById(k),fmt=x=>(+x).toFixed(5),pct=x=>(100*x).toFixed(2)+'%';
+const signed=x=>(x>0?'+':'')+fmt(x),color=x=>x>0?'positive':x<0?'negative':'';
+const tbl=(heads,rows)=>'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const names={C:'始终放行',I:'立即干预',D:'持续等待',H:'等待加末窗保护',G:'小缺口立即，其余等待',K:'仅小缺口立即'};
+const points=Object.values(data.points);
+const count=(v,f)=>v.filter(f).length;
+function render(){
+ const g=el('group').value,fee=+el('fee').value,read=+el('read').value;
+ const ps=data.rates.filter(v=>v.group===g);
+ const cases=points.filter(p=>g==='middle'?+p.middle:+p.now&&(g!=='large'||+p.need>3));
+ const original=fee===.02&&read===.00001;
+ el('population').textContent=ps[0].n+' 题，每个有效入口四组配对。'+(g==='all72'?'无信号任务保持自然结局，按原结果等权计入。':'仅计算到达当前入口以后的费用。');
+ el('delta').innerHTML=['DC','DI','HD'].map((pair,j)=>{
+   const x=data.comparisons.find(v=>v.group===g&&v.pair===pair);
+   const d=+data.prices.find(v=>v.group===g&&v.pair===pair&&+v.fee===fee&&+v.read===read).gain;
+   return '<div class="card">'+['等待减放弃','等待减立即','末窗保护减等待'][j]+'<b class="'+color(d)+'">'+signed(d)+'</b><small>'+(original?'95% ['+fmt(x.lo)+', '+fmt(x.hi)+']':'价格敏感性')+'</small><small>通过率差 '+pct(x.pass_diff)+'</small></div>';
+ }).join('');
+ el('policy').innerHTML=tbl(['策略','终验通过率','替换率','平均复查','平均费用','平均净值'],ps.map(z=>{
+   const cost=fee*z.pay_rate+read*z.read_avg+(+z.prefix_fee);
+   return [names[z.policy],pct(z.rate),pct(z.pay_rate),(+z.read_avg).toFixed(2),fmt(cost),fmt(z.rate-cost)];
+ }));
+ const rows=cases.flatMap(z=>z.streams);
+ const parts=[['出手后通过','#097469',count(rows,x=>+x.D_paid&&+x.D)],['出手后未过','#9a552e',count(rows,x=>+x.D_paid&&!+x.D)],['自主完成','#60b5a4',count(rows,x=>x.D_state==='self')],['当步失窗','#6a365b',count(rows,x=>x.D_state==='lost_now')],['之后失窗','#a6adb7',count(rows,x=>x.D_state==='lost_later')]];
+ el('track').innerHTML='<div class="track">'+parts.map(([k,c,n])=>'<span style="background:'+c+';width:'+n/rows.length*100+'%"></span>').join('')+'</div><div class="legend">'+parts.map(([k,c,n])=>'<span><i class="swatch" style="background:'+c+'"></i>'+k+' '+n+'</span>').join('')+'</div><p class="note">共 '+rows.length+' 条有入口的等待分支，失窗指未出手即越过理论完工边界。末窗保护实际救回其中 '+count(rows,x=>+x.H_guard&&+x.H)+' 条。</p>';
+ const prev=el('pick').value;
+ el('pick').innerHTML=cases.map(p=>'<option value="'+p.root+'">'+p.root+'　尚差 '+p.need+' 项</option>').join('');
+ el('pick').value=cases.some(p=>p.root===prev)?prev:(cases.find(p=>+p.D_pass>+p.C_pass)||cases[0]).root;
+ point();
+}
+function point(){
+ const p=data.points[el('pick').value];
+ el('point').textContent='已做 '+p.t+' 步，剩 '+p.left+' 步，尚差 '+p.need+' 项，余量 '+p.slack+'。当前提议 '+p.original+'，可改为 '+p.fix+'。';
+ const ok=x=>+x?'通过':'未过';
+ el('trials').innerHTML=tbl(['流','放行','立即','等待','末窗保护','等待时实际替换','复查','原轨迹失窗'],p.streams.map(x=>[
+ x.rep,ok(x.C),ok(x.I),ok(x.D),ok(x.H),+x.D_paid?'第 '+(+p.t+1+(+x.D_delay))+' 步 · 差 '+x.D_need+' 项':'无',x.D_reads,+x.C?'自主完成':'第 '+x.C_loss_at+' 步 · '+x.C_cross_op]));
+}
+function boundary(){
+ const x=data.final.find(z=>z.root===el('last').value);
+ el('end').textContent='第 '+x.loss_at+' 步前，剩 '+x.left+' 步，差 '+x.need+' 项。执行 '+x.original+' 会消耗 '+(x.op==='reopen'?2:1)+' 步余量。当前余量仅 '+x.slack+'，可改为 '+x.fix+'。';
+ const text={act:'有证据支持立即替换',skip:'继续足够',unknown:'保留未知'};
+ el('value').innerHTML='<h3>'+text[x.verdict]+'</h3>改对后完成率 '+(+x.exact?pct(x.lo):pct(x.lo)+' 至 '+pct(x.hi))+'<div class="scale"><div class="range" style="left:'+Math.min(99.7,100*x.lo)+'%;width:'+100*(x.hi-x.lo)+'%"></div><div class="mark" style="left:3%"></div></div><small>蓝绿色为可行概率区间，棕线为 3% 价值门槛。</small>';
+ el('summary').innerHTML=tbl(['自然主干末窗','数量','值得替换','继续足够','未知'],[0,1].map(s=>{
+ const xs=data.final.filter(v=>+v.slack===s);
+ return [s?'余量 1，重开':'余量 0',xs.length,...['act','skip','unknown'].map(k=>count(xs,v=>v.verdict===k))];
+ }));
+}
+el('last').innerHTML=data.final.map(x=>'<option value="'+x.root+'">'+x.root+'</option>').join('');
+el('last').value=(data.final.find(x=>x.verdict==='act')||data.final[0]).root;
+for(const k of ['group','fee','read'])el(k).onchange=render;
+el('pick').onchange=point;el('last').onchange=boundary;
+render();boundary();
+</script></html>
