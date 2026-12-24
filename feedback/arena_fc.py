@@ -66,6 +66,17 @@ def jobs(wave,n,domains=range(3)):
     return [project(wave,d,i) for i in range(n) for d in domains]
 
 
+def ticks(job):
+    if job.get('ordinary')!='tools':
+        return list(range(1,job['cap']+1))
+    # The published clock is unchanged. Extra slots have independent negative IDs.
+    out=[]
+    for k in range(1,37):
+        out.append(k)
+        out.extend(-i for i in range(1+(k-1)*80//36,1+k*80//36))
+    return out
+
+
 def schedule(job):
     t=job['spec']
     s=c.init(t)
@@ -73,7 +84,10 @@ def schedule(job):
     if job['env']=='static':
         s['schedule']=({},focus,plans)
     tape=[]
-    for k in range(job['cap']):
+    for k in ticks(job):
+        if k<0:
+            tape.append((None,None,None,[],s['g'][:]))
+            continue
         before=s['w'][:]
         e=c.begin(s)
         if job['env']!='team':
@@ -141,6 +155,8 @@ class World:
         self.d=self.t['d']
         self.cap=job['cap']
         self.tape=schedule(job)
+        self.times=ticks(job)
+        self.calls=0
         self.req=graph(self.d)
         self.fan=[sum(i in v for v in self.req) for i in range(8)]
         self.s=m.initial(self.t['bits'],self.req,self.cap,self.t['permit'])
@@ -169,7 +185,17 @@ class World:
         j=(pending or cursor)[0]
         mode='checked' if (j,g[j]) in self.proof else 'base'
         if pending:
-            proposed,card=ask(self.alias,self.d,j,g[j],self.plan[0][j],mode,uniform(self.key,k,'base'))
+            draw=self.times[k-1]
+            def sample(source):
+                return ask(self.alias,self.d,j,g[j],self.plan[0][j],mode,uniform(self.key,draw,source))
+            proposed,card=sample('base')
+            opt=self.job.get('ordinary')
+            if opt=='redo' and self.calls<20:
+                proposed=sample('retry')[0]
+            if opt=='vote' and self.calls<10:
+                b,d=sample('retry')[0],sample('third')[0]
+                if b==d:proposed=b
+            self.calls+=1
         else:
             proposed,card=['inspect',j,None,None],''
         x=dict(k=k,cap=self.cap,b=self.cap-k+1,d=self.d,g=g[:],p=copy.deepcopy(self.plan),w=self.w[:],

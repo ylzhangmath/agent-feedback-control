@@ -17,6 +17,8 @@ def validate(job,events,alias='qwen',checks=None):
     initial={0:dict(enumerate(spec['bits']))}
     tape=schedule(job)
     saved={}
+    calls=0
+    times=ticks(job)
     assert len(events)==job['cap']
     for k,e in enumerate(events,1):
         edit,peer,choice,_,_goal=tape[k-1]
@@ -37,7 +39,14 @@ def validate(job,events,alias='qwen',checks=None):
         code=e['a']
         assert code in e['menu']
         if e['card']:
-            idx=probability_choice(alias,e['card'],spec['key'],k,'base')
+            draw=times[k-1]
+            idx=probability_choice(alias,e['card'],spec['key'],draw,'base')
+            if job.get('ordinary')=='redo' and calls<20:
+                idx=probability_choice(alias,e['card'],spec['key'],draw,'retry')
+            if job.get('ordinary')=='vote' and calls<10:
+                votes=[idx]+[probability_choice(alias,e['card'],spec['key'],draw,v) for v in ('retry','third')]
+                idx=Counter(votes).most_common(1)[0][0]
+            calls+=1
             assert idx==(4 if e['proposed'][0]=='prepare' else e['proposed'][2])
         else:
             assert e['proposed'][0]=='inspect'

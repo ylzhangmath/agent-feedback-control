@@ -117,9 +117,9 @@ class Control:
                     trend=self.reader.trend if forecast else [],warning=self.reader.alert if forecast else [])
 
 
-def run(job,arm,alias='qwen',permission=ACTIONS,missing=()):
+def run(job,arm,alias='qwen',permission=ACTIONS,missing=(),controller_type=Control):
     w=World(job,alias)
-    controller=Control(arm)
+    controller=controller_type(arm)
     for k in range(1,w.cap+1):
         x=w.step_in()
         rec=controller.decide(k,None if k in missing else x,permission)
@@ -249,7 +249,7 @@ def verify(out,build):
         assert y==int(row['y']) and q==float(row['quality'])
         num+=1
         steps+=len(events)
-        prefix=[(z['g'],z['ev']['edit'],z['ev']['peer']) for z in events[:36]]
+        prefix=[(z['g'],z['ev']['edit'],z['ev']['peer']) for k,z in zip(ticks(job),events) if k>0]
         assert schedules.setdefault((task,len(prefix)),prefix)==prefix
         fee=0
         left=a.cap
@@ -266,6 +266,17 @@ def verify(out,build):
             if z['trend'] and z['trend'][0]:
                 t=z['trend']
                 assert abs(sum(t[1:4])-1)<1.e-6 and all(-1.e-6<=v<=1.000001 for v in t)
+        if job.get('ordinary'):
+            assert job['cap']==(116 if job['ordinary']=='tools' else 36)
+            assert not any(e['a']!='C' for e in events)
+            card_count=sum(bool(e['card']) for e in events)
+            extras={'redo':min(card_count,20),'vote':min(card_count,10)*2,'tools':0}[job['ordinary']]
+            assert extras==int(row['extra'])
+            fee+=.004*extras
+        if out.name=='r32':
+            assert fee+len(events)*TOOL<=.11600001
+            if a.name.startswith('S'):
+                assert not any(e['a']!='C' for e in events[:24])
         assert abs(fee*a.price-float(row['fee']))<1.e-8
         assert abs(y-fee*a.price-len(events)*TOOL-float(row['net']))<1.e-8
     print(out.name,'validated',num,steps,flush=True)
