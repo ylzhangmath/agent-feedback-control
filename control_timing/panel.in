@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同点干预与终局收益 · 第二十四轮</title>
+<style>
+:root{--bg:#f4f3ee;--ink:#162d3e;--line:#d3dadc;--green:#067767;--orange:#b44d20}
+*{box-sizing:border-box}body{margin:0 auto;padding:32px clamp(12px,5vw,68px) 56px;max-width:1280px;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+h1{font-size:clamp(25px,4.1vw,42px);letter-spacing:-1.3px;margin:6px 0 8px}h2{font-size:19px;margin:8px 0}p{margin:8px 0}small,.note{color:#546773;font-size:13px}.tag{font:600 12px ui-monospace,monospace;letter-spacing:1.5px;color:var(--green)}
+section{padding:20px 22px;background:white;border:1px solid #d7dedc;border-radius:12px;margin:16px 0}
+.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+select,button{font:inherit;color:inherit;border:1px solid #b7c5c7;border-radius:6px;padding:6px;background:white}
+label{display:flex;gap:9px;align-items:center}input{accent-color:var(--green);width:110px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}.cell{padding:14px;border-radius:8px;background:#eff4f3}.num{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.7px}
+.right{text-align:right}.one{color:var(--green)}.two{color:var(--orange)}
+.legend span{margin-right:18px;font-weight:600}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+td,th{border-bottom:1px solid #dfe6e6;padding:8px 7px;text-align:right;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:#4f6672}td:first-child,th:first-child{text-align:left}tr.sel{background:#f1f7f5}
+.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:610px}
+.branch{border-left:4px solid var(--green);background:#f4f8f6;border-radius:3px;padding:10px 12px}.branch:nth-child(2){border-color:var(--orange);background:#fdf7f1}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}code{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.explain{grid-template-columns:1fr}section{padding:14px}.num{font-size:22px}}
+</style>
+<header><div class="tag">AGENT FEEDBACK CONTROL　/　24</div>
+<h1>只有一次干预机会，该在哪一步用？</h1>
+<p>72 个新任务，三个静态工作区。用同一模型、同一预算和同一组可选工具，对照两种时机策略。每个任务只计一次。</p></header>
+<section><div class="bar">
+<label class="one">策略甲<select id="a"></select></label>
+<label class="two">策略乙<select id="b"></select></label>
+<label>单次替换费<input id="fee" type="range" min="0" max="0.1" value="0.02" step="0.005"><output id="price">0.020</output></label>
+<label><input id="cost" style="width:auto" type="checkbox" checked>计监测费</label></div>
+<div id="total" class="grid"></div><div class="scroll"><table>
+<thead><tr><th>策略</th><th>终验成功</th><th>实际替换</th><th>成功转失败¹</th><th>监测费合计</th><th>平均净收益</th></tr></thead>
+<tbody id="summary"></tbody></table></div>
+<p class="note">¹ 与继续相比的任务数。终验通过记 1，未通过记 0。监测按每次查询 0.00001，预测额外 0.00002。改价仅重算账目，不重选触发器。主比较固定为预测减规则，替换费 0.02，计监测费。</p></section>
+<section><div class="bar"><h2>一题一条共同历史</h2><label>任务<select id="task"></select></label></div>
+<div id="info"></div><div id="detail" class="explain"></div><div id="legend" class="legend"></div>
+<div class="scroll" id="graph"></div>
+<p class="note">上图是逐步独立验收通过项，下图是剩余动作减必要写入量。虚线表示决策点，下一步才改变动作。松弛量跌破零后已不可能全部完成。提前成功在终点截断。重合轨迹可切换策略复核。</p></section>
+<footer class="note">策略先看到模型提议，再决定是否替换。检查和等待从规则或预测首次可改变的信号点开始。选项相同或查不到合规替代时不强制干预。分数为未来六步风险读数，未获概率使用许可。每题仅一组配对采样，单例不能估计期望收益。</footer>
+<script>
+const D=@@RECORDS@@;
+const $=id=>document.getElementById(id);
+const labels={keep:'继续执行',fixed:'固定半程',rule:'余量规则',forecast:'联合预警',last:'最后机会',reserve:'预警加保底',now:'首信号立即写入',wait:'首信号等一步',check:'首信号查证'};
+const list=Object.values(D),keys=Object.keys(labels),K={schema:'结构迁移',schedule:'依赖排程',ledger:'账目核对'};
+const opt=(k,v)=>'<option value="'+k+'">'+v+'</option>';
+$('a').innerHTML=$('b').innerHTML=keys.map(k=>opt(k,labels[k])).join('');
+$('a').value='forecast';$('b').value='rule';
+$('task').innerHTML=list.map(d=>opt(d.key,d.key)).join('');
+const add=a=>a.reduce((x,y)=>x+y,0),N=list.length;
+const fmt=(n,l=4)=>(Math.abs(n)<0.5*10**(-l)?0:n).toFixed(l),signed=n=>(n>0?'+':'')+fmt(n,5);
+const monitor=r=>$('cost').checked?+r.monitor:0;
+const net=r=>+r.success-(+r.changed)*Number($('fee').value)-monitor(r);
+function totals(){
+ const a=$('a').value,b=$('b').value,p=list.map(d=>[d.arms[a],d.arms[b]]);
+ const metric=(title,v)=>'<div class="cell">'+title+'<strong class="num">'+v+'</strong></div>';
+ $('price').textContent=fmt(+$('fee').value,3);
+ $('total').innerHTML=metric('平均净收益差 · 甲减乙',signed(add(p.map(([x,y])=>net(x)-net(y)))/N))+metric('只有甲通过',p.filter(([x,y])=>+x.success>+y.success).length)+metric('只有乙通过',p.filter(([x,y])=>+x.success<+y.success).length)+metric('最终通过状态相同',p.filter(([x,y])=>x.success===y.success).length);
+ $('summary').innerHTML=keys.map(k=>{
+ const v=list.map(d=>d.arms[k]),sum=f=>add(v.map(f));
+ return '<tr class="'+([a,b].includes(k)?'sel':'')+'">'+[labels[k],sum(x=>+x.success)+' / '+N,sum(x=>+x.changed),list.filter(d=>+d.arms.keep.success>+d.arms[k].success).length,fmt(sum(monitor),5),fmt(sum(net)/N,5)].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('');
+}
+const colors=['#067767','#b44d20','#677b91'];
+function branch(d,k,i){
+ const z=d.arms[k],e=d.edits[z.path];
+ let text=e?'第 '+z.t+' 步后 · 松弛 '+e.slack+' · 风险分数 '+fmt(+e.risk,3)+'<br><code>'+e.before+' → '+e.after+'</code>':'沿用原动作';
+ return '<div class="branch"><b>'+labels[k]+' · '+(+z.success?'通过':'未通过')+'</b>　净收益 '+fmt(net(z),5)+'<br>'+text+'</div>';
+}
+function chart(d,pair){
+ const refs=pair.concat(['keep']),x=t=>54+864*t/d.cap;
+ let parts=[],s='<svg viewBox="0 0 950 410" role="img" aria-label="独立验收和松弛量随动作步数的变化">';
+ function text(x,y,v,anchor='start'){return '<text x="'+x+'" y="'+y+'" fill="#455e70" font-size="13" text-anchor="'+anchor+'">'+v+'</text>'}
+ for(let j=0;j<2;j++){
+ const start=35+j*187,top=j?d.cap:d.units,bottom=j?-Math.ceil(d.cap*.45):0,
+ y=v=>start+141*(top-v)/(top-bottom);
+ s+=text(15,start-17,j?'剩余松弛量（步）':'通过项（项）');
+ for(let t=0;t<=d.cap;t+=10){
+ s+='<path d="M'+x(t)+' '+start+'v141" stroke="#e7eeee"/>';
+ if(j)s+=text(x(t),391,t,'middle');
+ }
+ for(const v of (j?[top,0,bottom]:[top,Math.floor(top/2),0])){
+ s+=text(42,y(v)+5,v,'end')+'<path d="M54 '+y(v)+'h864" stroke="'+(j&&v===0?'#b54423':'#d5dfe1')+'"/>';
+ }
+ for(const i of [2,1,0]){
+ const z=d.arms[refs[i]],points=d.frames[z.path][j];
+ if(i!==2&&+z.t)s+='<path stroke="'+colors[i]+'" d="M'+x(+z.t)+' '+start+'v141" stroke-dasharray="4 4"/>';
+ let path='M54 '+y(points[0]);
+ points.slice(1).forEach((v,t)=>{path+='H'+x(t+1)+'V'+y(v)});
+ s+='<path d="'+path+'" fill="none" stroke="'+colors[i]+'" stroke-width="'+(i===0?2.5:4)+'" '+(i===2?'stroke-dasharray="5 3"':'')+'/>';
+ }
+ }
+ return s+text(925,405,'已执行步数','end')+'</svg>';
+}
+function draw(){
+ const d=D[$('task').value],p=[$('a').value,$('b').value];
+ const u=d.arms[p[0]],v=d.arms[p[1]];
+ $('info').textContent=K[d.kind]+' · '+d.cap+' 步预算 · '+d.units+' 项验收 · 本题甲减乙 '+signed(net(u)-net(v));
+ $('detail').innerHTML=p.map((k,i)=>branch(d,k,i)).join('');
+ $('legend').innerHTML=p.concat(['keep']).map((k,i)=>'<span style="color:'+colors[i]+'">'+['甲','乙','原轨迹'][i]+'　'+labels[k]+'</span>').join('');
+ $('graph').innerHTML=chart(d,p);
+}
+function refresh(){totals();draw()}
+$('a').onchange=$('b').onchange=$('cost').onchange=$('fee').oninput=refresh;
+$('task').onchange=draw;refresh();
+</script></html>
