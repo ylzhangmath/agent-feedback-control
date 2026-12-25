@@ -6,7 +6,7 @@
 
 **系统设计评审 v1.0**　[独立判断与 MVP v0.2 候选方案](design_review/README.md) · [32 轮研究证据矩阵](design_review/01-研究证据矩阵.md) · [真实 Agent 接入能力](design_review/03-挂载与平台.md) · [第 33 轮只读观测草案](design_review/10-第33轮草案.md)。
 
-**第 33 轮前置核验**　[四组等预算复核与动态反馈](shadow33/DYNAMIC.md) · [逐步操作](shadow33/dynamic4/paths.md) · [逐次建议](shadow33/dynamic4/updates.csv) · [前次三组对照](shadow33/TRIO.md) · [交付窗口实测](shadow33/WINDOW.md) · [本地 Codex 接入](shadow33/README.md) · [正式观测准入表](shadow33/READINESS.md)。原菜单下四组均未修好两道开发题。计入菜单移位后，动态反馈和一次性规划修好了相同的 3 个条件。9 次复测建议均未被采纳，四组完整交付均为零。正式观测仍未启动。
+**第 33 轮前置核验**　[自主 Agent 四组结果](shadow33/autonomy/README.md) · [修订方案](shadow33/autonomy/PLAN.md) · [得分与资源](shadow33/autonomy/pilot/scores.csv) · [前期接入](shadow33/README.md) · [正式观测准入表](shadow33/READINESS.md)。暂停受限菜单实验，改用 dsh 与 DeepSeek Flash 自主生成命令。两道开发题四组均交付 1/2，未见动态更新的额外交付。一个分支缺账，独立来源与任务复杂度仍不足。暂缓正式入组。
 
 最后一轮在 96 道新题上分别运行两个本地模型。192 次执行中，原始 Agent 通过 25 次，末段简单修复 92 次，完整候选系统 87 次，等额增配自主工具 85 次。完整系统相对原始 Agent 有增益，对简单规则和增配工具均缺少胜出证据。结论限于可机械验收的受控任务。
 
