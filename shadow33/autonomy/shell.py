@@ -43,15 +43,20 @@ def limits():
         resource.setrlimit(key, (cap, cap))
 
 
-def execute(root, cmd, timeout=10, stdin=b""):
+def execute(root, cmd, timeout=10, stdin=b"", *, readonly=()):
     if not root.is_dir() or root.is_symlink() or timeout <= 0:
         raise ValueError("unavailable workspace or time")
     root = root.resolve()
+    rules = policy(root)
+    for name in readonly:
+        if not name or name in (".", "..") or Path(name).name != name:
+            raise ValueError("invalid protected child")
+        rules += f"(deny file-write* (subpath {json.dumps(str(root/name))}))\n"
     env = dict(PATH=f"{PY.parent}:/bin:/usr/bin", HOME=str(root), TMPDIR=str(root),
                LC_ALL="en_US.UTF-8", PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1")
     start = time.monotonic_ns()
     with tempfile.TemporaryFile() as stdout:
-        process = subprocess.Popen(["/usr/bin/sandbox-exec", "-p", policy(root), "/bin/bash",
+        process = subprocess.Popen(["/usr/bin/sandbox-exec", "-p", rules, "/bin/bash",
                                     "--noprofile", "--norc", "-c", cmd], cwd=root, env=env,
                                    stdin=subprocess.PIPE, stdout=stdout, stderr=subprocess.STDOUT,
                                    start_new_session=True, preexec_fn=limits)

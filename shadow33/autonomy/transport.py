@@ -110,13 +110,13 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(400)
 
 
-def drive(root, trial, prompt, debug=False):
+def drive(root, trial, prompt, debug=False, *, profile=None):
     with HTTPServer(("127.0.0.1", 0), Handler) as server, tempfile.TemporaryFile() as stderr:
         server.trial = trial
         server.route = "/"+secrets.token_hex(24)
         server.timeout = 0.05
         overlay = root/"overlay.json"
-        overlay.write_bytes(compact(patch()))
+        overlay.write_bytes(compact(patch() if profile is None else profile))
         home = root/"home"
         home.mkdir()
         env = dict(HOME=str(home), DSH_HOME=str(home/"dsh"), DSH_TELEMETRY_MODE="DISABLED",
