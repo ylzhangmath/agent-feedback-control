@@ -1,0 +1,47 @@
+{
+  "direct": {
+    "guard": null,
+    "completed": 1,
+    "receipts": [
+      {
+        "exit": 0,
+        "kind": "verify",
+        "state": "checked",
+        "note": "review"
+      }
+    ],
+    "final_identical": true
+  },
+  "compound": {
+    "guard": null,
+    "completed": 1,
+    "receipts": [
+      {
+        "exit": 0,
+        "kind": "other",
+        "state": "unconfirmed",
+        "note": "verify"
+      }
+    ],
+    "final_identical": true
+  },
+  "one_tool": {
+    "guard": null,
+    "completed": 1,
+    "receipts": [
+      {
+        "exit": 0,
+        "kind": "other",
+        "state": "unconfirmed",
+        "note": "verify"
+      }
+    ],
+    "final_identical": true
+  },
+  "two_tools": {
+    "guard": "protected inputs changed",
+    "completed": 0,
+    "receipts": [],
+    "final_identical": false
+  }
+}
