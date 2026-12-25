@@ -1,6 +1,8 @@
 # 第 33 轮前置核验　自主执行与闭环反馈
 
-**当前结论**　[自主执行者四组前置实验](autonomy/README.md) 使用 dsh 与 DeepSeek Flash 生成自由命令。软件题四组均交付，数据题均未完成交接。动态组与静态规划组独立纠偏和质量相同。数据 B 缺少最终记录。仅两道自制题，暂缓正式实验。[事前修订方案](autonomy/PLAN.md) · [逐支实耗](autonomy/pilot/scores.csv) · [中断记录](autonomy/INCIDENT.md)
+**阶段 A 已完成。** [24 题静默观测](phase_a/README.md) · [逐步回放](phase_a/轨迹回放.html)。保留原生提醒，外部控制器没有投递建议。开发集的 24 个执行位置均已关闭。下文为早期前置核验。
+
+**前置结论**　[自主执行者四组前置实验](autonomy/README.md) 使用 dsh 与 DeepSeek Flash 生成自由命令。软件题四组均交付，数据题均未完成交接。动态组与静态规划组独立纠偏和质量相同。数据 B 缺少最终记录。仅两道自制题，暂缓正式实验。[事前修订方案](autonomy/PLAN.md) · [逐支实耗](autonomy/pilot/scores.csv) · [中断记录](autonomy/INCIDENT.md)
 
 ## 历史工程核验
 
