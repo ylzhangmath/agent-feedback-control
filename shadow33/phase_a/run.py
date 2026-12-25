@@ -395,10 +395,23 @@ def read(folder):
     return [json.loads(s) for s in (folder / "events.jsonl").read_text().splitlines()]
 
 
+def truncated(rows):
+    return (
+        rows[-1].get("stop") == "abnormal"
+        and rows[-1].get("code") != 0
+        and rows[-2]["kind"] == "usage"
+        and rows[-2]["finish"] == "length"
+        and rows[-2]["output"] == rows[-3]["bound"]["output"]
+    )
+
+
 def settled(rows):
     return (
         rows[-1]["kind"] == "close"
-        and rows[-1]["stop"] in ("handoff", "budget", "deadline", "tool budget")
+        and (
+            rows[-1]["stop"] in ("handoff", "budget", "deadline", "tool budget")
+            or truncated(rows)
+        )
         and [x["number"] for x in rows if x["kind"] == "reserve"]
         == [x["number"] for x in rows if x["kind"] == "usage"]
         and sum(cost(t) for t in rows if t["kind"] == "usage") <= 10**9
@@ -436,7 +449,10 @@ def live():
         if not dst.exists():
             print("starting", k, flush=True)
             one(k, dst, partial(wire.official, response_limit=8_000_000))
-        require(settled(read(dst)), "unsettled run; no automatic replay")
+        rows = read(dst)
+        require(
+            rows[0]["case"] == k and settled(rows), "unsettled run; no automatic replay"
+        )
 
 
 if __name__ == "__main__":
