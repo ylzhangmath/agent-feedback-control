@@ -6,6 +6,8 @@
 
 **系统设计评审 v1.0**　[独立判断与 MVP v0.2 候选方案](design_review/README.md) · [32 轮研究证据矩阵](design_review/01-研究证据矩阵.md) · [真实 Agent 接入能力](design_review/03-挂载与平台.md) · [第 33 轮只读观测草案](design_review/10-第33轮草案.md)。
 
+**第 33 轮 A2　离线复核**　[研究报告](shadow33/phase_a2/README.md) · [事件契约与 32 轮映射](shadow33/phase_a2/EVENTS.md) · [逐题首报](shadow33/phase_a2/results/tasks.csv)。用交付和取证双时钟、状态循环及资源窗口重放 265 点。14 题出现复核候选，4 题在下一次工具操作中自行补齐并交付。现有证据不足以支持自动终止，暂未进入 B。
+
 **第 33 轮 A　静默观测**　[研究报告](shadow33/phase_a/README.md) · [轨迹回放](shadow33/phase_a/轨迹回放.html) · [逐题计量](shadow33/phase_a/results/tasks.csv)。dsh 与 DeepSeek Flash 实跑 24 道新编开发题，20 题曾全过，19 题最终全过，17 题完整交付。4 题触发停滞复核，全部属于多表分析。每题仅一次自然执行，尚未评价干预收益或跨模型迁移。
 
 **第 33 轮前置核验**　[自主 Agent 四组结果](shadow33/autonomy/README.md) · [修订方案](shadow33/autonomy/PLAN.md) · [得分与资源](shadow33/autonomy/pilot/scores.csv) · [前期接入](shadow33/README.md) · [正式观测准入表](shadow33/READINESS.md)。暂停受限菜单实验，改用 dsh 与 DeepSeek Flash 自主生成命令。两道开发题四组均交付 1/2，未见动态更新的额外交付。一个分支缺账，独立来源与任务复杂度仍不足。暂缓正式入组。
