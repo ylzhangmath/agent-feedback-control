@@ -184,6 +184,7 @@ def main():
     probe()
     if args.remaining:
         names = {p.name for p in args.live.iterdir()}
+        require(any(f"{task}-{arm}.json" not in names for task,arm in schedule()), "batch closed")
         base = {f"outages-{a}.json" for a in "CADB"}
         require(base <= names, "unexpected recovery directory")
         for arm in "CADB":

@@ -1,0 +1,6 @@
+task,after,state,advice,left,requests,delivered_to_next,next,delay_us
+outages,1,failed,edit,13,11,1,changed,532
+outages,2,unconfirmed,verify,12,10,1,ended,468
+cohorts,1,failed,edit,13,11,1,unchanged,1683
+cohorts,2,failed,edit,12,10,1,changed,749
+cohorts,3,unconfirmed,verify,11,9,1,unknown,698

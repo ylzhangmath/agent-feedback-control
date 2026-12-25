@@ -1,0 +1,135 @@
+{
+  "requests": 34,
+  "tools": 30,
+  "input": 92058,
+  "cached": 69248,
+  "output": 11361,
+  "peak_nano": 139277920,
+  "elapsed_us": 53566729,
+  "model_us": 41983752,
+  "setup_us": 1062041,
+  "tool_us": 3968200,
+  "monitor_us": 17985,
+  "prompt_us": 96,
+  "update_us": 1054,
+  "judge_us": 2250233,
+  "judge_tools": 25,
+  "upper_nano": 539277920,
+  "contrasts": {
+    "D-A": {
+      "corrected": {
+        "win": 0,
+        "loss": 1,
+        "tie": 1,
+        "unknown": 0,
+        "observed_delta": -1
+      },
+      "delivered": {
+        "win": 0,
+        "loss": 0,
+        "tie": 2,
+        "unknown": 0,
+        "observed_delta": 0
+      },
+      "points": {
+        "win": 0,
+        "loss": 1,
+        "tie": 1,
+        "unknown": 0,
+        "observed_delta": -6
+      }
+    },
+    "D-C": {
+      "corrected": {
+        "win": 0,
+        "loss": 0,
+        "tie": 2,
+        "unknown": 0,
+        "observed_delta": 0
+      },
+      "delivered": {
+        "win": 0,
+        "loss": 0,
+        "tie": 2,
+        "unknown": 0,
+        "observed_delta": 0
+      },
+      "points": {
+        "win": 0,
+        "loss": 0,
+        "tie": 2,
+        "unknown": 0,
+        "observed_delta": 0
+      }
+    },
+    "D-B": {
+      "corrected": {
+        "win": 0,
+        "loss": 0,
+        "tie": 1,
+        "unknown": 1,
+        "observed_delta": 0
+      },
+      "delivered": {
+        "win": 0,
+        "loss": 0,
+        "tie": 2,
+        "unknown": 0,
+        "observed_delta": 0
+      },
+      "points": {
+        "win": 0,
+        "loss": 0,
+        "tie": 1,
+        "unknown": 1,
+        "observed_delta": 0
+      }
+    },
+    "B-A": {
+      "corrected": {
+        "win": 0,
+        "loss": 0,
+        "tie": 1,
+        "unknown": 1,
+        "observed_delta": 0
+      },
+      "delivered": {
+        "win": 0,
+        "loss": 0,
+        "tie": 2,
+        "unknown": 0,
+        "observed_delta": 0
+      },
+      "points": {
+        "win": 0,
+        "loss": 0,
+        "tie": 1,
+        "unknown": 1,
+        "observed_delta": 0
+      }
+    },
+    "C-B": {
+      "corrected": {
+        "win": 0,
+        "loss": 0,
+        "tie": 1,
+        "unknown": 1,
+        "observed_delta": 0
+      },
+      "delivered": {
+        "win": 0,
+        "loss": 0,
+        "tie": 2,
+        "unknown": 0,
+        "observed_delta": 0
+      },
+      "points": {
+        "win": 0,
+        "loss": 0,
+        "tie": 1,
+        "unknown": 1,
+        "observed_delta": 0
+      }
+    }
+  }
+}

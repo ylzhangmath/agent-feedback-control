@@ -1,0 +1,50 @@
+{
+  "runs": 296,
+  "tasks": 100,
+  "repositories": 10,
+  "median_pairs": 48.5,
+  "min_pairs": 22,
+  "max_pairs": 99,
+  "by_repository": {
+    "astropy__astropy": {
+      "tasks": 6,
+      "median_pairs": 50.0
+    },
+    "django__django": {
+      "tasks": 40,
+      "median_pairs": 45.0
+    },
+    "matplotlib__matplotlib": {
+      "tasks": 5,
+      "median_pairs": 60
+    },
+    "psf__requests": {
+      "tasks": 1,
+      "median_pairs": 55
+    },
+    "pydata__xarray": {
+      "tasks": 4,
+      "median_pairs": 51.0
+    },
+    "pylint-dev__pylint": {
+      "tasks": 3,
+      "median_pairs": 51
+    },
+    "pytest-dev__pytest": {
+      "tasks": 5,
+      "median_pairs": 32
+    },
+    "scikit-learn__scikit-learn": {
+      "tasks": 7,
+      "median_pairs": 46
+    },
+    "sphinx-doc__sphinx": {
+      "tasks": 11,
+      "median_pairs": 46
+    },
+    "sympy__sympy": {
+      "tasks": 18,
+      "median_pairs": 60.5
+    }
+  }
+}
