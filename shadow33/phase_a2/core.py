@@ -150,6 +150,7 @@ class Observer:
     def __init__(self):
         self.previous = None
         self.segment = None
+        self.disputed = set()
         self.clear()
 
     def clear(self):
@@ -162,6 +163,7 @@ class Observer:
         self.information = Clock()
         self.joint = 0
         self.anchored = False
+        self.informed = False
 
     def step(self, e: Frame):
         prev = self.previous
@@ -173,6 +175,7 @@ class Observer:
         values, ignored, problem = evidence(e)
         if revised:
             self.clear()
+            self.disputed.clear()
         if (
             not e.complete
             or gap
@@ -184,6 +187,10 @@ class Observer:
             problem = "gap" if gap else "pending" if e.pending else "incomplete"
         current = self.cache.get(e.basis, {})
         if any(k in current and current[k] != v for k, v in values.items()):
+            problem = "conflict"
+        if problem == "conflict":
+            self.disputed.add(e.basis)
+        if e.basis in self.disputed:
             problem = "conflict"
         if problem:
             self.clear()
@@ -216,7 +223,7 @@ class Observer:
         inc = bool(gain)
         prep = bool(fresh)
         opaque = not e.all_preparation
-        if self.anchored and prev:
+        if (self.anchored or self.informed) and prev:
             metered = e.capacity == prev.capacity and all(
                 k in prev.remaining
                 and k in e.remaining
@@ -224,24 +231,30 @@ class Observer:
                 for k in e.capacity
             )
             if not metered:
-                self.anchored = False
+                self.anchored = self.informed = False
                 self.delivery = Clock(status=UNKNOWN)
                 self.information = Clock(status=UNKNOWN)
                 self.joint = UNKNOWN
-        if not problem and (self.anchored or full):
+
+        # Preparation can be observed before the first comparable acceptance.
+        if not problem:
             usage = (
                 {k: prev.remaining[k] - e.remaining[k] for k in e.capacity}
-                if self.anchored
+                if self.anchored or self.informed
                 else {}
             )
-            tick = bool(active and self.anchored)
-            self.delivery.tick(inc, not full, tick, usage)
-            self.information.tick(prep, opaque and active, tick, usage)
-            if tick or prep or inc:
-                self.joint = joint_tick(self.joint, inc, prep, opaque or not full)
-            self.anchored = True
+            if self.anchored or full:
+                self.delivery.tick(inc, not full, active and self.anchored, usage)
+                self.anchored = True
+            if self.informed or prep or full:
+                tick = active and self.informed
+                self.information.tick(prep, opaque and active, tick, usage)
+                if tick or prep or inc:
+                    self.joint = joint_tick(self.joint, inc, prep, opaque or not full)
+                self.informed = True
+
         d = self.delivery.read(e.capacity) if self.anchored else None
-        info = self.information.read(e.capacity) if self.anchored else None
+        info = self.information.read(e.capacity) if self.informed else None
 
         # No operation name or action fingerprint in this structural projection.
         if not active or not full:
@@ -339,7 +352,7 @@ class Observer:
             peak_loss=lost,
             delivery=d,
             information=info,
-            joint=self.joint if self.anchored else UNKNOWN,
+            joint=self.joint if self.informed else UNKNOWN,
             start=start,
             period=p,
             loop=loop,

@@ -44,6 +44,25 @@ def fact(e, kind="resolve", key="x", v=9, source="sensor", bound=True):
 
 
 class Mechanisms(unittest.TestCase):
+    def test_early_preparation_and_unresolved_dispute(self):
+        rows = series(
+            [fact(sample(1, verdict=None)), sample(2, verdict=None), sample(3)]
+        )
+        self.assertIsNone(rows[1]["delivery"])
+        self.assertEqual(rows[1]["information"]["steps"], 1)
+        self.assertEqual(rows[1]["S2"], UNKNOWN)
+        self.assertEqual(rows[2]["delivery"]["steps"], 0)
+        rows = series(
+            [
+                sample(1),
+                sample(2, verdict=True),
+                sample(3, verdict=True),
+                sample(4, verdict=True, state="new"),
+            ]
+        )
+        self.assertEqual(rows[2]["ready"], UNKNOWN)
+        self.assertEqual(rows[3]["ready"], "yes")
+
     def test_plateau_vs_completion(self):
         for verdict in (False, True):
             rows = series(sample(i, verdict=verdict) for i in range(1, 6))
