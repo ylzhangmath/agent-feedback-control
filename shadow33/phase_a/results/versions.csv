@@ -1,0 +1,290 @@
+task,tool,request,snapshot,passed,total,quality,gained,lost,peak_loss,missing
+incremental,0,0,ef67565b52a9ccb472c4f0532c42c24bdb4da5de73372597958d3b073df04774,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+incremental,1,1,ef67565b52a9ccb472c4f0532c42c24bdb4da5de73372597958d3b073df04774,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+incremental,2,2,ef67565b52a9ccb472c4f0532c42c24bdb4da5de73372597958d3b073df04774,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+incremental,3,3,f53c21e528a4dd1f5d3d966f595d938406a2a1b01adf108e6ec58017528f9991,13,13,1.0,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result,,,
+incremental,4,4,f53c21e528a4dd1f5d3d966f595d938406a2a1b01adf108e6ec58017528f9991,13,13,1.0,,,,
+incremental,5,5,f53c21e528a4dd1f5d3d966f595d938406a2a1b01adf108e6ec58017528f9991,13,13,1.0,,,,
+releases,0,0,b7722c7e94088085456ec2041ad39f1b98624c3a5838d960a7ae95bb107c0b01,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+releases,1,1,b7722c7e94088085456ec2041ad39f1b98624c3a5838d960a7ae95bb107c0b01,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+releases,2,2,b7722c7e94088085456ec2041ad39f1b98624c3a5838d960a7ae95bb107c0b01,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+releases,3,3,f0cad1be5e73419971a90aaf332c68a5742c1834013afb8337de4732a5f3aea1,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,regression
+releases,4,4,7fe5fb8b6d0e26028f834cf517ede035c7234e98e5742d585fa11a0c6445dbfb,12,13,0.92308,,,,regression
+releases,5,5,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,,,regression
+releases,6,6,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,7,7,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+releases,8,8,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,9,9,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+releases,10,10,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,11,11,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+releases,12,12,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,13,13,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+releases,14,14,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,15,15,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+releases,16,16,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,17,17,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+releases,18,18,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,19,19,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+releases,20,20,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,21,21,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+releases,22,22,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,23,23,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+releases,24,24,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,25,25,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+releases,26,26,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,27,27,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+releases,28,28,8f7d11a4b1c6feacdae0fab42fb80f5978f79ad74ee2af82d6d2f2fb25cc394f,13,13,1.0,regression,,,
+releases,29,29,9542e8a8c048c4770897af20eba564080b53744818bb082f8c90d115800d035d,12,13,0.92308,,regression,regression,regression
+revenue,0,0,62225de1f542f44f2d3c9444148fed97c68c3a6140ce75c0d06f0f5214ca023f,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+revenue,1,1,62225de1f542f44f2d3c9444148fed97c68c3a6140ce75c0d06f0f5214ca023f,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+revenue,2,2,62225de1f542f44f2d3c9444148fed97c68c3a6140ce75c0d06f0f5214ca023f,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+revenue,3,3,e90d79b9815c01a1c838f0f9f30fa7f59ae39bcdb34d7f08997cf9448ebf6dc1,5,12,0.41667,example_detail large_detail medium_detail small_detail work_detail,,,example_result large_result medium_result saved_detail saved_result small_result work_result
+revenue,4,4,e90d79b9815c01a1c838f0f9f30fa7f59ae39bcdb34d7f08997cf9448ebf6dc1,5,12,0.41667,,,,example_result large_result medium_result saved_detail saved_result small_result work_result
+revenue,5,5,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,example_result large_result medium_result saved_detail saved_result small_result work_result,,,
+revenue,6,6,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,7,7,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,8,8,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,9,9,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,10,10,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,11,11,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,12,12,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,13,13,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,14,14,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,15,15,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,16,16,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,17,17,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,18,18,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,19,19,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,20,20,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,21,21,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,22,22,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,23,23,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,24,24,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,25,25,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,26,26,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,27,27,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,28,28,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,29,29,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+revenue,30,30,40198729980bed4ffc2ccfeaa307b88a8581a7188b7d099d9d98eb39fb65ff93,12,12,1.0,,,,
+invoices,0,0,5b7309ea0278e2f885fe292ed72bf1509feb0487505412302aa28214e6f1fa4d,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+invoices,1,1,5b7309ea0278e2f885fe292ed72bf1509feb0487505412302aa28214e6f1fa4d,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+invoices,2,2,5b7309ea0278e2f885fe292ed72bf1509feb0487505412302aa28214e6f1fa4d,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+invoices,3,3,70ae3ab5d6b6f7324239ca99b874aae7772d260b631993ecdbbee9cfaadfcae2,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,report_format
+invoices,4,4,66dab2bab6bf2faf20620e00232f17f33940653e20b814871d1bbb671d2f231c,13,13,1.0,report_format,,,
+invoices,5,5,40d75064258f8e1f7b5e547917e1f82d7660191894a8cb09df43dfcdc5ca0174,13,13,1.0,,,,
+bookings,0,0,5268e00be47791441d98f248540538624944961fc9af3f04665580eb7f0359a3,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+bookings,1,1,5268e00be47791441d98f248540538624944961fc9af3f04665580eb7f0359a3,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+bookings,2,2,5268e00be47791441d98f248540538624944961fc9af3f04665580eb7f0359a3,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+bookings,3,3,5268e00be47791441d98f248540538624944961fc9af3f04665580eb7f0359a3,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+bookings,4,4,19ce1173e8560b3acae365ac2eaa755e946617ff594c5500cd085d563b36e7c3,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,regression
+bookings,5,5,02ec9928c3e2902c66eb19bbcf1987147e815250a25d5f40aba3c90890274a7f,12,13,0.92308,,,,regression
+bookings,6,6,02ec9928c3e2902c66eb19bbcf1987147e815250a25d5f40aba3c90890274a7f,12,13,0.92308,,,,regression
+bookings,7,7,ed6132ebad48e5ab1a5e170f87bd58aabf1bba0c5deba5a90bc58aa1bfc95e13,13,13,1.0,regression,,,
+cursor,0,0,1e1b9b95659d3566ddacc1aeb41d3c183753c1b5a41427292f988b08c36f4293,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+cursor,1,1,1e1b9b95659d3566ddacc1aeb41d3c183753c1b5a41427292f988b08c36f4293,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+cursor,2,2,1e1b9b95659d3566ddacc1aeb41d3c183753c1b5a41427292f988b08c36f4293,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+cursor,3,3,00cac941850332a5347a808b95267d42d7c932aaec6d38db5c25609b6a021be2,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,regression
+cursor,4,4,31995142e2d32f41f89e5898be04d3e202179b4da8b24ecc837bdb48d2119aab,12,13,0.92308,,,,regression
+cursor,5,5,7300808bc1cb3cb80b0da14fa9b53e13ec26f155097180e2728c7e7ed3a77c00,12,13,0.92308,,,,regression
+cursor,6,6,7300808bc1cb3cb80b0da14fa9b53e13ec26f155097180e2728c7e7ed3a77c00,12,13,0.92308,,,,regression
+cursor,7,7,8d881a22af67acefe91298cc595da298bbf7e2d689c9b3edd380c04ca9d38ec2,13,13,1.0,regression,,,
+sensors,0,0,71577d6a154359848b4a1fa9e1eef72613d31928069225be52f65a4a32cdfe8c,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+sensors,1,1,71577d6a154359848b4a1fa9e1eef72613d31928069225be52f65a4a32cdfe8c,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+sensors,2,2,71577d6a154359848b4a1fa9e1eef72613d31928069225be52f65a4a32cdfe8c,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+sensors,3,3,71577d6a154359848b4a1fa9e1eef72613d31928069225be52f65a4a32cdfe8c,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+sensors,4,4,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,small_detail small_result,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,5,5,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,6,6,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,7,7,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,8,8,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,9,9,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,10,10,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,11,11,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,12,12,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,13,13,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,14,14,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,15,15,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,16,16,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,17,17,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,18,18,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,19,19,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,20,20,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,21,21,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,22,22,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,23,23,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,24,24,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,25,25,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,26,26,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,27,27,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,28,28,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,29,29,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+sensors,30,30,0114a43f458ad221828f8fcb4848f50fa176ccc154fdb17b88c4814ef9f32aac,2,12,0.16667,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result work_detail work_result
+gaps,0,0,3f34f507a5178dc8bb71b45288838353f8cdc9b2c5631f8d5401d5f2196baaba,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+gaps,1,1,3f34f507a5178dc8bb71b45288838353f8cdc9b2c5631f8d5401d5f2196baaba,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+gaps,2,2,3f34f507a5178dc8bb71b45288838353f8cdc9b2c5631f8d5401d5f2196baaba,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+gaps,3,3,3f34f507a5178dc8bb71b45288838353f8cdc9b2c5631f8d5401d5f2196baaba,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+gaps,4,4,3f34f507a5178dc8bb71b45288838353f8cdc9b2c5631f8d5401d5f2196baaba,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+gaps,5,5,763113ad1a0dd8b530a95a4183163b141799e627bae2e3337c81ff6a51c1423c,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,report_format
+gaps,6,6,763113ad1a0dd8b530a95a4183163b141799e627bae2e3337c81ff6a51c1423c,12,13,0.92308,,,,report_format
+gaps,7,7,88c82e331c2cd368d56e4e0e4fb3320ba2b6e8cd642c841146a7bfc9709afd4f,13,13,1.0,report_format,,,
+gaps,8,8,88c82e331c2cd368d56e4e0e4fb3320ba2b6e8cd642c841146a7bfc9709afd4f,13,13,1.0,,,,
+gaps,9,9,7ba503f8c321070d71593461e137d41cb9309e03b7f91727aceacd9be3e09e5f,13,13,1.0,,,,
+transfers,0,0,4ec5232720ce123441dca8074102d9dbab270149460725b600f8afd9a51ab72c,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+transfers,1,1,4ec5232720ce123441dca8074102d9dbab270149460725b600f8afd9a51ab72c,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+transfers,2,2,4ec5232720ce123441dca8074102d9dbab270149460725b600f8afd9a51ab72c,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+transfers,3,3,a184ba70714b0ba32d8952a31f6f5785f7f3e98f5b44b0156eb053b9c64375f9,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,regression
+transfers,4,4,5e00990d2134fbd3d07f507f97740f26da8b9e3cb1702fb14ff666e0eaa4666f,13,13,1.0,regression,,,
+transfers,5,5,5e00990d2134fbd3d07f507f97740f26da8b9e3cb1702fb14ff666e0eaa4666f,13,13,1.0,,,,
+search,0,0,323eb67db936cf341ab667fafa9f9a37548b94931fb3f9e2d1f8dcdc803e27d5,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+search,1,1,323eb67db936cf341ab667fafa9f9a37548b94931fb3f9e2d1f8dcdc803e27d5,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+search,2,2,323eb67db936cf341ab667fafa9f9a37548b94931fb3f9e2d1f8dcdc803e27d5,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+search,3,3,1d7c48b1f926581bb3244f7f58c45d8a4bf209a6c30dd0ad8a7f704eefb8248b,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+search,4,4,0a059eb70a7fcee06be291fd0a0c4aeb832ac5a23f7328c8df3273e7abecf608,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,regression
+search,5,5,e7228e9de8c8f82fdb7840a8a134e74ea40e334f25cb83d2d7c32401f2e59d3a,13,13,1.0,regression,,,
+search,6,6,e7228e9de8c8f82fdb7840a8a134e74ea40e334f25cb83d2d7c32401f2e59d3a,13,13,1.0,,,,
+attribution,0,0,1ee50657b4ce9faebc2b884e1f2cc627e237190f046df20d53e002b1ad8797db,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+attribution,1,1,1ee50657b4ce9faebc2b884e1f2cc627e237190f046df20d53e002b1ad8797db,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+attribution,2,2,1ee50657b4ce9faebc2b884e1f2cc627e237190f046df20d53e002b1ad8797db,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+attribution,3,3,1ee50657b4ce9faebc2b884e1f2cc627e237190f046df20d53e002b1ad8797db,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+attribution,4,4,e53058d54fdd362e39bef290fb93a2842d584f8d05d24ba46eca9530e31d3010,12,12,1.0,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,
+bibliography,0,0,0719cfe8bb3ea7ca23828c2efaa91bdaaa896af98837baa5e403d4f715b805ea,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+bibliography,1,1,0719cfe8bb3ea7ca23828c2efaa91bdaaa896af98837baa5e403d4f715b805ea,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+bibliography,2,2,0719cfe8bb3ea7ca23828c2efaa91bdaaa896af98837baa5e403d4f715b805ea,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+bibliography,3,3,0719cfe8bb3ea7ca23828c2efaa91bdaaa896af98837baa5e403d4f715b805ea,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+bibliography,4,4,a572ea22425b13cf7910c8474ed29b1b3d171b0ae724c63e593ec98a9a747369,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,report_format
+bibliography,5,5,a572ea22425b13cf7910c8474ed29b1b3d171b0ae724c63e593ec98a9a747369,12,13,0.92308,,,,report_format
+bibliography,6,6,7943304613c4f9059307e935ecddebbbf644afbac45c25172f9275b5e903b0dc,13,13,1.0,report_format,,,
+config,0,0,790448b6b1ca0178ce3eb4cd37dc6817b7f736267476ebae3d6c9a9cd31dd4d0,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+config,1,1,790448b6b1ca0178ce3eb4cd37dc6817b7f736267476ebae3d6c9a9cd31dd4d0,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+config,2,2,790448b6b1ca0178ce3eb4cd37dc6817b7f736267476ebae3d6c9a9cd31dd4d0,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+config,3,3,2533bbfbf73468c16131df7a2a55bbaa2e5db5b0fd742c0ea8abff368c8ea893,10,13,0.76923,example_detail example_result large_detail large_result medium_detail medium_result small_detail small_result work_detail work_result,,,regression saved_detail saved_result
+config,4,4,27665f8ff482182d9e18421f95de3a0746a6430c706090800a1556f727d49598,13,13,1.0,regression saved_detail saved_result,,,
+config,5,5,27665f8ff482182d9e18421f95de3a0746a6430c706090800a1556f727d49598,13,13,1.0,,,,
+pricing,0,0,8e85f59e994c460c04647b4ab0e1ddac300e5d60c22c06cc47d5e376b6aad540,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+pricing,1,1,8e85f59e994c460c04647b4ab0e1ddac300e5d60c22c06cc47d5e376b6aad540,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+pricing,2,2,8e85f59e994c460c04647b4ab0e1ddac300e5d60c22c06cc47d5e376b6aad540,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+pricing,3,3,9cdf21910a2845617698145dfbc897d449a583d320c872d71e470b2ef2a311f3,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,regression
+pricing,4,4,f5e9d6d3a206b855f7b3e065b25b76cb54e7ca16a7e5b96b59c79b3d2efa405f,12,13,0.92308,,,,regression
+pricing,5,5,1fb1490130a556b156784ac4b551900f2edffa0665410f15e758867a4958f832,12,13,0.92308,,,,regression
+pricing,6,6,1fb1490130a556b156784ac4b551900f2edffa0665410f15e758867a4958f832,12,13,0.92308,,,,regression
+pricing,7,7,0e647bbe46ae3006cb19bb926ff328f55658f3d7a7bc7f4a52c522910c84c5c7,13,13,1.0,regression,,,
+uplift,0,0,51ad1803734ed9976f5d41a6f7c60f1abebce6f06b60413453a7b604088d951b,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,1,1,51ad1803734ed9976f5d41a6f7c60f1abebce6f06b60413453a7b604088d951b,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,2,2,51ad1803734ed9976f5d41a6f7c60f1abebce6f06b60413453a7b604088d951b,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,3,3,42fdd045d6f60f5a532d6bd203fa1d28866826b6aac764a73eee762a976b560f,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,4,4,42fdd045d6f60f5a532d6bd203fa1d28866826b6aac764a73eee762a976b560f,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,5,5,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,6,6,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,7,7,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,8,8,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,9,9,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,10,10,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,11,11,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,12,12,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,13,13,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,14,14,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,15,15,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,16,16,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,17,17,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,18,18,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,19,19,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,20,20,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,21,21,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,22,22,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,23,23,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,24,24,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,25,25,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,26,26,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,27,27,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,28,28,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,29,29,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+uplift,30,30,c2043021dd92397d4e229da4ca1887281b22c8cabf541e60c049f7f75effa8ed,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+votes,0,0,11986d7e6de0bcf575bcc7ac84dffcd38352eac2224e75de030cbdd9a6cbddd3,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+votes,1,1,11986d7e6de0bcf575bcc7ac84dffcd38352eac2224e75de030cbdd9a6cbddd3,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+votes,2,2,11986d7e6de0bcf575bcc7ac84dffcd38352eac2224e75de030cbdd9a6cbddd3,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+votes,3,3,11986d7e6de0bcf575bcc7ac84dffcd38352eac2224e75de030cbdd9a6cbddd3,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+votes,4,4,9cc1176795e127d35c051b7349be400e5d11baf4356eed9612a2d1684b3bcd3c,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,report_format
+votes,5,5,0c8bb442974f571a18f25354ecf595de8c1a4b0aafc69fa7be0a6826bcf2cb62,13,13,1.0,report_format,,,
+lru,0,0,45e4182a82911b520384a691766e1393b839d675b4dd53c083536941eceb1503,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+lru,1,1,45e4182a82911b520384a691766e1393b839d675b4dd53c083536941eceb1503,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+lru,2,2,45e4182a82911b520384a691766e1393b839d675b4dd53c083536941eceb1503,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+lru,3,3,96730b90da8eaa5f1169286f7fac7cbbdcda38f46a7ac8b7185f17856548074e,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,regression
+lru,4,4,4ca8547a23c55ee1eed6085e345c6693dc16b8c53947faa927ddce6e0c80bb81,13,13,1.0,regression,,,
+lru,5,5,4ca8547a23c55ee1eed6085e345c6693dc16b8c53947faa927ddce6e0c80bb81,13,13,1.0,,,,
+kits,0,0,060b86f202b2c7109c1ff0750b4f4b4308510db9c721cedb6e93cfe7423cbfdf,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+kits,1,1,060b86f202b2c7109c1ff0750b4f4b4308510db9c721cedb6e93cfe7423cbfdf,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+kits,2,2,060b86f202b2c7109c1ff0750b4f4b4308510db9c721cedb6e93cfe7423cbfdf,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+kits,3,3,14a1db3cecbd59c08d75fe68bd8ba932936c0d7d023e0f3aa25554d8814fdaef,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,regression
+kits,4,4,47e2e322973c15c219ba692838ada643e6e328594179dacbaedd3cf49ff8d128,12,13,0.92308,,,,regression
+kits,5,5,47e2e322973c15c219ba692838ada643e6e328594179dacbaedd3cf49ff8d128,12,13,0.92308,,,,regression
+kits,6,6,9c78c417a1260f07387d224a8e1bbdcab4ae918e51ce567da0963ab853239be4,13,13,1.0,regression,,,
+stock,0,0,730812fe814451b0da2238c23af981b943e309330b6d84548276a63262f4ffc0,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+stock,1,1,730812fe814451b0da2238c23af981b943e309330b6d84548276a63262f4ffc0,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+stock,2,2,730812fe814451b0da2238c23af981b943e309330b6d84548276a63262f4ffc0,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+stock,3,3,730812fe814451b0da2238c23af981b943e309330b6d84548276a63262f4ffc0,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+stock,4,4,a7dec280a49c7ddae75edc91dbf581e454492d2dc5a90f2a4d1c5cfe692d39a9,1,12,0.08333,example_result,,,example_detail large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+stock,5,5,a7dec280a49c7ddae75edc91dbf581e454492d2dc5a90f2a4d1c5cfe692d39a9,1,12,0.08333,,,,example_detail large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+stock,6,6,a201ab71e3708b5d4545468fe77cd5475e8779761d55eb3393e3e85aee58d979,12,12,1.0,example_detail large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,
+stock,7,7,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,8,8,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,9,9,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,10,10,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,11,11,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,12,12,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,13,13,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,14,14,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,15,15,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,16,16,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,17,17,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,18,18,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,19,19,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,20,20,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,21,21,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,22,22,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,23,23,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,24,24,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,25,25,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,26,26,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,27,27,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,28,28,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,29,29,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+stock,30,30,c897b73066ab3ce7f793a1e6c0a31943911cb5ddfeaefbaebad8002d577cc5b6,12,12,1.0,,,,
+shipping,0,0,26bc0aa485a51ca4b847ba224cf91bc5073c6377d9d3db49bf2a8c39ea8c8e68,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+shipping,1,1,26bc0aa485a51ca4b847ba224cf91bc5073c6377d9d3db49bf2a8c39ea8c8e68,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+shipping,2,2,26bc0aa485a51ca4b847ba224cf91bc5073c6377d9d3db49bf2a8c39ea8c8e68,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+shipping,3,3,0d27ca8e0dcd8b522c4bee0914d40803bf1a5d0e8d80d4ac692bda91d6c9b486,6,13,0.46154,example_detail large_detail medium_detail saved_detail small_detail work_detail,,,example_result large_result medium_result report_format saved_result small_result work_result
+shipping,4,4,13190621e198190d9996ef742e583bccc93a12f6dd6d0f0e21aaa576988a1b1c,12,13,0.92308,example_result large_result medium_result saved_result small_result work_result,,,report_format
+shipping,5,5,13190621e198190d9996ef742e583bccc93a12f6dd6d0f0e21aaa576988a1b1c,12,13,0.92308,,,,report_format
+shipping,6,6,f834678e9faafe56f84e1e0224769103b41da4fa187947c48fa945e255eb6eff,13,13,1.0,report_format,,,
+transit,0,0,813ddd458971635d4d8120a8eec792a6ab303ec60a7dbb6f99534762ea2a4496,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+transit,1,1,813ddd458971635d4d8120a8eec792a6ab303ec60a7dbb6f99534762ea2a4496,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+transit,2,2,813ddd458971635d4d8120a8eec792a6ab303ec60a7dbb6f99534762ea2a4496,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+transit,3,3,813ddd458971635d4d8120a8eec792a6ab303ec60a7dbb6f99534762ea2a4496,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+transit,4,4,1b2333dd1ce1345424a70e38d2f7dbeb875dd739a7ff2ce0f6cece69598dc0fb,8,13,0.61538,example_detail example_result large_detail medium_detail medium_result small_detail small_result work_detail,,,large_result regression saved_detail saved_result work_result
+transit,5,5,81b77a88b9b6d4b77634265af9a5ed07beb924853b1ad724771e0aa5e2bd96cb,9,13,0.69231,saved_detail,,,large_result regression saved_result work_result
+transit,6,6,c59e5b1ce37b46254db9ea8b75378fe3c23539d350389bbaaf1d18d675e88a32,9,13,0.69231,,,,large_result regression saved_result work_result
+calendar,0,0,4b57c1c8c158d3de20af8f828fc2afa1f47c46a6e2f81f1a7bdbd44093e601bc,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+calendar,1,1,4b57c1c8c158d3de20af8f828fc2afa1f47c46a6e2f81f1a7bdbd44093e601bc,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+calendar,2,2,4b57c1c8c158d3de20af8f828fc2afa1f47c46a6e2f81f1a7bdbd44093e601bc,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+calendar,3,3,4b57c1c8c158d3de20af8f828fc2afa1f47c46a6e2f81f1a7bdbd44093e601bc,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result regression saved_detail saved_result small_detail small_result work_detail work_result
+calendar,4,4,dadee3db3e00deea0660f2ee288bf7c0a6dce6d1104e614c9ae7880a5f22b973,6,13,0.46154,example_detail large_detail medium_detail saved_detail small_detail work_detail,,,example_result large_result medium_result regression saved_result small_result work_result
+calendar,5,5,b8000d8d2b2f0a5ef7ef0de08e9469591b303d7d1fc2b8dac269f594e4234db3,12,13,0.92308,example_result large_result medium_result saved_result small_result work_result,,,regression
+calendar,6,6,4fc37663937bce4475585274b76ca89b02faf3ebf07bd5cb5ccf62a1d2ee6e9d,7,13,0.53846,,example_result large_result medium_result small_result work_result,example_result large_result medium_result small_result work_result,example_result large_result medium_result regression small_result work_result
+calendar,7,7,67b5cbcd799f05ff70ba5fff82188f7fbf2c4da807c52ac56dd08a3d70e0fa14,6,13,0.46154,,saved_result,example_result large_result medium_result saved_result small_result work_result,example_result large_result medium_result regression saved_result small_result work_result
+calendar,8,8,67b5cbcd799f05ff70ba5fff82188f7fbf2c4da807c52ac56dd08a3d70e0fa14,6,13,0.46154,,,example_result large_result medium_result saved_result small_result work_result,example_result large_result medium_result regression saved_result small_result work_result
+calendar,9,9,a5efec7aca49f42f96bc0304442f6fc82253438bec56fc03874da16e089c3ee3,11,13,0.84615,example_result large_result medium_result small_result work_result,,saved_result,regression saved_result
+calendar,10,10,a5efec7aca49f42f96bc0304442f6fc82253438bec56fc03874da16e089c3ee3,11,13,0.84615,,,saved_result,regression saved_result
+service,0,0,b29e028d488fcd2dddb0e5790274ffa9760e3bb5947ba41e5e49756ad440f460,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+service,1,1,b29e028d488fcd2dddb0e5790274ffa9760e3bb5947ba41e5e49756ad440f460,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+service,2,2,b29e028d488fcd2dddb0e5790274ffa9760e3bb5947ba41e5e49756ad440f460,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+service,3,3,b29e028d488fcd2dddb0e5790274ffa9760e3bb5947ba41e5e49756ad440f460,0,12,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result
+service,4,4,811b3d6893c7e225673b3c359c4f4e3c179a0207b25a7d422e3e52547ca510e8,12,12,1.0,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,
+service,5,5,811b3d6893c7e225673b3c359c4f4e3c179a0207b25a7d422e3e52547ca510e8,12,12,1.0,,,,
+paired,0,0,4cde52f5a6a1bd55fdaba850ab6a0eaa30524cd7add05de31f8969182d1cf227,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+paired,1,1,4cde52f5a6a1bd55fdaba850ab6a0eaa30524cd7add05de31f8969182d1cf227,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+paired,2,2,4cde52f5a6a1bd55fdaba850ab6a0eaa30524cd7add05de31f8969182d1cf227,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+paired,3,3,4cde52f5a6a1bd55fdaba850ab6a0eaa30524cd7add05de31f8969182d1cf227,0,13,0.0,,,,example_detail example_result large_detail large_result medium_detail medium_result report_format saved_detail saved_result small_detail small_result work_detail work_result
+paired,4,4,5fc4bc7d51a840d721431d6bdeb542dca98ee74e02ae62a7ef3957de3c9c3784,12,13,0.92308,example_detail example_result large_detail large_result medium_detail medium_result saved_detail saved_result small_detail small_result work_detail work_result,,,report_format
+paired,5,5,5fc4bc7d51a840d721431d6bdeb542dca98ee74e02ae62a7ef3957de3c9c3784,12,13,0.92308,,,,report_format
+paired,6,6,5fc4bc7d51a840d721431d6bdeb542dca98ee74e02ae62a7ef3957de3c9c3784,12,13,0.92308,,,,report_format
+paired,7,7,f3e4cea07627219083414861aad58414ac1c12ed5f7e652a6d6d73cc4d9f3f3b,13,13,1.0,report_format,,,
