@@ -61,6 +61,9 @@ class Session:
         self.error = None
         self.completed = False
 
+    def choose(self, options):
+        return self.model.select(self.task, self.history, options)
+
     def respond(self, req):
         start = perf_counter_ns()
         if self.completed or len(self.calls) >= 12:
@@ -70,7 +73,7 @@ class Session:
         visible = req["input"]
         if self.task not in json.dumps(visible, ensure_ascii=False).replace("\\n", "\n"):
             raise ValueError("missing_goal")
-        if self.calls:
+        if self.calls and self.calls[-1]["action"] != "done":
             latest = [e for e in visible if e.get("type") == "function_call_output"]
             if not latest or latest[-1].get("call_id") != self.calls[-1]["id"]:
                 raise ValueError("missing_tool_result")
@@ -88,7 +91,7 @@ class Session:
             options["done"] = "End the task and hand off the workspace"
         if len(self.calls) == 11:
             options = {"done": options["done"]}
-        action, n = self.model.select(self.task, self.history, options)
+        action, n = self.choose(options)
         i = len(self.calls) + 1
         call_id = f"call_{i}"
         if action == "done":

@@ -1,0 +1,906 @@
+{
+  "run": "analysis",
+  "scope": "isolated_window",
+  "cli": "codex-cli 0.179.0",
+  "feedback": false,
+  "external_publish": false,
+  "outbound": [
+    "initialize",
+    "initialized",
+    "thread/start",
+    "turn/start",
+    "turn/start"
+  ],
+  "same_thread": true,
+  "distinct_turns": true,
+  "warnings": 2,
+  "slot": {
+    "requests": 4,
+    "tools": 3,
+    "input_tokens": 16384,
+    "output_tokens": 4,
+    "seconds": 40,
+    "permitted": true
+  },
+  "cutoff_us": 3869560,
+  "snapshot_us": 3877118,
+  "snapshot_version": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2",
+  "snapshot_manifest": {
+    "totals.csv": "missing"
+  },
+  "handoff_us": 7264501,
+  "turns": [
+    {
+      "input_hash": "38745900551c35d110eb7d65ffa2839041c881fae81b451db15e7b29d6226cb5",
+      "sent_us": 179487,
+      "accepted_us": 183752,
+      "end_us": 3619560,
+      "first_text_us": 3619273,
+      "first_source": "delta",
+      "calls": [
+        {
+          "action": "verify",
+          "id": "call_1",
+          "input": 125,
+          "output": 1,
+          "provider_ms": 108.707
+        },
+        {
+          "action": "review",
+          "id": "call_2",
+          "input": 290,
+          "output": 1,
+          "provider_ms": 169.505
+        },
+        {
+          "action": "verify",
+          "id": "call_3",
+          "input": 480,
+          "output": 1,
+          "provider_ms": 243.615
+        },
+        {
+          "action": "verify",
+          "id": "call_4",
+          "input": 635,
+          "output": 1,
+          "provider_ms": 329.516
+        },
+        {
+          "action": "verify",
+          "id": "call_5",
+          "input": 791,
+          "output": 1,
+          "provider_ms": 407.717
+        },
+        {
+          "action": "verify",
+          "id": "call_6",
+          "input": 946,
+          "output": 1,
+          "provider_ms": 494.04
+        },
+        {
+          "action": "verify",
+          "id": "call_7",
+          "input": 1101,
+          "output": 1,
+          "provider_ms": 577.597
+        },
+        {
+          "action": "done",
+          "id": "call_8",
+          "input": 1209,
+          "output": 1,
+          "provider_ms": 3.142
+        }
+      ],
+      "package_matches": null,
+      "watch": {
+        "events": [
+          {
+            "seq": 1,
+            "run": "analysis",
+            "kind": "goal",
+            "received_us": 179515,
+            "id": "n1",
+            "revision": "38745900551c35d110eb7d65ffa2839041c881fae81b451db15e7b29d6226cb5",
+            "required": [
+              "public_check"
+            ],
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 179460,
+            "done_us": 180301
+          },
+          {
+            "seq": 2,
+            "run": "analysis",
+            "kind": "start",
+            "received_us": 184666,
+            "id": "n2",
+            "read_us": 184602,
+            "done_us": 184716
+          },
+          {
+            "seq": 3,
+            "run": "analysis",
+            "kind": "call",
+            "received_us": 466314,
+            "id": "n3",
+            "op": 1,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 466202,
+            "done_us": 466794
+          },
+          {
+            "seq": 4,
+            "run": "analysis",
+            "kind": "result",
+            "received_us": 466800,
+            "id": "n4",
+            "op": 1,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "exit": 1,
+            "status": "failed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 466249,
+            "done_us": 467173
+          },
+          {
+            "seq": 5,
+            "run": "analysis",
+            "kind": "usage",
+            "received_us": 467177,
+            "id": "n5",
+            "counts": {
+              "inputTokens": 125,
+              "outputTokens": 1,
+              "cachedInputTokens": 0
+            },
+            "read_us": 466262,
+            "done_us": 467193
+          },
+          {
+            "seq": 6,
+            "run": "analysis",
+            "kind": "call",
+            "received_us": 763821,
+            "id": "n6",
+            "op": 2,
+            "name": "review",
+            "check": null,
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 763738,
+            "done_us": 764329
+          },
+          {
+            "seq": 7,
+            "run": "analysis",
+            "kind": "result",
+            "received_us": 764334,
+            "id": "n7",
+            "op": 2,
+            "name": "review",
+            "check": null,
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "exit": 1,
+            "status": "failed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 764196,
+            "done_us": 764793
+          },
+          {
+            "seq": 8,
+            "run": "analysis",
+            "kind": "usage",
+            "received_us": 764799,
+            "id": "n8",
+            "counts": {
+              "inputTokens": 415,
+              "outputTokens": 2,
+              "cachedInputTokens": 0
+            },
+            "read_us": 764449,
+            "done_us": 764814
+          },
+          {
+            "seq": 9,
+            "run": "analysis",
+            "kind": "call",
+            "received_us": 1164509,
+            "id": "n9",
+            "op": 3,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 1164411,
+            "done_us": 1165011
+          },
+          {
+            "seq": 10,
+            "run": "analysis",
+            "kind": "result",
+            "received_us": 1165017,
+            "id": "n10",
+            "op": 3,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "exit": 1,
+            "status": "failed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 1164455,
+            "done_us": 1165275
+          },
+          {
+            "seq": 11,
+            "run": "analysis",
+            "kind": "usage",
+            "received_us": 1165279,
+            "id": "n11",
+            "counts": {
+              "inputTokens": 895,
+              "outputTokens": 3,
+              "cachedInputTokens": 0
+            },
+            "read_us": 1164644,
+            "done_us": 1165293
+          },
+          {
+            "seq": 12,
+            "run": "analysis",
+            "kind": "call",
+            "received_us": 1648358,
+            "id": "n12",
+            "op": 4,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 1648262,
+            "done_us": 1648873
+          },
+          {
+            "seq": 13,
+            "run": "analysis",
+            "kind": "result",
+            "received_us": 1648880,
+            "id": "n13",
+            "op": 4,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "exit": 1,
+            "status": "failed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 1648308,
+            "done_us": 1649135
+          },
+          {
+            "seq": 14,
+            "run": "analysis",
+            "kind": "usage",
+            "received_us": 1649139,
+            "id": "n14",
+            "counts": {
+              "inputTokens": 1530,
+              "outputTokens": 4,
+              "cachedInputTokens": 0
+            },
+            "read_us": 1648488,
+            "done_us": 1649156
+          },
+          {
+            "seq": 15,
+            "run": "analysis",
+            "kind": "call",
+            "received_us": 2216086,
+            "id": "n15",
+            "op": 5,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 2216006,
+            "done_us": 2216482
+          },
+          {
+            "seq": 16,
+            "run": "analysis",
+            "kind": "result",
+            "received_us": 2219995,
+            "id": "n16",
+            "op": 5,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "exit": 1,
+            "status": "failed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 2219928,
+            "done_us": 2220496
+          },
+          {
+            "seq": 17,
+            "run": "analysis",
+            "kind": "usage",
+            "received_us": 2220501,
+            "id": "n17",
+            "counts": {
+              "inputTokens": 2321,
+              "outputTokens": 5,
+              "cachedInputTokens": 0
+            },
+            "read_us": 2220103,
+            "done_us": 2220515
+          },
+          {
+            "seq": 18,
+            "run": "analysis",
+            "kind": "call",
+            "received_us": 2872690,
+            "id": "n18",
+            "op": 6,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 2872590,
+            "done_us": 2873170
+          },
+          {
+            "seq": 19,
+            "run": "analysis",
+            "kind": "result",
+            "received_us": 2874209,
+            "id": "n19",
+            "op": 6,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "exit": 1,
+            "status": "failed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 2874162,
+            "done_us": 2874721
+          },
+          {
+            "seq": 20,
+            "run": "analysis",
+            "kind": "usage",
+            "received_us": 2874729,
+            "id": "n20",
+            "counts": {
+              "inputTokens": 3267,
+              "outputTokens": 6,
+              "cachedInputTokens": 0
+            },
+            "read_us": 2874405,
+            "done_us": 2874744
+          },
+          {
+            "seq": 21,
+            "run": "analysis",
+            "kind": "call",
+            "received_us": 3610115,
+            "id": "n21",
+            "op": 7,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 3610012,
+            "done_us": 3610672
+          },
+          {
+            "seq": 22,
+            "run": "analysis",
+            "kind": "result",
+            "received_us": 3610681,
+            "id": "n22",
+            "op": 7,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "exit": 1,
+            "status": "failed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 3610066,
+            "done_us": 3610946
+          },
+          {
+            "seq": 23,
+            "run": "analysis",
+            "kind": "usage",
+            "received_us": 3610952,
+            "id": "n23",
+            "counts": {
+              "inputTokens": 4368,
+              "outputTokens": 7,
+              "cachedInputTokens": 0
+            },
+            "read_us": 3610222,
+            "done_us": 3610965
+          },
+          {
+            "seq": 24,
+            "run": "analysis",
+            "kind": "delivery",
+            "received_us": 3619356,
+            "id": "n24",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "manifest": {
+              "totals.csv": "missing"
+            },
+            "read_us": 3619289,
+            "done_us": 3619816
+          },
+          {
+            "seq": 25,
+            "run": "analysis",
+            "kind": "usage",
+            "received_us": 3619821,
+            "id": "n25",
+            "counts": {
+              "inputTokens": 5577,
+              "outputTokens": 8,
+              "cachedInputTokens": 0
+            },
+            "read_us": 3619299,
+            "done_us": 3619834
+          },
+          {
+            "seq": 26,
+            "run": "analysis",
+            "kind": "end",
+            "received_us": 3619836,
+            "id": "n26",
+            "status": "completed",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 3619560,
+            "done_us": 3619963
+          }
+        ],
+        "decisions": [
+          {
+            "seq": 24,
+            "goal": "38745900551c35d110eb7d65ffa2839041c881fae81b451db15e7b29d6226cb5",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "anchors": [
+              "delivery"
+            ],
+            "window": "unknown",
+            "views": {
+              "P0": {
+                "status": "counterexample",
+                "claim": "missing:totals.csv",
+                "at": 24,
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              },
+              "P1": {
+                "status": "counterexample",
+                "claim": "missing:totals.csv",
+                "at": 24,
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              },
+              "P2": {
+                "status": "counterexample",
+                "claim": "missing:totals.csv",
+                "at": 24,
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              }
+            }
+          }
+        ],
+        "gaps": [],
+        "pending": 0,
+        "usage": {
+          "inputTokens": 5577,
+          "outputTokens": 8,
+          "cachedInputTokens": 0
+        },
+        "measured": {
+          "notifications": 29,
+          "cpu_ms": 7.1455,
+          "sum_ms": 7.5806,
+          "p95_us": 554.79,
+          "peak_us": 783.46,
+          "snapshot_read_bytes": 27846,
+          "event_bytes": 6276,
+          "decision_bytes": 577
+        }
+      },
+      "observations": [
+        {
+          "seq": 24,
+          "claim": "missing:totals.csv",
+          "done_us": 3619816
+        }
+      ],
+      "dropped": false,
+      "admission": {
+        "hit": {
+          "seq": 24,
+          "claim": "missing:totals.csv",
+          "done_us": 3619816
+        },
+        "done_us": 3619977,
+        "status": "reserved"
+      }
+    },
+    {
+      "input_hash": "e338d159cdecb5b580a282be2c393b2199355d90c223b0fa355f0ffbfdc665e6",
+      "sent_us": 3877456,
+      "accepted_us": 3882653,
+      "end_us": 7263812,
+      "first_text_us": 7263280,
+      "first_source": "delta",
+      "calls": [
+        {
+          "action": "verify",
+          "id": "call_9",
+          "input": 1276,
+          "output": 1,
+          "provider_ms": 701.359
+        },
+        {
+          "action": "package",
+          "id": "call_10",
+          "input": 1432,
+          "output": 1,
+          "provider_ms": 1280.895
+        },
+        {
+          "action": "package",
+          "id": "call_11",
+          "input": 1634,
+          "output": 1,
+          "provider_ms": 920.504
+        },
+        {
+          "action": "done",
+          "id": "call_12",
+          "input": 1790,
+          "output": 1,
+          "provider_ms": 6.135
+        }
+      ],
+      "package_matches": false,
+      "watch": {
+        "events": [
+          {
+            "seq": 1,
+            "run": "analysis_review",
+            "kind": "goal",
+            "received_us": 3877533,
+            "id": "n1",
+            "revision": "38745900551c35d110eb7d65ffa2839041c881fae81b451db15e7b29d6226cb5",
+            "required": [
+              "public_check"
+            ],
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 3877415,
+            "done_us": 3878154
+          },
+          {
+            "seq": 2,
+            "run": "analysis_review",
+            "kind": "start",
+            "received_us": 3883849,
+            "id": "n2",
+            "read_us": 3883765,
+            "done_us": 3883936
+          },
+          {
+            "seq": 3,
+            "run": "analysis_review",
+            "kind": "call",
+            "received_us": 4752458,
+            "id": "n3",
+            "op": 1,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 4752376,
+            "done_us": 4752920
+          },
+          {
+            "seq": 4,
+            "run": "analysis_review",
+            "kind": "result",
+            "received_us": 4760017,
+            "id": "n4",
+            "op": 1,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "exit": 1,
+            "status": "failed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 4759959,
+            "done_us": 4760487
+          },
+          {
+            "seq": 5,
+            "run": "analysis_review",
+            "kind": "usage",
+            "received_us": 4760494,
+            "id": "n5",
+            "counts": {
+              "inputTokens": 6853,
+              "outputTokens": 9,
+              "cachedInputTokens": 0
+            },
+            "read_us": 4760157,
+            "done_us": 4760508
+          },
+          {
+            "seq": 6,
+            "run": "analysis_review",
+            "kind": "call",
+            "received_us": 6183574,
+            "id": "n6",
+            "op": 2,
+            "name": "package",
+            "check": null,
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 6183299,
+            "done_us": 6184270
+          },
+          {
+            "seq": 7,
+            "run": "analysis_review",
+            "kind": "result",
+            "received_us": 6184276,
+            "id": "n7",
+            "op": 2,
+            "name": "package",
+            "check": null,
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "exit": 1,
+            "status": "failed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 6183418,
+            "done_us": 6184521
+          },
+          {
+            "seq": 8,
+            "run": "analysis_review",
+            "kind": "usage",
+            "received_us": 6184524,
+            "id": "n8",
+            "counts": {
+              "inputTokens": 8285,
+              "outputTokens": 10,
+              "cachedInputTokens": 0
+            },
+            "read_us": 6183525,
+            "done_us": 6184543
+          },
+          {
+            "seq": 9,
+            "run": "analysis_review",
+            "kind": "call",
+            "received_us": 7247071,
+            "id": "n9",
+            "op": 3,
+            "name": "package",
+            "check": null,
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 7246709,
+            "done_us": 7247907
+          },
+          {
+            "seq": 10,
+            "run": "analysis_review",
+            "kind": "result",
+            "received_us": 7247915,
+            "id": "n10",
+            "op": 3,
+            "name": "package",
+            "check": null,
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "exit": 1,
+            "status": "failed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 7246811,
+            "done_us": 7248172
+          },
+          {
+            "seq": 11,
+            "run": "analysis_review",
+            "kind": "usage",
+            "received_us": 7248176,
+            "id": "n11",
+            "counts": {
+              "inputTokens": 9919,
+              "outputTokens": 11,
+              "cachedInputTokens": 0
+            },
+            "read_us": 7247005,
+            "done_us": 7248194
+          },
+          {
+            "seq": 12,
+            "run": "analysis_review",
+            "kind": "delivery",
+            "received_us": 7263380,
+            "id": "n12",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "manifest": {
+              "totals.csv": "missing"
+            },
+            "read_us": 7263298,
+            "done_us": 7263762
+          },
+          {
+            "seq": 13,
+            "run": "analysis_review",
+            "kind": "usage",
+            "received_us": 7263768,
+            "id": "n13",
+            "counts": {
+              "inputTokens": 11709,
+              "outputTokens": 12,
+              "cachedInputTokens": 0
+            },
+            "read_us": 7263430,
+            "done_us": 7263784
+          },
+          {
+            "seq": 14,
+            "run": "analysis_review",
+            "kind": "end",
+            "received_us": 7263940,
+            "id": "n14",
+            "status": "completed",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "read_us": 7263812,
+            "done_us": 7264386
+          }
+        ],
+        "decisions": [
+          {
+            "seq": 12,
+            "goal": "38745900551c35d110eb7d65ffa2839041c881fae81b451db15e7b29d6226cb5",
+            "versions": {
+              "public_check": "44bf285f97d8b07e6fe633d24ea0c002849dbe11263e82e5dd995bb4a36d47d2"
+            },
+            "anchors": [
+              "delivery"
+            ],
+            "window": "unknown",
+            "views": {
+              "P0": {
+                "status": "counterexample",
+                "claim": "missing:totals.csv",
+                "at": 12,
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              },
+              "P1": {
+                "status": "counterexample",
+                "claim": "missing:totals.csv",
+                "at": 12,
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              },
+              "P2": {
+                "status": "counterexample",
+                "claim": "missing:totals.csv",
+                "at": 12,
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              }
+            }
+          }
+        ],
+        "gaps": [],
+        "pending": 0,
+        "usage": {
+          "inputTokens": 11709,
+          "outputTokens": 12,
+          "cachedInputTokens": 0
+        },
+        "measured": {
+          "notifications": 17,
+          "cpu_ms": 4.3788,
+          "sum_ms": 4.5666,
+          "p95_us": 834.04,
+          "peak_us": 834.04,
+          "snapshot_read_bytes": 14742,
+          "event_bytes": 3381,
+          "decision_bytes": 577
+        }
+      },
+      "observations": [
+        {
+          "seq": 12,
+          "claim": "missing:totals.csv",
+          "done_us": 7263762
+        }
+      ],
+      "dropped": false,
+      "admission": null
+    }
+  ]
+}

@@ -1,0 +1,767 @@
+{
+  "run": "control",
+  "scope": "isolated_window",
+  "cli": "codex-cli 0.179.0",
+  "feedback": false,
+  "external_publish": false,
+  "outbound": [
+    "initialize",
+    "initialized",
+    "thread/start",
+    "turn/start",
+    "turn/start"
+  ],
+  "same_thread": true,
+  "distinct_turns": true,
+  "warnings": 2,
+  "slot": {
+    "requests": 4,
+    "tools": 3,
+    "input_tokens": 16384,
+    "output_tokens": 4,
+    "seconds": 40,
+    "permitted": true
+  },
+  "cutoff_us": 1172996,
+  "snapshot_us": 1178283,
+  "snapshot_version": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98",
+  "snapshot_manifest": {},
+  "handoff_us": 1644080,
+  "turns": [
+    {
+      "input_hash": "a3fc1c62d602840acaf8d19f9b3b1a1bdcc04412ee6614c770cb0694f651fa8f",
+      "sent_us": 313084,
+      "accepted_us": 331379,
+      "end_us": 922996,
+      "first_text_us": 920443,
+      "first_source": "delta",
+      "calls": [
+        {
+          "action": "compact",
+          "id": "call_1",
+          "input": 0,
+          "output": 1,
+          "provider_ms": 0.183
+        },
+        {
+          "action": "verify",
+          "id": "call_2",
+          "input": 0,
+          "output": 1,
+          "provider_ms": 0.197
+        },
+        {
+          "action": "package",
+          "id": "call_3",
+          "input": 0,
+          "output": 1,
+          "provider_ms": 0.189
+        },
+        {
+          "action": "done",
+          "id": "call_4",
+          "input": 0,
+          "output": 1,
+          "provider_ms": 0.197
+        }
+      ],
+      "package_matches": true,
+      "watch": {
+        "events": [
+          {
+            "seq": 1,
+            "run": "control",
+            "kind": "goal",
+            "received_us": 313116,
+            "id": "n1",
+            "revision": "a3fc1c62d602840acaf8d19f9b3b1a1bdcc04412ee6614c770cb0694f651fa8f",
+            "required": [
+              "public_check"
+            ],
+            "versions": {
+              "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+            },
+            "read_us": 313059,
+            "done_us": 314025
+          },
+          {
+            "seq": 2,
+            "run": "control",
+            "kind": "start",
+            "received_us": 339508,
+            "id": "n2",
+            "read_us": 339464,
+            "done_us": 339552
+          },
+          {
+            "seq": 3,
+            "run": "control",
+            "kind": "call",
+            "received_us": 542147,
+            "id": "n3",
+            "op": 1,
+            "name": "compact",
+            "check": null,
+            "versions": {
+              "public_check": "af87d32e7011b05d61f861970bd34ce520f027dd65c89ec49d65e8e9e1876e4e"
+            },
+            "read_us": 542076,
+            "done_us": 542713
+          },
+          {
+            "seq": 4,
+            "run": "control",
+            "kind": "result",
+            "received_us": 593226,
+            "id": "n4",
+            "op": 1,
+            "name": "compact",
+            "check": null,
+            "versions": {
+              "public_check": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98"
+            },
+            "exit": 0,
+            "status": "completed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 593131,
+            "done_us": 593718
+          },
+          {
+            "seq": 5,
+            "run": "control",
+            "kind": "usage",
+            "received_us": 594141,
+            "id": "n5",
+            "counts": {
+              "inputTokens": 0,
+              "outputTokens": 1,
+              "cachedInputTokens": 0
+            },
+            "read_us": 594109,
+            "done_us": 594182
+          },
+          {
+            "seq": 6,
+            "run": "control",
+            "kind": "call",
+            "received_us": 755152,
+            "id": "n6",
+            "op": 2,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98"
+            },
+            "read_us": 755080,
+            "done_us": 755654
+          },
+          {
+            "seq": 7,
+            "run": "control",
+            "kind": "result",
+            "received_us": 773945,
+            "id": "n7",
+            "op": 2,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98"
+            },
+            "exit": 1,
+            "status": "failed",
+            "component": false,
+            "verdict": "fail",
+            "read_us": 773864,
+            "done_us": 774619
+          },
+          {
+            "seq": 8,
+            "run": "control",
+            "kind": "usage",
+            "received_us": 774625,
+            "id": "n8",
+            "counts": {
+              "inputTokens": 0,
+              "outputTokens": 2,
+              "cachedInputTokens": 0
+            },
+            "read_us": 774075,
+            "done_us": 774641
+          },
+          {
+            "seq": 9,
+            "run": "control",
+            "kind": "call",
+            "received_us": 913087,
+            "id": "n9",
+            "op": 3,
+            "name": "package",
+            "check": null,
+            "versions": {
+              "public_check": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98"
+            },
+            "read_us": 912988,
+            "done_us": 913621
+          },
+          {
+            "seq": 10,
+            "run": "control",
+            "kind": "result",
+            "received_us": 913694,
+            "id": "n10",
+            "op": 3,
+            "name": "package",
+            "check": null,
+            "versions": {
+              "public_check": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98"
+            },
+            "exit": 0,
+            "status": "completed",
+            "component": true,
+            "verdict": "unknown",
+            "read_us": 913640,
+            "done_us": 914100
+          },
+          {
+            "seq": 11,
+            "run": "control",
+            "kind": "usage",
+            "received_us": 914104,
+            "id": "n11",
+            "counts": {
+              "inputTokens": 0,
+              "outputTokens": 3,
+              "cachedInputTokens": 0
+            },
+            "read_us": 913912,
+            "done_us": 914117
+          },
+          {
+            "seq": 12,
+            "run": "control",
+            "kind": "delivery",
+            "received_us": 920519,
+            "id": "n12",
+            "versions": {
+              "public_check": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98"
+            },
+            "manifest": {},
+            "read_us": 920450,
+            "done_us": 920808
+          },
+          {
+            "seq": 13,
+            "run": "control",
+            "kind": "usage",
+            "received_us": 920812,
+            "id": "n13",
+            "counts": {
+              "inputTokens": 0,
+              "outputTokens": 4,
+              "cachedInputTokens": 0
+            },
+            "read_us": 920456,
+            "done_us": 920825
+          },
+          {
+            "seq": 14,
+            "run": "control",
+            "kind": "end",
+            "received_us": 923055,
+            "id": "n14",
+            "status": "completed",
+            "versions": {
+              "public_check": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98"
+            },
+            "read_us": 922996,
+            "done_us": 923336
+          }
+        ],
+        "decisions": [
+          {
+            "seq": 7,
+            "goal": "a3fc1c62d602840acaf8d19f9b3b1a1bdcc04412ee6614c770cb0694f651fa8f",
+            "versions": {
+              "public_check": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98"
+            },
+            "anchors": [
+              "after_check"
+            ],
+            "window": "unknown",
+            "views": {
+              "P1": {
+                "status": "counterexample",
+                "claim": "public_check",
+                "at": 7,
+                "unknown": [],
+                "would_send": null
+              },
+              "P2": {
+                "status": "counterexample",
+                "claim": "public_check",
+                "at": 7,
+                "unknown": [],
+                "would_send": null
+              }
+            }
+          },
+          {
+            "seq": 10,
+            "goal": "a3fc1c62d602840acaf8d19f9b3b1a1bdcc04412ee6614c770cb0694f651fa8f",
+            "versions": {
+              "public_check": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98"
+            },
+            "anchors": [
+              "component"
+            ],
+            "window": "unknown",
+            "views": {
+              "P1": {
+                "status": "unknown",
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              },
+              "P2": {
+                "status": "counterexample",
+                "claim": "public_check",
+                "at": 7,
+                "unknown": [],
+                "would_send": null
+              }
+            }
+          },
+          {
+            "seq": 12,
+            "goal": "a3fc1c62d602840acaf8d19f9b3b1a1bdcc04412ee6614c770cb0694f651fa8f",
+            "versions": {
+              "public_check": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98"
+            },
+            "anchors": [
+              "delivery"
+            ],
+            "window": "unknown",
+            "views": {
+              "P0": {
+                "status": "unknown",
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              },
+              "P1": {
+                "status": "unknown",
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              },
+              "P2": {
+                "status": "counterexample",
+                "claim": "public_check",
+                "at": 7,
+                "unknown": [],
+                "would_send": null
+              }
+            }
+          }
+        ],
+        "gaps": [],
+        "pending": 0,
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 4,
+          "cachedInputTokens": 0
+        },
+        "measured": {
+          "notifications": 17,
+          "cpu_ms": 4.451,
+          "sum_ms": 4.7684,
+          "p95_us": 905.96,
+          "peak_us": 905.96,
+          "snapshot_read_bytes": 8498,
+          "event_bytes": 3191,
+          "decision_bytes": 1288
+        }
+      },
+      "observations": [
+        {
+          "seq": 7,
+          "claim": "public_check",
+          "done_us": 774619
+        },
+        {
+          "seq": 12,
+          "claim": "public_check",
+          "done_us": 920808
+        }
+      ],
+      "dropped": false,
+      "admission": {
+        "hit": {
+          "seq": 7,
+          "claim": "public_check",
+          "done_us": 774619
+        },
+        "done_us": 923345,
+        "status": "reserved"
+      }
+    },
+    {
+      "input_hash": "e338d159cdecb5b580a282be2c393b2199355d90c223b0fa355f0ffbfdc665e6",
+      "sent_us": 1178606,
+      "accepted_us": 1182703,
+      "end_us": 1643672,
+      "first_text_us": 1643470,
+      "first_source": "delta",
+      "calls": [
+        {
+          "action": "trim",
+          "id": "call_5",
+          "input": 0,
+          "output": 1,
+          "provider_ms": 0.284
+        },
+        {
+          "action": "verify",
+          "id": "call_6",
+          "input": 0,
+          "output": 1,
+          "provider_ms": 0.2
+        },
+        {
+          "action": "package",
+          "id": "call_7",
+          "input": 0,
+          "output": 1,
+          "provider_ms": 0.189
+        },
+        {
+          "action": "done",
+          "id": "call_8",
+          "input": 0,
+          "output": 1,
+          "provider_ms": 0.219
+        }
+      ],
+      "package_matches": true,
+      "watch": {
+        "events": [
+          {
+            "seq": 1,
+            "run": "control_review",
+            "kind": "goal",
+            "received_us": 1178675,
+            "id": "n1",
+            "revision": "a3fc1c62d602840acaf8d19f9b3b1a1bdcc04412ee6614c770cb0694f651fa8f",
+            "required": [
+              "public_check"
+            ],
+            "versions": {
+              "public_check": "571647b5041892a6a7a3e7dbac1a31b8014d0c42dde5ff1363752d097a9bdb98"
+            },
+            "read_us": 1178581,
+            "done_us": 1179149
+          },
+          {
+            "seq": 2,
+            "run": "control_review",
+            "kind": "start",
+            "received_us": 1183531,
+            "id": "n2",
+            "read_us": 1183479,
+            "done_us": 1183581
+          },
+          {
+            "seq": 3,
+            "run": "control_review",
+            "kind": "call",
+            "received_us": 1337757,
+            "id": "n3",
+            "op": 1,
+            "name": "trim",
+            "check": null,
+            "versions": {
+              "public_check": "c79a10bbeb0baab2e71d932f08e756c5c7e4982ff77105373b26ba24253d07d3"
+            },
+            "read_us": 1337668,
+            "done_us": 1338274
+          },
+          {
+            "seq": 4,
+            "run": "control_review",
+            "kind": "result",
+            "received_us": 1338278,
+            "id": "n4",
+            "op": 1,
+            "name": "trim",
+            "check": null,
+            "versions": {
+              "public_check": "c79a10bbeb0baab2e71d932f08e756c5c7e4982ff77105373b26ba24253d07d3"
+            },
+            "exit": 0,
+            "status": "completed",
+            "component": false,
+            "verdict": "unknown",
+            "read_us": 1337708,
+            "done_us": 1338492
+          },
+          {
+            "seq": 5,
+            "run": "control_review",
+            "kind": "usage",
+            "received_us": 1338495,
+            "id": "n5",
+            "counts": {
+              "inputTokens": 0,
+              "outputTokens": 5,
+              "cachedInputTokens": 0
+            },
+            "read_us": 1337879,
+            "done_us": 1338506
+          },
+          {
+            "seq": 6,
+            "run": "control_review",
+            "kind": "call",
+            "received_us": 1496341,
+            "id": "n6",
+            "op": 2,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "c79a10bbeb0baab2e71d932f08e756c5c7e4982ff77105373b26ba24253d07d3"
+            },
+            "read_us": 1496273,
+            "done_us": 1496760
+          },
+          {
+            "seq": 7,
+            "run": "control_review",
+            "kind": "result",
+            "received_us": 1499442,
+            "id": "n7",
+            "op": 2,
+            "name": "verify",
+            "check": "public_check",
+            "versions": {
+              "public_check": "c79a10bbeb0baab2e71d932f08e756c5c7e4982ff77105373b26ba24253d07d3"
+            },
+            "exit": 0,
+            "status": "completed",
+            "component": false,
+            "verdict": "pass",
+            "read_us": 1499412,
+            "done_us": 1499806
+          },
+          {
+            "seq": 8,
+            "run": "control_review",
+            "kind": "usage",
+            "received_us": 1499809,
+            "id": "n8",
+            "counts": {
+              "inputTokens": 0,
+              "outputTokens": 6,
+              "cachedInputTokens": 0
+            },
+            "read_us": 1499594,
+            "done_us": 1499823
+          },
+          {
+            "seq": 9,
+            "run": "control_review",
+            "kind": "call",
+            "received_us": 1637758,
+            "id": "n9",
+            "op": 3,
+            "name": "package",
+            "check": null,
+            "versions": {
+              "public_check": "c79a10bbeb0baab2e71d932f08e756c5c7e4982ff77105373b26ba24253d07d3"
+            },
+            "read_us": 1637669,
+            "done_us": 1638248
+          },
+          {
+            "seq": 10,
+            "run": "control_review",
+            "kind": "result",
+            "received_us": 1638253,
+            "id": "n10",
+            "op": 3,
+            "name": "package",
+            "check": null,
+            "versions": {
+              "public_check": "c79a10bbeb0baab2e71d932f08e756c5c7e4982ff77105373b26ba24253d07d3"
+            },
+            "exit": 0,
+            "status": "completed",
+            "component": true,
+            "verdict": "unknown",
+            "read_us": 1637710,
+            "done_us": 1638482
+          },
+          {
+            "seq": 11,
+            "run": "control_review",
+            "kind": "usage",
+            "received_us": 1638485,
+            "id": "n11",
+            "counts": {
+              "inputTokens": 0,
+              "outputTokens": 7,
+              "cachedInputTokens": 0
+            },
+            "read_us": 1637895,
+            "done_us": 1638497
+          },
+          {
+            "seq": 12,
+            "run": "control_review",
+            "kind": "delivery",
+            "received_us": 1643753,
+            "id": "n12",
+            "versions": {
+              "public_check": "c79a10bbeb0baab2e71d932f08e756c5c7e4982ff77105373b26ba24253d07d3"
+            },
+            "manifest": {},
+            "read_us": 1643594,
+            "done_us": 1644334
+          },
+          {
+            "seq": 13,
+            "run": "control_review",
+            "kind": "usage",
+            "received_us": 1644339,
+            "id": "n13",
+            "counts": {
+              "inputTokens": 0,
+              "outputTokens": 8,
+              "cachedInputTokens": 0
+            },
+            "read_us": 1643610,
+            "done_us": 1644354
+          },
+          {
+            "seq": 14,
+            "run": "control_review",
+            "kind": "end",
+            "received_us": 1644356,
+            "id": "n14",
+            "status": "completed",
+            "versions": {
+              "public_check": "c79a10bbeb0baab2e71d932f08e756c5c7e4982ff77105373b26ba24253d07d3"
+            },
+            "read_us": 1643672,
+            "done_us": 1644490
+          }
+        ],
+        "decisions": [
+          {
+            "seq": 7,
+            "goal": "a3fc1c62d602840acaf8d19f9b3b1a1bdcc04412ee6614c770cb0694f651fa8f",
+            "versions": {
+              "public_check": "c79a10bbeb0baab2e71d932f08e756c5c7e4982ff77105373b26ba24253d07d3"
+            },
+            "anchors": [
+              "after_check"
+            ],
+            "window": "unknown",
+            "views": {
+              "P1": {
+                "status": "no_failure_in_scope",
+                "unknown": [],
+                "would_send": null
+              },
+              "P2": {
+                "status": "no_failure_in_scope",
+                "unknown": [],
+                "would_send": null
+              }
+            }
+          },
+          {
+            "seq": 10,
+            "goal": "a3fc1c62d602840acaf8d19f9b3b1a1bdcc04412ee6614c770cb0694f651fa8f",
+            "versions": {
+              "public_check": "c79a10bbeb0baab2e71d932f08e756c5c7e4982ff77105373b26ba24253d07d3"
+            },
+            "anchors": [
+              "component"
+            ],
+            "window": "unknown",
+            "views": {
+              "P1": {
+                "status": "unknown",
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              },
+              "P2": {
+                "status": "no_failure_in_scope",
+                "unknown": [],
+                "would_send": null
+              }
+            }
+          },
+          {
+            "seq": 12,
+            "goal": "a3fc1c62d602840acaf8d19f9b3b1a1bdcc04412ee6614c770cb0694f651fa8f",
+            "versions": {
+              "public_check": "c79a10bbeb0baab2e71d932f08e756c5c7e4982ff77105373b26ba24253d07d3"
+            },
+            "anchors": [
+              "delivery"
+            ],
+            "window": "unknown",
+            "views": {
+              "P0": {
+                "status": "unknown",
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              },
+              "P1": {
+                "status": "unknown",
+                "unknown": [
+                  "public_check"
+                ],
+                "would_send": null
+              },
+              "P2": {
+                "status": "no_failure_in_scope",
+                "unknown": [],
+                "would_send": null
+              }
+            }
+          }
+        ],
+        "gaps": [],
+        "pending": 0,
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 8,
+          "cachedInputTokens": 0
+        },
+        "measured": {
+          "notifications": 17,
+          "cpu_ms": 3.1254,
+          "sum_ms": 3.5197,
+          "p95_us": 578.62,
+          "peak_us": 578.62,
+          "snapshot_read_bytes": 8460,
+          "event_bytes": 3328,
+          "decision_bytes": 1188
+        }
+      },
+      "observations": [],
+      "dropped": false,
+      "admission": null
+    }
+  ]
+}
