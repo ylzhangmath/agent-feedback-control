@@ -1,0 +1,66 @@
+{
+  "baseline_tasks_match": true,
+  "block": {
+    "": 264,
+    "local": 1
+  },
+  "changed": {
+    "flat": 15,
+    "gain": 54,
+    "loss": 14
+  },
+  "cycle_audit": {
+    "": 124,
+    "exchange": 22,
+    "flat": 119
+  },
+  "direction": {
+    "?": 86,
+    "failed": 64,
+    "materials": 115
+  },
+  "drop": {
+    "0": 200,
+    "1": 2,
+    "None": 63
+  },
+  "frozen_first_spent": [
+    0.066667
+  ],
+  "info_unknown": 170,
+  "issue": {
+    "": 250,
+    "incomplete": 15
+  },
+  "joint": {
+    "0": 35,
+    "?": 230
+  },
+  "legacy": {
+    "cycles": 253,
+    "joint_unknown": 604,
+    "points": 11143,
+    "runs": 208,
+    "uncapped_extra": 0
+  },
+  "loop": {
+    "none": 124,
+    "structural": 141
+  },
+  "ready": {
+    "?": 133,
+    "no": 132
+  },
+  "reserve": {
+    "False": 4,
+    "True": 261
+  },
+  "strict": {
+    "?": 265
+  },
+  "visible_gains": 5,
+  "visible_losses": 0,
+  "window": {
+    "?": 265
+  }
+}

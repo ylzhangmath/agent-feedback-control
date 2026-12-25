@@ -1,0 +1,8 @@
+layer,tasks,eligible,hit,points,known,alarms,full,future_requests,future_metered,future_tools,later_gain,later_loss,later_higher,later_full,recovery,early_risk,delivered,budget,truncated,no_hit_delivered,no_hit_incomplete
+S0,24,24,4,265,250,82,2,4,4,4,0,0,0,2,0,0,0,4,0,17,3
+S1,24,24,4,265,250,86,2,4,4,4,0,0,0,2,0,0,0,4,0,17,3
+S2,24,24,20,265,201,148,10,20,19,12,7,0,7,9,6,5,13,5,2,4,0
+S3,24,24,19,265,201,142,10,19,18,11,6,0,6,9,6,5,13,5,1,4,1
+S4,24,24,15,265,201,127,8,15,15,11,5,1,5,9,5,5,10,5,0,7,2
+S5,24,24,14,265,174,122,8,14,14,10,4,1,4,8,4,4,9,5,0,8,2
+simple,24,24,21,265,262,115,15,21,20,15,5,0,5,15,5,4,17,3,1,0,3

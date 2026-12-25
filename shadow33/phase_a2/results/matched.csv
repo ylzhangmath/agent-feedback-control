@@ -1,0 +1,13 @@
+capacity,steps,world,view,measured,can_submit,first_S5,S2,S3,S4,S5,strict,delivery,information,info_status,period
+40,5,repeat,open,1,0,4,Y,Y,Y,Y,no_gain,4,4,known,1
+40,5,repeat,masked,1,0,4,Y,Y,Y,Y,?,4,4,?,1
+40,5,explore,open,5,1,,Y,N,N,N,progress,4,0,known,0
+40,5,explore,masked,5,1,4,Y,Y,Y,Y,?,4,4,?,1
+100,11,repeat,open,1,0,7,Y,Y,Y,Y,no_gain,10,10,known,1
+100,11,repeat,masked,1,0,7,Y,Y,Y,Y,?,10,10,?,1
+100,11,explore,open,11,1,,Y,N,N,N,progress,10,0,known,0
+100,11,explore,masked,11,1,7,Y,Y,Y,Y,?,10,10,?,1
+250,26,repeat,open,1,0,16,Y,Y,Y,Y,no_gain,25,25,known,1
+250,26,repeat,masked,1,0,16,Y,Y,Y,Y,?,25,25,?,1
+250,26,explore,open,26,1,,Y,N,N,N,progress,25,0,known,0
+250,26,explore,masked,26,1,16,Y,Y,Y,Y,?,25,25,?,1
