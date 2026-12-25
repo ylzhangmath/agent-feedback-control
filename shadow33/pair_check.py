@@ -74,12 +74,12 @@ def grade(name, write, version, target_hash):
         return ok, ok and json.loads(extra.stdout) == [s.strip().lower() for s in inputs]
 
 
-def verify_record(row):
+def verify_record(row, *, trio=False):
     name, offset, arm = row["run"], row["offset"], row["arm"]
     require(name in ORDER and offset in range(len(ORDER[name])), "unplanned task")
     draft, review = row["turns"]
-    message = review_message(name, arm, draft)
-    audit = audit_execution(row, "paired_dev", message, arm == "F")
+    message = review_message(name, arm, draft, trio=trio)
+    audit = audit_execution(row, "trio_dev" if trio else "paired_dev", message, arm != "R")
     calls = review["calls"]
     require(row["slot"] == prebook() and 0 < row["message_tokens"] <= MESSAGE_CAP
             and row["received"] == [digest(message)]*len(calls), "review delivery or quota")
@@ -111,8 +111,8 @@ def verify_record(row):
                 review_us=row["handoff_us"]-review["sent_us"], warnings=row["warnings"])
 
 
-def verify(rows):
-    require([(x["run"], x["offset"], x["arm"]) for x in rows] == list(schedule()),
+def verify(rows, *, trio=False):
+    require([(x["run"], x["offset"], x["arm"]) for x in rows] == list(schedule(trio=trio)),
             "missing, duplicated or reordered arm")
     history, lengths = {}, {}
     scores = []
@@ -121,7 +121,7 @@ def verify(rows):
         require(history.setdefault(name, row["history_hash"]) == row["history_hash"], "unequal history")
         require(lengths.setdefault((name, row["arm"]), row["message_tokens"]) == row["message_tokens"],
                 "inconsistent token count")
-        scores.append(verify_record(row))
+        scores.append(verify_record(row, trio=trio))
     return scores
 
 

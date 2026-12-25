@@ -1,0 +1,392 @@
+{
+  "original": {
+    "conditions": 2,
+    "totals": {
+      "R": {
+        "wrote": 0,
+        "fixed": 0,
+        "correct": 0,
+        "delivered": 0,
+        "write_first": 0,
+        "correct_first": 0,
+        "repeat_write": 0,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 8,
+        "tools": 6,
+        "message_tokens": 56,
+        "input_tokens": 8338,
+        "review_us": 6986238,
+        "replay_tools": 14,
+        "replay_us": 2272352
+      },
+      "F": {
+        "wrote": 0,
+        "fixed": 0,
+        "correct": 0,
+        "delivered": 0,
+        "write_first": 0,
+        "correct_first": 0,
+        "repeat_write": 0,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 8,
+        "tools": 6,
+        "message_tokens": 83,
+        "input_tokens": 8403,
+        "review_us": 6034967,
+        "replay_tools": 14,
+        "replay_us": 2220337
+      },
+      "P": {
+        "wrote": 0,
+        "fixed": 0,
+        "correct": 0,
+        "delivered": 0,
+        "write_first": 0,
+        "correct_first": 0,
+        "repeat_write": 0,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 8,
+        "tools": 6,
+        "message_tokens": 157,
+        "input_tokens": 9188,
+        "review_us": 4791713,
+        "replay_tools": 14,
+        "replay_us": 2291776
+      }
+    },
+    "contrasts": {
+      "P-F": {
+        "first_changed": 1,
+        "sequence_changed": 1,
+        "fixed": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "correct": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        }
+      },
+      "P-R": {
+        "first_changed": 0,
+        "sequence_changed": 2,
+        "fixed": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "correct": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        }
+      },
+      "F-R": {
+        "first_changed": 1,
+        "sequence_changed": 2,
+        "fixed": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "correct": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        }
+      }
+    }
+  },
+  "rotated": {
+    "conditions": 11,
+    "totals": {
+      "R": {
+        "wrote": 2,
+        "fixed": 2,
+        "correct": 2,
+        "delivered": 0,
+        "write_first": 2,
+        "correct_first": 1,
+        "repeat_write": 2,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 41,
+        "tools": 30,
+        "message_tokens": 308,
+        "input_tokens": 41679,
+        "review_us": 36591439,
+        "replay_tools": 77,
+        "replay_us": 12727843
+      },
+      "F": {
+        "wrote": 3,
+        "fixed": 2,
+        "correct": 2,
+        "delivered": 0,
+        "write_first": 3,
+        "correct_first": 2,
+        "repeat_write": 3,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 41,
+        "tools": 30,
+        "message_tokens": 458,
+        "input_tokens": 42327,
+        "review_us": 45621348,
+        "replay_tools": 77,
+        "replay_us": 13093272
+      },
+      "P": {
+        "wrote": 4,
+        "fixed": 3,
+        "correct": 3,
+        "delivered": 0,
+        "write_first": 4,
+        "correct_first": 3,
+        "repeat_write": 3,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 44,
+        "tools": 33,
+        "message_tokens": 865,
+        "input_tokens": 46782,
+        "review_us": 37378130,
+        "replay_tools": 77,
+        "replay_us": 12890524
+      }
+    },
+    "contrasts": {
+      "P-F": {
+        "first_changed": 3,
+        "sequence_changed": 5,
+        "fixed": {
+          "gained": 1,
+          "lost": 0,
+          "both": 2,
+          "neither": 8
+        },
+        "correct": {
+          "gained": 1,
+          "lost": 0,
+          "both": 2,
+          "neither": 8
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 11
+        }
+      },
+      "P-R": {
+        "first_changed": 3,
+        "sequence_changed": 5,
+        "fixed": {
+          "gained": 2,
+          "lost": 1,
+          "both": 1,
+          "neither": 7
+        },
+        "correct": {
+          "gained": 2,
+          "lost": 1,
+          "both": 1,
+          "neither": 7
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 11
+        }
+      },
+      "F-R": {
+        "first_changed": 2,
+        "sequence_changed": 4,
+        "fixed": {
+          "gained": 1,
+          "lost": 1,
+          "both": 1,
+          "neither": 8
+        },
+        "correct": {
+          "gained": 1,
+          "lost": 1,
+          "both": 1,
+          "neither": 8
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 11
+        }
+      }
+    }
+  },
+  "all": {
+    "conditions": 13,
+    "totals": {
+      "R": {
+        "wrote": 2,
+        "fixed": 2,
+        "correct": 2,
+        "delivered": 0,
+        "write_first": 2,
+        "correct_first": 1,
+        "repeat_write": 2,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 49,
+        "tools": 36,
+        "message_tokens": 364,
+        "input_tokens": 50017,
+        "review_us": 43577677,
+        "replay_tools": 91,
+        "replay_us": 15000195
+      },
+      "F": {
+        "wrote": 3,
+        "fixed": 2,
+        "correct": 2,
+        "delivered": 0,
+        "write_first": 3,
+        "correct_first": 2,
+        "repeat_write": 3,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 49,
+        "tools": 36,
+        "message_tokens": 541,
+        "input_tokens": 50730,
+        "review_us": 51656315,
+        "replay_tools": 91,
+        "replay_us": 15313609
+      },
+      "P": {
+        "wrote": 4,
+        "fixed": 3,
+        "correct": 3,
+        "delivered": 0,
+        "write_first": 4,
+        "correct_first": 3,
+        "repeat_write": 3,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 52,
+        "tools": 39,
+        "message_tokens": 1022,
+        "input_tokens": 55970,
+        "review_us": 42169843,
+        "replay_tools": 91,
+        "replay_us": 15182300
+      }
+    },
+    "contrasts": {
+      "P-F": {
+        "first_changed": 4,
+        "sequence_changed": 6,
+        "fixed": {
+          "gained": 1,
+          "lost": 0,
+          "both": 2,
+          "neither": 10
+        },
+        "correct": {
+          "gained": 1,
+          "lost": 0,
+          "both": 2,
+          "neither": 10
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 13
+        }
+      },
+      "P-R": {
+        "first_changed": 3,
+        "sequence_changed": 7,
+        "fixed": {
+          "gained": 2,
+          "lost": 1,
+          "both": 1,
+          "neither": 9
+        },
+        "correct": {
+          "gained": 2,
+          "lost": 1,
+          "both": 1,
+          "neither": 9
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 13
+        }
+      },
+      "F-R": {
+        "first_changed": 3,
+        "sequence_changed": 6,
+        "fixed": {
+          "gained": 1,
+          "lost": 1,
+          "both": 1,
+          "neither": 10
+        },
+        "correct": {
+          "gained": 1,
+          "lost": 1,
+          "both": 1,
+          "neither": 10
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 13
+        }
+      }
+    }
+  }
+}

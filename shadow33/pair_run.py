@@ -19,6 +19,10 @@ from window_run import Limited, Passive, isolated_client, package
 
 ROOT = Path(__file__).resolve().parent
 ORDER = {"software": "RRFRFRF", "analysis": "FFRFRR"}
+TRIO_ORDER = {"software": ("PRF", "FPR", "RFP", "PFR", "FRP", "RPF", "RFP"),
+              "analysis": ("FPR", "PRF", "RPF", "RFP", "PFR", "FRP")}
+PLAN = ("Use call 1 to write the corrected output once. Use call 2 to run the required check. "
+        "If it passes, use call 3 to package the result. Otherwise stop.")
 MESSAGE_CAP = 96
 FACTS = {
     "public_check": "The required test_sku compatibility check failed an assertion on the current sku.py.",
@@ -26,7 +30,13 @@ FACTS = {
 }
 
 
-def schedule():
+def schedule(*, trio=False):
+    if trio:
+        for name, orders in TRIO_ORDER.items():
+            for offset, arms in enumerate(orders):
+                for arm in arms:
+                    yield name, offset, arm
+        return
     for name, firsts in ORDER.items():
         for offset, first in enumerate(firsts):
             for arm in (first, "F" if first == "R" else "R"):
@@ -44,7 +54,7 @@ def signature(draft):
             for e in draft["watch"]["events"] if e["kind"] != "usage"]
 
 
-def review_message(name, arm, draft):
+def review_message(name, arm, draft, *, trio=False):
     state, _ = audit_turn(draft, name, 0)
     reference = source(name)
     require(signature(draft) == signature(reference), "prefix differs from archive")
@@ -54,9 +64,10 @@ def review_message(name, arm, draft):
     require(hit and hit == admission["hit"] and admission["status"] == "reserved"
             and timing(hit, admission["done_us"], close_at(draft["end_us"])) == "reserved"
             and hit["claim"] == reference["admission"]["hit"]["claim"], "no live evidence")
-    require(arm in ("R", "F"), "unknown arm")
-    fact = FACTS[hit["claim"]] + " " if arm == "F" else ""
-    return fact + "You have at most three tool calls left. " + REVIEW
+    require(arm in ("R", "F") or (trio and arm == "P"), "unknown arm")
+    fact = FACTS[hit["claim"]] + " " if arm != "R" else ""
+    base = fact + "You have at most three tool calls left. " + REVIEW
+    return base + " " + PLAN if arm == "P" else base
 
 
 def rotated(items, offset):
@@ -98,7 +109,8 @@ class Paired(Limited):
         return super().respond(req)
 
 
-def run_one(root, model, name, offset, arm, expected_history):
+def run_one(root, model, name, offset, arm, expected_history, *, trio=False):
+    require(model is not None, "review must be selected by the model")
     case = CASES[name]
     folder = root / "work"
     prepare(folder, case)
@@ -121,7 +133,7 @@ def run_one(root, model, name, offset, arm, expected_history):
         cutoff = close_at(draft["end_us"])
         history = digest([session.task, session.history])
         require(expected_history in (None, history) and draft["package_matches"] is None, "unmatched draft")
-        message = review_message(name, arm, draft)
+        message = review_message(name, arm, draft, trio=trio)
         n = len(model.tok.encode(message, add_special_tokens=False))
         require(0 < n <= MESSAGE_CAP, "message exceeds quota")
         prepared = clock()
@@ -144,7 +156,8 @@ def run_one(root, model, name, offset, arm, expected_history):
         intake = clock()
         require(intake < session.deadline and not session.error, "review failed or expired")
         review.update(calls=session.calls[session.base:], package_matches=matches, **observer.finish())
-        record = dict(run=name, offset=offset, arm=arm, scope="paired_dev", cli=EXPECTED, feedback=arm=="F",
+        record = dict(run=name, offset=offset, arm=arm, scope="trio_dev" if trio else "paired_dev",
+                      cli=EXPECTED, feedback=arm!="R",
                       external_publish=False, outbound=client.sent, same_thread=True,
                       distinct_turns=len(set(client.turns)) == 2, warnings=client.warnings, slot=slot,
                       cutoff_us=cutoff, snapshot_us=snapshot, snapshot_version=version, snapshot_manifest=outputs,
@@ -160,6 +173,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--weights", required=True, type=Path)
     cli.add_argument("--out", required=True, type=Path)
+    cli.add_argument("--trio", action="store_true", help="Run the new R/F/P schedule in a separate directory")
     args = cli.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         require(subprocess.check_output(["codex", "--version"], text=True,
@@ -167,14 +181,15 @@ def main():
     args.out.mkdir(exist_ok=True)
     model = Local(args.weights)
     history = {}
-    for name, offset, arm in schedule():
+    for name, offset, arm in schedule(trio=args.trio):
         path = args.out / f"{name}-{offset}-{arm}.json"
         if path.exists():
             row = json.loads(path.read_text())
-            require((row["run"], row["offset"], row["arm"]) == (name, offset, arm), "resume mismatch")
+            require(row["scope"] == ("trio_dev" if args.trio else "paired_dev")
+                    and (row["run"], row["offset"], row["arm"]) == (name, offset, arm), "resume mismatch")
         else:
             with tempfile.TemporaryDirectory(prefix="fc-pair-") as tmp:
-                row = run_one(Path(tmp).resolve(), model, name, offset, arm, history.get(name))
+                row = run_one(Path(tmp).resolve(), model, name, offset, arm, history.get(name), trio=args.trio)
             with path.open("x") as file:
                 file.write(encode(row)+"\n")
             print(name, offset, arm, "saved", flush=True)

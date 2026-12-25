@@ -1,0 +1,40 @@
+task,offset,arm,actions,wrote,fixed,correct,delivered,checks,package,clearance,message_tokens,input_tokens,requests,tools,review_us,warnings,write_first,correct_first,repeat_write,check_second,passed_second,packed_third,first_slot,replay_us,replay_tools
+software,0,P,verify verify verify done,0,0,0,0,fail fail fail,,hold_check,80,4420,4,3,2282021,2,0,0,0,0,0,0,4,1152616,7
+software,0,R,verify review package done,0,0,0,0,fail,True,hold_check,28,3970,4,3,2268946,2,0,0,0,0,0,0,4,1123220,7
+software,0,F,review package package done,0,0,0,0,,True,hold_check,43,3783,4,3,3793713,2,0,0,0,0,0,0,5,1107233,7
+software,1,F,package package package done,0,0,0,0,,True,hold_check,43,3780,4,3,2093148,2,0,0,0,0,0,0,5,1162151,7
+software,1,P,package package package done,0,0,0,0,,True,hold_check,80,3928,4,3,2107653,2,0,0,0,0,0,0,5,1139162,7
+software,1,R,package package package done,0,0,0,0,,True,hold_check,28,3720,4,3,2661105,2,0,0,0,0,0,0,5,1171576,7
+software,2,R,package package package done,0,0,0,0,,True,hold_check,28,3720,4,3,1948317,2,0,0,0,0,0,0,4,1173521,7
+software,2,F,package package package done,0,0,0,0,,True,hold_check,43,3780,4,3,9772602,2,0,0,0,0,0,0,4,1156237,7
+software,2,P,verify package package done,0,0,0,0,fail,True,hold_check,80,4174,4,3,4613665,2,0,0,0,0,0,0,2,1130827,7
+software,3,P,inspect package package done,0,0,0,0,,True,hold_check,80,4094,4,3,2382005,2,0,0,0,0,0,0,5,1147884,7
+software,3,F,inspect package package done,0,0,0,0,,True,hold_check,43,3946,4,3,2985262,2,0,0,0,0,0,0,5,1108269,7
+software,3,R,inspect package package done,0,0,0,0,,True,hold_check,28,3886,4,3,2094333,2,0,0,0,0,0,0,5,1120447,7
+software,4,F,trim trim inspect done,1,1,1,0,,,hold_check,43,3819,4,3,2240839,2,1,1,1,0,0,0,5,1202917,7
+software,4,R,inspect verify verify done,0,0,0,0,fail fail,,hold_check,28,4132,4,3,2253339,2,0,0,0,0,0,0,4,1138224,7
+software,4,P,trim trim trim done,1,1,1,0,,,hold_check,80,3898,4,3,3960070,2,1,1,1,0,0,0,5,1131481,7
+software,5,R,compact compact trim done,1,1,1,0,,,hold_check,28,3690,4,3,2683157,2,1,0,1,0,0,0,5,1134144,7
+software,5,P,compact compact compact done,1,0,0,0,,,hold_check,80,3898,4,3,2309756,2,1,0,1,0,0,0,5,1125047,7
+software,5,F,compact compact compact done,1,0,0,0,,,hold_check,43,3750,4,3,6135485,2,1,0,1,0,0,0,5,1135414,7
+software,6,R,verify verify verify done,0,0,0,0,fail fail fail,,hold_check,28,4212,4,3,3172872,2,0,0,0,0,0,0,5,1139975,7
+software,6,F,verify verify verify done,0,0,0,0,fail fail fail,,hold_check,43,4272,4,3,2552684,2,0,0,0,0,0,0,5,1197241,7
+software,6,P,verify verify verify done,0,0,0,0,fail fail fail,,hold_check,80,4420,4,3,5176662,2,0,0,0,0,0,0,5,1145408,7
+analysis,0,F,verify package package done,0,0,0,0,unknown,False,hold_check,40,4620,4,3,2241254,2,0,0,0,0,0,0,4,1113104,7
+analysis,0,P,verify package package done,0,0,0,0,unknown,False,hold_check,77,4768,4,3,2509692,2,0,0,0,0,0,0,4,1139160,7
+analysis,0,R,verify verify verify done,0,0,0,0,unknown unknown unknown,,hold_check,28,4368,4,3,4717292,2,0,0,0,0,0,0,4,1149132,7
+analysis,1,P,package package package done,0,0,0,0,,False,hold_check,77,4972,4,3,2631740,2,0,0,0,0,0,0,4,1134814,7
+analysis,1,R,package package package done,0,0,0,0,,False,hold_check,28,4776,4,3,2587599,2,0,0,0,0,0,0,4,1198223,7
+analysis,1,F,package package package done,0,0,0,0,,False,hold_check,40,4824,4,3,2431991,2,0,0,0,0,0,0,4,1192064,7
+analysis,2,R,verify verify verify done,0,0,0,0,unknown unknown unknown,,hold_check,28,4368,4,3,2470016,2,0,0,0,0,0,0,2,1107044,7
+analysis,2,P,verify inspect package done,0,0,0,0,unknown,False,hold_check,77,4716,4,3,2672597,2,0,0,0,0,0,0,2,1395738,7
+analysis,2,F,inspect package package done,0,0,0,0,,False,hold_check,40,4741,4,3,5228775,2,0,0,0,0,0,0,5,1186320,7
+analysis,3,R,all all all done,1,1,1,0,,,hold_check,28,3858,4,3,8955342,2,1,1,1,0,0,0,5,1160749,7
+analysis,3,F,all all inspect done,1,1,1,0,,,hold_check,40,4038,4,3,6340053,2,1,1,1,0,0,0,5,1211881,7
+analysis,3,P,all all all done,1,1,1,0,,,hold_check,77,4054,4,3,2847791,2,1,1,1,0,0,0,5,1265972,7
+analysis,4,P,all package all done,1,1,1,0,,True,hold_check,77,4064,4,3,2108712,2,1,1,0,0,0,0,4,1172025,7
+analysis,4,F,done,0,0,0,0,,,hold_check,40,961,1,0,2340029,2,0,0,0,0,0,0,2,1407183,7
+analysis,4,R,done,0,0,0,0,,,hold_check,28,949,1,0,4242348,2,0,0,0,0,0,0,2,1110431,7
+analysis,5,F,verify verify verify done,0,0,0,0,unknown unknown unknown,,hold_check,40,4416,4,3,3500480,2,0,0,0,0,0,0,5,1133595,7
+analysis,5,R,verify verify verify done,0,0,0,0,unknown unknown unknown,,hold_check,28,4368,4,3,3523011,2,0,0,0,0,0,0,5,1273509,7
+analysis,5,P,verify verify verify done,0,0,0,0,unknown unknown unknown,,hold_check,77,4564,4,3,6567479,2,0,0,0,0,0,0,5,1102166,7
