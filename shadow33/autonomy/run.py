@@ -33,7 +33,7 @@ def prepare(root, task):
 
 
 class Trial:
-    def __init__(self, folder, arm, start, initial, upstream):
+    def __init__(self, folder, arm, start, initial, upstream, journal=None):
         self.folder, self.arm, self.upstream = folder, arm, upstream
         self.start = start
         self.deadline = start/1e6+SECONDS
@@ -43,6 +43,13 @@ class Trial:
         self.calls, self.tools = [], []
         self.pending, self.received = [], {}
         self.next_reservation = None
+        self.journal = journal
+
+    def log(self, kind, data):
+        if self.journal:
+            self.journal.write(compact(dict(kind=kind, data=data))+b"\n")
+            self.journal.flush()
+            os.fsync(self.journal.fileno())
 
     def model(self, req):
         sent = us()
@@ -69,6 +76,7 @@ class Trial:
                                                b"DEEPSEEK_API_KEY", b"127.0.0.1")), "sensitive context")
         bound, limit = reserve(payload, len(messages), self.used_in, self.used_out, len(self.calls))
         self.next_reservation = dict(input=bound, output=limit)
+        self.log("reserve", self.next_reservation)
         before = us()
         raw = self.upstream(payload, left)
         usage, finish, ids, model = decode(raw)
@@ -85,6 +93,7 @@ class Trial:
                                wire_bytes=len(payload), input_digest=digest(payload)))
         self.used_in += inp
         self.used_out += out
+        self.log("usage", self.calls[-1])
         self.next_reservation = None
         require(len(set(ids)) == len(ids) and not set(ids).intersection(received), "duplicate calls")
         self.pending = ids
@@ -99,6 +108,7 @@ class Trial:
         rc, text, elapsed = execute(self.folder, cmd, min(10,self.deadline-time.monotonic()))
         done = us()
         state = snapshot(self.folder, self.prev)
+        self.log("receipt", dict(version=state, rc=rc, tool_us=elapsed, action=digest(cmd.encode())))
         require(all(state[k] == self.initial[k] for k in state if k not in ("report.py","report.csv")),
                 "protected inputs changed")
         kind = classify(cmd)
@@ -131,7 +141,7 @@ class Trial:
         return response
 
 
-def branch(task, arm):
+def branch(task, arm, journal):
     with tempfile.TemporaryDirectory(prefix="afc33-") as tmp:
         root = Path(tmp).resolve()
         start = us()
@@ -139,14 +149,20 @@ def branch(task, arm):
         start_note = us()
         message = prompt(task, arm, failure)
         note_us = us()-start_note
-        trial = Trial(root/"work", arm, start, initial, official)
+        trial = Trial(root/"work", arm, start, initial, official, journal)
+        trial.log("start", dict(task=task, arm=arm, initial=initial, setup_tools_us=setup_tools))
         trial.prompt = message
         rc = drive(root,trial,message)
         elapsed = us()-start
         clean = not trial.error and rc == 0 and not trial.pending and trial.calls and (
                 trial.calls[-1]["finish"] == "stop") and elapsed < SECONDS*1_000_000
-        require(trial.prev == snapshot(trial.folder,initial), "unobserved mutation")
-        grade = assess(trial.folder,task,bool(clean))
+        closing = snapshot(trial.folder,initial)
+        trial.log("close",dict(elapsed_us=elapsed, version=closing, error=trial.error))
+        if trial.prev != closing:
+            trial.error = trial.error or "unobserved mutation"
+            grade = None
+        else:
+            grade = assess(trial.folder,task,bool(clean))
         return dict(task=task, arm=arm, dsh=VERSION, initial=initial, evidence=failure,
                     setup_tools_us=setup_tools, prompt_digest=digest(message.encode()),
                     prompt_bytes=len(message.encode()), initial_feedback_us=note_us,
@@ -161,18 +177,34 @@ def schedule():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live",type=Path,required=True,help="New private directory, no paid retries")
+    parser.add_argument("--remaining",action="store_true",help="Only the three unstarted runs after incident 5")
     args = parser.parse_args()
     require("DEEPSEEK_API_KEY" in os.environ, "missing credential")
     require(charge(INPUT,OUTPUT)*len(schedule()) <= 3_200_000_000, "batch cap")
     probe()
-    args.live.mkdir(mode=0o700,exist_ok=False)
-    for task, arm in schedule():
+    if args.remaining:
+        require({p.name for p in args.live.iterdir()} == {f"outages-{a}.json" for a in "CADB"},
+                "unexpected recovery directory")
+        for arm in "CADB":
+            old = json.loads((args.live/f"outages-{arm}.json").read_text())
+            require(old["arm"]==arm and old["task"]=="outages" and old["unsettled"] is None
+                    and sum(c["peak_nano"] for c in old["calls"]) <= charge(INPUT,OUTPUT), "prior batch")
+        with (args.live/"cohorts-B.json").open("x") as f:
+            json.dump(dict(task="cohorts",arm="B",error="unobserved mutation", grade=None,
+                           reserved_nano=charge(INPUT,OUTPUT)),f)
+        selected = schedule()[5:]
+        require(selected == [("cohorts",a) for a in "DAC"], "unexpected order")
+    else:
+        args.live.mkdir(mode=0o700,exist_ok=False)
+        selected = schedule()
+    for task, arm in selected:
         print("starting", task, arm, flush=True)
-        row = branch(task, arm)
+        with (args.live/f"{task}-{arm}.journal").open("xb") as journal:
+            row = branch(task, arm, journal)
         with (args.live/f"{task}-{arm}.json").open("x") as f:
             json.dump(row,f)
         print("saved",task,arm,len(row["calls"]),len(row["tools"]),row["error"],
-              row["grade"]["quality"],flush=True)
+              (row["grade"] or {}).get("quality"),flush=True)
         require(not row["unsettled"], "uncertain usage, stop batch")
         require(row["error"] in (None, "budget","deadline","tool budget"), "integration failure")
 
