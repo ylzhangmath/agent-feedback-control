@@ -1,5 +1,6 @@
 """Two fixed turns in a disposable, local-only Codex App Server. No observer write channel."""
 import argparse
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -27,13 +28,15 @@ class Limited(Session):
         super().__init__(model, case)
         self.clock = clock
         self.stage = self.base = 0
+        self.message = REVIEW
+        self.deadline = DEADLINE
 
     def review(self):
         require(self.stage == 0 and self.completed, "draft still open")
         self.stage = 1
         self.base = len(self.calls)
         self.completed = False
-        self.history += "\nUser: " + REVIEW + "\n"
+        self.history += "\nUser: " + self.message + "\n"
 
     def choose(self, options):
         used = len(self.calls) - self.base
@@ -48,10 +51,10 @@ class Limited(Session):
         return super().choose(options)
 
     def respond(self, req):
-        limit = DEADLINE if self.stage else LATEST
+        limit = self.deadline if self.stage else LATEST
         require(self.clock() < limit, "expired request")
         if self.stage:
-            require(REVIEW in json.dumps(req["input"], ensure_ascii=False), "review not received")
+            require(self.message in json.dumps(req["input"], ensure_ascii=False), "review not received")
         events = super().respond(req)
         require(self.clock() < limit, "expired response")
         if self.completed:
@@ -194,9 +197,9 @@ class Client:
                 "provider or sandbox")
         self.tid = p["thread"]["id"]
 
-    def run(self, text, observer):
+    def run(self, text, observer, deadline=DEADLINE):
         stage = len(self.turns)
-        self.limit = DEADLINE if stage else LATEST
+        self.limit = min(deadline, DEADLINE) if stage else LATEST
         sent = self.send("turn/start", threadId=self.tid, input=[dict(type="text", text=text)])
         accepted = first = source = turn_id = response_id = message_id = final = None
         while True:
@@ -249,15 +252,34 @@ def package(folder, case):
     return body, matches
 
 
+@contextmanager
+def isolated_client(root, folder, clock, session, endpoint, run):
+    proc = launch(root, folder, endpoint.url)
+    client = Client(proc, clock)
+    try:
+        client.start(folder)
+        yield client
+    except Exception:
+        print("Stopped", run, client.sent, len(session.calls), "requests",
+              session.error.split(":")[0] if session.error else "", "elapsed_us", clock())
+        raise
+    finally:
+        proc.stdin.close()
+        try:
+            proc.wait(timeout=2)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.wait(timeout=2)
+        client.reader.join(timeout=2)
+        proc.stdout.close()
+
+
 def execute(root, run, case, endpoint, origin, clock):
     session = endpoint.session
     folder = root / "work"
     prepare(folder, case)
     files = sorted({*case["source"], case["target"], "project.py"})
-    proc = launch(root, folder, endpoint.url)
-    client = Client(proc, clock)
-    try:
-        client.start(folder)
+    with isolated_client(root, folder, clock, session, endpoint, run) as client:
         slot = prebook()
         require(sufficient(slot), "incomplete reservation")
         a = Passive(run, client.tid, folder, case, files, origin, clock, sufficient(slot))
@@ -286,19 +308,6 @@ def execute(root, run, case, endpoint, origin, clock):
                     outbound=client.sent, same_thread=True, distinct_turns=len(set(client.turns)) == 2,
                     warnings=client.warnings, slot=slot, cutoff_us=cutoff, snapshot_us=snapshot,
                     snapshot_version=version, snapshot_manifest=outputs, handoff_us=handoff, turns=[draft, review])
-    except Exception:
-        print("Stopped", run, client.sent, len(session.calls), "requests",
-              session.error.split(":")[0] if session.error else "", "elapsed_us", clock())
-        raise
-    finally:
-        proc.stdin.close()
-        try:
-            proc.wait(timeout=2)
-        except subprocess.TimeoutExpired:
-            os.killpg(proc.pid, signal.SIGKILL)
-            proc.wait(timeout=2)
-        client.reader.join(timeout=2)
-        proc.stdout.close()
 
 
 def main():

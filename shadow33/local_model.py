@@ -64,6 +64,9 @@ class Session:
     def choose(self, options):
         return self.model.select(self.task, self.history, options)
 
+    def tool_text(self, output):
+        return str(output)[:600]
+
     def respond(self, req):
         start = perf_counter_ns()
         if self.completed or len(self.calls) >= 12:
@@ -77,7 +80,7 @@ class Session:
             latest = [e for e in visible if e.get("type") == "function_call_output"]
             if not latest or latest[-1].get("call_id") != self.calls[-1]["id"]:
                 raise ValueError("missing_tool_result")
-            self.history += self.calls[-1]["action"] + " => " + str(latest[-1]["output"])[:600] + "\n"
+            self.history += self.calls[-1]["action"] + " => " + self.tool_text(latest[-1]["output"]) + "\n"
         options = {"inspect": "Inspect project sources and tests",
                    **{k: "Write output: " + v[0] for k, v in self.case["choices"].items()},
                    "verify": "Run the required check",

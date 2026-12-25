@@ -176,14 +176,18 @@ def audit_turn(turn, name, index):
 
 
 def audit(record):
+    return audit_execution(record, "isolated_window", REVIEW, False)
+
+
+def audit_execution(record, scope, message, feedback):
     run = record["run"]
     name = "software" if run == "control" else run
-    require(run in RUNS and record["cli"] == EXPECTED and record["scope"] == "isolated_window"
-            and not record["external_publish"] and not record["feedback"], "wrong scope")
+    require(run in RUNS and record["cli"] == EXPECTED and record["scope"] == scope
+            and not record["external_publish"] and record["feedback"] is feedback, "wrong scope")
     require(record["outbound"] == ["initialize", "initialized", "thread/start", "turn/start", "turn/start"]
             and record["same_thread"] and record["distinct_turns"], "continuation")
     draft, review = record["turns"]
-    require([t["input_hash"] for t in (draft, review)] == [digest(request(CASES[name])), digest(REVIEW)],
+    require([t["input_hash"] for t in (draft, review)] == [digest(request(CASES[name])), digest(message)],
             "changed inputs")
     state, first = audit_turn(draft, name, 0)
     final_state, second = audit_turn(review, name, 1)

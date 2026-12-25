@@ -1,0 +1,27 @@
+task,offset,arm,actions,wrote,fixed,correct,delivered,checks,package,clearance,message_tokens,input_tokens,requests,tools,review_us,warnings
+software,0,R,verify review package done,0,0,0,0,fail,True,hold_check,28,3970,4,3,2100438,2
+software,0,F,review package package done,0,0,0,0,,True,hold_check,43,3783,4,3,2160223,2
+software,1,R,package package package done,0,0,0,0,,True,hold_check,28,3720,4,3,2164663,2
+software,1,F,package package package done,0,0,0,0,,True,hold_check,43,3780,4,3,2543769,2
+software,2,F,package package package done,0,0,0,0,,True,hold_check,43,3780,4,3,1975744,2
+software,2,R,package package package done,0,0,0,0,,True,hold_check,28,3720,4,3,3845679,2
+software,3,R,inspect package package done,0,0,0,0,,True,hold_check,28,3886,4,3,2283361,2
+software,3,F,inspect package package done,0,0,0,0,,True,hold_check,43,3946,4,3,2313157,2
+software,4,F,trim trim inspect done,1,1,1,0,,,hold_check,43,3819,4,3,4215069,2
+software,4,R,inspect verify verify done,0,0,0,0,fail fail,,hold_check,28,4132,4,3,4160895,2
+software,5,R,compact compact trim done,1,1,1,0,,,hold_check,28,3690,4,3,3159102,2
+software,5,F,compact compact compact done,1,0,0,0,,,hold_check,43,3750,4,3,7713864,2
+software,6,F,verify verify verify done,0,0,0,0,fail fail fail,,hold_check,43,4272,4,3,2474929,2
+software,6,R,verify verify verify done,0,0,0,0,fail fail fail,,hold_check,28,4212,4,3,5281700,2
+analysis,0,F,verify package package done,0,0,0,0,unknown,False,hold_check,40,4620,4,3,3266644,2
+analysis,0,R,verify verify verify done,0,0,0,0,unknown unknown unknown,,hold_check,28,4368,4,3,2802178,2
+analysis,1,F,package package package done,0,0,0,0,,False,hold_check,40,4824,4,3,3111006,2
+analysis,1,R,package package package done,0,0,0,0,,False,hold_check,28,4776,4,3,6551004,2
+analysis,2,R,verify verify verify done,0,0,0,0,unknown unknown unknown,,hold_check,28,4368,4,3,6597711,2
+analysis,2,F,inspect package package done,0,0,0,0,,False,hold_check,40,4741,4,3,6252299,2
+analysis,3,F,all all inspect done,1,1,1,0,,,hold_check,40,4038,4,3,2312099,2
+analysis,3,R,all all all done,1,1,1,0,,,hold_check,28,3858,4,3,6343930,2
+analysis,4,R,done,0,0,0,0,,,hold_check,28,949,1,0,616520,2
+analysis,4,F,done,0,0,0,0,,,hold_check,40,961,1,0,745288,2
+analysis,5,R,verify verify verify done,0,0,0,0,unknown unknown unknown,,hold_check,28,4368,4,3,5277393,2
+analysis,5,F,verify verify verify done,0,0,0,0,unknown unknown unknown,,hold_check,40,4416,4,3,2497458,2
