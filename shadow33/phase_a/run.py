@@ -22,7 +22,7 @@ from projects import (
     deliverables,
 )
 from observe import Observer
-from functools import lru_cache
+from functools import lru_cache, partial
 
 CAP = dict(requests=30, tools=40, seconds=600, input=400000, output=25000)
 MAX_OUT = 6144
@@ -405,18 +405,37 @@ def settled(rows):
     )
 
 
+# One frozen interrupted prefix. Acknowledging its loss never settles that request.
+INCIDENT = "0f3ce3d328f0044ead2a6b38fa3f5d1bc0f0da169b3da9bd6787955f853e8665"
+
+
+def interrupted(rows):
+    return (
+        rows[0]["case"] == "transit"
+        and rows[-1].get("stop") == "response size"
+        and sha("".join(encode(x) + "\n" for x in rows).encode()) == INCIDENT
+    )
+
+
 def live():
     require(
         os.environ.get("DEEPSEEK_API_KEY") and len(set(ORDER)) == 24,
         "credential or plan",
     )
     shell.probe()
-    ROOT.mkdir(mode=0o700, exist_ok=True)
-    for k in ORDER:
+    require(ORDER[21:] == ["calendar", "service", "paired"], "order")
+    for k in ORDER[:21]:
+        rows = read(ROOT / k)
+        require(
+            rows[0]["case"] == k
+            and (interrupted(rows) if k == "transit" else settled(rows)),
+            "do not repeat a prior position",
+        )
+    for k in ORDER[21:]:
         dst = ROOT / k
         if not dst.exists():
             print("starting", k, flush=True)
-            one(k, dst, wire.official)
+            one(k, dst, partial(wire.official, response_limit=8_000_000))
         require(settled(read(dst)), "unsettled run; no automatic replay")
 
 

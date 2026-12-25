@@ -39,7 +39,7 @@ def patch():
         dict(insert=[dict(id="dev-workspace", name=str(HERE/"workspace.mjs"))])]
 
 
-def official(payload, timeout):
+def official(payload, timeout, *, response_limit=2_000_000):
     client = http.client.HTTPSConnection("api.deepseek.com", timeout=min(75, timeout))
     def expired(*_):
         raise TimeoutError("provider deadline")
@@ -50,8 +50,8 @@ def official(payload, timeout):
             "Content-Type": "application/json", "Authorization": "Bearer "+os.environ["DEEPSEEK_API_KEY"]})
         response = client.getresponse()
         require(response.status == 200, f"provider HTTP {response.status}")
-        raw = response.read(2_000_000)
-        require(len(raw) < 2_000_000, "response size")
+        raw = response.read(response_limit)
+        require(len(raw) < response_limit, "response size")
         return raw
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
