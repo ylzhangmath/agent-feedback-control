@@ -183,17 +183,33 @@ def main():
     require(charge(INPUT,OUTPUT)*len(schedule()) <= 3_200_000_000, "batch cap")
     probe()
     if args.remaining:
-        require({p.name for p in args.live.iterdir()} == {f"outages-{a}.json" for a in "CADB"},
-                "unexpected recovery directory")
+        names = {p.name for p in args.live.iterdir()}
+        base = {f"outages-{a}.json" for a in "CADB"}
+        require(base <= names, "unexpected recovery directory")
         for arm in "CADB":
             old = json.loads((args.live/f"outages-{arm}.json").read_text())
             require(old["arm"]==arm and old["task"]=="outages" and old["unsettled"] is None
                     and sum(c["peak_nano"] for c in old["calls"]) <= charge(INPUT,OUTPUT), "prior batch")
-        with (args.live/"cohorts-B.json").open("x") as f:
-            json.dump(dict(task="cohorts",arm="B",error="unobserved mutation", grade=None,
-                           reserved_nano=charge(INPUT,OUTPUT)),f)
+        missing = dict(task="cohorts",arm="B",error="unobserved mutation", grade=None,
+                       reserved_nano=charge(INPUT,OUTPUT))
+        if names == base:
+            with (args.live/"cohorts-B.json").open("x") as f:
+                json.dump(missing,f)
+        else:
+            base.add("cohorts-B.json")
+            require(json.loads((args.live/"cohorts-B.json").read_text()) == missing,
+                    "missing incident")
         selected = schedule()[5:]
         require(selected == [("cohorts",a) for a in "DAC"], "unexpected order")
+        while selected and (args.live/f"cohorts-{selected[0][1]}.json").exists():
+            task, arm = selected.pop(0)
+            base.update({f"cohorts-{arm}.json",f"cohorts-{arm}.journal"})
+            old = json.loads((args.live/f"cohorts-{arm}.json").read_text())
+            require(old["arm"] == arm and old["task"] == task and old["unsettled"] is None
+                    and old["error"] in (None, "protected inputs changed")
+                    and sum(c["peak_nano"] for c in old["calls"]) <= charge(INPUT,OUTPUT),
+                    "prior receipt unavailable")
+        require(names == base and selected, "unexpected records or batch closed")
     else:
         args.live.mkdir(mode=0o700,exist_ok=False)
         selected = schedule()
