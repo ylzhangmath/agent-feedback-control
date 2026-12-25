@@ -6,7 +6,7 @@
 
 **系统设计评审 v1.0**　[独立判断与 MVP v0.2 候选方案](design_review/README.md) · [32 轮研究证据矩阵](design_review/01-研究证据矩阵.md) · [真实 Agent 接入能力](design_review/03-挂载与平台.md) · [第 33 轮只读观测草案](design_review/10-第33轮草案.md)。
 
-**第 33 轮前置核验**　[三组等预算复核与步骤规划](shadow33/TRIO.md) · [逐步操作](shadow33/trio/paths.md) · [前次两组对照](shadow33/PAIR.md) · [交付窗口实测](shadow33/WINDOW.md) · [本地 Codex 接入](shadow33/README.md) · [正式观测准入表](shadow33/READINESS.md)。原菜单下三组均未修好两道开发题。轮换菜单后，反馈加规划比单独反馈多纠正一次，三组的完整交付率均为零。正式观测仍未启动。
+**第 33 轮前置核验**　[四组等预算复核与动态反馈](shadow33/DYNAMIC.md) · [逐步操作](shadow33/dynamic4/paths.md) · [逐次建议](shadow33/dynamic4/updates.csv) · [前次三组对照](shadow33/TRIO.md) · [交付窗口实测](shadow33/WINDOW.md) · [本地 Codex 接入](shadow33/README.md) · [正式观测准入表](shadow33/READINESS.md)。原菜单下四组均未修好两道开发题。计入菜单移位后，动态反馈和一次性规划修好了相同的 3 个条件。9 次复测建议均未被采纳，四组完整交付均为零。正式观测仍未启动。
 
 最后一轮在 96 道新题上分别运行两个本地模型。192 次执行中，原始 Agent 通过 25 次，末段简单修复 92 次，完整候选系统 87 次，等额增配自主工具 85 次。完整系统相对原始 Agent 有增益，对简单规则和增配工具均缺少胜出证据。结论限于可机械验收的受控任务。
 
