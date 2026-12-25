@@ -34,8 +34,8 @@ def progress(results, writers, valid):
                 check_second=int(checked), passed_second=int(passed), packed_third=int(packed))
 
 
-def score(rows):
-    scores = verify(rows, trio=True)
+def score(rows, *, dynamic=False):
+    scores = verify(rows, trio=not dynamic, dynamic=dynamic)
     valid = {name: feasible_writes(name) for name in TRIO_ORDER}
     first_menu = {}
     for row, s in zip(rows, scores, strict=True):
@@ -53,13 +53,13 @@ def score(rows):
     return scores
 
 
-def by_condition(scores):
+def by_condition(scores, arms=ARMS):
     groups = defaultdict(dict)
     for s in scores:
         group = groups[s["task"], s["offset"]]
         require(s["arm"] not in group, "duplicate arm")
         group[s["arm"]] = s
-    require(groups and all(set(g) == set(ARMS) for g in groups.values()), "incomplete triple")
+    require(groups and all(set(g) == set(arms) for g in groups.values()), "incomplete condition")
     return list(groups.values())
 
 
@@ -68,19 +68,21 @@ def compare(groups, arm, reference, metric):
     return dict(gained=cells[1,0], lost=cells[0,1], both=cells[1,1], neither=cells[0,0])
 
 
-def paths(scores):
+def paths(scores, arms=ARMS):
     """One side-by-side row per menu position, ordered by task and offset, not by result."""
     actions = {"inspect":"读项目", "review":"读产物", "verify":"检查", "package":"打包",
                "trim":"保留连字符", "compact":"删除连字符", "all":"计入退货", "sales":"忽略退货"}
     names = {"software":"软件", "analysis":"数据"}
-    lines = ["# 三组复核的逐步操作", "",
+    titles = {"R":"自行复核", "F":"针对性反馈", "P":"反馈加规划", "D":"动态反馈"}
+    header = "|任务及偏移|" + "".join(f"{titles[a]} {a}|" for a in arms)
+    lines = ["# " + ("四" if "D" in arms else "三") + "组复核的逐步操作", "",
              "同一行使用相同的出错草稿和初始工具顺序。偏移 0 是原菜单，其余行只检验位置敏感性。",
              "每格开头的数字是首次选择的位置。粗体表示最终产物通过独立验收，完整交付另标「已交付」。",
              "保留或删除连字符表示改写源码，计入或忽略退货表示生成汇总。各格只列实际选择，检查和打包的成败见[逐次得分](scores.csv)。",
-             "", "|任务及偏移|自行复核 R|针对性反馈 F|反馈加规划 P|", "|---|---|---|---|"]
-    for g in by_condition(scores):
+             "", header, "|" + "---|"*(len(arms)+1)]
+    for g in by_condition(scores, arms):
         cells = [names[g["R"]["task"]]+" "+str(g["R"]["offset"])]
-        for a in ARMS:
+        for a in arms:
             s = g[a]
             steps = s["actions"].split()[:-1]
             seq = " → ".join(actions[x] for x in steps) or "直接结束"
@@ -90,17 +92,17 @@ def paths(scores):
     return ("\n".join(lines)+"\n").encode()
 
 
-def summary(scores):
+def summary(scores, arms=ARMS, comparisons=CONTRASTS, extra=()):
     fields = ("wrote", *OUTCOMES, "write_first", "correct_first", "repeat_write", "check_second",
               "passed_second", "packed_third", "requests", "tools", "message_tokens", "input_tokens",
-              "review_us", "replay_tools", "replay_us")
+              "review_us", "replay_tools", "replay_us") + extra
     out = {}
     for label, selected in (("original", [s for s in scores if s["offset"] == 0]),
                             ("rotated", [s for s in scores if s["offset"] != 0]), ("all", scores)):
-        groups = by_condition(selected)
-        totals = {a: {k: sum(g[a][k] for g in groups) for k in fields} for a in ARMS}
+        groups = by_condition(selected, arms)
+        totals = {a: {k: sum(g[a][k] for g in groups) for k in fields} for a in arms}
         contrasts = {}
-        for a, b in CONTRASTS:
+        for a, b in comparisons:
             pairs = [(g[a]["actions"].split(), g[b]["actions"].split()) for g in groups]
             contrasts[a+"-"+b] = dict(first_changed=sum(x[0] != y[0] for x,y in pairs),
                                        sequence_changed=sum(x != y for x,y in pairs),

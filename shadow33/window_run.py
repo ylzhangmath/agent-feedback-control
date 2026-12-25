@@ -72,9 +72,10 @@ class Limited(Session):
 
 
 class Passive:
-    """Bounded, one-way observer queue. The host never waits for decisions to release or continue."""
-    def __init__(self, run, tid, folder, case, files, origin, clock, permitted):
+    """Bounded observer queue. Only the four-arm experiment subscribes to result prefixes."""
+    def __init__(self, run, tid, folder, case, files, origin, clock, permitted, receipts=None):
         self.watch = Watch(run, tid, folder, commands(case), {"public_check": files})
+        self.receipts = receipts
         self.watch.first = origin
         self.clock = clock
         self.permitted = permitted
@@ -109,6 +110,8 @@ class Passive:
                 d = w.views[-1] if w.views and w.views[-1]["seq"] == e["seq"] else None
                 claim = diagnostic(w.state, e, d)
                 e.update(read_us=at, done_us=self.clock())
+                if self.receipts is not None and e["kind"] == "result":
+                    self.receipts.put_nowait(tuple(w.events[:e["seq"]]))
                 if claim:
                     self.observations.append(dict(seq=e["seq"], claim=claim, done_us=e["done_us"]))
             if method == "turn/completed":

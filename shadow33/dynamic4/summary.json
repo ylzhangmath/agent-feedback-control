@@ -1,0 +1,545 @@
+{
+  "original": {
+    "conditions": 2,
+    "totals": {
+      "R": {
+        "wrote": 0,
+        "fixed": 0,
+        "correct": 0,
+        "delivered": 0,
+        "write_first": 0,
+        "correct_first": 0,
+        "repeat_write": 0,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 8,
+        "tools": 6,
+        "message_tokens": 56,
+        "input_tokens": 8338,
+        "review_us": 6091671,
+        "replay_tools": 14,
+        "replay_us": 2348851,
+        "advice_tokens": 56,
+        "updates": 0,
+        "free": 0,
+        "followed": 0,
+        "fits": 0
+      },
+      "F": {
+        "wrote": 0,
+        "fixed": 0,
+        "correct": 0,
+        "delivered": 0,
+        "write_first": 0,
+        "correct_first": 0,
+        "repeat_write": 0,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 8,
+        "tools": 6,
+        "message_tokens": 83,
+        "input_tokens": 8403,
+        "review_us": 6661128,
+        "replay_tools": 14,
+        "replay_us": 2327056,
+        "advice_tokens": 83,
+        "updates": 0,
+        "free": 0,
+        "followed": 0,
+        "fits": 0
+      },
+      "P": {
+        "wrote": 0,
+        "fixed": 0,
+        "correct": 0,
+        "delivered": 0,
+        "write_first": 0,
+        "correct_first": 0,
+        "repeat_write": 0,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 8,
+        "tools": 6,
+        "message_tokens": 157,
+        "input_tokens": 9188,
+        "review_us": 8172104,
+        "replay_tools": 14,
+        "replay_us": 2302407,
+        "advice_tokens": 157,
+        "updates": 0,
+        "free": 0,
+        "followed": 0,
+        "fits": 0
+      },
+      "D": {
+        "wrote": 0,
+        "fixed": 0,
+        "correct": 0,
+        "delivered": 0,
+        "write_first": 0,
+        "correct_first": 0,
+        "repeat_write": 0,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 8,
+        "tools": 6,
+        "message_tokens": 157,
+        "input_tokens": 9044,
+        "review_us": 6052712,
+        "replay_tools": 14,
+        "replay_us": 2305474,
+        "advice_tokens": 187,
+        "updates": 6,
+        "free": 4,
+        "followed": 0,
+        "fits": 0
+      }
+    },
+    "contrasts": {
+      "D-P": {
+        "first_changed": 0,
+        "sequence_changed": 1,
+        "fixed": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "correct": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        }
+      },
+      "D-F": {
+        "first_changed": 1,
+        "sequence_changed": 2,
+        "fixed": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "correct": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        }
+      },
+      "D-R": {
+        "first_changed": 0,
+        "sequence_changed": 1,
+        "fixed": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "correct": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 2
+        }
+      }
+    }
+  },
+  "rotated": {
+    "conditions": 11,
+    "totals": {
+      "R": {
+        "wrote": 2,
+        "fixed": 2,
+        "correct": 2,
+        "delivered": 0,
+        "write_first": 2,
+        "correct_first": 1,
+        "repeat_write": 2,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 41,
+        "tools": 30,
+        "message_tokens": 308,
+        "input_tokens": 41679,
+        "review_us": 39684766,
+        "replay_tools": 77,
+        "replay_us": 12622063,
+        "advice_tokens": 308,
+        "updates": 0,
+        "free": 0,
+        "followed": 0,
+        "fits": 0
+      },
+      "F": {
+        "wrote": 3,
+        "fixed": 2,
+        "correct": 2,
+        "delivered": 0,
+        "write_first": 3,
+        "correct_first": 2,
+        "repeat_write": 3,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 41,
+        "tools": 30,
+        "message_tokens": 458,
+        "input_tokens": 42327,
+        "review_us": 30847620,
+        "replay_tools": 77,
+        "replay_us": 12851449,
+        "advice_tokens": 458,
+        "updates": 0,
+        "free": 0,
+        "followed": 0,
+        "fits": 0
+      },
+      "P": {
+        "wrote": 4,
+        "fixed": 3,
+        "correct": 3,
+        "delivered": 0,
+        "write_first": 4,
+        "correct_first": 3,
+        "repeat_write": 3,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 44,
+        "tools": 33,
+        "message_tokens": 865,
+        "input_tokens": 46782,
+        "review_us": 39252534,
+        "replay_tools": 77,
+        "replay_us": 12571925,
+        "advice_tokens": 865,
+        "updates": 0,
+        "free": 0,
+        "followed": 0,
+        "fits": 0
+      },
+      "D": {
+        "wrote": 5,
+        "fixed": 3,
+        "correct": 3,
+        "delivered": 0,
+        "write_first": 4,
+        "correct_first": 3,
+        "repeat_write": 3,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 44,
+        "tools": 33,
+        "message_tokens": 865,
+        "input_tokens": 47192,
+        "review_us": 43095927,
+        "replay_tools": 77,
+        "replay_us": 12811191,
+        "advice_tokens": 1030,
+        "updates": 33,
+        "free": 22,
+        "followed": 1,
+        "fits": 4
+      }
+    },
+    "contrasts": {
+      "D-P": {
+        "first_changed": 0,
+        "sequence_changed": 4,
+        "fixed": {
+          "gained": 0,
+          "lost": 0,
+          "both": 3,
+          "neither": 8
+        },
+        "correct": {
+          "gained": 0,
+          "lost": 0,
+          "both": 3,
+          "neither": 8
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 11
+        }
+      },
+      "D-F": {
+        "first_changed": 3,
+        "sequence_changed": 6,
+        "fixed": {
+          "gained": 1,
+          "lost": 0,
+          "both": 2,
+          "neither": 8
+        },
+        "correct": {
+          "gained": 1,
+          "lost": 0,
+          "both": 2,
+          "neither": 8
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 11
+        }
+      },
+      "D-R": {
+        "first_changed": 3,
+        "sequence_changed": 6,
+        "fixed": {
+          "gained": 2,
+          "lost": 1,
+          "both": 1,
+          "neither": 7
+        },
+        "correct": {
+          "gained": 2,
+          "lost": 1,
+          "both": 1,
+          "neither": 7
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 11
+        }
+      }
+    }
+  },
+  "all": {
+    "conditions": 13,
+    "totals": {
+      "R": {
+        "wrote": 2,
+        "fixed": 2,
+        "correct": 2,
+        "delivered": 0,
+        "write_first": 2,
+        "correct_first": 1,
+        "repeat_write": 2,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 49,
+        "tools": 36,
+        "message_tokens": 364,
+        "input_tokens": 50017,
+        "review_us": 45776437,
+        "replay_tools": 91,
+        "replay_us": 14970914,
+        "advice_tokens": 364,
+        "updates": 0,
+        "free": 0,
+        "followed": 0,
+        "fits": 0
+      },
+      "F": {
+        "wrote": 3,
+        "fixed": 2,
+        "correct": 2,
+        "delivered": 0,
+        "write_first": 3,
+        "correct_first": 2,
+        "repeat_write": 3,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 49,
+        "tools": 36,
+        "message_tokens": 541,
+        "input_tokens": 50730,
+        "review_us": 37508748,
+        "replay_tools": 91,
+        "replay_us": 15178505,
+        "advice_tokens": 541,
+        "updates": 0,
+        "free": 0,
+        "followed": 0,
+        "fits": 0
+      },
+      "P": {
+        "wrote": 4,
+        "fixed": 3,
+        "correct": 3,
+        "delivered": 0,
+        "write_first": 4,
+        "correct_first": 3,
+        "repeat_write": 3,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 52,
+        "tools": 39,
+        "message_tokens": 1022,
+        "input_tokens": 55970,
+        "review_us": 47424638,
+        "replay_tools": 91,
+        "replay_us": 14874332,
+        "advice_tokens": 1022,
+        "updates": 0,
+        "free": 0,
+        "followed": 0,
+        "fits": 0
+      },
+      "D": {
+        "wrote": 5,
+        "fixed": 3,
+        "correct": 3,
+        "delivered": 0,
+        "write_first": 4,
+        "correct_first": 3,
+        "repeat_write": 3,
+        "check_second": 0,
+        "passed_second": 0,
+        "packed_third": 0,
+        "requests": 52,
+        "tools": 39,
+        "message_tokens": 1022,
+        "input_tokens": 56236,
+        "review_us": 49148639,
+        "replay_tools": 91,
+        "replay_us": 15116665,
+        "advice_tokens": 1217,
+        "updates": 39,
+        "free": 26,
+        "followed": 1,
+        "fits": 4
+      }
+    },
+    "contrasts": {
+      "D-P": {
+        "first_changed": 0,
+        "sequence_changed": 5,
+        "fixed": {
+          "gained": 0,
+          "lost": 0,
+          "both": 3,
+          "neither": 10
+        },
+        "correct": {
+          "gained": 0,
+          "lost": 0,
+          "both": 3,
+          "neither": 10
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 13
+        }
+      },
+      "D-F": {
+        "first_changed": 4,
+        "sequence_changed": 8,
+        "fixed": {
+          "gained": 1,
+          "lost": 0,
+          "both": 2,
+          "neither": 10
+        },
+        "correct": {
+          "gained": 1,
+          "lost": 0,
+          "both": 2,
+          "neither": 10
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 13
+        }
+      },
+      "D-R": {
+        "first_changed": 3,
+        "sequence_changed": 7,
+        "fixed": {
+          "gained": 2,
+          "lost": 1,
+          "both": 1,
+          "neither": 9
+        },
+        "correct": {
+          "gained": 2,
+          "lost": 1,
+          "both": 1,
+          "neither": 9
+        },
+        "delivered": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 13
+        }
+      }
+    },
+    "diagnostics": {
+      "same_usage_conditions": 12,
+      "same_usage": {
+        "R": {
+          "correct": 2,
+          "delivered": 0
+        },
+        "F": {
+          "correct": 2,
+          "delivered": 0
+        },
+        "P": {
+          "correct": 2,
+          "delivered": 0
+        },
+        "D": {
+          "correct": 2,
+          "delivered": 0
+        }
+      },
+      "uptake": {
+        "Check": {
+          "offered": 9,
+          "followed": 0,
+          "fits": 4,
+          "followed_when_fits": 0
+        },
+        "Write": {
+          "offered": 17,
+          "followed": 1,
+          "fits": 0,
+          "followed_when_fits": 0
+        }
+      },
+      "forced_end": 13
+    }
+  }
+}

@@ -13,7 +13,7 @@ import tempfile
 from check import require
 from materials import CASES, commands, prepare
 from observer import digest, encode
-from pair_run import MESSAGE_CAP, ORDER, ROOT, review_message, rotated, schedule
+from pair_run import MESSAGE_CAP, ORDER, ROOT, review_message, rotated, schedule, scope
 from watch import revision
 from window_check import ROUTE, audit_execution, prebook
 from window_run import package
@@ -74,12 +74,12 @@ def grade(name, write, version, target_hash):
         return ok, ok and json.loads(extra.stdout) == [s.strip().lower() for s in inputs]
 
 
-def verify_record(row, *, trio=False):
+def verify_record(row, *, trio=False, dynamic=False):
     name, offset, arm = row["run"], row["offset"], row["arm"]
     require(name in ORDER and offset in range(len(ORDER[name])), "unplanned task")
     draft, review = row["turns"]
-    message = review_message(name, arm, draft, trio=trio)
-    audit = audit_execution(row, "trio_dev" if trio else "paired_dev", message, arm != "R")
+    message = review_message(name, arm, draft, trio=trio, dynamic=dynamic)
+    audit = audit_execution(row, scope(trio, dynamic), message, arm != "R")
     calls = review["calls"]
     require(row["slot"] == prebook() and 0 < row["message_tokens"] <= MESSAGE_CAP
             and row["received"] == [digest(message)]*len(calls), "review delivery or quota")
@@ -111,8 +111,8 @@ def verify_record(row, *, trio=False):
                 review_us=row["handoff_us"]-review["sent_us"], warnings=row["warnings"])
 
 
-def verify(rows, *, trio=False):
-    require([(x["run"], x["offset"], x["arm"]) for x in rows] == list(schedule(trio=trio)),
+def verify(rows, *, trio=False, dynamic=False):
+    require([(x["run"], x["offset"], x["arm"]) for x in rows] == list(schedule(trio=trio, dynamic=dynamic)),
             "missing, duplicated or reordered arm")
     history, lengths = {}, {}
     scores = []
@@ -121,7 +121,7 @@ def verify(rows, *, trio=False):
         require(history.setdefault(name, row["history_hash"]) == row["history_hash"], "unequal history")
         require(lengths.setdefault((name, row["arm"]), row["message_tokens"]) == row["message_tokens"],
                 "inconsistent token count")
-        scores.append(verify_record(row, trio=trio))
+        scores.append(verify_record(row, trio=trio, dynamic=dynamic))
     return scores
 
 

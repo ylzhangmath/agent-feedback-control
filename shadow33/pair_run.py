@@ -9,6 +9,7 @@ import tempfile
 from time import perf_counter_ns, sleep
 
 from check import EXPECTED, require
+from dynamic import ORDER as DYNAMIC_ORDER, ReceiptBridge
 from local_model import Local, Provider
 from materials import CASES, prepare, request
 from observer import digest, encode
@@ -30,9 +31,10 @@ FACTS = {
 }
 
 
-def schedule(*, trio=False):
-    if trio:
-        for name, orders in TRIO_ORDER.items():
+def schedule(*, trio=False, dynamic=False):
+    require(not (trio and dynamic), "choose one schedule")
+    if trio or dynamic:
+        for name, orders in (DYNAMIC_ORDER if dynamic else TRIO_ORDER).items():
             for offset, arms in enumerate(orders):
                 for arm in arms:
                     yield name, offset, arm
@@ -54,7 +56,7 @@ def signature(draft):
             for e in draft["watch"]["events"] if e["kind"] != "usage"]
 
 
-def review_message(name, arm, draft, *, trio=False):
+def review_message(name, arm, draft, *, trio=False, dynamic=False):
     state, _ = audit_turn(draft, name, 0)
     reference = source(name)
     require(signature(draft) == signature(reference), "prefix differs from archive")
@@ -64,10 +66,11 @@ def review_message(name, arm, draft, *, trio=False):
     require(hit and hit == admission["hit"] and admission["status"] == "reserved"
             and timing(hit, admission["done_us"], close_at(draft["end_us"])) == "reserved"
             and hit["claim"] == reference["admission"]["hit"]["claim"], "no live evidence")
-    require(arm in ("R", "F") or (trio and arm == "P"), "unknown arm")
+    require(arm in ("R", "F") or ((trio or dynamic) and arm == "P")
+            or (dynamic and arm == "D"), "unknown arm")
     fact = FACTS[hit["claim"]] + " " if arm != "R" else ""
     base = fact + "You have at most three tool calls left. " + REVIEW
-    return base + " " + PLAN if arm == "P" else base
+    return base + " " + PLAN if arm in ("P", "D") else base
 
 
 def rotated(items, offset):
@@ -82,6 +85,7 @@ class Paired(Limited):
         self.offset = offset
         self.menus = []
         self.received = []
+        self.bridge = None
 
     def tool_text(self, output):
         text = str(output)
@@ -98,7 +102,12 @@ class Paired(Limited):
         require("\nUser: "+self.message+"\n" in self.history, "missing selector input")
         ordered = rotated(list(options), self.offset)
         self.menus.append(ordered if len(self.calls)-self.base < 3 else ["done"])
-        return super().choose({k: options[k] for k in ordered})
+        if self.bridge:
+            self.bridge.before(self)
+        choice = super().choose({k: options[k] for k in ordered})
+        if self.bridge:
+            self.bridge.after(self)
+        return choice
 
     def respond(self, req):
         if self.stage:
@@ -109,7 +118,11 @@ class Paired(Limited):
         return super().respond(req)
 
 
-def run_one(root, model, name, offset, arm, expected_history, *, trio=False):
+def scope(trio, dynamic):
+    return "dynamic_dev" if dynamic else ("trio_dev" if trio else "paired_dev")
+
+
+def run_one(root, model, name, offset, arm, expected_history, *, trio=False, dynamic=False):
     require(model is not None, "review must be selected by the model")
     case = CASES[name]
     folder = root / "work"
@@ -133,7 +146,7 @@ def run_one(root, model, name, offset, arm, expected_history, *, trio=False):
         cutoff = close_at(draft["end_us"])
         history = digest([session.task, session.history])
         require(expected_history in (None, history) and draft["package_matches"] is None, "unmatched draft")
-        message = review_message(name, arm, draft, trio=trio)
+        message = review_message(name, arm, draft, trio=trio, dynamic=dynamic)
         n = len(model.tok.encode(message, add_special_tokens=False))
         require(0 < n <= MESSAGE_CAP, "message exceeds quota")
         prepared = clock()
@@ -148,7 +161,10 @@ def run_one(root, model, name, offset, arm, expected_history, *, trio=False):
                 "stale evidence")
         session.message = message
         session.review()
-        observer = Passive(name+"_review", client.tid, folder, case, files, origin, clock, False)
+        if dynamic:
+            session.bridge = ReceiptBridge(arm == "D", case["choices"], slot, n, MESSAGE_CAP)
+        observer = Passive(name+"_review", client.tid, folder, case, files, origin, clock, False,
+                           receipts=session.bridge.inbox if dynamic else None)
         session.deadline = min(DEADLINE, clock()+slot["seconds"]*1_000_000)
         review, body = client.run(message, observer, session.deadline)
         blob, matches = package(folder, case)
@@ -156,13 +172,15 @@ def run_one(root, model, name, offset, arm, expected_history, *, trio=False):
         intake = clock()
         require(intake < session.deadline and not session.error, "review failed or expired")
         review.update(calls=session.calls[session.base:], package_matches=matches, **observer.finish())
-        record = dict(run=name, offset=offset, arm=arm, scope="trio_dev" if trio else "paired_dev",
+        record = dict(run=name, offset=offset, arm=arm, scope=scope(trio, dynamic),
                       cli=EXPECTED, feedback=arm!="R",
                       external_publish=False, outbound=client.sent, same_thread=True,
                       distinct_turns=len(set(client.turns)) == 2, warnings=client.warnings, slot=slot,
                       cutoff_us=cutoff, snapshot_us=snapshot, snapshot_version=version, snapshot_manifest=outputs,
                       handoff_us=intake, deadline_us=session.deadline, turns=[draft, review], prepared_us=prepared,
                       history_hash=history, message_tokens=n, received=session.received, menus=session.menus)
+        if dynamic:
+            record.update(steps=session.bridge.trace, advice_tokens=session.bridge.tokens)
     # The host and provider have stopped. Keep only the small, allowlisted target's fingerprint.
     record["final_version"] = revision(folder, files)[0]
     record["target_hash"] = revision(folder, [case["target"]])[0]
@@ -173,7 +191,9 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--weights", required=True, type=Path)
     cli.add_argument("--out", required=True, type=Path)
-    cli.add_argument("--trio", action="store_true", help="Run the new R/F/P schedule in a separate directory")
+    batch = cli.add_mutually_exclusive_group()
+    batch.add_argument("--trio", action="store_true", help="Run the R/F/P schedule")
+    batch.add_argument("--dynamic", action="store_true", help="Run the R/F/P/D schedule with receipt tracing")
     args = cli.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         require(subprocess.check_output(["codex", "--version"], text=True,
@@ -181,15 +201,16 @@ def main():
     args.out.mkdir(exist_ok=True)
     model = Local(args.weights)
     history = {}
-    for name, offset, arm in schedule(trio=args.trio):
+    for name, offset, arm in schedule(trio=args.trio, dynamic=args.dynamic):
         path = args.out / f"{name}-{offset}-{arm}.json"
         if path.exists():
             row = json.loads(path.read_text())
-            require(row["scope"] == ("trio_dev" if args.trio else "paired_dev")
+            require(row["scope"] == scope(args.trio, args.dynamic)
                     and (row["run"], row["offset"], row["arm"]) == (name, offset, arm), "resume mismatch")
         else:
             with tempfile.TemporaryDirectory(prefix="fc-pair-") as tmp:
-                row = run_one(Path(tmp).resolve(), model, name, offset, arm, history.get(name), trio=args.trio)
+                row = run_one(Path(tmp).resolve(), model, name, offset, arm, history.get(name),
+                              trio=args.trio, dynamic=args.dynamic)
             with path.open("x") as file:
                 file.write(encode(row)+"\n")
             print(name, offset, arm, "saved", flush=True)

@@ -46,6 +46,7 @@ class Local:
             ids = ids["input_ids"]
         if len(ids) > 4096:
             raise ValueError("development token limit")
+        self.last_input_hash = hashlib.sha256(json.dumps(ids).encode()).hexdigest()
         logits = self.model(self.mx.array([ids]))[0, -1]
         pick = int(self.mx.argmax(logits[self.mx.array(self.ids[:len(options)])]).item())
         return list(options)[pick], len(ids)
